@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.25.1 — 2026-12-03
+
+No method changed; no revision raised. The correction lists and the certification record as of 2026-12-03 (correction lists changed (1 file: data/corrections/morocco.json); the library changed (2 files: dist/cjs/data/generated/moroccoCorrections.js, dist/esm/data/generated/moroccoCorrections.js); morocco: npm's certified span ends 2026-11-30 (past); main's reaches 2026-12-31).
+
 ## 1.25.0 — 2026-11-23
 
 - **Sweden: checked against Islamiska Förbundet's real 2027, and all of its
