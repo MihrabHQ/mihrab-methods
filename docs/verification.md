@@ -10,10 +10,10 @@ Every method in Mihrab Methods is compared, time by time, with the
 timetable its authority publishes. This page says precisely what that
 means, so you can decide how far to rely on it.
 
-**In one line:** <!--fig:total.times-->78,064,769<!--/fig--> printed times compared
+**In one line:** <!--fig:total.times-->78,095,087<!--/fig--> printed times compared
 across <!--fig:total.methods-->21<!--/fig--> methods;
 <!--fig:total.off-->0<!--/fig--> differ. Last checked
-<!--fig:total.checkedAtLong-->30 November 2026<!--/fig-->.
+<!--fig:total.checkedAtLong-->3 December 2026<!--/fig-->.
 
 ## What is compared
 
@@ -40,7 +40,7 @@ off is **zero**; a method at 99.9 % is not shipped.
 | **Sweden** | Islamiska Förbundet’s tables | 108 | 467,916 | **0** | 99.982 % | 271 | 1 Jan 2026 → 31 Dec 2027 |
 |  | Diyanet’s own tables | 159 | 1,393,794 | **0** | 99.981 % |  | 1 Jan 2024 → 31 Dec 2027 |
 | **Diyanet** | its tables worldwide | 8,318 | 71,630,078 | **0** | 99.987 % | 9,101 | 1 Jan 2024 → 31 Dec 2027 |
-| **Morocco** | Habous | 164 | 94,350 | **0** | 99.885 % | 108 | 27 Aug 2026 → 30 Nov 2026 |
+| **Morocco** | Habous | 164 | 124,668 | **0** | 99.701 % | 372 | 27 Aug 2026 → 31 Dec 2026 |
 | **Algeria** | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
 | **Indonesia** | Kemenag | 517 | 362,934 | **0** | 99.935 % | 234 | 7 Oct 2026 → 31 Jan 2027 |
 | **Türkiye Takvimi** | its cities’ years | 821 | 1,812,768 | **0** | 99.952 % | 860 | 31 Dec 2025 → 2 Jan 2027 |
@@ -60,7 +60,7 @@ off is **zero**; a method at 99.9 % is not shipped.
 | **United Kingdom (Wifaqul Ulama)** | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
 | **Tunisia** | the Institute’s times | 26 | 95,765 | **0** | 98.970 % | 986 | 1 Jan 2025 → 7 Jan 2027 |
 
-21 of 21 methods certified; 0 of 78,064,769 times off the printed minute. Last checked 30 November 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+21 of 21 methods certified; 0 of 78,095,087 times off the printed minute. Last checked 3 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
