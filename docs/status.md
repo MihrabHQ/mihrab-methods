@@ -34,7 +34,7 @@ each method.
 | **Diyanet** | its tables worldwide | 8,318 | 71,630,078 | **0** | 99.987 % | 9,101 | 1 Jan 2024 → 31 Dec 2027 |
 | **Morocco** | Habous | 164 | 124,668 | **0** | 99.701 % | 372 | 27 Aug 2026 → 31 Dec 2026 |
 | **Algeria** | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
-| **Indonesia** | Kemenag | 517 | 362,934 | **0** | 99.935 % | 234 | 7 Oct 2026 → 31 Jan 2027 |
+| **Indonesia** | Kemenag | 517 | 449,790 | **0** | 99.936 % | 284 | 7 Oct 2026 → 28 Feb 2027 |
 | **Türkiye Takvimi** | its cities’ years | 821 | 1,812,768 | **0** | 99.952 % | 860 | 31 Dec 2025 → 2 Jan 2027 |
 | **Kazakhstan** | the Spiritual Administration’s times | 84 | 551,880 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2027 |
 | **Egypt** | the Survey Authority’s times | 77 | 168,630 | **0** | 99.373 % | 1,056 | 1 Jan 2026 → 31 Dec 2026 |
@@ -52,7 +52,7 @@ each method.
 | **United Kingdom (Wifaqul Ulama)** | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
 | **Tunisia** | the Institute’s times | 26 | 95,765 | **0** | 98.970 % | 986 | 1 Jan 2025 → 7 Jan 2027 |
 
-21 of 21 methods certified; 0 of 78,095,087 times off the printed minute. Last checked 3 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+21 of 21 methods certified; 0 of 78,181,943 times off the printed minute. Last checked 7 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -157,9 +157,9 @@ held out).
 
 ## Indonesia
 
-Certified over <!--fig:indonesia.span-->7 Oct 2026 → 31 Jan 2027<!--/fig--> (<!--fig:indonesia.check0.places-->517<!--/fig-->
-regencies and cities): the method gives <!--fig:indonesia.alonePct-->99.935<!--/fig--> % alone, and a
-list of <!--fig:indonesia.corrections-->234<!--/fig--> corrections the rest. Since revision 2 nothing
+Certified over <!--fig:indonesia.span-->7 Oct 2026 → 28 Feb 2027<!--/fig--> (<!--fig:indonesia.check0.places-->517<!--/fig-->
+regencies and cities): the method gives <!--fig:indonesia.alonePct-->99.936<!--/fig--> % alone, and a
+list of <!--fig:indonesia.corrections-->284<!--/fig--> corrections the rest. Since revision 2 nothing
 is fitted: each regency is computed at the ministry's own coordinates, with
 the sun taken without ΔT as the ministry's program takes it. The corrections
 are independent differences at a minute's edge.
