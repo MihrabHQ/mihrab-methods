@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.27.0 — 2026-12-08
+
 - **Bulgaria, revision 2: the table is reprinted, so the sun is always
   2026's.** The Grand Mufti's Office prints the same table every year: the
   Internet Archive's captures of its page from September 2020 to 2025 are
