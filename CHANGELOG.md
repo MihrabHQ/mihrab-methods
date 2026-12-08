@@ -9,7 +9,18 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **Qatar, revision 3: the kept table's sun, point and hand-set minutes.**
+  Fitted on the House's whole 2026 year (its server, January to June
+  included) with every margin a whole minute: Meeus's sun of the same month
+  and day of 2009, 6.7 hours before the date begins (revision 2: 2007, six
+  hours on — the years around fit within a few times, this one best), at
+  Doha's 25°17′ N, 51°32′ E (was 25.29°, 51.53°), and Maghrib a minute later
+  on 13–16 and 25–27 September every year, which the House's server for
+  2025–2028 and its printed calendars of 1445 and 1448 all carry
+  (`QATAR_KEPT_MAGHRIB`). The method alone on the certified days: 96.48 % →
+  98.24 % (revision 1: 95.39 %); on a 2027 that is the kept table 98.45 %;
+  every remaining miss a minute, within three seconds of the rounding edge
+  but for two Asr times in April. Same change in every port.
 
 ## 1.28.0 — 2026-12-08
 

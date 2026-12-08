@@ -39,7 +39,7 @@ each method.
 | **Kazakhstan** | the Spiritual Administration’s times | 84 | 551,880 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2027 |
 | **Egypt** | the Survey Authority’s times | 77 | 168,630 | **0** | 99.373 % | 1,056 | 1 Jan 2026 → 31 Dec 2026 |
 | **Brunei** | the Ministry’s times | 4 | 17,064 | **0** | 99.671 % | 56 | 9 Jan 2025 → 31 Dec 2026 |
-| **Qatar** | the Calendar House’s times | 1 | 1,194 | **0** | 96.482 % | 42 | 16 Jun 2026 → 31 Dec 2026 |
+| **Qatar** | the Calendar House’s times | 1 | 1,194 | **0** | 98.241 % | 21 | 16 Jun 2026 → 31 Dec 2026 |
 | **Kuwait** | the Ministry’s table | 46 | 201,480 | **0** | 95.205 % | 9,660 | 1 Jan 2026 → 31 Dec 2027 |
 | **Jordan** | the Ministry’s times | 17 | 37,230 | **0** | 98.380 % | 603 | 1 Jan 2026 → 31 Dec 2026 |
 | **Tatarstan** | the Administration’s timetable | 44 | 96,360 | **0** | 98.071 % | 1,858 | 1 Jan 2026 → 31 Dec 2026 |
@@ -311,8 +311,8 @@ are one check counted four times.
 ## Qatar
 
 Certified over <!--fig:qatar.span-->16 Jun 2026 → 31 Dec 2026<!--/fig--> (<!--fig:qatar.check0.places-->1<!--/fig-->
-place, Doha): the method gives <!--fig:qatar.alonePct-->96.482<!--/fig--> % alone, and a list of
-<!--fig:qatar.corrections-->42<!--/fig--> corrections the rest.
+place, Doha): the method gives <!--fig:qatar.alonePct-->98.241<!--/fig--> % alone, and a list of
+<!--fig:qatar.corrections-->21<!--/fig--> corrections the rest.
 
 > **Research note, 2026-11-12** (not generated). The span is short, and
 > that is the thing to know about this method: the House changed its times
@@ -372,6 +372,20 @@ place, Doha): the method gives <!--fig:qatar.alonePct-->96.482<!--/fig--> % alon
 > hand in runs (Dukhan's Maghrib +3 for three weeks where the geometry gives
 > +2.1), so those places are Doha's times plus a printed list, not a point
 > of their own; the home page prints exactly that.
+>
+> **Research note, 2026-12-08, later** (not generated). Revision 3, on the
+> House's whole 2026 year: the sun was searched over Meeus's, the
+> Astronomical Almanac's approximate formula and NOAA's, every year from
+> 1995 to 2030 and every hundredth of a day, the point, the horizon and
+> Fajr's angle by descent. They all meet at about 26 misses of 1,825
+> computed times, each a minute and within three seconds of the rounding
+> edge (the Almanac's formula alone puts every Dhuhr on its minute, at 2007
+> plus 0.3 day, but not the rest with it); what is left is the precision of
+> a program not known, not a rule. Doha's point is 25°17′, 51°32′, as its
+> degrees and minutes are usually given. The September Maghrib minutes are
+> in every year the server holds and in the 1445 calendar; two Asr minutes
+> on 20–21 April 2026 are in the new program's year only and are left to
+> the correction list until the 1448 calendar for April prints them.
 
 ## Kuwait
 

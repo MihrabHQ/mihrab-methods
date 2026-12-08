@@ -424,11 +424,13 @@ fun bruneiMinutes(lon: Double, year: Int, month0: Int, day: Int, asrShadow: Doub
 // ---------------------------------------------------------------- Qatar
 
 /** The year whose sun the kept table is computed with, and how far into its date (days). */
-const val QATAR_SUN_YEAR = 2007
-const val QATAR_SUN_AT = 0.25
+const val QATAR_SUN_YEAR = 2009
+const val QATAR_SUN_AT = -0.28
 /** 1 Muharram 1448: Dhuhr and Asr carry their minute from here (month 0-based). */
 val QATAR_NEW_TIMES_FROM = intArrayOf(2026, 5, 16)
 /** Ramadan as the House's calendar dates it (month 0-based), first and last day: Maghrib a minute later. */
+/** Maghrib a minute later on these days every year (month 0-based, day; first and last): the kept table's own. */
+val QATAR_KEPT_MAGHRIB = listOf(intArrayOf(8, 13) to intArrayOf(8, 16), intArrayOf(8, 25) to intArrayOf(8, 27))
 val QATAR_RAMADAN = listOf(
     intArrayOf(2025, 2, 1) to intArrayOf(2025, 2, 29),
     intArrayOf(2026, 1, 18) to intArrayOf(2026, 2, 19),
@@ -436,7 +438,7 @@ val QATAR_RAMADAN = listOf(
     intArrayOf(2028, 0, 28) to intArrayOf(2028, 1, 25),
 )
 
-/** Before rounding: the kept table: Meeus's sun of the same month and day of 2007, six hours on, at each time's own moment; Asr from noon's declination; margins -1, 0, +1, +1, +2 (Dhuhr and Asr from 16 June 2026; Maghrib +3 in the House's Ramadan); Isha ninety minutes on the rounded Maghrib. */
+/** Before rounding: the kept table: Meeus's sun of the same month and day of 2009, 6.7 hours before the date begins, at each time's own moment; Asr from noon's declination; margins -1, 0, +1, +1, +2 (Dhuhr and Asr from 16 June 2026; Maghrib a minute more in the House's Ramadan and on the September days the table carries by hand); Isha ninety minutes on the rounded Maghrib. */
 fun qatarRawMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, asrShadow: Double = 1.0): DayMinutes {
     val d0 = d0Of(QATAR_SUN_YEAR, month0, day) + QATAR_SUN_AT
     val sp = sin(lat * RAD)
@@ -470,7 +472,9 @@ fun qatarRawMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, 
     val k = { a: IntArray -> dayKey(a[0], a[1], a[2]) }
     val late = if (key >= k(QATAR_NEW_TIMES_FROM)) 1.0 else 0.0
     val ramadan = if (QATAR_RAMADAN.any { (a, b) -> k(a) <= key && key <= k(b) }) 1.0 else 0.0
-    val maghrib = event(-0.8333, 1.0) + 2 + ramadan
+    val md = month0 * 100 + day
+    val kept = if (QATAR_KEPT_MAGHRIB.any { (a, b) -> a[0] * 100 + a[1] <= md && md <= b[0] * 100 + b[1] }) 1.0 else 0.0
+    val maghrib = event(-0.8333, 1.0) + 2 + ramadan + kept
     return DayMinutes(
         fajr = event(-18.0, -1.0) - 1,
         sunrise = event(-0.8333, -1.0),

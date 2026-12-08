@@ -9,9 +9,11 @@
  * House's 2026 year and its monthly calendars from 1448 AH (revision 2):
  *
  *   • Meeus's apparent sun (Morocco's) of the same month and day of
- *     QATAR_SUN_YEAR (2007), six hours on — the year the kept table was
- *     computed for, as near as a year of it can tell — at each time's own
- *     moment, its declination and equation of time iterated;
+ *     QATAR_SUN_YEAR (2009), 6.7 hours before the date begins by Universal
+ *     Time — as near as a year of the table tells the sun it was computed
+ *     with (the years around it fit within a few times of each other) — at
+ *     each time's own moment, its declination and equation of time
+ *     iterated, at 25°17′ N, 51°32′ E (Doha's point);
  *   • Fajr with the sun 18° below the horizon, a minute earlier; sunrise
  *     with the sun's centre 0.8333° below the horizon; Dhuhr a minute after
  *     the transit; Asr one shadow length beyond the noon shadow — the
@@ -23,7 +25,9 @@
  * Dhuhr and Asr took their minute with the year 1448 (16 June 2026): the
  * calendar says so in a note, and the House's earlier times have none.
  * Ramadan is the House's own, as its calendar dates it (QATAR_RAMADAN); a
- * year it has not dated has no Ramadan minute here.
+ * year it has not dated has no Ramadan minute here. Two runs of September
+ * days carry a Maghrib minute set by hand, the same every year
+ * (QATAR_KEPT_MAGHRIB).
  */
 import { meeusApparentSun } from './morocco.js';
 
@@ -48,8 +52,8 @@ const MARGIN = { fajr: -1, sunrise: 0, dhuhr: 1, asr: 1, maghrib: 2 } as const;
 const ISHA_AFTER_MAGHRIB = 90;
 const ITERATIONS = 4;
 /** The year whose sun the kept table is computed with, and how far into its date (days). */
-export const QATAR_SUN_YEAR = 2007;
-export const QATAR_SUN_AT = 0.25;
+export const QATAR_SUN_YEAR = 2009;
+export const QATAR_SUN_AT = -0.28;
 /** The first day of 1448 AH, from which Dhuhr and Asr carry their minute. */
 export const QATAR_NEW_TIMES_FROM = '2026-06-16';
 /** Ramadan as the House's calendar dates it, first and last day: its Maghrib is a minute later. */
@@ -58,6 +62,16 @@ export const QATAR_RAMADAN: readonly (readonly [string, string])[] = [
   ['2026-02-18', '2026-03-19'],
   ['2027-02-08', '2027-03-08'],
   ['2028-01-28', '2028-02-25'],
+];
+
+/**
+ * Minutes the kept table carries on its own, by month and day, every year: Maghrib a minute later on
+ * 13–16 and 25–27 September (the House's server for 2025–2028 and its printed calendars of 1445 and 1448
+ * alike) — set by hand, not computed.
+ */
+export const QATAR_KEPT_MAGHRIB: readonly (readonly [string, string])[] = [
+  ['09-13', '09-16'],
+  ['09-25', '09-27'],
 ];
 
 const iso = (y: number, m: number, d: number) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
@@ -108,7 +122,8 @@ export function qatarRawMinutes(
   const date = iso(year, month, day);
   const late = date >= QATAR_NEW_TIMES_FROM ? 1 : 0;
   const ramadan = QATAR_RAMADAN.some(([a, b]) => date >= a && date <= b) ? 1 : 0;
-  const maghrib = event(-HORIZON, 1) + MARGIN.maghrib + ramadan;
+  const kept = QATAR_KEPT_MAGHRIB.some(([a, b]) => date.slice(5) >= a && date.slice(5) <= b) ? 1 : 0;
+  const maghrib = event(-HORIZON, 1) + MARGIN.maghrib + ramadan + kept;
   return {
     fajr: event(-FAJR, -1) + MARGIN.fajr,
     sunrise: event(-HORIZON, -1) + MARGIN.sunrise,

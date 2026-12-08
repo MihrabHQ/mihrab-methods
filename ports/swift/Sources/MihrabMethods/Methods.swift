@@ -452,14 +452,16 @@ func bruneiMinutes(_ lon: Double, _ year: Int, _ month0: Int, _ day: Int, asrSha
 // ---------------------------------------------------------------- Qatar
 
 /// The year whose sun the kept table is computed with, and how far into its date (days).
-let QATAR_SUN_YEAR = 2007
-let QATAR_SUN_AT = 0.25
+let QATAR_SUN_YEAR = 2009
+let QATAR_SUN_AT = -0.28
 /// 1 Muharram 1448: Dhuhr and Asr carry their minute from here (month 0-based).
 let QATAR_NEW_TIMES_FROM = (2026, 5, 16)
 /// Ramadan as the House's calendar dates it (month 0-based), first and last day: Maghrib a minute later.
+/// Maghrib a minute later on these days every year (month 0-based, day; first and last): the kept table's own.
+let QATAR_KEPT_MAGHRIB = [((8, 13), (8, 16)), ((8, 25), (8, 27))]
 let QATAR_RAMADAN = [((2025, 2, 1), (2025, 2, 29)), ((2026, 1, 18), (2026, 2, 19)), ((2027, 1, 8), (2027, 2, 8)), ((2028, 0, 28), (2028, 1, 25))]
 
-/// Before rounding: the kept table: Meeus's sun of the same month and day of 2007, six hours on, at each time's own moment; Asr from noon's declination; margins -1, 0, +1, +1, +2 (Dhuhr and Asr from 16 June 2026; Maghrib +3 in the House's Ramadan); Isha ninety minutes on the rounded Maghrib.
+/// Before rounding: the kept table: Meeus's sun of the same month and day of 2009, 6.7 hours before the date begins, at each time's own moment; Asr from noon's declination; margins -1, 0, +1, +1, +2 (Dhuhr and Asr from 16 June 2026; Maghrib a minute more in the House's Ramadan and on the September days the table carries by hand); Isha ninety minutes on the rounded Maghrib.
 func qatarRawMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ day: Int, asrShadow: Double = 1) -> DayMinutes {
     let d0 = d0Of(QATAR_SUN_YEAR, month0, day) + QATAR_SUN_AT
     let sp = sin(lat * RAD), cp = cos(lat * RAD)
@@ -488,7 +490,9 @@ func qatarRawMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _
     let key = dayKey(year, month0, day)
     let late: Double = key >= dayKey(QATAR_NEW_TIMES_FROM.0, QATAR_NEW_TIMES_FROM.1, QATAR_NEW_TIMES_FROM.2) ? 1 : 0
     let ramadan: Double = QATAR_RAMADAN.contains(where: { dayKey($0.0.0, $0.0.1, $0.0.2) <= key && key <= dayKey($0.1.0, $0.1.1, $0.1.2) }) ? 1 : 0
-    let maghrib = event(-0.8333, 1) + 2 + ramadan
+    let md = month0 * 100 + day
+    let kept: Double = QATAR_KEPT_MAGHRIB.contains(where: { $0.0.0 * 100 + $0.0.1 <= md && md <= $0.1.0 * 100 + $0.1.1 }) ? 1 : 0
+    let maghrib = event(-0.8333, 1) + 2 + ramadan + kept
     return DayMinutes(
         fajr: event(-18, -1) - 1,
         sunrise: event(-0.8333, -1),

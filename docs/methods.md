@@ -326,28 +326,32 @@ Wakra.
 holds Doha's years 2025 to 2028, and on 1,461 days their Fajr, sunrise and
 Maghrib are the same minute on the same date every year, the days of
 Ramadan aside. The sun they are computed with is one year's, not each
-year's: Meeus's sun of the same month and day of 2007, six hours on, fits
-the House's 2026 year on 97.6 % of its times with whole-minute margins, a
-sun of 2026 itself on 96 %, and each year's own sun on 89 % — which is what
-a method following the real year would score on the House's 2027 (revision
-2; revision 1 followed each year's sun).
+year's: Meeus's sun of the same month and day of 2009, 6.7 hours before the
+date begins, fits the House's 2026 year on 98.6 % of its computed times
+with whole-minute margins, every miss a minute at the rounding edge; each
+year's own sun fits 89 %, which is what a method following the real year
+would score on the House's 2027 (revisions 2 and 3; revision 1 followed each
+year's sun).
 
 - **The kept table's sun**: Meeus's apparent sun (Morocco's) of the same
-  month and day of `QATAR_SUN_YEAR` (2007), six hours on, at each time's
-  own moment, its declination and equation of time iterated.
+  month and day of `QATAR_SUN_YEAR` (2009), 6.7 hours before the date
+  begins by Universal Time, at each time's own moment, its declination and
+  equation of time iterated.
 - **Fajr**: the sun 18° below the horizon, a minute earlier.
 - **Sunrise**: the sun's centre 0.8333° below the horizon.
 - **Dhuhr**: a minute after the sun's transit.
 - **Asr**: one shadow length beyond the noon shadow, the shadow from noon's
   declination; a minute later.
 - **Maghrib**: sunset (the same 0.8333°) two minutes later; **three in
-  Ramadan**, as the House's calendar dates it (`QATAR_RAMADAN`).
+  Ramadan**, as the House's calendar dates it (`QATAR_RAMADAN`), and on
+  13–16 and 25–27 September every year, a minute the kept table carries by
+  hand (`QATAR_KEPT_MAGHRIB`).
 - Each of those rounded to the **nearest** minute.
 - **Isha**: ninety minutes after the Maghrib printed, Ramadan too.
 
 Dhuhr's and Asr's minute begin with the year 1448 AH (16 June 2026): the
 calendar says it changed its times with that year, and the House's earlier
-days carry none. Computed at 25.29° N, 51.53° E.
+days carry none. Computed at 25°17′ N, 51°32′ E.
 
 The tables it is certified on are the House's own, from three of its
 sources that agree to the minute: its app's timetable (Doha's whole year,

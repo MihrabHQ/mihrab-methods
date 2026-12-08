@@ -10,7 +10,7 @@
   "kazakhstan": 1,
   "egypt": 1,
   "brunei": 1,
-  "qatar": 2,
+  "qatar": 3,
   "kuwait": 1,
   "jordan": 1,
   "tatarstan": 1,
@@ -3920,8 +3920,8 @@
    "place": {
     "id": "qatar:3",
     "name": "Doha",
-    "lat": 25.29,
-    "lon": 51.53,
+    "lat": 25.2833,
+    "lon": 51.5333,
     "tz": "Asia/Qatar"
    },
    "date": "2026-06-16",
@@ -3951,8 +3951,8 @@
    "place": {
     "id": "qatar:3",
     "name": "Doha",
-    "lat": 25.29,
-    "lon": 51.53,
+    "lat": 25.2833,
+    "lon": 51.5333,
     "tz": "Asia/Qatar"
    },
    "date": "2026-08-21",
@@ -3982,8 +3982,8 @@
    "place": {
     "id": "qatar:3",
     "name": "Doha",
-    "lat": 25.29,
-    "lon": 51.53,
+    "lat": 25.2833,
+    "lon": 51.5333,
     "tz": "Asia/Qatar"
    },
    "date": "2026-10-26",
@@ -4013,8 +4013,8 @@
    "place": {
     "id": "qatar:3",
     "name": "Doha",
-    "lat": 25.29,
-    "lon": 51.53,
+    "lat": 25.2833,
+    "lon": 51.5333,
     "tz": "Asia/Qatar"
    },
    "date": "2026-12-31",
@@ -4044,8 +4044,8 @@
    "place": {
     "id": "qatar:3",
     "name": "Doha",
-    "lat": 25.29,
-    "lon": 51.53,
+    "lat": 25.2833,
+    "lon": 51.5333,
     "tz": "Asia/Qatar"
    },
    "date": "2026-03-01",
@@ -4075,8 +4075,8 @@
    "place": {
     "id": "qatar:3",
     "name": "Doha",
-    "lat": 25.29,
-    "lon": 51.53,
+    "lat": 25.2833,
+    "lon": 51.5333,
     "tz": "Asia/Qatar"
    },
    "date": "2026-06-15",
@@ -4106,8 +4106,70 @@
    "place": {
     "id": "qatar:3",
     "name": "Doha",
-    "lat": 25.29,
-    "lon": 51.53,
+    "lat": 25.2833,
+    "lon": 51.5333,
+    "tz": "Asia/Qatar"
+   },
+   "date": "2026-09-13",
+   "clock": {
+    "zone": "Asia/Qatar",
+    "offsetMinutes": 180,
+    "label": "Asia/Qatar"
+   },
+   "printed": {
+    "fajr": "04:01",
+    "sunrise": "05:19",
+    "dhuhr": "11:31",
+    "asr": "14:59",
+    "maghrib": "17:43",
+    "isha": "19:13"
+   },
+   "instants": {
+    "fajr": "2026-09-13T01:01:00.000Z",
+    "sunrise": "2026-09-13T02:19:00.000Z",
+    "dhuhr": "2026-09-13T08:31:00.000Z",
+    "asr": "2026-09-13T11:59:00.000Z",
+    "maghrib": "2026-09-13T14:43:00.000Z",
+    "isha": "2026-09-13T16:13:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "qatar:3",
+    "name": "Doha",
+    "lat": 25.2833,
+    "lon": 51.5333,
+    "tz": "Asia/Qatar"
+   },
+   "date": "2026-09-17",
+   "clock": {
+    "zone": "Asia/Qatar",
+    "offsetMinutes": 180,
+    "label": "Asia/Qatar"
+   },
+   "printed": {
+    "fajr": "04:03",
+    "sunrise": "05:20",
+    "dhuhr": "11:29",
+    "asr": "14:57",
+    "maghrib": "17:38",
+    "isha": "19:08"
+   },
+   "instants": {
+    "fajr": "2026-09-17T01:03:00.000Z",
+    "sunrise": "2026-09-17T02:20:00.000Z",
+    "dhuhr": "2026-09-17T08:29:00.000Z",
+    "asr": "2026-09-17T11:57:00.000Z",
+    "maghrib": "2026-09-17T14:38:00.000Z",
+    "isha": "2026-09-17T16:08:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "qatar:3",
+    "name": "Doha",
+    "lat": 25.2833,
+    "lon": 51.5333,
     "tz": "Asia/Qatar"
    },
    "date": "2027-02-08",
@@ -4137,8 +4199,8 @@
    "place": {
     "id": "qatar:3",
     "name": "Doha",
-    "lat": 25.29,
-    "lon": 51.53,
+    "lat": 25.2833,
+    "lon": 51.5333,
     "tz": "Asia/Qatar"
    },
    "date": "2027-03-08",
@@ -4168,8 +4230,8 @@
    "place": {
     "id": "qatar:3",
     "name": "Doha",
-    "lat": 25.29,
-    "lon": 51.53,
+    "lat": 25.2833,
+    "lon": 51.5333,
     "tz": "Asia/Qatar"
    },
    "date": "2027-03-09",
@@ -4199,8 +4261,39 @@
    "place": {
     "id": "qatar:3",
     "name": "Doha",
-    "lat": 25.29,
-    "lon": 51.53,
+    "lat": 25.2833,
+    "lon": 51.5333,
+    "tz": "Asia/Qatar"
+   },
+   "date": "2027-09-27",
+   "clock": {
+    "zone": "Asia/Qatar",
+    "offsetMinutes": 180,
+    "label": "Asia/Qatar"
+   },
+   "printed": {
+    "fajr": "04:07",
+    "sunrise": "05:24",
+    "dhuhr": "11:26",
+    "asr": "14:51",
+    "maghrib": "17:28",
+    "isha": "18:58"
+   },
+   "instants": {
+    "fajr": "2027-09-27T01:07:00.000Z",
+    "sunrise": "2027-09-27T02:24:00.000Z",
+    "dhuhr": "2027-09-27T08:26:00.000Z",
+    "asr": "2027-09-27T11:51:00.000Z",
+    "maghrib": "2027-09-27T14:28:00.000Z",
+    "isha": "2027-09-27T15:58:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "qatar:3",
+    "name": "Doha",
+    "lat": 25.2833,
+    "lon": 51.5333,
     "tz": "Asia/Qatar"
    },
    "date": "2028-02-29",
