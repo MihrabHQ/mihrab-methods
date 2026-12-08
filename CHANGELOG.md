@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.28.0 — 2026-12-08
+
 - **Qatar, revision 2: the Calendar House's times are a kept table.** Its
   own server's Doha years 2025–2028 print the same Fajr, sunrise and Maghrib
   on the same date every year, Ramadan aside. Revision 2 computes with one
