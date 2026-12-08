@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.29.0 — 2026-12-08
+
 - **Qatar, revision 3: the kept table's sun, point and hand-set minutes.**
   Fitted on the House's whole 2026 year (its server, January to June
   included) with every margin a whole minute: Meeus's sun of the same month
