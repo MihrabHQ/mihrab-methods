@@ -9,7 +9,18 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **Bulgaria, revision 2: the table is reprinted, so the sun is always
+  2026's.** The Grand Mufti's Office prints the same table every year: the
+  Internet Archive's captures of its page from September 2020 to 2025 are
+  the 2026 table, day of the year for day of the year (a leap year's dates
+  from 1 March take the next day's row). Revision 2 takes the sun of the
+  same day of the year in 2026 (`BULGARIA_SUN_YEAR` in
+  `src/methods/bulgaria.ts`) whatever the year; revision 1 took each year's
+  own and would have been a minute off on about a fifth of 2027's times —
+  on the captured years it was off 18–61 %, revision 2 2.2 % alone (the
+  same days of the year as 2026's correction list). 2026's output is
+  unchanged; the output changes from 1 January 2027 on. Same change in every
+  port.
 
 ## 1.26.0 — 2026-12-08
 

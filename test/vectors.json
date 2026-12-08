@@ -16,7 +16,7 @@
   "tatarstan": 1,
   "cdum": 1,
   "albania": 1,
-  "bulgaria": 1,
+  "bulgaria": 2,
   "banuri": 1,
   "uae": 1,
   "tehran": 1,
@@ -6442,6 +6442,99 @@
     "asr": "2026-12-31T12:33:00.000Z",
     "maghrib": "2026-12-31T14:54:00.000Z",
     "isha": "2026-12-31T16:23:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "bulgaria:2",
+    "name": "Aytos",
+    "lat": 42.708,
+    "lon": 27.0719,
+    "tz": "Europe/Sofia"
+   },
+   "date": "2027-03-15",
+   "clock": {
+    "zone": "Europe/Sofia",
+    "offsetMinutes": 120,
+    "label": "Europe/Sofia"
+   },
+   "printed": {
+    "fajr": "04:50",
+    "sunrise": "06:18",
+    "dhuhr": "12:26",
+    "asr": "15:44",
+    "maghrib": "18:23",
+    "isha": "19:45"
+   },
+   "instants": {
+    "fajr": "2027-03-15T02:50:00.000Z",
+    "sunrise": "2027-03-15T04:18:00.000Z",
+    "dhuhr": "2027-03-15T10:26:00.000Z",
+    "asr": "2027-03-15T13:44:00.000Z",
+    "maghrib": "2027-03-15T16:23:00.000Z",
+    "isha": "2027-03-15T17:45:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "bulgaria:2",
+    "name": "Aytos",
+    "lat": 42.708,
+    "lon": 27.0719,
+    "tz": "Europe/Sofia"
+   },
+   "date": "2028-02-29",
+   "clock": {
+    "zone": "Europe/Sofia",
+    "offsetMinutes": 120,
+    "label": "Europe/Sofia"
+   },
+   "printed": {
+    "fajr": "05:14",
+    "sunrise": "06:42",
+    "dhuhr": "12:29",
+    "asr": "15:33",
+    "maghrib": "18:07",
+    "isha": "19:28"
+   },
+   "instants": {
+    "fajr": "2028-02-29T03:14:00.000Z",
+    "sunrise": "2028-02-29T04:42:00.000Z",
+    "dhuhr": "2028-02-29T10:29:00.000Z",
+    "asr": "2028-02-29T13:33:00.000Z",
+    "maghrib": "2028-02-29T16:07:00.000Z",
+    "isha": "2028-02-29T17:28:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "bulgaria:2",
+    "name": "Aytos",
+    "lat": 42.708,
+    "lon": 27.0719,
+    "tz": "Europe/Sofia"
+   },
+   "date": "2028-12-31",
+   "clock": {
+    "zone": "Europe/Sofia",
+    "offsetMinutes": 120,
+    "label": "Europe/Sofia"
+   },
+   "printed": {
+    "fajr": "05:59",
+    "sunrise": "07:35",
+    "dhuhr": "12:20",
+    "asr": "14:34",
+    "maghrib": "16:54",
+    "isha": "18:24"
+   },
+   "instants": {
+    "fajr": "2028-12-31T03:59:00.000Z",
+    "sunrise": "2028-12-31T05:35:00.000Z",
+    "dhuhr": "2028-12-31T10:20:00.000Z",
+    "asr": "2028-12-31T12:34:00.000Z",
+    "maghrib": "2028-12-31T14:54:00.000Z",
+    "isha": "2028-12-31T16:24:00.000Z"
    }
   },
   {

@@ -694,9 +694,18 @@ func albaniaMinutes(_ lon: Double, _ year: Int, _ month0: Int, _ day: Int, asrSh
     return townTableRawMinutes(ALBANIA_TABLE, lon, year, month0, day, asrShadow: asrShadow).mapped { floor($0 + 0.5) }
 }
 
-/// Sofia's table, the sun taken at 11h UT of the day before; rounded to the nearest minute.
+/// The table is made once and reprinted every year: the sun is always this year's, on the same day of the year.
+let BULGARIA_SUN_YEAR = 2026
+
+/// Sofia's table for a date of this year: the sun of the same day of the year in BULGARIA_SUN_YEAR.
+func bulgariaTableFor(_ year: Int) -> TownTable {
+    let t = BULGARIA_TABLE
+    return TownTable(lat: t.lat, lon: t.lon, sunAt: t.sunAt + Double(dayKey(BULGARIA_SUN_YEAR, 0, 1) - dayKey(year, 0, 1)), margins: t.margins)
+}
+
+/// Sofia's reprinted table, the sun taken at 11h UT of the day before (of BULGARIA_SUN_YEAR); rounded to the nearest minute.
 func bulgariaMinutes(_ lon: Double, _ year: Int, _ month0: Int, _ day: Int, asrShadow: Double = 1) -> DayMinutes? {
-    return townTableRawMinutes(BULGARIA_TABLE, lon, year, month0, day, asrShadow: asrShadow).mapped { floor($0 + 0.5) }
+    return townTableRawMinutes(bulgariaTableFor(year), lon, year, month0, day, asrShadow: asrShadow).mapped { floor($0 + 0.5) }
 }
 
 // ---------------------------------------------------------------- Pakistan: Jamia Banuri Town

@@ -35,8 +35,12 @@ const PICK: Record<string, string[]> = {
   tunisia: ['tunisia:1', 'tunisia:16', 'tunisia:3', 'tunisia:13'],
 };
 
-/** Dates a port gets wrong unless it has a rule exactly: Wifaqul Ulama's last night of the summer twilight at Grange-over-Sands, where 18° is reached for five minutes. */
-const EDGES: Record<string, string[]> = { 'wifaq:25': ['2026-08-02'] };
+/**
+ * Dates a port gets wrong unless it has a rule exactly: Wifaqul Ulama's last night of the summer twilight at
+ * Grange-over-Sands, where 18° is reached for five minutes; and Bulgaria's reprinted table in another year (the
+ * 2026 sun on 2027's dates, and a leap year's dates on either side of 29 February).
+ */
+const EDGES: Record<string, string[]> = { 'wifaq:25': ['2026-08-02'], 'bulgaria:2': ['2027-03-15', '2028-02-29', '2028-12-31'] };
 
 function dates(from: string, to: string): string[] {
   const a = Date.parse(from), b = Date.parse(to);

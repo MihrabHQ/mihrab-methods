@@ -22,7 +22,7 @@ export const METHOD_REVISION = {
   tatarstan: 1,
   cdum: 1,
   albania: 1,
-  bulgaria: 1,
+  bulgaria: 2,
   banuri: 1,
   uae: 1,
   tehran: 1,

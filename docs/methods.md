@@ -491,6 +491,18 @@ The Grand Mufti's Office's timetable: Sofia (42.708° N, 23.3219° E) and
 forty-seven towns. The sun is taken at **11h UT of the day before**; Fajr
 is a minute earlier than 18°.
 
+**The table is made once and printed again every year.** The page names no
+year, and the Internet Archive's captures of it agree: every capture from
+September 2020 to 2025 is the 2026 table, day of the year for day of the
+year — in the leap year 2024 the 1st of April (day 92) prints what 2026
+prints on the 2nd. So the sun is always **2026's, on the same day of the
+year** (`BULGARIA_SUN_YEAR`, revision 2). A year's own sun moves a quarter
+of a day a year against the calendar, and on the reprinted table that is a
+minute off on a fifth to a half of its times: revision 1, which took it,
+was off 18–61 % of the captured times of 2020–2025, depending on the year;
+revision 2 is off 2.2 % of them alone, the same days of the year the
+correction list carries for 2026. (The captures of 2019 are another table.)
+
 ## Pakistan: Jamia Banuri Town
 
 `src/methods/banuri.ts`. The prayer times Jamia Uloom-ul-Islamia, Banuri

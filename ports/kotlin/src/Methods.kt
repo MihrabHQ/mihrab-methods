@@ -670,9 +670,16 @@ fun townTableRawMinutes(table: TownTable, lon: Double, year: Int, month0: Int, d
 fun albaniaMinutes(lon: Double, year: Int, month0: Int, day: Int, asrShadow: Double = 1.0): DayMinutes? =
     townTableRawMinutes(ALBANIA_TABLE, lon, year, month0, day, asrShadow).mapped { floor(it + 0.5) }
 
-/** Sofia's table, the sun taken at 11h UT of the day before; rounded to the nearest minute. */
+/** The table is made once and reprinted every year: the sun is always this year's, on the same day of the year. */
+const val BULGARIA_SUN_YEAR = 2026
+
+/** Sofia's table for a date of this year: the sun of the same day of the year in BULGARIA_SUN_YEAR. */
+fun bulgariaTableFor(year: Int): TownTable =
+    TownTable(BULGARIA_TABLE.lat, BULGARIA_TABLE.lon, BULGARIA_TABLE.sunAt + (dayKey(BULGARIA_SUN_YEAR, 0, 1) - dayKey(year, 0, 1)).toDouble(), BULGARIA_TABLE.margins)
+
+/** Sofia's reprinted table, the sun taken at 11h UT of the day before (of BULGARIA_SUN_YEAR); rounded to the nearest minute. */
 fun bulgariaMinutes(lon: Double, year: Int, month0: Int, day: Int, asrShadow: Double = 1.0): DayMinutes? =
-    townTableRawMinutes(BULGARIA_TABLE, lon, year, month0, day, asrShadow).mapped { floor(it + 0.5) }
+    townTableRawMinutes(bulgariaTableFor(year), lon, year, month0, day, asrShadow).mapped { floor(it + 0.5) }
 
 // ---------------------------------------------------------------- Pakistan: Jamia Banuri Town
 

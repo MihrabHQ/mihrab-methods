@@ -455,6 +455,18 @@ towns): the method gives <!--fig:bulgaria.alonePct-->97.671<!--/fig--> % alone, 
 > table is computed afresh each year or kept is not known from one year of
 > it, and the next year's check will say. The margins are the old temkin:
 > seven minutes at each end of the day, five on Dhuhr, four on Asr.
+>
+> **Research note, 2026-12-08** (not generated). The Bulgarian table is
+> kept, not computed afresh: the Internet Archive holds 1,456 days of
+> Sofia's page from 2019 to 2025, and every one from September 2020 on is
+> 2026's row for the same day of the year (the leap year 2024 a day ahead
+> from March). The odd moment of its sun is that: a table computed once,
+> for some year, and reprinted. Revision 2 keeps the 2026 sun for every
+> year; on the captures of 2020–2025 it is off 2.2 % alone, as 2026 is,
+> where each year's own sun was off 18–61 %. Albania's calendar is not
+> kept: its 2025 calendar differs from 2026's on every day (Fajr five
+> minutes earlier, the other times up to two), a program changed between
+> the two years, and 2027's will be read when the Community posts it.
 
 ## Pakistan: Jamia Banuri Town
 

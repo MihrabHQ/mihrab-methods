@@ -770,9 +770,19 @@ def albania_minutes(lon, year, month0, day, asr_shadow=1):
     return {k: math.floor(v + 0.5) for k, v in town_table_raw_minutes(ALBANIA_TABLE, lon, year, month0, day, asr_shadow).items()}
 
 
+# The table is made once and reprinted every year: the sun is always this year's, on the same day of the year.
+BULGARIA_SUN_YEAR = 2026
+
+
+def bulgaria_table_for(year):
+    """Sofia's table for a date of this year: the sun of the same day of the year in BULGARIA_SUN_YEAR."""
+    lat, lon0, sun_at, margins = BULGARIA_TABLE
+    return (lat, lon0, sun_at + day_key(BULGARIA_SUN_YEAR, 0, 1) - day_key(year, 0, 1), margins)
+
+
 def bulgaria_minutes(lon, year, month0, day, asr_shadow=1):
-    """Sofia's table, the sun taken at 11h UT of the day before; rounded to the nearest minute."""
-    return {k: math.floor(v + 0.5) for k, v in town_table_raw_minutes(BULGARIA_TABLE, lon, year, month0, day, asr_shadow).items()}
+    """Sofia's reprinted table, the sun taken at 11h UT of the day before (of BULGARIA_SUN_YEAR); rounded to the nearest minute."""
+    return {k: math.floor(v + 0.5) for k, v in town_table_raw_minutes(bulgaria_table_for(year), lon, year, month0, day, asr_shadow).items()}
 
 
 # ---------------------------------------------------------------- Pakistan: Jamia Banuri Town

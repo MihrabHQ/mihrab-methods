@@ -698,9 +698,16 @@ DayMinutes townTableRawMinutes(TownTable table, double lon, int year, int month0
 DayMinutes? albaniaMinutes(double lon, int year, int month0, int day, {double asrShadow = 1.0}) =>
     townTableRawMinutes(albaniaTable, lon, year, month0, day, asrShadow: asrShadow).mapped((v) => (v + 0.5).floorToDouble());
 
-/// Sofia's table, the sun taken at 11h UT of the day before; rounded to the nearest minute.
+/// The table is made once and reprinted every year: the sun is always this year's, on the same day of the year.
+const bulgariaSunYear = 2026;
+
+/// Sofia's table for a date of this year: the sun of the same day of the year in bulgariaSunYear.
+TownTable bulgariaTableFor(int year) => TownTable(bulgariaTable.lat, bulgariaTable.lon,
+    bulgariaTable.sunAt + (dayKey(bulgariaSunYear, 0, 1) - dayKey(year, 0, 1)).toDouble(), bulgariaTable.margins);
+
+/// Sofia's reprinted table, the sun taken at 11h UT of the day before (of bulgariaSunYear); rounded to the nearest minute.
 DayMinutes? bulgariaMinutes(double lon, int year, int month0, int day, {double asrShadow = 1.0}) =>
-    townTableRawMinutes(bulgariaTable, lon, year, month0, day, asrShadow: asrShadow).mapped((v) => (v + 0.5).floorToDouble());
+    townTableRawMinutes(bulgariaTableFor(year), lon, year, month0, day, asrShadow: asrShadow).mapped((v) => (v + 0.5).floorToDouble());
 
 // ---------------------------------------------------------------- Pakistan: Jamia Banuri Town
 
