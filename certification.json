@@ -130,26 +130,26 @@
   },
   "turkiyetakvimi": {
     "certified": true,
-    "checkedAt": "2026-12-07",
+    "checkedAt": "2026-12-08",
     "places": 821,
     "checks": [
       {
         "tables": "Türkiye Takvimi — its cities’ years",
         "places": 821,
-        "times": 1812768,
+        "times": 3608568,
         "off": 0,
-        "offWithoutCorrections": 860,
+        "offWithoutCorrections": 1685,
         "from": "2025-12-31",
-        "to": "2027-01-02"
+        "to": "2028-01-02"
       }
     ],
     "corrections": {
       "from": "2025-12-31",
-      "to": "2027-01-02",
-      "entries": 860,
-      "sha256": "edf5bd37ccd06dbcb87300a6c943353adb624a545ff6ea416a8f89715713d7bd"
+      "to": "2028-01-02",
+      "entries": 1685,
+      "sha256": "0303479f7ce7cda62b4b869a08ad379a7e6da088e0c1000107482b7d73463afe"
     },
-    "revision": 1
+    "revision": 2
   },
   "kazakhstan": {
     "certified": true,

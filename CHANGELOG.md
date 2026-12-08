@@ -9,7 +9,19 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **Türkiye Takvimi, revision 2: its 2027 year, which is computed with the
+  2026 sun.** The calendar's 2027 year (31 December 2026 → 2 January 2028)
+  takes the sun of the same month and day a year earlier, the 2026 sun on
+  2027's dates; its 2026 year takes each date's own. Revision 1 gave 2027's
+  own sun and was off the 2027 year on 22–27 % of its times (a minute, in a
+  seasonal pattern: Sabâh late in spring and early in autumn); revision 2 is
+  off 0.06–0.10 % of them alone, as 2026 was. The output changes from
+  31 December 2026 on (`SUN_YEARS_BACK` in `src/methods/turkiyeTakvimi.ts`;
+  a year not yet read follows the latest one read). 25 cities' points and
+  temkins refitted to both years together. Certified over 31 December 2025
+  → 2 January 2028, 0 of 3,608,568 times off; the method alone 99.953 %,
+  with 1,685 corrections. The same change in the Python, Swift, Kotlin and
+  Dart ports.
 
 ## 1.25.2 — 2026-12-07
 

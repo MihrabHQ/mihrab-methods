@@ -267,10 +267,31 @@ func takvimHeldNight(_ lat: Double, _ lon: Double, _ key: Int) -> Int {
 }
 
 /// The calendar's times before rounding: the six the library gives, and İmsâk.
+/// How many years back each published year of the calendar takes its sun from
+/// (src/methods/turkiyeTakvimi.ts, WHICH YEAR'S SUN): 2027's is 2026's sun on
+/// 2027's dates. A year not yet read follows the latest one read.
+public let TAKVIM_SUN_YEARS_BACK: [Int: Int] = [2026: 0, 2027: 1]
+private let TAKVIM_LATEST_READ = TAKVIM_SUN_YEARS_BACK.keys.max()!
+
+/// The calendar's year a date is printed in (31 December is the next year's, once it is out).
+func takvimYearOf(_ year: Int, _ month0: Int, _ day: Int) -> Int {
+    let unpublished = TAKVIM_LATEST_READ + 1
+    if month0 == 11 && day == 31 { return year + 1 == unpublished ? year : year + 1 }
+    if month0 == 0 && day <= 2 && year == unpublished { return year - 1 }
+    return year
+}
+
+/// The day whose sun the calendar computes the date with.
+func takvimSunDay(_ year: Int, _ month0: Int, _ day: Int) -> Int {
+    let cal = takvimYearOf(year, month0, day)
+    let back = TAKVIM_SUN_YEARS_BACK[cal] ?? (cal > TAKVIM_LATEST_READ ? TAKVIM_SUN_YEARS_BACK[TAKVIM_LATEST_READ]! : 0)
+    return dayKey(year - back, month0, day)
+}
+
 func takvimRawMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ day: Int,
                       temkin: Double? = nil, asrShadow: Double = 1) -> (imsak: Double, times: DayMinutes) {
     let T = temkin ?? takvimTemkin(lat)
-    let key = dayKey(year, month0, day)
+    let key = takvimSunDay(year, month0, day)
     let today = TakvimEvents(lat, lon, key)
     let night = takvimHeldNight(lat, lon, key)
     let nightSun = night == key ? today : TakvimEvents(lat, lon, night)

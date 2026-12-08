@@ -240,6 +240,14 @@ cities.
   cities show it, and no table here holds it.
 - The calendar's files give a city's point to the whole arc-minute and it
   computes at a finer one; each place is at the point its year shows.
+- **Which year's sun** (revision 2). The calendar publishes a year at a
+  time, from 31 December of the year before to 2 January of the year after;
+  where two years cover a day, the later one's is kept. Its 2026 year takes
+  the sun of each date; its **2027 year takes the sun of the same month and
+  day a year earlier**, the 2026 sun on 2027's dates — on every column,
+  city and day of that year, and on nothing else. A year not yet read is
+  taken to follow the latest one read (`SUN_YEARS_BACK`), and is not
+  certified until its tables are checked.
 
 ## Kazakhstan
 

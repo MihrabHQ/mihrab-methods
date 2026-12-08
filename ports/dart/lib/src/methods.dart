@@ -260,9 +260,30 @@ double takvimRawImsak(double lat, double lon, int year, int month0, int day, {do
 }
 
 /// The calendar's six times before rounding.
+/// How many years back each published year of the calendar takes its sun from
+/// (src/methods/turkiyeTakvimi.ts, WHICH YEAR'S SUN): 2027's is 2026's sun on
+/// 2027's dates. A year not yet read follows the latest one read.
+const Map<int, int> takvimSunYearsBack = {2026: 0, 2027: 1};
+final int _takvimLatestRead = takvimSunYearsBack.keys.reduce((a, b) => a > b ? a : b);
+
+/// The calendar's year a date is printed in (31 December is the next year's, once it is out).
+int takvimYearOf(int year, int month0, int day) {
+  final unpublished = _takvimLatestRead + 1;
+  if (month0 == 11 && day == 31) return year + 1 == unpublished ? year : year + 1;
+  if (month0 == 0 && day <= 2 && year == unpublished) return year - 1;
+  return year;
+}
+
+/// The day whose sun the calendar computes the date with.
+int takvimSunDay(int year, int month0, int day) {
+  final cal = takvimYearOf(year, month0, day);
+  final back = takvimSunYearsBack[cal] ?? (cal > _takvimLatestRead ? takvimSunYearsBack[_takvimLatestRead]! : 0);
+  return dayKey(year - back, month0, day);
+}
+
 DayMinutes takvimRawMinutes(double lat, double lon, int year, int month0, int day, {double? temkin, double asrShadow = 1.0}) {
   final t = temkin ?? takvimTemkin(lat);
-  final key = dayKey(year, month0, day);
+  final key = takvimSunDay(year, month0, day);
   final today = _TakvimEvents(lat, lon, key);
   final night = takvimHeldNight(lat, lon, key);
   final nightSun = night == key ? today : _TakvimEvents(lat, lon, night);

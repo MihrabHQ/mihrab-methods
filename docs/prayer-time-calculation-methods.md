@@ -69,7 +69,7 @@ formulas in [the methods reference](methods.md).
 | **Morocco** | Habous | 164 | 124,668 | **0** | 99.701 % | 372 | 27 Aug 2026 → 31 Dec 2026 |
 | **Algeria** | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
 | **Indonesia** | Kemenag | 517 | 449,790 | **0** | 99.936 % | 284 | 7 Oct 2026 → 28 Feb 2027 |
-| **Türkiye Takvimi** | its cities’ years | 821 | 1,812,768 | **0** | 99.952 % | 860 | 31 Dec 2025 → 2 Jan 2027 |
+| **Türkiye Takvimi** | its cities’ years | 821 | 3,608,568 | **0** | 99.953 % | 1,685 | 31 Dec 2025 → 2 Jan 2028 |
 | **Kazakhstan** | the Spiritual Administration’s times | 84 | 551,880 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2027 |
 | **Egypt** | the Survey Authority’s times | 77 | 168,630 | **0** | 99.373 % | 1,056 | 1 Jan 2026 → 31 Dec 2026 |
 | **Brunei** | the Ministry’s times | 4 | 17,064 | **0** | 99.671 % | 56 | 9 Jan 2025 → 31 Dec 2026 |
@@ -86,7 +86,7 @@ formulas in [the methods reference](methods.md).
 | **United Kingdom (Wifaqul Ulama)** | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
 | **Tunisia** | the Institute’s times | 26 | 95,765 | **0** | 98.970 % | 986 | 1 Jan 2025 → 7 Jan 2027 |
 
-21 of 21 methods certified; 0 of 78,181,943 times off the printed minute. Last checked 7 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+21 of 21 methods certified; 0 of 79,977,743 times off the printed minute. Last checked 7 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 

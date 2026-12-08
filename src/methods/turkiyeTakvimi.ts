@@ -29,6 +29,18 @@
  * The calendar's files give a city's point to the whole arc-minute and the
  * calendar computes at a finer one; each place is at the point its year
  * shows (data/places/turkiyeTakvimiCities.json).
+ *
+ * WHICH YEAR'S SUN. The calendar publishes a year at a time, from 31 December
+ * of the year before to 2 January of the year after; where two years cover
+ * the same day, the later year's is the one kept. Its 2026 year is computed
+ * with the sun of each date. Its 2027 year is computed with the sun of the
+ * same month and day a year earlier — the 2026 sun on 2027's dates, about
+ * six hours along the sun's path from the right one: on every column, every
+ * city and every day of that year, and on nothing else does it match
+ * (0.00–0.04 % of times off against 22–27 % with 2027's own sun).
+ * `SUN_YEARS_BACK` is that, a year at a time, as each year is read: a year
+ * not listed takes its own sun. 2028's will be known when the calendar
+ * publishes it.
  */
 import { preciseApparentSun } from '../sun/preciseSun.js';
 
@@ -72,6 +84,38 @@ export function takvimTemkin(latitude: number, heightM = 250): number {
 
 /** Whole days since 1970-01-01 of a civil date (month 0-based). */
 const dayKeyOf = (year: number, month: number, day: number) => Math.round(Date.UTC(year, month, day) / DAY_MS);
+
+/**
+ * How many years back each year the calendar has published takes its sun
+ * from (see WHICH YEAR'S SUN above), read off its own tables. A year not yet
+ * read is taken to follow the latest one read: the best guess at what the
+ * calendar will publish, and uncertified until its tables are checked.
+ */
+export const SUN_YEARS_BACK: Readonly<Record<number, number>> = { 2026: 0, 2027: 1 };
+const YEARS_READ = Object.keys(SUN_YEARS_BACK).map(Number).sort((a, b) => a - b);
+const LATEST_READ = YEARS_READ[YEARS_READ.length - 1];
+
+/**
+ * The calendar's year a date is printed in. A year covers 31 December of the
+ * year before to 2 January of the year after, and where two cover a day the
+ * later one's is kept: so 31 December is the next year's, and 1–2 January
+ * the year's own — once that year is published. Until then they are the
+ * year before's, the only one that covers them.
+ */
+export function takvimYearOf(year: number, month: number, day: number): number {
+  // The edge of what has been read: the year after the latest is not out yet.
+  const unpublished = LATEST_READ + 1;
+  if (month === 11 && day === 31) return year + 1 === unpublished ? year : year + 1;
+  if (month === 0 && day <= 2 && year === unpublished) return year - 1;
+  return year;
+}
+
+/** The day whose sun the calendar computes the date with (month 0-based). */
+export function takvimSunDay(year: number, month: number, day: number): number {
+  const calendarYear = takvimYearOf(year, month, day);
+  const back = SUN_YEARS_BACK[calendarYear] ?? (calendarYear > LATEST_READ ? SUN_YEARS_BACK[LATEST_READ] : 0);
+  return dayKeyOf(year - back, month, day);
+}
 /** Days from J2000.0 (noon) of a day's 00:00 UT. */
 const d0Of = (key: number) => key - 10957 - 0.5;
 
@@ -137,7 +181,10 @@ export function takvimRawMinutes(
   temkin: number = takvimTemkin(latitude),
   asrShadow = 1,
 ): { imsak: number; fajr: number; sunrise: number; dhuhr: number; asr: number; maghrib: number; isha: number } {
-  const key = dayKeyOf(year, month, day);
+  // The day the sun is taken from: the date itself, or the same date a year
+  // earlier in a year the calendar computes so. The minutes are of that day's
+  // 00:00 UT, and stand for the same clock time on the date.
+  const key = takvimSunDay(year, month, day);
   const today = events(latitude, longitude, key);
   const night = heldNight(latitude, longitude, key);
   const nightSun = night === key ? today : events(latitude, longitude, night);

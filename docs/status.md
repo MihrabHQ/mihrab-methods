@@ -35,7 +35,7 @@ each method.
 | **Morocco** | Habous | 164 | 124,668 | **0** | 99.701 % | 372 | 27 Aug 2026 → 31 Dec 2026 |
 | **Algeria** | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
 | **Indonesia** | Kemenag | 517 | 449,790 | **0** | 99.936 % | 284 | 7 Oct 2026 → 28 Feb 2027 |
-| **Türkiye Takvimi** | its cities’ years | 821 | 1,812,768 | **0** | 99.952 % | 860 | 31 Dec 2025 → 2 Jan 2027 |
+| **Türkiye Takvimi** | its cities’ years | 821 | 3,608,568 | **0** | 99.953 % | 1,685 | 31 Dec 2025 → 2 Jan 2028 |
 | **Kazakhstan** | the Spiritual Administration’s times | 84 | 551,880 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2027 |
 | **Egypt** | the Survey Authority’s times | 77 | 168,630 | **0** | 99.373 % | 1,056 | 1 Jan 2026 → 31 Dec 2026 |
 | **Brunei** | the Ministry’s times | 4 | 17,064 | **0** | 99.671 % | 56 | 9 Jan 2025 → 31 Dec 2026 |
@@ -52,7 +52,7 @@ each method.
 | **United Kingdom (Wifaqul Ulama)** | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
 | **Tunisia** | the Institute’s times | 26 | 95,765 | **0** | 98.970 % | 986 | 1 Jan 2025 → 7 Jan 2027 |
 
-21 of 21 methods certified; 0 of 78,181,943 times off the printed minute. Last checked 7 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+21 of 21 methods certified; 0 of 79,977,743 times off the printed minute. Last checked 7 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -200,13 +200,32 @@ corrections are added in a new list.
 
 ## Türkiye Takvimi
 
-Certified over <!--fig:turkiyetakvimi.span-->31 Dec 2025 → 2 Jan 2027<!--/fig--> (<!--fig:turkiyetakvimi.check0.places-->821<!--/fig-->
-cities — Türkiye's province centres and districts): the method gives <!--fig:turkiyetakvimi.alonePct-->99.952<!--/fig--> %
-alone, and a list of <!--fig:turkiyetakvimi.corrections-->860<!--/fig--> corrections the rest.
+Certified over <!--fig:turkiyetakvimi.span-->31 Dec 2025 → 2 Jan 2028<!--/fig--> (<!--fig:turkiyetakvimi.check0.places-->821<!--/fig-->
+cities — Türkiye's province centres and districts): the method gives <!--fig:turkiyetakvimi.alonePct-->99.953<!--/fig--> %
+alone, and a list of <!--fig:turkiyetakvimi.corrections-->1,685<!--/fig--> corrections the rest.
 Fajr is the calendar's Sabâh; its İmsâk is not among the six times the
 library gives. Each city is at the point and with the temkin its year
 shows: the calendar's own files give the point only to the arc-minute.
 
+> **Research note, 2026-12-08, the 2027 year** (not generated). The
+> calendar's 2027 year came in a minute off revision 1 on 22–27 % of its
+> times, in every column (Sabâh too, which has no temkin) and every city,
+> half early and half late, with the mean unchanged: Sabâh late in spring
+> and early in autumn, Dhuhr a tenth of a minute either way twice a year.
+> That is the sun taken at the wrong moment. One moment for the whole day
+> did not fit; each event's own moment six hours later took the misses to
+> 1–2 %, with the morning's best shift a little longer than the evening's;
+> and the sun of the same month and day a year earlier — a year being
+> 365.24 days, about 5.8 hours along the sun's path — took them to 0.00–0.04 %,
+> the 2026 year's own rate. The 2028 days the 2027 year prints (1–2
+> January) take 2027's sun the same way; the 2026 year (31 December 2025
+> on) takes each date's own. Where two years cover a day the later one is
+> kept, so 31 December 2026 to 2 January 2027 are the 2027 year's. Erdek
+> and Tekman fit 2027 only at points 9″ and 7″ from their 2026 ones (the
+> calendar's own city data moved): their 34 misses stay with the
+> corrections, as one point serves both years. 25 other cities were
+> refitted to both years together, 1,709 → 1,649 misses.
+>
 > **Research note, 2026-11-11, the districts** (not generated). For each
 > district Diyanet lists in Türkiye the calendar's city of the same name
 > was looked for within 20 km of it: 833 of 869 have one. Each was fitted

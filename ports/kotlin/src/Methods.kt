@@ -242,9 +242,30 @@ fun takvimHeldNight(lat: Double, lon: Double, key: Long): Long {
 }
 
 /** The calendar's times before rounding: the six the library gives, and İmsâk (first). */
+/** How many years back each published year of the calendar takes its sun from
+ *  (src/methods/turkiyeTakvimi.ts, WHICH YEAR'S SUN): 2027's is 2026's sun on
+ *  2027's dates. A year not yet read follows the latest one read. */
+val TAKVIM_SUN_YEARS_BACK: Map<Int, Int> = mapOf(2026 to 0, 2027 to 1)
+private val TAKVIM_LATEST_READ = TAKVIM_SUN_YEARS_BACK.keys.max()
+
+/** The calendar's year a date is printed in (31 December is the next year's, once it is out). */
+fun takvimYearOf(year: Int, month0: Int, day: Int): Int {
+    val unpublished = TAKVIM_LATEST_READ + 1
+    if (month0 == 11 && day == 31) return if (year + 1 == unpublished) year else year + 1
+    if (month0 == 0 && day <= 2 && year == unpublished) return year - 1
+    return year
+}
+
+/** The day whose sun the calendar computes the date with. */
+fun takvimSunDay(year: Int, month0: Int, day: Int): Int {
+    val cal = takvimYearOf(year, month0, day)
+    val back = TAKVIM_SUN_YEARS_BACK[cal] ?: (if (cal > TAKVIM_LATEST_READ) TAKVIM_SUN_YEARS_BACK.getValue(TAKVIM_LATEST_READ) else 0)
+    return dayKey(year - back, month0, day)
+}
+
 fun takvimRawMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, temkin: Double? = null, asrShadow: Double = 1.0): Pair<Double, DayMinutes> {
     val T = temkin ?: takvimTemkin(lat)
-    val key = dayKey(year, month0, day)
+    val key = takvimSunDay(year, month0, day)
     val today = TakvimEvents(lat, lon, key)
     val night = takvimHeldNight(lat, lon, key)
     val nightSun = if (night == key) today else TakvimEvents(lat, lon, night)

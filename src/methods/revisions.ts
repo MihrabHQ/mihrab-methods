@@ -12,7 +12,7 @@ export const METHOD_REVISION = {
   morocco: 3,
   algeria: 1,
   indonesia: 2,
-  turkiyetakvimi: 1,
+  turkiyetakvimi: 2,
   kazakhstan: 1,
   egypt: 1,
   brunei: 1,

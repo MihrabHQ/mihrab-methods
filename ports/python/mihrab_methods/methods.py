@@ -275,11 +275,35 @@ def takvim_held_night(lat, lon, key):
     return key
 
 
+# How many years back each published year of the calendar takes its sun from
+# (src/methods/turkiyeTakvimi.ts, WHICH YEAR'S SUN): 2027's is 2026's sun on
+# 2027's dates. A year not yet read follows the latest one read.
+TAKVIM_SUN_YEARS_BACK = {2026: 0, 2027: 1}
+_TAKVIM_LATEST_READ = max(TAKVIM_SUN_YEARS_BACK)
+
+
+def takvim_year_of(year, month0, day):
+    """The calendar's year a date is printed in (31 December is the next year's, once it is out)."""
+    unpublished = _TAKVIM_LATEST_READ + 1
+    if month0 == 11 and day == 31:
+        return year if year + 1 == unpublished else year + 1
+    if month0 == 0 and day <= 2 and year == unpublished:
+        return year - 1
+    return year
+
+
+def takvim_sun_day(year, month0, day):
+    """The day whose sun the calendar computes the date with."""
+    cal = takvim_year_of(year, month0, day)
+    back = TAKVIM_SUN_YEARS_BACK.get(cal, TAKVIM_SUN_YEARS_BACK[_TAKVIM_LATEST_READ] if cal > _TAKVIM_LATEST_READ else 0)
+    return day_key(year - back, month0, day)
+
+
 def takvim_raw_minutes(lat, lon, year, month0, day, temkin=None, asr_shadow=1):
     """The calendar's times before rounding: the six the library gives, and 'imsak'."""
     if temkin is None:
         temkin = takvim_temkin(lat)
-    key = day_key(year, month0, day)
+    key = takvim_sun_day(year, month0, day)
     today = _TakvimEvents(lat, lon, key)
     night = takvim_held_night(lat, lon, key)
     night_sun = today if night == key else _TakvimEvents(lat, lon, night)
