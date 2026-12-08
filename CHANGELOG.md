@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.26.0 — 2026-12-08
+
 - **Türkiye Takvimi, revision 2: its 2027 year, which is computed with the
   2026 sun.** The calendar's 2027 year (31 December 2026 → 2 January 2028)
   takes the sun of the same month and day a year earlier, the 2026 sun on
