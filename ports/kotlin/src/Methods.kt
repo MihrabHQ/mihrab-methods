@@ -423,11 +423,33 @@ fun bruneiMinutes(lon: Double, year: Int, month0: Int, day: Int, asrShadow: Doub
 
 // ---------------------------------------------------------------- Qatar
 
-/** Before rounding: Meeus's sun at each time's own moment, the calendar's margins; Isha ninety minutes on the rounded Maghrib. */
+/** The year whose sun the kept table is computed with, and how far into its date (days). */
+const val QATAR_SUN_YEAR = 2007
+const val QATAR_SUN_AT = 0.25
+/** 1 Muharram 1448: Dhuhr and Asr carry their minute from here (month 0-based). */
+val QATAR_NEW_TIMES_FROM = intArrayOf(2026, 5, 16)
+/** Ramadan as the House's calendar dates it (month 0-based), first and last day: Maghrib a minute later. */
+val QATAR_RAMADAN = listOf(
+    intArrayOf(2025, 2, 1) to intArrayOf(2025, 2, 29),
+    intArrayOf(2026, 1, 18) to intArrayOf(2026, 2, 19),
+    intArrayOf(2027, 1, 8) to intArrayOf(2027, 2, 8),
+    intArrayOf(2028, 0, 28) to intArrayOf(2028, 1, 25),
+)
+
+/** Before rounding: the kept table: Meeus's sun of the same month and day of 2007, six hours on, at each time's own moment; Asr from noon's declination; margins -1, 0, +1, +1, +2 (Dhuhr and Asr from 16 June 2026; Maghrib +3 in the House's Ramadan); Isha ninety minutes on the rounded Maghrib. */
 fun qatarRawMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, asrShadow: Double = 1.0): DayMinutes {
-    val d0 = d0Of(year, month0, day)
+    val d0 = d0Of(QATAR_SUN_YEAR, month0, day) + QATAR_SUN_AT
     val sp = sin(lat * RAD)
     val cp = cos(lat * RAD)
+    var noonDec = 0.0
+    run {
+        var t = 720 - 4 * lon
+        repeat(4) {
+            val s = meeusApparentSun(d0 + t / 1440)
+            t = 720 - 4 * lon - s.eot
+            noonDec = s.dec
+        }
+    }
     fun event(altitude: Double, sign: Double, asr: Boolean = false): Double {
         var t = 720 - 4 * lon
         repeat(4) {
@@ -436,7 +458,7 @@ fun qatarRawMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, 
             if (sign == 0.0) {
                 t = transit
             } else {
-                val a = if (asr) atan(1 / (asrShadow + tan(abs(lat * RAD - s.dec)))) / RAD else altitude
+                val a = if (asr) atan(1 / (asrShadow + tan(abs(lat * RAD - noonDec)))) / RAD else altitude
                 val c = (sin(a * RAD) - sp * sin(s.dec)) / (cp * cos(s.dec))
                 if (!(abs(c) <= 1)) return Double.NaN
                 t = transit + (sign * 4 * acos(c)) / RAD
@@ -444,12 +466,16 @@ fun qatarRawMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, 
         }
         return t
     }
-    val maghrib = event(-0.8333, 1.0) + 2.02
+    val key = dayKey(year, month0, day)
+    val k = { a: IntArray -> dayKey(a[0], a[1], a[2]) }
+    val late = if (key >= k(QATAR_NEW_TIMES_FROM)) 1.0 else 0.0
+    val ramadan = if (QATAR_RAMADAN.any { (a, b) -> k(a) <= key && key <= k(b) }) 1.0 else 0.0
+    val maghrib = event(-0.8333, 1.0) + 2 + ramadan
     return DayMinutes(
-        fajr = event(-18.0, -1.0) - 1.12,
-        sunrise = event(-0.8333, -1.0) - 0.1,
-        dhuhr = event(0.0, 0.0) + 0.95,
-        asr = event(0.0, 1.0, true) + 0.87,
+        fajr = event(-18.0, -1.0) - 1,
+        sunrise = event(-0.8333, -1.0),
+        dhuhr = event(0.0, 0.0) + late,
+        asr = event(0.0, 1.0, true) + late,
         maghrib = maghrib,
         isha = floor(maghrib + 0.5) + 90,
     )

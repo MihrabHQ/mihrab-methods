@@ -442,10 +442,32 @@ DayMinutes? bruneiMinutes(double lon, int year, int month0, int day, {double asr
 
 // ---------------------------------------------------------------- Qatar
 
-/// Before rounding: Meeus's sun at each time's own moment, the calendar's margins; Isha ninety minutes on the rounded Maghrib.
+/// The year whose sun the kept table is computed with, and how far into its date (days).
+const qatarSunYear = 2007;
+const qatarSunAt = 0.25;
+/// 1 Muharram 1448: Dhuhr and Asr carry their minute from here (month 0-based).
+const qatarNewTimesFrom = [2026, 5, 16];
+/// Ramadan as the House's calendar dates it (month 0-based), first and last day: Maghrib a minute later.
+const qatarRamadan = [
+  [[2025, 2, 1], [2025, 2, 29]],
+  [[2026, 1, 18], [2026, 2, 19]],
+  [[2027, 1, 8], [2027, 2, 8]],
+  [[2028, 0, 28], [2028, 1, 25]],
+];
+
+/// Before rounding: the kept table: Meeus's sun of the same month and day of 2007, six hours on, at each time's own moment; Asr from noon's declination; margins -1, 0, +1, +1, +2 (Dhuhr and Asr from 16 June 2026; Maghrib +3 in the House's Ramadan); Isha ninety minutes on the rounded Maghrib.
 DayMinutes qatarRawMinutes(double lat, double lon, int year, int month0, int day, {double asrShadow = 1.0}) {
-  final d0 = _d0Of(year, month0, day);
+  final d0 = _d0Of(qatarSunYear, month0, day) + qatarSunAt;
   final sp = sin(lat * rad), cp = cos(lat * rad);
+  var noonDec = 0.0;
+  {
+    var t = 720 - 4 * lon;
+    for (var i = 0; i < 4; i++) {
+      final s = meeusApparentSun(d0 + t / 1440);
+      t = 720 - 4 * lon - s.eot;
+      noonDec = s.dec;
+    }
+  }
   double event(double altitude, double sign, {bool asr = false}) {
     var t = 720 - 4 * lon;
     for (var i = 0; i < 4; i++) {
@@ -455,7 +477,7 @@ DayMinutes qatarRawMinutes(double lat, double lon, int year, int month0, int day
         t = transit;
         continue;
       }
-      final a = asr ? atan(1 / (asrShadow + tan((lat * rad - s.dec).abs()))) / rad : altitude;
+      final a = asr ? atan(1 / (asrShadow + tan((lat * rad - noonDec).abs()))) / rad : altitude;
       final c = (sin(a * rad) - sp * sin(s.dec)) / (cp * cos(s.dec));
       if (!(c.abs() <= 1)) return double.nan;
       t = transit + (sign * 4 * acos(c)) / rad;
@@ -463,12 +485,16 @@ DayMinutes qatarRawMinutes(double lat, double lon, int year, int month0, int day
     return t;
   }
 
-  final maghrib = event(-0.8333, 1.0) + 2.02;
+  final key = dayKey(year, month0, day);
+  int k(List<int> a) => dayKey(a[0], a[1], a[2]);
+  final late = key >= k(qatarNewTimesFrom) ? 1.0 : 0.0;
+  final ramadan = qatarRamadan.any((r) => k(r[0]) <= key && key <= k(r[1])) ? 1.0 : 0.0;
+  final maghrib = event(-0.8333, 1.0) + 2 + ramadan;
   return DayMinutes(
-    event(-18.0, -1.0) - 1.12,
-    event(-0.8333, -1.0) - 0.1,
-    event(0.0, 0.0) + 0.95,
-    event(0.0, 1.0, asr: true) + 0.87,
+    event(-18.0, -1.0) - 1,
+    event(-0.8333, -1.0),
+    event(0.0, 0.0) + late,
+    event(0.0, 1.0, asr: true) + late,
     maghrib,
     (maghrib + 0.5).floorToDouble() + 90,
   );

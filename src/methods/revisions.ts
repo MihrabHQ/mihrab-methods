@@ -16,7 +16,7 @@ export const METHOD_REVISION = {
   kazakhstan: 1,
   egypt: 1,
   brunei: 1,
-  qatar: 1,
+  qatar: 2,
   kuwait: 1,
   jordan: 1,
   tatarstan: 1,

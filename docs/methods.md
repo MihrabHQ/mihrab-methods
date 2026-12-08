@@ -318,30 +318,44 @@ its published years.
 
 ## Qatar
 
-`src/methods/qatar.ts`. The Qatar Calendar House's times for Doha, read off
-its calendar from 1448 AH on — the year its times changed; the earlier
-years are another method and are not this one. The House gives Doha's times
-as the reference for the east coast, from Al Khor to Al Wakra.
+`src/methods/qatar.ts`. The Qatar Calendar House's times for Doha. The House
+gives Doha's times as the reference for the east coast, from Al Khor to Al
+Wakra.
 
-- **Meeus's apparent sun** (Morocco's) at each time's own moment, its
-  declination and equation of time iterated.
-- **Fajr**: the sun 18° below the horizon, less 1.12 minutes.
-- **Sunrise**: the sun's centre 0.8333° below the horizon, less 0.10.
-- **Dhuhr**: 0.95 minutes after the sun's transit.
-- **Asr**: one shadow length beyond the noon shadow, plus 0.87 minutes.
-- **Maghrib**: sunset (the same 0.8333°) plus 2.02 minutes.
+**The House's times are a table kept from year to year.** Its own server
+holds Doha's years 2025 to 2028, and on 1,461 days their Fajr, sunrise and
+Maghrib are the same minute on the same date every year, the days of
+Ramadan aside. The sun they are computed with is one year's, not each
+year's: Meeus's sun of the same month and day of 2007, six hours on, fits
+the House's 2026 year on 97.6 % of its times with whole-minute margins, a
+sun of 2026 itself on 96 %, and each year's own sun on 89 % — which is what
+a method following the real year would score on the House's 2027 (revision
+2; revision 1 followed each year's sun).
+
+- **The kept table's sun**: Meeus's apparent sun (Morocco's) of the same
+  month and day of `QATAR_SUN_YEAR` (2007), six hours on, at each time's
+  own moment, its declination and equation of time iterated.
+- **Fajr**: the sun 18° below the horizon, a minute earlier.
+- **Sunrise**: the sun's centre 0.8333° below the horizon.
+- **Dhuhr**: a minute after the sun's transit.
+- **Asr**: one shadow length beyond the noon shadow, the shadow from noon's
+  declination; a minute later.
+- **Maghrib**: sunset (the same 0.8333°) two minutes later; **three in
+  Ramadan**, as the House's calendar dates it (`QATAR_RAMADAN`).
 - Each of those rounded to the **nearest** minute.
-- **Isha**: ninety minutes after the Maghrib printed.
+- **Isha**: ninety minutes after the Maghrib printed, Ramadan too.
 
-The margins are the calendar's own, to the hundredth of a minute they can
-be read to; computed at 25.29° N, 51.53° E.
+Dhuhr's and Asr's minute begin with the year 1448 AH (16 June 2026): the
+calendar says it changed its times with that year, and the House's earlier
+days carry none. Computed at 25.29° N, 51.53° E.
 
 The tables it is certified on are the House's own, from three of its
 sources that agree to the minute: its app's timetable (Doha's whole year,
 read ahead), its monthly wall calendars, and its home page (today, for six
-places). On the days the margins were not read from, the method alone is a
-minute off about one time in sixteen and never more; the correction list
-puts those on the printed minute.
+places). The House prints five other places (Al-Shamal, Dukhan, Abu Samra,
+Mesaieed, Halul) on its home page. Three of them its calendar gives as
+minutes added to Doha's Fajr and Maghrib, set by hand in runs of days rather
+than computed at a point; they are not methods of their own here.
 
 ## Kuwait
 

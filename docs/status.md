@@ -39,7 +39,7 @@ each method.
 | **Kazakhstan** | the Spiritual Administration’s times | 84 | 551,880 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2027 |
 | **Egypt** | the Survey Authority’s times | 77 | 168,630 | **0** | 99.373 % | 1,056 | 1 Jan 2026 → 31 Dec 2026 |
 | **Brunei** | the Ministry’s times | 4 | 17,064 | **0** | 99.671 % | 56 | 9 Jan 2025 → 31 Dec 2026 |
-| **Qatar** | the Calendar House’s times | 1 | 1,194 | **0** | 95.393 % | 55 | 16 Jun 2026 → 31 Dec 2026 |
+| **Qatar** | the Calendar House’s times | 1 | 1,194 | **0** | 96.482 % | 42 | 16 Jun 2026 → 31 Dec 2026 |
 | **Kuwait** | the Ministry’s table | 46 | 201,480 | **0** | 95.205 % | 9,660 | 1 Jan 2026 → 31 Dec 2027 |
 | **Jordan** | the Ministry’s times | 17 | 37,230 | **0** | 98.380 % | 603 | 1 Jan 2026 → 31 Dec 2026 |
 | **Tatarstan** | the Administration’s timetable | 44 | 96,360 | **0** | 98.071 % | 1,858 | 1 Jan 2026 → 31 Dec 2026 |
@@ -311,8 +311,8 @@ are one check counted four times.
 ## Qatar
 
 Certified over <!--fig:qatar.span-->16 Jun 2026 → 31 Dec 2026<!--/fig--> (<!--fig:qatar.check0.places-->1<!--/fig-->
-place, Doha): the method gives <!--fig:qatar.alonePct-->95.393<!--/fig--> % alone, and a list of
-<!--fig:qatar.corrections-->55<!--/fig--> corrections the rest.
+place, Doha): the method gives <!--fig:qatar.alonePct-->96.482<!--/fig--> % alone, and a list of
+<!--fig:qatar.corrections-->42<!--/fig--> corrections the rest.
 
 > **Research note, 2026-11-12** (not generated). The span is short, and
 > that is the thing to know about this method: the House changed its times
@@ -344,6 +344,34 @@ place, Doha): the method gives <!--fig:qatar.alonePct-->95.393<!--/fig--> % alon
 > five places the House gives (on its home page, daily) move a minute
 > either way from Doha's day to day — computed at their own points, not
 > Doha plus a fixed offset — and are not certified: a week of them is held.
+>
+> **Research note, 2026-12-08** (not generated). The House's app asks its
+> server for a city's whole year by name (`getCashDataForCitiesPrayers/<city>`
+> with `years`, read out of the app's compiled code), and Doha's 2025–2028
+> answer settled the method: Fajr, sunrise and Maghrib are the same minute
+> on the same date in all four years — a table computed once and kept —
+> except Maghrib a minute later in each year's Ramadan. Revision 2 takes one
+> year's sun (2007's, six hours on: the years around it fit within a few
+> times of each other, the real year does not), whole minutes for every
+> margin, Asr's shadow from noon's declination (27 misses of 365 Asr times
+> became 4) and the Ramadan minute; the hundredths of revision 1 were whole
+> minutes on a different sun. What the server holds for other years is not
+> the House's word on them: 2027's Dhuhr and Asr are wrong by up to twenty
+> minutes from January to May and a minute early after, 2028's a minute
+> early (the program before 1448), and the five other places' years were
+> written in April 2026 and differ from what the home page prints. The
+> monthly calendars stay the authority; the server's Doha year is checked
+> against them and against the kept table. The House's own printed
+> calendars say the same back to 1445 AH: its documents page still links
+> the wall calendars of 1443–1448, and the 1445 year (July 2023 – July
+> 2024, read with the sheets' six clocks in any order) prints 2026's Fajr,
+> sunrise and Maghrib on the same date on 301 of 342 days read, with Dhuhr
+> and Asr a minute earlier (the program before 1448) — the kept table is at
+> least three years old. The calendars also print, for Al-Shamal, Dukhan
+> and Abu Samra, minutes to add to Doha's Fajr and Maghrib; those are set by
+> hand in runs (Dukhan's Maghrib +3 for three weeks where the geometry gives
+> +2.1), so those places are Doha's times plus a printed list, not a point
+> of their own; the home page prints exactly that.
 
 ## Kuwait
 

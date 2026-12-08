@@ -9,6 +9,19 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+- **Qatar, revision 2: the Calendar House's times are a kept table.** Its
+  own server's Doha years 2025–2028 print the same Fajr, sunrise and Maghrib
+  on the same date every year, Ramadan aside. Revision 2 computes with one
+  year's sun (Meeus's of the same month and day of 2007, six hours on),
+  whole-minute margins (Fajr −1, sunrise 0, Dhuhr +1, Asr +1, Maghrib +2),
+  Asr's shadow from noon's declination, and Maghrib a minute later in
+  Ramadan as the House dates it (`QATAR_RAMADAN`, 1446–1449). On the
+  certified days (16 June – 31 December 2026) the method alone goes from
+  95.39 % to 96.48 %; on the House's 2026 year, January to June included, it
+  is 97.6 %; on a 2027 that is the kept table, 97.4 % against revision 1's
+  89.5 %. Dhuhr and Asr carry their minute from 1 Muharram 1448 (16 June
+  2026) on, as the House's note says. Same change in every port; vectors gain
+  Qatar's Ramadan, 1447 and 29 February dates.
 No method changed; no revision raised.
 
 ## 1.27.0 — 2026-12-08

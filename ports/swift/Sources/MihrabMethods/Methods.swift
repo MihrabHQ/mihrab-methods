@@ -451,29 +451,49 @@ func bruneiMinutes(_ lon: Double, _ year: Int, _ month0: Int, _ day: Int, asrSha
 
 // ---------------------------------------------------------------- Qatar
 
-/// Before rounding: Meeus's sun at each time's own moment, the calendar's margins; Isha ninety minutes on the rounded Maghrib.
+/// The year whose sun the kept table is computed with, and how far into its date (days).
+let QATAR_SUN_YEAR = 2007
+let QATAR_SUN_AT = 0.25
+/// 1 Muharram 1448: Dhuhr and Asr carry their minute from here (month 0-based).
+let QATAR_NEW_TIMES_FROM = (2026, 5, 16)
+/// Ramadan as the House's calendar dates it (month 0-based), first and last day: Maghrib a minute later.
+let QATAR_RAMADAN = [((2025, 2, 1), (2025, 2, 29)), ((2026, 1, 18), (2026, 2, 19)), ((2027, 1, 8), (2027, 2, 8)), ((2028, 0, 28), (2028, 1, 25))]
+
+/// Before rounding: the kept table: Meeus's sun of the same month and day of 2007, six hours on, at each time's own moment; Asr from noon's declination; margins -1, 0, +1, +1, +2 (Dhuhr and Asr from 16 June 2026; Maghrib +3 in the House's Ramadan); Isha ninety minutes on the rounded Maghrib.
 func qatarRawMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ day: Int, asrShadow: Double = 1) -> DayMinutes {
-    let d0 = d0Of(year, month0, day)
+    let d0 = d0Of(QATAR_SUN_YEAR, month0, day) + QATAR_SUN_AT
     let sp = sin(lat * RAD), cp = cos(lat * RAD)
+    var noonDec = 0.0
+    do {
+        var t = 720 - 4 * lon
+        for _ in 0..<4 {
+            let s = meeusApparentSun(d0 + t / 1440)
+            t = 720 - 4 * lon - s.eot
+            noonDec = s.dec
+        }
+    }
     func event(_ altitude: Double, _ sign: Double, asr: Bool = false) -> Double {
         var t = 720 - 4 * lon
         for _ in 0..<4 {
             let s = meeusApparentSun(d0 + t / 1440)
             let transit = 720 - 4 * lon - s.eot
             if sign == 0 { t = transit; continue }
-            let a = asr ? atan(1 / (asrShadow + tan(abs(lat * RAD - s.dec)))) / RAD : altitude
+            let a = asr ? atan(1 / (asrShadow + tan(abs(lat * RAD - noonDec)))) / RAD : altitude
             let c = (sin(a * RAD) - sp * sin(s.dec)) / (cp * cos(s.dec))
             if !(abs(c) <= 1) { return Double.nan }
             t = transit + (sign * 4 * acos(c)) / RAD
         }
         return t
     }
-    let maghrib = event(-0.8333, 1) + 2.02
+    let key = dayKey(year, month0, day)
+    let late: Double = key >= dayKey(QATAR_NEW_TIMES_FROM.0, QATAR_NEW_TIMES_FROM.1, QATAR_NEW_TIMES_FROM.2) ? 1 : 0
+    let ramadan: Double = QATAR_RAMADAN.contains(where: { dayKey($0.0.0, $0.0.1, $0.0.2) <= key && key <= dayKey($0.1.0, $0.1.1, $0.1.2) }) ? 1 : 0
+    let maghrib = event(-0.8333, 1) + 2 + ramadan
     return DayMinutes(
-        fajr: event(-18, -1) - 1.12,
-        sunrise: event(-0.8333, -1) - 0.1,
-        dhuhr: event(0, 0) + 0.95,
-        asr: event(0, 1, asr: true) + 0.87,
+        fajr: event(-18, -1) - 1,
+        sunrise: event(-0.8333, -1),
+        dhuhr: event(0, 0) + late,
+        asr: event(0, 1, asr: true) + late,
         maghrib: maghrib,
         isha: floor(maghrib + 0.5) + 90)
 }

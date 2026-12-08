@@ -498,14 +498,26 @@ def brunei_minutes(lon, year, month0, day, asr_shadow=1):
 
 QATAR_FAJR = 18
 QATAR_HORIZON = 0.8333
-QATAR_MARGIN = {'fajr': -1.12, 'sunrise': -0.1, 'dhuhr': 0.95, 'asr': 0.87, 'maghrib': 2.02}
+QATAR_MARGIN = {'fajr': -1, 'sunrise': 0, 'dhuhr': 1, 'asr': 1, 'maghrib': 2}
 QATAR_ISHA_AFTER_MAGHRIB = 90
+# The year whose sun the kept table is computed with, and how far into its date (days).
+QATAR_SUN_YEAR = 2007
+QATAR_SUN_AT = 0.25
+# 1 Muharram 1448: Dhuhr and Asr carry their minute from here.
+QATAR_NEW_TIMES_FROM = (2026, 5, 16)
+# Ramadan as the House's calendar dates it (month 0-based), first and last day: Maghrib a minute later.
+QATAR_RAMADAN = (((2025, 2, 1), (2025, 2, 29)), ((2026, 1, 18), (2026, 2, 19)), ((2027, 1, 8), (2027, 2, 8)), ((2028, 0, 28), (2028, 1, 25)))
 
 
 def qatar_raw_minutes(lat, lon, year, month0, day, asr_shadow=1):
-    """Before rounding: Meeus's sun at each time's own moment, the calendar's margins; Isha ninety minutes on the rounded Maghrib."""
-    d0 = _d0(year, month0, day)
+    """Before rounding: the kept table: Meeus's sun of the same month and day of 2007, six hours on, at each time's own moment; Asr from noon's declination; margins -1, 0, +1, +1, +2 (Dhuhr and Asr from 16 June 2026; Maghrib +3 in the House's Ramadan); Isha ninety minutes on the rounded Maghrib."""
+    d0 = _d0(QATAR_SUN_YEAR, month0, day) + QATAR_SUN_AT
     sp, cp = math.sin(lat * RAD), math.cos(lat * RAD)
+    t = 720 - 4 * lon
+    noon_dec = 0.0
+    for _ in range(4):
+        noon_dec, eot = meeus_apparent_sun(d0 + t / 1440)
+        t = 720 - 4 * lon - eot
 
     def event(altitude, sign, asr=False):
         t = 720 - 4 * lon
@@ -515,19 +527,22 @@ def qatar_raw_minutes(lat, lon, year, month0, day, asr_shadow=1):
             if sign == 0:
                 t = transit
                 continue
-            a = math.atan(1 / (asr_shadow + math.tan(abs(lat * RAD - dec)))) / RAD if asr else altitude
+            a = math.atan(1 / (asr_shadow + math.tan(abs(lat * RAD - noon_dec)))) / RAD if asr else altitude
             c = (math.sin(a * RAD) - sp * math.sin(dec)) / (cp * math.cos(dec))
             if not abs(c) <= 1:
                 return NAN
             t = transit + (sign * 4 * math.acos(c)) / RAD
         return t
 
-    maghrib = event(-QATAR_HORIZON, 1) + QATAR_MARGIN['maghrib']
+    key = day_key(year, month0, day)
+    late = 1 if key >= day_key(*QATAR_NEW_TIMES_FROM) else 0
+    ramadan = 1 if any(day_key(*a) <= key <= day_key(*b) for a, b in QATAR_RAMADAN) else 0
+    maghrib = event(-QATAR_HORIZON, 1) + QATAR_MARGIN['maghrib'] + ramadan
     return {
         'fajr': event(-QATAR_FAJR, -1) + QATAR_MARGIN['fajr'],
         'sunrise': event(-QATAR_HORIZON, -1) + QATAR_MARGIN['sunrise'],
-        'dhuhr': event(0, 0) + QATAR_MARGIN['dhuhr'],
-        'asr': event(0, 1, True) + QATAR_MARGIN['asr'],
+        'dhuhr': event(0, 0) + QATAR_MARGIN['dhuhr'] * late,
+        'asr': event(0, 1, True) + QATAR_MARGIN['asr'] * late,
         'maghrib': maghrib,
         'isha': math.floor(maghrib + 0.5) + QATAR_ISHA_AFTER_MAGHRIB if math.isfinite(maghrib) else NAN,
     }

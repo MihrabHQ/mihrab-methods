@@ -230,7 +230,7 @@
         "places": 1,
         "times": 1194,
         "off": 0,
-        "offWithoutCorrections": 55,
+        "offWithoutCorrections": 42,
         "from": "2026-06-16",
         "to": "2026-12-31"
       }
@@ -238,10 +238,10 @@
     "corrections": {
       "from": "2026-06-16",
       "to": "2026-12-31",
-      "entries": 55,
-      "sha256": "2327d96e8ce93339e7e801c7904a80ce484d0427a05348876a377c9076966270"
+      "entries": 42,
+      "sha256": "34c8e0462cbdc37fb8831c74fba85ca288d41a45b4f2da2140c89d4ecebd3218"
     },
-    "revision": 1
+    "revision": 2
   },
   "kuwait": {
     "certified": true,

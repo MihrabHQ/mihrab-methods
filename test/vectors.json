@@ -10,7 +10,7 @@
   "kazakhstan": 1,
   "egypt": 1,
   "brunei": 1,
-  "qatar": 1,
+  "qatar": 2,
   "kuwait": 1,
   "jordan": 1,
   "tatarstan": 1,
@@ -4038,6 +4038,192 @@
     "asr": "2026-12-31T11:36:00.000Z",
     "maghrib": "2026-12-31T13:56:00.000Z",
     "isha": "2026-12-31T15:26:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "qatar:3",
+    "name": "Doha",
+    "lat": 25.29,
+    "lon": 51.53,
+    "tz": "Asia/Qatar"
+   },
+   "date": "2026-03-01",
+   "clock": {
+    "zone": "Asia/Qatar",
+    "offsetMinutes": 180,
+    "label": "Asia/Qatar"
+   },
+   "printed": {
+    "fajr": "04:40",
+    "sunrise": "05:57",
+    "dhuhr": "11:46",
+    "asr": "15:07",
+    "maghrib": "17:39",
+    "isha": "19:09"
+   },
+   "instants": {
+    "fajr": "2026-03-01T01:40:00.000Z",
+    "sunrise": "2026-03-01T02:57:00.000Z",
+    "dhuhr": "2026-03-01T08:46:00.000Z",
+    "asr": "2026-03-01T12:07:00.000Z",
+    "maghrib": "2026-03-01T14:39:00.000Z",
+    "isha": "2026-03-01T16:09:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "qatar:3",
+    "name": "Doha",
+    "lat": 25.29,
+    "lon": 51.53,
+    "tz": "Asia/Qatar"
+   },
+   "date": "2026-06-15",
+   "clock": {
+    "zone": "Asia/Qatar",
+    "offsetMinutes": 180,
+    "label": "Asia/Qatar"
+   },
+   "printed": {
+    "fajr": "03:13",
+    "sunrise": "04:43",
+    "dhuhr": "11:34",
+    "asr": "14:57",
+    "maghrib": "18:27",
+    "isha": "19:57"
+   },
+   "instants": {
+    "fajr": "2026-06-15T00:13:00.000Z",
+    "sunrise": "2026-06-15T01:43:00.000Z",
+    "dhuhr": "2026-06-15T08:34:00.000Z",
+    "asr": "2026-06-15T11:57:00.000Z",
+    "maghrib": "2026-06-15T15:27:00.000Z",
+    "isha": "2026-06-15T16:57:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "qatar:3",
+    "name": "Doha",
+    "lat": 25.29,
+    "lon": 51.53,
+    "tz": "Asia/Qatar"
+   },
+   "date": "2027-02-08",
+   "clock": {
+    "zone": "Asia/Qatar",
+    "offsetMinutes": 180,
+    "label": "Asia/Qatar"
+   },
+   "printed": {
+    "fajr": "04:55",
+    "sunrise": "06:13",
+    "dhuhr": "11:49",
+    "asr": "15:00",
+    "maghrib": "17:26",
+    "isha": "18:56"
+   },
+   "instants": {
+    "fajr": "2027-02-08T01:55:00.000Z",
+    "sunrise": "2027-02-08T03:13:00.000Z",
+    "dhuhr": "2027-02-08T08:49:00.000Z",
+    "asr": "2027-02-08T12:00:00.000Z",
+    "maghrib": "2027-02-08T14:26:00.000Z",
+    "isha": "2027-02-08T15:56:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "qatar:3",
+    "name": "Doha",
+    "lat": 25.29,
+    "lon": 51.53,
+    "tz": "Asia/Qatar"
+   },
+   "date": "2027-03-08",
+   "clock": {
+    "zone": "Asia/Qatar",
+    "offsetMinutes": 180,
+    "label": "Asia/Qatar"
+   },
+   "printed": {
+    "fajr": "04:34",
+    "sunrise": "05:51",
+    "dhuhr": "11:46",
+    "asr": "15:09",
+    "maghrib": "17:42",
+    "isha": "19:12"
+   },
+   "instants": {
+    "fajr": "2027-03-08T01:34:00.000Z",
+    "sunrise": "2027-03-08T02:51:00.000Z",
+    "dhuhr": "2027-03-08T08:46:00.000Z",
+    "asr": "2027-03-08T12:09:00.000Z",
+    "maghrib": "2027-03-08T14:42:00.000Z",
+    "isha": "2027-03-08T16:12:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "qatar:3",
+    "name": "Doha",
+    "lat": 25.29,
+    "lon": 51.53,
+    "tz": "Asia/Qatar"
+   },
+   "date": "2027-03-09",
+   "clock": {
+    "zone": "Asia/Qatar",
+    "offsetMinutes": 180,
+    "label": "Asia/Qatar"
+   },
+   "printed": {
+    "fajr": "04:33",
+    "sunrise": "05:50",
+    "dhuhr": "11:45",
+    "asr": "15:09",
+    "maghrib": "17:42",
+    "isha": "19:12"
+   },
+   "instants": {
+    "fajr": "2027-03-09T01:33:00.000Z",
+    "sunrise": "2027-03-09T02:50:00.000Z",
+    "dhuhr": "2027-03-09T08:45:00.000Z",
+    "asr": "2027-03-09T12:09:00.000Z",
+    "maghrib": "2027-03-09T14:42:00.000Z",
+    "isha": "2027-03-09T16:12:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "qatar:3",
+    "name": "Doha",
+    "lat": 25.29,
+    "lon": 51.53,
+    "tz": "Asia/Qatar"
+   },
+   "date": "2028-02-29",
+   "clock": {
+    "zone": "Asia/Qatar",
+    "offsetMinutes": 180,
+    "label": "Asia/Qatar"
+   },
+   "printed": {
+    "fajr": "04:40",
+    "sunrise": "05:57",
+    "dhuhr": "11:47",
+    "asr": "15:08",
+    "maghrib": "17:38",
+    "isha": "19:08"
+   },
+   "instants": {
+    "fajr": "2028-02-29T01:40:00.000Z",
+    "sunrise": "2028-02-29T02:57:00.000Z",
+    "dhuhr": "2028-02-29T08:47:00.000Z",
+    "asr": "2028-02-29T12:08:00.000Z",
+    "maghrib": "2028-02-29T14:38:00.000Z",
+    "isha": "2028-02-29T16:08:00.000Z"
    }
   },
   {
