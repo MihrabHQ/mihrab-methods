@@ -257,7 +257,7 @@ fun takvimYearOf(year: Int, month0: Int, day: Int): Int {
 }
 
 /** The day whose sun the calendar computes the date with. */
-fun takvimSunDay(year: Int, month0: Int, day: Int): Int {
+fun takvimSunDay(year: Int, month0: Int, day: Int): Long {
     val cal = takvimYearOf(year, month0, day)
     val back = TAKVIM_SUN_YEARS_BACK[cal] ?: (if (cal > TAKVIM_LATEST_READ) TAKVIM_SUN_YEARS_BACK.getValue(TAKVIM_LATEST_READ) else 0)
     return dayKey(year - back, month0, day)
