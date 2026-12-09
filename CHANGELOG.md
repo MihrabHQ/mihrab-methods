@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.29.3 — 2026-12-09
+
+No method changed; no revision raised. The correction lists and the certification record as of 2026-12-09 (correction lists changed (1 file: data/corrections/tunisia.json); the library changed (2 files: dist/cjs/data/generated/tunisiaCorrections.js, dist/esm/data/generated/tunisiaCorrections.js)).
+
 ## 1.29.2 — 2026-12-09
 
 No method changed; no revision raised.
