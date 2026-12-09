@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.29.1 — 2026-12-09
+
+No method changed; no revision raised. The correction lists and the certification record as of 2026-12-09 (correction lists changed (1 file: data/corrections/tunisia.json); the library changed (2 files: dist/cjs/data/generated/tunisiaCorrections.js, dist/esm/data/generated/tunisiaCorrections.js); tunisia: npm's certified span ends 2027-01-07; main's reaches 2027-12-31).
+
 ## 1.29.0 — 2026-12-08
 
 - **Qatar, revision 3: the kept table's sun, point and hand-set minutes.**
