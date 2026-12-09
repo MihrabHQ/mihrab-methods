@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.29.2 — 2026-12-09
+
+No method changed; no revision raised.
+
 - **Bulgaria: the correction list stands for every year the table is reprinted.**
   The Office's table is 2026's, day of the year for day of the year, every year
   (the Internet Archive's captures, 2020–2025), and the method already takes
