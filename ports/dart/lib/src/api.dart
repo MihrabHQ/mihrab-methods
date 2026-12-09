@@ -82,11 +82,15 @@ String pointKey(double lat, double lon) => '${lat.toStringAsFixed(3)},${lon.toSt
 /// data/corrections/<authority>.json, indexed: point → date → prayer → minutes.
 class CorrectionList {
   final Map<String, Map<String, Map<Prayer, int>>> _index = {};
+  String _from = '';
+  String _to = '';
 
   /// From the file's text.
   CorrectionList.fromJson(String text) {
     final root = jsonDecode(text) as Map<String, dynamic>;
     final points = root['points'] as Map<String, dynamic>;
+    _from = root['from'] as String? ?? '';
+    _to = root['to'] as String? ?? '';
     points.forEach((point, entries) {
       final byDate = _index.putIfAbsent(point, () => {});
       for (final e in entries as List<dynamic>) {
@@ -96,7 +100,16 @@ class CorrectionList {
     });
   }
 
-  Map<Prayer, int>? correction(double lat, double lon, String date) => _index[pointKey(lat, lon)]?[date];
+  /// A table reprinted every year (Bulgaria): outside the list's span, the entry for the same day of the year in `repeatsYear`.
+  Map<Prayer, int>? correction(double lat, double lon, String date, [int? repeatsYear]) {
+    var d = date;
+    if (repeatsYear != null && _from.isNotEmpty && (date.compareTo(_from) < 0 || date.compareTo(_to) > 0)) {
+      final at = DateTime.parse('${date}T00:00:00Z');
+      final shifted = at.add(DateTime.utc(repeatsYear).difference(DateTime.utc(at.year)));
+      d = shifted.toIso8601String().substring(0, 10);
+    }
+    return _index[pointKey(lat, lon)]?[d];
+  }
 }
 
 String _two(int n) => n.toString().padLeft(2, '0');
@@ -250,7 +263,7 @@ Day? timesFor(Place place, String date, {int? zoneOffsetMinutes, CorrectionList?
     Prayer.maghrib: t.maghrib.toInt(),
     Prayer.isha: t.isha.toInt(),
   };
-  final c = corrections?.correction(place.lat, place.lon, date);
+  final c = corrections?.correction(place.lat, place.lon, date, place.authority == Authority.bulgaria ? bulgariaSunYear : null);
   if (c != null) {
     c.forEach((k, step) {
       // the lists are of the standard Asr only

@@ -58,7 +58,7 @@ internal fun toFixed3(x: Double): String {
 fun pointKey(lat: Double, lon: Double): String = toFixed3(lat) + "," + toFixed3(lon)
 
 /** data/corrections/<authority>.json, indexed: point → date → prayer → minutes. */
-class CorrectionList(points: Map<String, List<String>>) {
+class CorrectionList(points: Map<String, List<String>>, private val from: String = "", private val to: String = "") {
     private val index = HashMap<String, HashMap<String, HashMap<Prayer, Int>>>()
 
     init {
@@ -71,7 +71,15 @@ class CorrectionList(points: Map<String, List<String>>) {
         }
     }
 
-    fun correction(lat: Double, lon: Double, date: String): Map<Prayer, Int>? = index[pointKey(lat, lon)]?.get(date)
+    /** A table reprinted every year (Bulgaria): outside the list's span, the entry for the same day of the year in `repeatsYear`. */
+    fun correction(lat: Double, lon: Double, date: String, repeatsYear: Int? = null): Map<Prayer, Int>? {
+        var d = date
+        if (repeatsYear != null && from.isNotEmpty() && (date < from || date > to)) {
+            val at = LocalDate.parse(date)
+            d = at.plusDays(LocalDate.of(repeatsYear, 1, 1).toEpochDay() - LocalDate.of(at.year, 1, 1).toEpochDay()).toString()
+        }
+        return index[pointKey(lat, lon)]?.get(d)
+    }
 }
 
 /** Minutes east of UTC that a zone keeps at noon UTC of a date. */
@@ -165,7 +173,7 @@ fun timesFor(place: Place, date: String, corrections: CorrectionList? = null, as
         Prayer.fajr to t.fajr.toInt(), Prayer.sunrise to t.sunrise.toInt(), Prayer.dhuhr to t.dhuhr.toInt(),
         Prayer.asr to t.asr.toInt(), Prayer.maghrib to t.maghrib.toInt(), Prayer.isha to t.isha.toInt(),
     )
-    corrections?.correction(place.lat, place.lon, date)?.forEach { (k, step) ->
+    corrections?.correction(place.lat, place.lon, date, if (place.authority == Authority.bulgaria) BULGARIA_SUN_YEAR else null)?.forEach { (k, step) ->
         // the lists are of the standard Asr only
         if (!(k == Prayer.asr && asrShadow != 1.0)) out[k] = out.getValue(k) + step
     }

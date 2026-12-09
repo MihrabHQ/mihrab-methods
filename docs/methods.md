@@ -521,6 +521,20 @@ was off 18–61 % of the captured times of 2020–2025, depending on the year;
 revision 2 is off 2.2 % of them alone, the same days of the year the
 correction list carries for 2026. (The captures of 2019 are another table.)
 
+**And so is its correction list.** Outside the list's span, the library
+looks a Bulgarian date up in the list as the same day of the year in 2026
+(`REPEATS` in `src/core/compute.ts`, `CorrectionList.correction`'s
+`repeatsYear`; the four ports do the same). The table is 2026's, so 2026's
+correction for that day is the table's minute: in 2027, and in any year the
+Office keeps reprinting it, the answer is the table to the minute, not the
+method alone's 97.7 %. Inside the span a date's own entries stand. The
+answer's `status` stays `'method-only'` past the span — the year is not
+checked against anything the Office has printed for it — and the minutes
+are the reprinted table's. Only the clock is the year's own: in a year
+whose summer time starts or ends on another date than 2026's, those few
+days are an hour apart from 2026's row, as the Office's page would print
+them.
+
 ## Pakistan: Jamia Banuri Town
 
 `src/methods/banuri.ts`. The prayer times Jamia Uloom-ul-Islamia, Banuri

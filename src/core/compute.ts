@@ -18,7 +18,7 @@ import { jordanTimes } from '../methods/jordan.js';
 import { tatarstanTimes } from '../methods/tatarstan.js';
 import { cdumTimes } from '../methods/cdum.js';
 import { albaniaTimes } from '../methods/albania.js';
-import { bulgariaTimes } from '../methods/bulgaria.js';
+import { bulgariaTimes, BULGARIA_SUN_YEAR } from '../methods/bulgaria.js';
 import { banuriTimes } from '../methods/banuri.js';
 import { uaeTimes } from '../methods/uae.js';
 import { tehranTimes } from '../methods/tehran.js';
@@ -63,9 +63,16 @@ export function asrFor(authority: Authority, asrShadow: 1 | 2 = 1, asr?: AsrChoi
   return { shadow, printed: shadow === printed };
 }
 
+/**
+ * The authorities whose table is reprinted every year by day of the year, with the year whose
+ * correction entries stand for every other (CorrectionList.correction). Bulgaria: the Office's page
+ * has been 2026's table, day for day, in every Internet Archive capture from September 2020 to 2025.
+ */
+export const REPEATS: Partial<Record<Authority, number>> = { bulgaria: BULGARIA_SUN_YEAR };
+
 /** What the correction list moves on a day at a place: minutes by prayer, or undefined. Asr is the printed one's. */
 export function correctionAt(place: Place, year: number, month: number, day: number): Partial<Record<PrayerKey, number>> | undefined {
-  return authorityData(place.authority).corrections.correction(place.lat, place.lon, year, month, day) ?? undefined;
+  return authorityData(place.authority).corrections.correction(place.lat, place.lon, year, month, day, REPEATS[place.authority]) ?? undefined;
 }
 
 /**
@@ -146,7 +153,7 @@ export function candidateInstants(place: Place, year: number, month: number, day
               ? takvimTimes(place.lat, place.lon, year, month, day, place.temkin, shadow)
               : kemenagTimes(place.lat, place.lon, year, month, day, { highland: place.highland, twilightDip: place.twilightDip, asrShadow: shadow, afternoon: place.afternoon });
       // the correction list: the authority's few times on the other side of a minute (the standard Asr only)
-      const c = !t || !fix ? undefined : fix.correction(place.lat, place.lon, year, month, day);
+      const c = !t || !fix ? undefined : fix.correction(place.lat, place.lon, year, month, day, REPEATS[place.authority]);
       if (!t || !c) return t;
       const mv = (d: Date, k: PrayerKey) => new Date(d.getTime() + (k === 'asr' && !printedAsr ? 0 : (c[k] ?? 0)) * 60_000);
       return { fajr: mv(t.fajr, 'fajr'), sunrise: mv(t.sunrise, 'sunrise'), dhuhr: mv(t.dhuhr, 'dhuhr'), asr: mv(t.asr, 'asr'), maghrib: mv(t.maghrib, 'maghrib'), isha: mv(t.isha, 'isha') };

@@ -11,6 +11,18 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+- **Bulgaria: the correction list stands for every year the table is reprinted.**
+  The Office's table is 2026's, day of the year for day of the year, every year
+  (the Internet Archive's captures, 2020–2025), and the method already takes
+  2026's sun on that day. So outside the list's span, a Bulgarian date now takes
+  2026's correction for the same day of the year: 2027 and later are the table to
+  the minute instead of the method alone (97.7 %). Inside the span, nothing
+  changes; no other authority is affected. `status` stays `'method-only'` past the
+  span. `CorrectionList.correction` takes an optional `repeatsYear`; the Python,
+  Swift, Kotlin and Dart ports do the same, held by two new vectors (Aytos,
+  2025-02-24 and 2027-02-04). The vectors' Tunisia dates follow the span the
+  list renewal of 1.29.1 gave it.
+
 ## 1.29.1 — 2026-12-09
 
 No method changed; no revision raised. The correction lists and the certification record as of 2026-12-09 (correction lists changed (1 file: data/corrections/tunisia.json); the library changed (2 files: dist/cjs/data/generated/tunisiaCorrections.js, dist/esm/data/generated/tunisiaCorrections.js); tunisia: npm's certified span ends 2027-01-07; main's reaches 2027-12-31).

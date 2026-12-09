@@ -88,6 +88,8 @@ public func pointKey(_ lat: Double, _ lon: Double) -> String {
 /// data/corrections/<authority>.json, indexed: point → date → prayer → minutes.
 public struct CorrectionList {
     private var index: [String: [String: [Prayer: Int]]] = [:]
+    private var from = ""
+    private var to = ""
 
     /// From the file's JSON.
     public init(json: Data) throws {
@@ -95,6 +97,8 @@ public struct CorrectionList {
               let points = root["points"] as? [String: [String]] else {
             throw NSError(domain: "MihrabMethods", code: 1, userInfo: [NSLocalizedDescriptionKey: "Not a correction list."])
         }
+        from = root["from"] as? String ?? ""
+        to = root["to"] as? String ?? ""
         for (point, entries) in points {
             var byDate: [String: [Prayer: Int]] = [:]
             for e in entries {
@@ -106,8 +110,19 @@ public struct CorrectionList {
         }
     }
 
-    public func correction(lat: Double, lon: Double, date: String) -> [Prayer: Int]? {
-        return index[pointKey(lat, lon)]?[date]
+    /// A table reprinted every year (Bulgaria): outside the list's span, the entry for the same day of the year in `repeatsYear`.
+    public func correction(lat: Double, lon: Double, date: String, repeatsYear: Int? = nil) -> [Prayer: Int]? {
+        var d = date
+        let parts = date.split(separator: "-").compactMap { Int($0) }
+        if let ry = repeatsYear, !from.isEmpty, date < from || date > to, parts.count == 3 {
+            var cal = Calendar(identifier: .gregorian)
+            cal.timeZone = TimeZone(identifier: "UTC")!
+            func at(_ y: Int, _ m: Int, _ dd: Int) -> Date { cal.date(from: DateComponents(year: y, month: m, day: dd))! }
+            let shift = cal.dateComponents([.day], from: at(parts[0], 1, 1), to: at(ry, 1, 1)).day!
+            let c = cal.dateComponents([.year, .month, .day], from: cal.date(byAdding: .day, value: shift, to: at(parts[0], parts[1], parts[2]))!)
+            d = String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
+        }
+        return index[pointKey(lat, lon)]?[d]
     }
 }
 
@@ -222,7 +237,7 @@ public func timesFor(_ place: Place, _ date: String, corrections: CorrectionList
     }
     guard let m = t else { return nil }
     var out: [Prayer: Int] = [.fajr: Int(m.fajr), .sunrise: Int(m.sunrise), .dhuhr: Int(m.dhuhr), .asr: Int(m.asr), .maghrib: Int(m.maghrib), .isha: Int(m.isha)]
-    if let c = corrections?.correction(lat: place.lat, lon: place.lon, date: date) {
+    if let c = corrections?.correction(lat: place.lat, lon: place.lon, date: date, repeatsYear: place.authority == .bulgaria ? BULGARIA_SUN_YEAR : nil) {
         for (k, step) in c where !(k == .asr && asrShadow != 1) {  // the lists are of the standard Asr only
             out[k]! += step
         }

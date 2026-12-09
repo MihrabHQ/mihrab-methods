@@ -117,7 +117,7 @@ fun main(args: Array<String>) {
     }
     val lists = REVISIONS.keys.associateWith { a ->
         val file = obj(Json(File("$root/data/corrections/$a.json").readText()).parse())
-        CorrectionList(obj(file["points"]).mapValues { e -> arr(e.value).map { it as String } })
+        CorrectionList(obj(file["points"]).mapValues { e -> arr(e.value).map { it as String } }, file["from"] as String, file["to"] as String)
     }
     val iso = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'.000Z'")
     var off = 0

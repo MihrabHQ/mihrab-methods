@@ -7,6 +7,8 @@ import type { CorrectionsFile, PrayerKey } from './types.js';
 
 export const pointKey = (lat: number, lon: number): string => `${lat.toFixed(3)},${lon.toFixed(3)}`;
 
+const isoOf = (y: number, m0: number, d: number): string => `${y}-${String(m0 + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+
 export class CorrectionList {
   private index: Map<string, Map<string, Partial<Record<PrayerKey, number>>>> | null = null;
   constructor(private source: CorrectionsFile) {}
@@ -27,9 +29,27 @@ export class CorrectionList {
     return (this.index = index);
   }
 
-  /** The minutes to add to the point's printed times on a date (month 0-based), if any. */
-  correction(lat: number, lon: number, year: number, month: number, day: number): Partial<Record<PrayerKey, number>> | undefined {
-    const date = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  /**
+   * The minutes to add to the point's printed times on a date (month 0-based), if any.
+   *
+   * `repeatsYear`: the authority's table is reprinted every year, day of the year for day of the
+   * year, and its method takes that year's sun (Bulgaria: BULGARIA_SUN_YEAR). Outside the list's
+   * span the list then answers with that year's entry for the same day of the year — the same
+   * minutes the table moves, because it is the same table. Inside the span, the date's own.
+   */
+  correction(
+    lat: number,
+    lon: number,
+    year: number,
+    month: number,
+    day: number,
+    repeatsYear?: number,
+  ): Partial<Record<PrayerKey, number>> | undefined {
+    let date = isoOf(year, month, day);
+    if (repeatsYear !== undefined && (date < this.source.from || date > this.source.to)) {
+      const at = new Date(Date.UTC(year, month, day) + (Date.UTC(repeatsYear, 0, 1) - Date.UTC(year, 0, 1)));
+      date = isoOf(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate());
+    }
     return this.load().get(pointKey(lat, lon))?.get(date);
   }
 

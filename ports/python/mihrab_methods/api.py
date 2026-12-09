@@ -56,8 +56,14 @@ class CorrectionList:
         with open(path, encoding='utf-8') as f:
             return cls(json.load(f))
 
-    def correction(self, lat, lon, date):
-        return self._index.get(point_key(lat, lon), {}).get(date)
+    def correction(self, lat, lon, date, repeats_year=None):
+        """A table reprinted every year (Bulgaria): outside the list's span, the entry for the same day of the year in repeatsYear."""
+        d = date
+        lo, hi = self.source.get('from', ''), self.source.get('to', '')
+        if repeats_year is not None and lo and (date < lo or date > hi):
+            at = datetime.date.fromisoformat(date)
+            d = (at + (datetime.date(repeats_year, 1, 1) - datetime.date(at.year, 1, 1))).isoformat()
+        return self._index.get(point_key(lat, lon), {}).get(d)
 
 
 def clock_offset_at(tz, year, month0, day):
@@ -151,7 +157,7 @@ def minutes_for(place, date, corrections=None, asr_shadow=1):
         raise ValueError('unknown authority: %r' % (a,))
     if t is None:
         return None
-    c = corrections.correction(place['lat'], place['lon'], date) if corrections else None
+    c = corrections.correction(place['lat'], place['lon'], date, methods.BULGARIA_SUN_YEAR if a == 'bulgaria' else None) if corrections else None
     if c:
         for k, step in c.items():
             if not (k == 'asr' and asr_shadow != 1):  # the lists are of the standard Asr only
