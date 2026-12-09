@@ -12,7 +12,7 @@ websites.** Unlike generic prayer-time calculators, Mihrab Methods
 reproduces the calculation methods of recognised Islamic authorities — a
 ministry's, a muftiate's, a council of scholars' — and checks every result
 against the timetables they publish: <!--fig:total.off-->0<!--/fig--> of
-<!--fig:total.times-->79,988,968<!--/fig--> times off the printed minute, across
+<!--fig:total.times-->80,024,283<!--/fig--> times off the printed minute, across
 <!--fig:total.methods-->21<!--/fig--> methods. Free for any app, site or
 mosque to use.
 
@@ -127,9 +127,9 @@ Coming from Adhan JS or AlAdhan?
 | **United Arab Emirates** | the Authority’s times | 41 | 179,580 | **0** | 98.221 % | 3,036 | 1 Jan 2026 → 31 Dec 2027 |
 | **Iran (Tehran Institute of Geophysics)** | the Institute of Geophysics’ sheets | 31 | 90,520 | **0** | 99.002 % | 903 | 21 Mar 2025 → 20 Mar 2027 |
 | **United Kingdom (Wifaqul Ulama)** | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
-| **Tunisia** | the Institute’s times | 26 | 106,990 | **0** | 98.822 % | 1,260 | 1 Jan 2025 → 31 Dec 2027 |
+| **Tunisia** | the Institute’s times | 26 | 142,305 | **0** | 98.494 % | 2,142 | 1 Jan 2025 → 31 Dec 2027 |
 
-21 of 21 methods certified; 0 of 79,988,968 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
+21 of 21 methods certified; 0 of 80,024,283 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
 <!-- certification-table:end -->
 
 "By the method alone" is the formula without its correction list. The list
