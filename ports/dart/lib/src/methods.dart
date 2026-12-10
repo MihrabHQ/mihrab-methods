@@ -873,22 +873,31 @@ double tunisiaEotRipple(double d) {
   return s / 60;
 }
 
+const int tunisiaSunFrom = 2027;
+
+/// The Institute's sun for a date in `year`: up to 2026 Meeus's with the Institute's equation-of-time ripple; from 2027 Meeus's without the aberration.
+SunPosition tunisiaSun(double d, int year) {
+  if (year >= tunisiaSunFrom) return meeusApparentSun(d, aberration: false);
+  final s = meeusApparentSun(d);
+  return SunPosition(s.dec, s.eot + tunisiaEotRipple(d));
+}
+
 /// Before rounding. The Institut National de la Météorologie's program — Meeus's apparent sun with the Institute's equation of time (a ripple of the sun's mean longitude, up to three seconds); Dhuhr seven minutes after the transit and Asr (plain geometry) on the sun of 0 h UT; Fajr and Isha at 18° and sunset at 0.8333° with the sun iterated at each time's own moment on the place's mean-time clock read as UT (four minutes later per degree east), the horizon lowered by the place's allowance; Maghrib two minutes after sunset. The sunrise mirrors the sunset and is not checked: the Institute gives none.
 DayMinutes tunisiaRawMinutes(double lat, double lon, int year, int month0, int day, {double asrShadow = 1.0, double dipDeg = 0.0, double? dipSunsetDeg}) {
   final dipSunset = dipSunsetDeg ?? dipDeg;
   final d0 = _d0Of(year, month0, day);
   final sp = sin(lat * rad), cp = cos(lat * rad);
-  final sun0 = meeusApparentSun(d0);
-  final noon0 = 720 - 4 * lon - (sun0.eot + tunisiaEotRipple(d0));
+  final sun0 = tunisiaSun(d0, year);
+  final noon0 = 720 - 4 * lon - sun0.eot;
   final ahead = 4 * lon;
   double event(double alt, double sign, double start) {
     var t = start;
     for (var i = 0; i < 3; i++) {
       final dm = d0 + (t + ahead) / 1440;
-      final s = meeusApparentSun(dm);
+      final s = tunisiaSun(dm, year);
       final c = (sin(alt * rad) - sp * sin(s.dec)) / (cp * cos(s.dec));
       if (!(c.abs() <= 1)) return double.nan;
-      t = 720 - 4 * lon - (s.eot + tunisiaEotRipple(dm)) + (sign * 4 * acos(c)) / rad;
+      t = 720 - 4 * lon - s.eot + (sign * 4 * acos(c)) / rad;
     }
     return t;
   }

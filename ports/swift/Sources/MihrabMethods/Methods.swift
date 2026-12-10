@@ -855,22 +855,31 @@ func tunisiaEotRipple(_ d: Double) -> Double {
     return s / 60
 }
 
+let TUNISIA_SUN_FROM = 2027
+
+/// The Institute's sun for a date in `year`: up to 2026 Meeus's with the Institute's equation-of-time ripple; from 2027 Meeus's without the aberration.
+func tunisiaSun(_ d: Double, _ year: Int) -> SunPosition {
+    if year >= TUNISIA_SUN_FROM { return meeusApparentSun(d, aberration: false) }
+    let s = meeusApparentSun(d)
+    return SunPosition(dec: s.dec, eot: s.eot + tunisiaEotRipple(d))
+}
+
 /// Before rounding. The Institut National de la Météorologie's program — Meeus's apparent sun with the Institute's equation of time (a ripple of the sun's mean longitude, up to three seconds); Dhuhr seven minutes after the transit and Asr (plain geometry) on the sun of 0 h UT; Fajr and Isha at 18° and sunset at 0.8333° with the sun iterated at each time's own moment on the place's mean-time clock read as UT (four minutes later per degree east), the horizon lowered by the place's allowance; Maghrib two minutes after sunset. The sunrise mirrors the sunset and is not checked: the Institute gives none.
 func tunisiaRawMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ day: Int, asrShadow: Double = 1, dipDeg: Double = 0, dipSunsetDeg: Double? = nil) -> DayMinutes {
     let dipSunset = dipSunsetDeg ?? dipDeg
     let d0 = d0Of(year, month0, day)
     let sp = sin(lat * RAD), cp = cos(lat * RAD)
-    let sun0 = meeusApparentSun(d0)
-    let noon0 = 720 - 4 * lon - (sun0.eot + tunisiaEotRipple(d0))
+    let sun0 = tunisiaSun(d0, year)
+    let noon0 = 720 - 4 * lon - sun0.eot
     let ahead = 4 * lon
     func event(_ alt: Double, _ sign: Double, _ start: Double) -> Double {
         var t = start
         for _ in 0..<3 {
             let dm = d0 + (t + ahead) / 1440
-            let s = meeusApparentSun(dm)
+            let s = tunisiaSun(dm, year)
             let c = (sin(alt * RAD) - sp * sin(s.dec)) / (cp * cos(s.dec))
             if !(abs(c) <= 1) { return Double.nan }
-            t = 720 - 4 * lon - (s.eot + tunisiaEotRipple(dm)) + (sign * 4 * acos(c)) / RAD
+            t = 720 - 4 * lon - s.eot + (sign * 4 * acos(c)) / RAD
         }
         return t
     }

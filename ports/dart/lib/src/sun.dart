@@ -21,7 +21,8 @@ class SunPosition {
 /// ((x % 360) + 360) % 360 as JavaScript computes it.
 double wrap360(double x) => (x.remainder(360.0) + 360.0).remainder(360.0);
 
-SunPosition meeusApparentSun(double d) {
+/// `aberration: false` leaves the aberration (−0.00569°) out of the sun's longitude: Tunisia's program from 2027.
+SunPosition meeusApparentSun(double d, {bool aberration = true}) {
   final T = d / 36525.0;
   final l0 = wrap360(280.46646 + T * (36000.76983 + 0.0003032 * T));
   final m = (357.52911 + T * (35999.05029 - 0.0001537 * T)) * rad;
@@ -34,7 +35,7 @@ SunPosition meeusApparentSun(double d) {
   final lmoon = (218.3165 + 481267.8813 * T) * rad;
   final dpsi = (-17.2 * sin(om) - 1.32 * sin(2 * lm) - 0.23 * sin(2 * lmoon) + 0.21 * sin(2 * om)) / 3600;
   final deps = (9.2 * cos(om) + 0.57 * cos(2 * lm) + 0.1 * cos(2 * lmoon) - 0.09 * cos(2 * om)) / 3600;
-  final lam = (l0 + c - 0.00569 + dpsi) * rad;
+  final lam = (l0 + c - (aberration ? 0.00569 : 0) + dpsi) * rad;
   final eps = (eps0 + deps) * rad;
   final ra = wrap360(atan2(cos(eps) * sin(lam), cos(lam)) / rad);
   final dec = asin(sin(eps) * sin(lam));

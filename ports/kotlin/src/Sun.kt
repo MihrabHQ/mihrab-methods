@@ -27,7 +27,8 @@ class SunPosition(val dec: Double, val eot: Double)
 /** ((x % 360) + 360) % 360 as JavaScript computes it. */
 internal fun wrap360(x: Double): Double = ((x % 360.0) + 360.0) % 360.0
 
-fun meeusApparentSun(d: Double): SunPosition {
+/** `aberration = false` leaves the aberration (−0.00569°) out of the sun's longitude: Tunisia's program from 2027. */
+fun meeusApparentSun(d: Double, aberration: Boolean = true): SunPosition {
     val T = d / 36525.0
     val L0 = wrap360(280.46646 + T * (36000.76983 + 0.0003032 * T))
     val M = (357.52911 + T * (35999.05029 - 0.0001537 * T)) * RAD
@@ -40,7 +41,7 @@ fun meeusApparentSun(d: Double): SunPosition {
     val Lmoon = (218.3165 + 481267.8813 * T) * RAD
     val dpsi = (-17.2 * sin(om) - 1.32 * sin(2 * Lm) - 0.23 * sin(2 * Lmoon) + 0.21 * sin(2 * om)) / 3600
     val deps = (9.2 * cos(om) + 0.57 * cos(2 * Lm) + 0.1 * cos(2 * Lmoon) - 0.09 * cos(2 * om)) / 3600
-    val lam = (L0 + C - 0.00569 + dpsi) * RAD
+    val lam = (L0 + C - (if (aberration) 0.00569 else 0.0) + dpsi) * RAD
     val eps = (eps0 + deps) * RAD
     val ra = wrap360(atan2(cos(eps) * sin(lam), cos(lam)) / RAD)
     val dec = asin(sin(eps) * sin(lam))

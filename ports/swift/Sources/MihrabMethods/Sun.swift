@@ -20,7 +20,8 @@ func wrap360(_ x: Double) -> Double {
     return fmod(fmod(x, 360.0) + 360.0, 360.0)
 }
 
-func meeusApparentSun(_ d: Double) -> SunPosition {
+/// `aberration: false` leaves the aberration (−0.00569°) out of the sun's longitude: Tunisia's program from 2027.
+func meeusApparentSun(_ d: Double, aberration: Bool = true) -> SunPosition {
     let T = d / 36525.0
     let L0 = wrap360(280.46646 + T * (36000.76983 + 0.0003032 * T))
     let M = (357.52911 + T * (35999.05029 - 0.0001537 * T)) * RAD
@@ -33,7 +34,7 @@ func meeusApparentSun(_ d: Double) -> SunPosition {
     let Lmoon = (218.3165 + 481267.8813 * T) * RAD
     let dpsi = (-17.2 * sin(om) - 1.32 * sin(2 * Lm) - 0.23 * sin(2 * Lmoon) + 0.21 * sin(2 * om)) / 3600
     let deps = (9.2 * cos(om) + 0.57 * cos(2 * Lm) + 0.1 * cos(2 * Lmoon) - 0.09 * cos(2 * om)) / 3600
-    let lam = (L0 + C - 0.00569 + dpsi) * RAD
+    let lam = (L0 + C - (aberration ? 0.00569 : 0) + dpsi) * RAD
     let eps = (eps0 + deps) * RAD
     let ra = wrap360(atan2(cos(eps) * sin(lam), cos(lam)) / RAD)
     let dec = asin(sin(eps) * sin(lam))

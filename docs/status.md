@@ -50,7 +50,7 @@ each method.
 | **United Arab Emirates** | the Authority’s times | 41 | 179,580 | **0** | 98.221 % | 3,036 | 1 Jan 2026 → 31 Dec 2027 |
 | **Iran (Tehran Institute of Geophysics)** | the Institute of Geophysics’ sheets | 31 | 90,520 | **0** | 99.002 % | 903 | 21 Mar 2025 → 20 Mar 2027 |
 | **United Kingdom (Wifaqul Ulama)** | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
-| **Tunisia** | the Institute’s times | 26 | 142,305 | **0** | 98.494 % | 2,142 | 1 Jan 2025 → 31 Dec 2027 |
+| **Tunisia** | the Institute’s times | 26 | 142,305 | **0** | 99.162 % | 1,192 | 1 Jan 2025 → 31 Dec 2027 |
 
 21 of 21 methods certified; 0 of 80,024,283 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
@@ -590,8 +590,8 @@ towns): the method gives <!--fig:wifaq.alonePct-->98.625<!--/fig--> % alone, and
 ## Tunisia
 
 Certified over <!--fig:tunisia.span-->1 Jan 2025 → 31 Dec 2027<!--/fig--> (<!--fig:tunisia.check0.places-->26<!--/fig-->
-places): the method gives <!--fig:tunisia.alonePct-->98.494<!--/fig--> % alone, and a list of
-<!--fig:tunisia.corrections-->2,142<!--/fig--> corrections the rest.
+places): the method gives <!--fig:tunisia.alonePct-->99.162<!--/fig--> % alone, and a list of
+<!--fig:tunisia.corrections-->1,192<!--/fig--> corrections the rest.
 
 > **Research note, 2026-11-12** (not generated). The Institute answers for
 > a governorate and a delegation, a day at a time; the reference here is a
@@ -606,6 +606,18 @@ places): the method gives <!--fig:tunisia.alonePct-->98.494<!--/fig--> % alone, 
 > the sun, not another rule. The Institute gives no sunrise, so the
 > sunrise here is not certified. The Institute's other delegations are
 > not read.
+>
+> **Research note, 2026-12-10** (not generated). The Institute's whole
+> 2027 year at the twenty-six places stands up to four seconds later than
+> its 2025–2026 sun, at every prayer of a day alike: its sun changed.
+> Read against the years 2023–2027 (2023 and 2024 from the Institute's
+> answers kept with the reference tables), the 2027 year is Meeus's
+> apparent sun with the aberration left out of its longitude, both its
+> declination and its equation of time: 99.50 % of the times on the
+> minute with the method alone, Dhuhr 99.98 %. The same sun on 2023–2026
+> is 97.2–97.3 %; NOAA's is 99.0–99.1 % there and 97.5 % in 2027. Revision
+> 4 takes it from 2027. Truncating the equation of time, or reading it
+> from a table every 1–20 days, were tried and come nowhere near.
 
 ## Not here, and why
 

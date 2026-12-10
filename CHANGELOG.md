@@ -9,7 +9,18 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **Tunisia, revision 4: the Institute's sun changes in 2027.** Its 2027
+  times stand up to four seconds later than revision 3's sun gives, every
+  prayer of a day alike, by an amount that follows the season. They are
+  Meeus's apparent sun with the aberration left out of its longitude, for
+  both its declination and its equation of time, and without the
+  Institute's ripple of the years before. From 1 January 2027 revision 4
+  takes that sun (`TUNISIA_SUN_FROM` in `src/methods/tunisia.ts`): the
+  method alone is on the minute for 99.50 % of the 2027 times at all
+  twenty-six places (Dhuhr 99.98 %), where revision 3 was 97.50 %, and the
+  2027 correction list falls from 1,188 entries to 238. 2025 and 2026 are
+  unchanged. Same change in every port (`meeusApparentSun` gains an
+  `aberration` switch, on by default).
 
 ## 1.29.3 — 2026-12-09
 

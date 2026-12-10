@@ -942,14 +942,24 @@ def tunisia_eot_ripple(d):
     return s / 60
 
 
+TUNISIA_SUN_FROM = 2027
+
+
+def tunisia_sun(d, year):
+    """The Institute's sun for a date in `year`: up to 2026 Meeus's with the Institute's equation-of-time ripple; from 2027 Meeus's without the aberration."""
+    if year >= TUNISIA_SUN_FROM:
+        return meeus_apparent_sun(d, False)
+    dec, eot = meeus_apparent_sun(d)
+    return dec, eot + tunisia_eot_ripple(d)
+
+
 def tunisia_raw_minutes(lat, lon, year, month0, day, asr_shadow=1, dip_deg=0, dip_sunset_deg=None):
     """Before rounding. The Institut National de la Météorologie's program — Meeus's apparent sun with the Institute's equation of time (a ripple of the sun's mean longitude, up to three seconds); Dhuhr seven minutes after the transit and Asr (plain geometry) on the sun of 0 h UT; Fajr and Isha at 18° and sunset at 0.8333° with the sun iterated at each time's own moment on the place's mean-time clock read as UT (four minutes later per degree east), the horizon lowered by the place's allowance; Maghrib two minutes after sunset. The sunrise mirrors the sunset and is not checked: the Institute gives none."""
     if dip_sunset_deg is None:
         dip_sunset_deg = dip_deg
     d0 = _d0(year, month0, day)
     sp, cp = math.sin(lat * RAD), math.cos(lat * RAD)
-    dec0, eot0 = meeus_apparent_sun(d0)
-    eot0 += tunisia_eot_ripple(d0)
+    dec0, eot0 = tunisia_sun(d0, year)
     noon0 = 720 - 4 * lon - eot0
     ahead = 4 * lon
 
@@ -957,8 +967,7 @@ def tunisia_raw_minutes(lat, lon, year, month0, day, asr_shadow=1, dip_deg=0, di
         t = start
         for _ in range(3):
             dm = d0 + (t + ahead) / 1440
-            dec, eot = meeus_apparent_sun(dm)
-            eot += tunisia_eot_ripple(dm)
+            dec, eot = tunisia_sun(dm, year)
             c = (math.sin(alt * RAD) - sp * math.sin(dec)) / (cp * math.cos(dec))
             if not abs(c) <= 1:
                 return NAN

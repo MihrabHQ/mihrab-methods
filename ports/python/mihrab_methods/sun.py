@@ -17,7 +17,8 @@ def _wrap360(x):
     return math.fmod(math.fmod(x, 360.0) + 360.0, 360.0)
 
 
-def meeus_apparent_sun(d):
+def meeus_apparent_sun(d, aberration=True):
+    """`aberration=False` leaves the aberration (-0.00569 deg) out of the sun's longitude: Tunisia's program from 2027."""
     T = d / 36525.0
     L0 = _wrap360(280.46646 + T * (36000.76983 + 0.0003032 * T))
     M = (357.52911 + T * (35999.05029 - 0.0001537 * T)) * RAD
@@ -30,7 +31,7 @@ def meeus_apparent_sun(d):
     Lmoon = (218.3165 + 481267.8813 * T) * RAD
     dpsi = (-17.2 * math.sin(om) - 1.32 * math.sin(2 * Lm) - 0.23 * math.sin(2 * Lmoon) + 0.21 * math.sin(2 * om)) / 3600
     deps = (9.2 * math.cos(om) + 0.57 * math.cos(2 * Lm) + 0.1 * math.cos(2 * Lmoon) - 0.09 * math.cos(2 * om)) / 3600
-    lam = (L0 + C - 0.00569 + dpsi) * RAD
+    lam = (L0 + C - (0.00569 if aberration else 0) + dpsi) * RAD
     eps = (eps0 + deps) * RAD
     ra = _wrap360(math.atan2(math.cos(eps) * math.sin(lam), math.cos(lam)) / RAD)
     dec = math.asin(math.sin(eps) * math.sin(lam))

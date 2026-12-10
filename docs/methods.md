@@ -698,6 +698,17 @@ allowance at sunset apart (`dipMaghribDeg`), which did not change
 its times and never more than a minute from it; the correction list has
 the rest.
 
+**The sun changes in 2027** (revision 4, `TUNISIA_SUN_FROM`). The
+Institute's 2027 times stand up to four seconds later than the sun above
+gives, at every prayer of a day alike, by an amount that follows the
+season. From 1 January 2027 the sun is **Meeus's apparent sun with the
+aberration (−0.00569°, 20.5″) left out of its longitude**, for its
+declination and its equation of time, and without the ripple. With it
+99.50 % of the 2027 times are on the minute (Dhuhr 99.98 %), where the
+sun of 2025–2026 gives 97.50 %; on 2023–2026 it is the other way round
+(97.2–97.3 % against 98.9–99.0 %), so the change is a change of program
+at the turn of the year, not a better fit for every year.
+
 ## Checking a port
 
 1. Take `test/vectors.json`. For each case, compute the six times at the
