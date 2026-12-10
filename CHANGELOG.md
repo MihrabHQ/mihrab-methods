@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.30.0 — 2026-12-10
+
 - **Tunisia, revision 4: the Institute's sun changes in 2027.** Its 2027
   times stand up to four seconds later than revision 3's sun gives, every
   prayer of a day alike, by an amount that follows the season. They are
