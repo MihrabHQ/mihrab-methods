@@ -3,7 +3,11 @@ name: Bot merge
 # Merges, once the checks have passed on it, Dependabot's monthly update of
 # the workflows' actions. Nothing else.
 #
-# It merges as the Mihrab Automation App: a pull request that changes
+# The change goes on main as ONE COMMIT OF HASSAN'S, not through GitHub's
+# merge button: a squash merge is credited to whoever opened the pull request.
+# The pull request is then closed.
+#
+# It pushes as the Mihrab Automation App: a pull request that changes
 # workflow files cannot be merged with the run's own token, and a merge by
 # the App starts the checks on main. Without the App set up this does nothing.
 
@@ -34,7 +38,16 @@ jobs:
         with:
           client-id: ${{ vars.MIHRAB_APP_CLIENT_ID }}
           private-key: ${{ secrets.MIHRAB_APP_PRIVATE_KEY }}
-      - name: Merge
+      - uses: actions/checkout@v7
+        if: steps.apptoken.outputs.token != ''
+        with:
+          token: ${{ steps.apptoken.outputs.token }}
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+      # Not GitHub's merge button: a squash merge is credited to whoever opened the pull request (a
+      # bot). The change is put on main as one commit of Hassan's, and the pull request closed.
+      - name: Put it on main as Hassan's commit
         if: steps.apptoken.outputs.token != ''
         env:
           GH_TOKEN: ${{ steps.apptoken.outputs.token }}
@@ -44,8 +57,18 @@ jobs:
           pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:${BRANCH}" -q '.[0] | "\(.number)\t\(.user.login)\t\(.title)"')
           [ -n "$pr" ] || { echo 'No open pull request for this branch.'; exit 0; }
           num=$(printf '%s' "$pr" | cut -f1); who=$(printf '%s' "$pr" | cut -f2); title=$(printf '%s' "$pr" | cut -f3)
-          case "$BRANCH" in
-            dependabot/*) [ "$who" = 'dependabot[bot]' ] || { echo "Not Dependabot's: left."; exit 0; } ;;
-          esac
-          # only the commit CI ran on
-          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$num/merge" -f merge_method=squash -f sha="$SHA" -q .message | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$who" = 'dependabot[bot]' ] || { echo "Not Dependabot's: left."; exit 0; }
+          git fetch -q origin "$BRANCH"
+          # only the commit the checks ran on
+          [ "$(git rev-parse FETCH_HEAD)" = "$SHA" ] || { echo 'The branch moved after the checks: left for the next run.'; exit 0; }
+          ident=$(git log --author='^Hassan <' -1 --format='%an|%ae' origin/main)
+          [ -n "$ident" ] || { echo '::error::No commit of Hassan to take the name and address from.'; exit 1; }
+          export GIT_AUTHOR_NAME="${ident%%|*}" GIT_AUTHOR_EMAIL="${ident##*|}"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          git merge --squash -q FETCH_HEAD
+          git diff --cached --quiet && { echo 'Nothing to bring in.'; exit 0; }
+          git commit -q -m "$title"
+          git push -q origin HEAD:main
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$num" -f state=closed >/dev/null
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" >/dev/null 2>&1 || true
+          echo "On main as $(git rev-parse --short HEAD), by $GIT_AUTHOR_NAME; pull request #$num closed." | tee -a "$GITHUB_STEP_SUMMARY"
