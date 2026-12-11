@@ -744,6 +744,96 @@ site sends for it (`data/places/saudiCities.json`).
 The method alone is on the printed minute for 99.66 % of the times and
 never more than a minute from it; the correction list has the rest.
 
+## Norway: Islamsk Råd Norge's calendar
+
+`src/methods/norway.ts`. The times Islamsk Råd Norge publishes at
+bonnetid.no, read off the Council's own database for 2026 and 2027 at
+the 358 places it lists — Norway's municipalities and Svalbard — each at
+the point it gives for it (`data/places/norwayPlaces.json`). The Council
+uses two methods: one for the south, and one from Trøndelag north. Which
+a place has follows its latitude: every place north of 63.5° N is on the
+north's (`norwayMethodAt`).
+
+Both stand on the same sun and the same arithmetic.
+
+- **NOAA's sun**, the equation of time on the nutation-corrected
+  obliquity (`norwaySun`).
+- **Sunrise, sunset, the transit and the Asr shadows on the sun of 12:00
+  on Norway's clock** that day — declination and equation of time both.
+  A twilight takes the declination of its own moment (iterated) and the
+  equation of time of 12:00.
+- **Every event rounded to its second, then cut to its minute.** Every
+  time in a day's row is on that day's own offset from UT.
+- **Dhuhr** the transit + 10 minutes from 21 March to 20 September, + 5
+  otherwise. **Maghrib** sunset (0.833°) + 5.
+
+### The south
+
+- **Fajr** is dawn with the sun 16° down — while dawn moves no more than
+  five minutes (300 s, on the rounded seconds) from the day before. Past
+  that the last dawn printed is held until dawn again moves that little,
+  and Fajr is never later than an hour before sunrise.
+- **Isha** is the end of the red twilight, 15° down — up to the first day
+  it passes 20:00:00 UT. Past that Isha runs a straight line from that
+  last end to sunset + 45 on 21 June (and back from it), cut to the
+  minute, and is never earlier than Maghrib + 40.
+- **Asr** at one shadow length while the clock is on summer time, at two
+  while it is not.
+
+One place and year sits within a second of the 300 s edge and falls on
+the other side of it in the Council's own arithmetic (Samnanger, 2026):
+it is listed (`NORWAY_DAWN_PRINTED_THROUGH`).
+
+### The north
+
+Three regimes, and straight lines between them.
+
+- **Ordinary days.** Fajr is the later of dawn (16°) and three hours
+  after midnight; Isha the earlier of the red end (15°) and three hours
+  before midnight; Maghrib is sunset, never past four hours before
+  midnight. The Council's midnight is the transit ± 12 h with its
+  seconds cut off, not rounded, and the three limits stand on it. Asr is
+  half-way from noon to that sunset.
+- **Makkah's intervals.** Sunset, and Fajr and Isha at 18°, at latitude
+  21.424° N *on the place's own meridian* — not Makkah's own day — each
+  kept as an interval from noon and added to the place's noon.
+- **The light nights.** A row is flagged when its dawn is lost and the
+  seconds of its midnight round down; it counts on the date that
+  midnight falls on (the date before, in the east, where midnight is
+  before 00:00). With A a fortnight after the first flagged date and F
+  28 days before the last: Maghrib runs a line from the sunset of A to
+  Makkah's of A + 7, is Makkah's to F + 7, and runs back to the sunset
+  of F + 14; Fajr and Isha run from their limits on A + 7 to Makkah's on
+  A + 14, are Makkah's to F − 1, and run back to the limits on F + 6.
+- **A dawn is lost** when the sun does not reach 16°; when it falls
+  before 00:00 of the row's date and the next night's does not fall
+  before 24:00; or when the Council's own iteration never settles — it
+  rounds the time to the second before taking the declination and stops
+  when two answers are within 0.01 s, so where the answer sits half-way
+  between two seconds and dawn moves against the declination by 0.01 s
+  or more a second, it steps between the two for ever. Seven dawns in
+  two years, each of which starts that place's summer a day or more
+  early.
+- **The polar night.** A day is short when sunset is no more than two
+  hours after noon, or the sun does not rise. Where 61 days or more are
+  short, with cs and ce the first and last short dates (counted on the
+  date of the midnight before): Fajr, Maghrib and Isha run a line from
+  the ordinary times of cs − 15 to Makkah's of cs + 15, are Makkah's to
+  ce − 15, and run back to the ordinary times of ce + 15. Where fewer
+  are short, Maghrib is never earlier than Dhuhr + 2 h and Asr never
+  earlier than noon + 1 h, while the next day is short as well.
+- **A line** has its ends rounded to the second and is itself cut to the
+  second.
+- **Sunrise** where the sun does not rise is printed as noon; where it
+  does not set, as midnight.
+- **Svalbard** is on Makkah's intervals the whole year
+  (`NORWAY_ALL_YEAR_LATITUDE`). It is the one place that far north, so
+  the rule behind it cannot be told from the tables.
+
+The method alone is on the printed minute for all but 67 of 1,568,040
+times, each a single minute at a half-second's edge; the correction list
+has them.
+
 ## Checking a port
 
 1. Take `test/vectors.json`. For each case, compute the six times at the

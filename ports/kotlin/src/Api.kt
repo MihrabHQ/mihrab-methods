@@ -9,12 +9,12 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
 
-enum class Authority { sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi }
+enum class Authority { sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway }
 
 enum class Prayer { fajr, sunrise, dhuhr, asr, maghrib, isha }
 
 /** The method revisions this port reproduces. A correction list belongs to one revision. */
-val REVISIONS: Map<String, Int> = mapOf("sweden" to 1, "diyanet" to 2, "morocco" to 3, "algeria" to 1, "indonesia" to 2, "turkiyetakvimi" to 2, "kazakhstan" to 1, "egypt" to 1, "brunei" to 1, "qatar" to 3, "kuwait" to 1, "jordan" to 1, "tatarstan" to 1, "cdum" to 1, "albania" to 1, "bulgaria" to 2, "banuri" to 1, "uae" to 1, "tehran" to 1, "wifaq" to 2, "tunisia" to 4, "saudi" to 1)
+val REVISIONS: Map<String, Int> = mapOf("sweden" to 1, "diyanet" to 2, "morocco" to 3, "algeria" to 1, "indonesia" to 2, "turkiyetakvimi" to 2, "kazakhstan" to 1, "egypt" to 1, "brunei" to 1, "qatar" to 3, "kuwait" to 1, "jordan" to 1, "tatarstan" to 1, "cdum" to 1, "albania" to 1, "bulgaria" to 2, "banuri" to 1, "uae" to 1, "tehran" to 1, "wifaq" to 2, "tunisia" to 4, "saudi" to 1, "norway" to 1)
 
 /**
  * A place as the library's lists have it (data/places). Use the coordinates
@@ -161,6 +161,7 @@ fun timesFor(place: Place, date: String, corrections: CorrectionList? = null, as
         Authority.albania -> albaniaMinutes(place.lon, year, month0, day, asrShadow)
         Authority.bulgaria -> bulgariaMinutes(place.lon, year, month0, day, asrShadow)
         Authority.banuri -> banuriMinutes(place.lat, place.lon, year, month0, day)
+        Authority.norway -> norwayMinutes(place.lat, place.lon, year, month0, day)
         Authority.saudi -> saudiMinutes(place.lat, place.lon, year, month0, day, asrShadow)
         Authority.tunisia -> tunisiaMinutes(place.lat, place.lon, year, month0, day, asrShadow,
             if (place.dipDegEarlier != null && place.dipDegUntil != null && year <= place.dipDegUntil) place.dipDegEarlier else place.dipDeg ?: 0.0,

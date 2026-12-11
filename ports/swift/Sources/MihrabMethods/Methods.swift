@@ -1403,3 +1403,359 @@ public func congressMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0:
     }
     return cy.times(dayKey(year, month0, day), asrShadow: asrShadow)
 }
+
+// MARK: - Norway: Islamsk Råd Norge (src/methods/norway.ts)
+
+public let NORWAY_MAKKAH_LATITUDE = 21.424
+public let NORWAY_NORTH_FROM_LATITUDE = 63.5
+public let NORWAY_ALL_YEAR_LATITUDE = 75.0
+/// lat, lon, year, month0, day: the last date the south's dawn is printed at one place within a second of the 300 s edge.
+private let NORWAY_DAWN_PRINTED_THROUGH: [(Double, Double, Int, Int, Int)] = [(60.405973, 5.782025, 2026, 3, 11)]
+
+/// NOAA's sun, the equation of time on the nutation-corrected obliquity.
+private func nwSun(_ d: Double) -> SunPosition {
+    let t = d / 36525.0
+    let l0 = wrap360(280.46646 + t * (36000.76983 + 0.0003032 * t))
+    let m = 357.52911 + t * (35999.05029 - 0.0001537 * t)
+    let ecc = 0.016708634 - t * (0.000042037 + 0.0000001267 * t)
+    let mr = m * RAD
+    let c = (1.914602 - t * (0.004817 + 0.000014 * t)) * sin(mr) + (0.019993 - 0.000101 * t) * sin(2 * mr) + 0.000289 * sin(3 * mr)
+    let om = (125.04 - 1934.136 * t) * RAD
+    let lambda = l0 + c - 0.00569 - 0.00478 * sin(om)
+    let eps = 23 + (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60 + 0.00256 * cos(om)
+    let dec = asin(sin(eps * RAD) * sin(lambda * RAD))
+    let ty = tan((eps * RAD) / 2)
+    let y = ty * ty
+    let l0r = l0 * RAD
+    let e1 = y * sin(2 * l0r) - 2 * ecc * sin(mr) + 4 * ecc * y * sin(mr) * cos(2 * l0r)
+    let e2 = 0.5 * y * y * sin(4 * l0r) + 1.25 * ecc * ecc * sin(2 * mr)
+    return SunPosition(dec: dec, eot: (4 / RAD) * (e1 - e2))
+}
+
+private func nwRound(_ x: Double) -> Double { return floor(x + 0.5) }
+/// Rounded to the second, then down to the minute.
+private func nwMinute(_ t: Double) -> Double { return floor(nwRound(t * 60) / 60) }
+private func nwSecond(_ t: Double) -> Double { return nwRound(t * 60) }
+private func nwLastSunday(_ year: Int, _ month0: Int) -> Int {
+    let last = dayKey(year, month0 + 1, 1) - 1
+    return last - (((last + 4) % 7) + 7) % 7
+}
+/// Norway's clock, minutes ahead of UT, for the whole of a civil date.
+func norwayOffset(_ key: Int) -> Double {
+    let y = yearOf(key)
+    return key >= nwLastSunday(y, 2) && key < nwLastSunday(y, 9) ? 120 : 60
+}
+private func nwSummerDhuhr(_ key: Int) -> Bool {
+    let y = yearOf(key)
+    // from 21 March to 20 September
+    return key >= dayKey(y, 2, 21) && key <= dayKey(y, 8, 20)
+}
+
+private final class NwDay {
+    let lat: Double, lon: Double, key: Int
+    let off: Double, d0: Double, sp: Double, cp: Double, dec: Double, noon: Double
+    private(set) var sunrise = Double.nan, sunset = Double.nan, shadow1 = Double.nan, shadow2 = Double.nan
+    private(set) var up = false
+
+    init(_ lat: Double, _ lon: Double, _ key: Int) {
+        self.lat = lat; self.lon = lon; self.key = key
+        off = norwayOffset(key)
+        d0 = Double(key - J2000_DAYS) - 0.5
+        sp = sin(lat * RAD); cp = cos(lat * RAD)
+        let s = nwSun(d0 + (720 - off) / 1440)
+        dec = s.dec
+        noon = 720 - 4 * lon - s.eot
+        let h = hourAngle(-0.833, dec)
+        sunrise = noon - h
+        sunset = noon + h
+        shadow1 = shadow(1)
+        shadow2 = shadow(2)
+        up = sp * sin(dec) + cp * cos(dec) > 0
+    }
+    func hourAngle(_ altitude: Double, _ dec: Double) -> Double {
+        let c = (sin(altitude * RAD) - sp * sin(dec)) / (cp * cos(dec))
+        return abs(c) <= 1 ? (4 * acos(c)) / RAD : Double.nan
+    }
+    private func shadow(_ k: Double) -> Double { return noon + hourAngle(atan(1 / (k + tan(abs(lat * RAD - dec)))) / RAD, dec) }
+    func decAt(_ t: Double) -> Double { return nwSun(d0 + t / 1440).dec }
+
+    /// The south's twilight: from the day's declination, taken again at the moment found.
+    func twilightSouth(_ altitude: Double, _ sign: Double) -> Double {
+        var dc = dec
+        var t = Double.nan
+        for _ in 0..<4 {
+            t = noon + sign * hourAngle(altitude, dc)
+            if !t.isFinite { return Double.nan }
+            dc = decAt(t)
+        }
+        return t
+    }
+    private func twilightNorth(_ altitude: Double, _ sign: Double) -> Double {
+        var t = noon + sign * 720
+        for _ in 0..<8 {
+            let h = hourAngle(altitude, decAt(t))
+            if !h.isFinite { return Double.nan }
+            t = noon + sign * h
+        }
+        return t
+    }
+    lazy var dawn: Double = twilightNorth(-16, -1)
+    lazy var red: Double = twilightNorth(-15, 1)
+    /// Their loop: the time rounded to the second before the declination is taken, stopping within 0.01 s.
+    lazy var dawnUnsettled: Bool = {
+        if !dawn.isFinite { return false }
+        func step(_ t: Double) -> Double { return noon - hourAngle(-16, decAt(nwRound(t * 60) / 60)) }
+        var t = step(dawn)
+        var k = 0
+        while k < 30 && t.isFinite {
+            let next = step(t)
+            if abs(next - t) * 60 < 0.01 { return false }
+            t = next
+            k += 1
+        }
+        return true
+    }()
+    lazy var low: Double = {
+        let ld = decAt(noon - 720)
+        return asin(sp * sin(ld) - cp * cos(ld)) / RAD
+    }()
+    private func makkah(_ altitude: Double, _ dec: Double) -> Double {
+        let ms = sin(NORWAY_MAKKAH_LATITUDE * RAD), mc = cos(NORWAY_MAKKAH_LATITUDE * RAD)
+        return (4 * acos((sin(altitude * RAD) - ms * sin(dec)) / (mc * cos(dec)))) / RAD
+    }
+    private func makkahTwilight(_ sign: Double) -> Double {
+        var t = noon + sign * makkah(-18, dec)
+        for _ in 0..<6 { t = noon + sign * makkah(-18, decAt(t)) }
+        return t - noon
+    }
+    lazy var makkahFajr: Double = makkahTwilight(-1)
+    lazy var makkahSunset: Double = makkah(-0.833, dec)
+    lazy var makkahIsha: Double = makkahTwilight(1)
+}
+
+/// A year of the south's times, minutes on Norway's clock: [fajr, sunrise, dhuhr, asr, maghrib, isha] per day.
+private func nwSouthYear(_ lat: Double, _ lon: Double, _ year: Int) -> [[Double]] {
+    let first = dayKey(year, 0, 1)
+    let count = dayKey(year + 1, 0, 1) - first
+    let sol = dayKey(year, 5, 21) - first
+    let days = (0..<count).map { NwDay(lat, lon, first + $0) }
+    let rawDawn = days.map { $0.twilightSouth(-16, -1) }
+    let rawRed = days.map { $0.twilightSouth(-15, 1) }
+    var dawn = rawDawn
+    var red = rawRed
+    func moves(_ i: Int, _ j: Int) -> Bool { return rawDawn[i].isFinite && abs(nwSecond(rawDawn[i]) - nwSecond(rawDawn[j])) <= 300 }
+    var kept = -1
+    for e in NORWAY_DAWN_PRINTED_THROUGH where e.0 == lat && e.1 == lon && e.2 == year { kept = dayKey(year, e.3, e.4) - first }
+    for i in 1...sol {
+        if moves(i, i - 1) || i == kept { continue }
+        for k in i...sol { dawn[k] = Double.nan }
+        break
+    }
+    for i in stride(from: count - 2, to: sol, by: -1) {
+        if moves(i, i + 1) { continue }
+        for k in stride(from: i, to: sol, by: -1) { dawn[k] = Double.nan }
+        break
+    }
+    func within(_ i: Int) -> Bool { return nwSecond(rawRed[i]) <= 72000 }   // the red end has not passed 20:00:00 UT
+    for i in 1...sol {
+        if within(i - 1) { continue }
+        for k in i...sol { red[k] = Double.nan }
+        break
+    }
+    for i in stride(from: count - 2, to: sol, by: -1) {
+        if within(i + 1) { continue }
+        for k in stride(from: i, to: sol, by: -1) { red[k] = Double.nan }
+        break
+    }
+    var out: [[Double]] = (0..<count).map { i in
+        let s = days[i]
+        return [
+            dawn[i].isFinite ? nwMinute(dawn[i]) + s.off : Double.nan,
+            nwMinute(s.sunrise) + s.off,
+            nwMinute(s.noon) + s.off + (nwSummerDhuhr(first + i) ? 10 : 5),
+            nwMinute(s.off == 120 ? s.shadow1 : s.shadow2) + s.off,
+            nwMinute(s.sunset) + s.off + 5,
+            red[i].isFinite ? nwMinute(red[i]) + s.off : Double.nan,
+        ]
+    }
+    let fajr = out.map { $0[0] }
+    let isha = out.map { $0[5] }
+    func nearest(_ i: Int, _ values: [Double]) -> Int {
+        var j = i
+        if i <= sol { while j >= 0 && !values[j].isFinite { j -= 1 } } else { while j < count && !values[j].isFinite { j += 1 } }
+        return j
+    }
+    for i in 0..<count {
+        if !fajr[i].isFinite {
+            let j = nearest(i, fajr)
+            out[i][0] = j >= 0 && j < count ? min(fajr[j], out[i][1] - 60) : Double.nan
+        }
+        if !isha[i].isFinite {
+            let j = nearest(i, isha)
+            if j < 0 || j >= count { continue }
+            let a = nwSecond(rawRed[j]) / 60
+            let b = nwSecond(days[sol].sunset) / 60 + 45
+            let line = floor(a + ((b - a) * Double(i - j)) / Double(sol - j)) + days[i].off
+            out[i][5] = max(out[i][4] + 40, line)
+        }
+    }
+    return out
+}
+
+/// A year of the north's times, minutes on Norway's clock.
+private func nwNorthYear(_ lat: Double, _ lon: Double, _ year: Int) -> [[Double]] {
+    let first = dayKey(year, 0, 1)
+    let count = dayKey(year + 1, 0, 1) - first
+    var days: [Int: NwDay] = [:]
+    func at(_ n: Int) -> NwDay {
+        if let d = days[n] { return d }
+        let d = NwDay(lat, lon, n)
+        days[n] = d
+        return d
+    }
+    func cut(_ d: NwDay) -> Double { return floor(d.noon * 60) / 60 }
+    func ordinarySunset(_ d: NwDay) -> Double { return min(max(d.sunset.isFinite ? d.sunset : -Double.infinity, d.noon + 120), cut(d) + 480) }
+    func ordinaryFajr(_ d: NwDay) -> Double { return max(d.dawn.isFinite ? d.dawn : -Double.infinity, cut(d) - 540) }
+    func ordinaryIsha(_ d: NwDay) -> Double { return min(d.red.isFinite ? d.red : Double.infinity, cut(d) + 540) }
+    func mSunset(_ d: NwDay) -> Double { return d.noon + d.makkahSunset }
+    func mFajr(_ d: NwDay) -> Double { return d.noon + d.makkahFajr }
+    func mIsha(_ d: NwDay) -> Double { return d.noon + d.makkahIsha }
+    func line(_ a: Double, _ b: Double, _ k: Int, _ n: Int) -> Double {
+        let from = nwRound(a * 60) / 60
+        let to = nwRound(b * 60) / 60
+        return floor((from + ((to - from) * Double(k)) / Double(n)) * 60) / 60
+    }
+    func isShort(_ d: NwDay) -> Bool { return !d.sunset.isFinite || nwSecond(d.sunset) - nwSecond(d.noon) <= 7200 }
+    // the plan: [sunset, fajr, isha], NaN where the ordinary rule stands
+    var plan: [Int: [Double]] = [:]
+    func put(_ n: Int, _ index: Int, _ value: Double) {
+        var p = plan[n] ?? [Double.nan, Double.nan, Double.nan]
+        p[index] = value
+        plan[n] = p
+    }
+
+    // the light nights
+    let sol = dayKey(year, 5, 21)
+    func hasDawn(_ d: NwDay) -> Bool { return d.low < -16 && d.dawn.isFinite && !d.dawnUnsettled }
+    var flagged: [Int] = []
+    for n in first..<(first + count) {
+        let d = at(n)
+        let own = hasDawn(d) && d.dawn + d.off >= 0
+        let next = at(n + 1)
+        let following = hasDawn(next) && next.dawn + d.off < 0
+        if own || following { continue }
+        let seconds = d.noon * 60
+        if !(seconds - floor(seconds) < 0.5) { continue }
+        flagged.append(d.noon - 720 + d.off >= 0 ? n : n - 1)
+    }
+    let spring = flagged.filter { $0 < sol }
+    let autumn = flagged.filter { $0 >= sol }
+    if let firstFlag = spring.min(), let lastFlag = autumn.max() {
+        let a = firstFlag + 14
+        let f = lastFlag - 28
+        if a <= f + 14 {
+            for n in a...(f + 14) {
+                let d = at(n)
+                if n <= a + 7 {
+                    put(n, 0, min(line(at(a).sunset, mSunset(at(a + 7)), n - a, 7), cut(d) + 480))
+                } else if n < f + 7 {
+                    put(n, 0, mSunset(d))
+                } else {
+                    put(n, 0, min(line(mSunset(at(f + 7)), at(f + 14).sunset, n - (f + 7), 7), cut(d) + 480))
+                }
+                if n >= a + 7 && n <= a + 14 {
+                    put(n, 1, line(at(a + 7).noon - 540, mFajr(at(a + 14)), n - (a + 7), 7))
+                    put(n, 2, line(at(a + 7).noon + 540, mIsha(at(a + 14)), n - (a + 7), 7))
+                } else if n > a + 14 && n < f - 1 {
+                    put(n, 1, mFajr(d))
+                    put(n, 2, mIsha(d))
+                } else if n >= f - 1 && n <= f + 6 {
+                    put(n, 1, line(mFajr(at(f - 1)), at(f + 6).noon - 540, n - (f - 1), 7))
+                    put(n, 2, line(mIsha(at(f - 1)), at(f + 6).noon + 540, n - (f - 1), 7))
+                }
+            }
+        }
+        let after = at(lastFlag + 1)
+        if after.noon - 720 + after.off < 0 {
+            let d = at(lastFlag)
+            put(lastFlag, 0, mSunset(d)); put(lastFlag, 1, mFajr(d)); put(lastFlag, 2, mIsha(d))
+        }
+    }
+
+    // the polar night: the winter that ends in this year, and the one that begins in it
+    for y in [year - 1, year] {
+        let solstice = dayKey(y, 11, 21)
+        var stamps: [Int] = []
+        for n in (solstice - 80)...(solstice + 80) {
+            let d = at(n)
+            if isShort(d) { stamps.append(d.noon + d.off >= 720 ? n : n - 1) }
+        }
+        if stamps.count < 61 { continue }
+        let a0 = stamps.min()! - 15
+        let a1 = a0 + 30
+        let b0 = stamps.max()! - 15
+        let b1 = b0 + 30
+        let lo = max(a0, first), hi = min(b1, first + count - 1)
+        if lo > hi { continue }
+        for n in lo...hi {
+            let d = at(n)
+            if n <= a1 {
+                let from = at(a0), to = at(a1)
+                put(n, 0, line(ordinarySunset(from), mSunset(to), n - a0, 30))
+                put(n, 1, line(ordinaryFajr(from), mFajr(to), n - a0, 30))
+                put(n, 2, line(ordinaryIsha(from), mIsha(to), n - a0, 30))
+            } else if n < b0 {
+                put(n, 0, mSunset(d)); put(n, 1, mFajr(d)); put(n, 2, mIsha(d))
+            } else {
+                let from = at(b0), to = at(b1)
+                put(n, 0, line(mSunset(from), ordinarySunset(to), n - b0, 30))
+                put(n, 1, line(mFajr(from), ordinaryFajr(to), n - b0, 30))
+                put(n, 2, line(mIsha(from), ordinaryIsha(to), n - b0, 30))
+            }
+        }
+    }
+
+    return (0..<count).map { i in
+        let n = first + i
+        let d = at(n)
+        let p = lat > NORWAY_ALL_YEAR_LATITUDE ? [mSunset(d), mFajr(d), mIsha(d)] : (plan[n] ?? [Double.nan, Double.nan, Double.nan])
+        let planned = !p[0].isNaN
+        let floored = isShort(at(n + 1)) || !d.sunset.isFinite
+        let sunset = planned ? p[0] : (floored ? ordinarySunset(d) : min(d.sunset, cut(d) + 480))
+        let half = floor((nwSecond(d.noon) + nwSecond(sunset)) / 2) / 60
+        let asr = floored || planned ? max(half, d.noon + 60) : half
+        let sunrise = d.sunrise.isFinite ? nwMinute(d.sunrise) : (d.up ? nwMinute(d.noon - 720) : nwMinute(d.noon))
+        return [
+            nwMinute(p[1].isNaN ? ordinaryFajr(d) : p[1]) + d.off,
+            sunrise + d.off,
+            nwMinute(d.noon) + d.off + (nwSummerDhuhr(n) ? 10 : 5),
+            nwMinute(asr) + d.off,
+            nwMinute(sunset) + 5 + d.off,
+            nwMinute(p[2].isNaN ? ordinaryIsha(d) : p[2]) + d.off,
+        ]
+    }
+}
+
+private var norwayYears: [String: [[Double]]] = [:]
+private let norwayLock = NSLock()
+
+/// Whole minutes of UT from the date's 00:00 UT. `method`: 3 the south, 2 the north; by latitude when nil.
+func norwayMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ day: Int, method: Int? = nil) -> DayMinutes? {
+    let m = method ?? (lat > NORWAY_NORTH_FROM_LATITUDE ? 2 : 3)
+    let cacheKey = "\(m)|\(lat)|\(lon)|\(year)"
+    norwayLock.lock()
+    if norwayYears.count > 1024 { norwayYears.removeAll() }
+    var table = norwayYears[cacheKey]
+    norwayLock.unlock()
+    if table == nil {
+        table = m == 3 ? nwSouthYear(lat, lon, year) : nwNorthYear(lat, lon, year)
+        norwayLock.lock()
+        norwayYears[cacheKey] = table
+        norwayLock.unlock()
+    }
+    let key = dayKey(year, month0, day)
+    let c = table![key - dayKey(year, 0, 1)]
+    if c.contains(where: { !$0.isFinite }) { return nil }
+    let off = norwayOffset(key)
+    return DayMinutes(fajr: c[0] - off, sunrise: c[1] - off, dhuhr: c[2] - off, asr: c[3] - off, maghrib: c[4] - off, isha: c[5] - off)
+}

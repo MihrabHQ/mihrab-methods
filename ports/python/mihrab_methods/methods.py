@@ -1453,3 +1453,402 @@ def congress_minutes(lat, lon, year, month0, day, asr_shadow=1, isha_deg=CONGRES
             _years.pop(next(iter(_years)))
         cy = _years[key] = CongressYear(lat, lon, year, isha_deg, clock_offset)
     return cy.times(day_key(year, month0, day), asr_shadow)
+
+
+# ───────────────────────── Norway — Islamsk Råd Norge's calendar (src/methods/norway.ts) ─────────────────────────
+
+NORWAY_MAKKAH_LATITUDE = 21.424
+NORWAY_NORTH_FROM_LATITUDE = 63.5
+NORWAY_ALL_YEAR_LATITUDE = 75
+# [lat, lon, year, the last date the south's dawn is printed]: one place within a second of the 300 s edge
+NORWAY_DAWN_PRINTED_THROUGH = [(60.405973, 5.782025, 2026, (4, 11))]
+_NORWAY_EPOCH = datetime.date(2000, 1, 1).toordinal()
+_norway_cache = {}
+
+
+def _norway_sun(d):
+    """NOAA's sun, the equation of time on the nutation-corrected obliquity: (declination rad, eot min)."""
+    T = d / 36525
+    L0 = (280.46646 + T * (36000.76983 + 0.0003032 * T)) % 360
+    M = 357.52911 + T * (35999.05029 - 0.0001537 * T)
+    ecc = 0.016708634 - T * (0.000042037 + 0.0000001267 * T)
+    Mr = M * RAD
+    C = ((1.914602 - T * (0.004817 + 0.000014 * T)) * math.sin(Mr)
+         + (0.019993 - 0.000101 * T) * math.sin(2 * Mr) + 0.000289 * math.sin(3 * Mr))
+    om = (125.04 - 1934.136 * T) * RAD
+    lam = L0 + C - 0.00569 - 0.00478 * math.sin(om)
+    eps = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60 + 0.00256 * math.cos(om)
+    dec = math.asin(math.sin(eps * RAD) * math.sin(lam * RAD))
+    y = math.tan((eps * RAD) / 2) ** 2
+    L0r = L0 * RAD
+    eot = (4 / RAD) * (y * math.sin(2 * L0r) - 2 * ecc * math.sin(Mr) + 4 * ecc * y * math.sin(Mr) * math.cos(2 * L0r)
+                       - 0.5 * y * y * math.sin(4 * L0r) - 1.25 * ecc * ecc * math.sin(2 * Mr))
+    return dec, eot
+
+
+def _norway_index(year, month0, day):
+    return datetime.date(year, month0 + 1, day).toordinal() - _NORWAY_EPOCH
+
+
+def _norway_last_sunday(year, month0):
+    nxt = datetime.date(year + (month0 == 11), (month0 + 1) % 12 + 1, 1)
+    last = nxt - datetime.timedelta(days=1)
+    return last - datetime.timedelta(days=(last.weekday() + 1) % 7)
+
+
+def norway_offset(year, month0, day):
+    """Norway's clock, minutes ahead of UT, for the whole of a civil date."""
+    d = datetime.date(year, month0 + 1, day)
+    return 120 if _norway_last_sunday(year, 2) <= d < _norway_last_sunday(year, 9) else 60
+
+
+def _nround(x):
+    return math.floor(x + 0.5)
+
+
+def _nminute(t):
+    """Rounded to the second, then down to the minute."""
+    return math.floor(_nround(t * 60) / 60)
+
+
+def _nsecond(t):
+    return _nround(t * 60)
+
+
+def _norway_summer_dhuhr(month0, day):
+    return (month0 > 2 or (month0 == 2 and day >= 21)) and (month0 < 8 or (month0 == 8 and day <= 20))
+
+
+class _NorwaySun:
+    __slots__ = ('off', 'dec', 'noon', 'sunrise', 'sunset', 'shadow1', 'shadow2', 'up', 'd0', 'sp', 'cp',
+                 'dawn', 'red', 'low', 'dawn_unsettled', 'makkah_fajr', 'makkah_sunset', 'makkah_isha')
+
+    def hour_angle(self, altitude, dec):
+        c = (math.sin(altitude * RAD) - self.sp * math.sin(dec)) / (self.cp * math.cos(dec))
+        return (4 * math.acos(c)) / RAD if abs(c) <= 1 else NAN
+
+
+def _norway_sun_of(lat, lon, n):
+    date = datetime.date.fromordinal(n + _NORWAY_EPOCH)
+    s = _NorwaySun()
+    s.off = norway_offset(date.year, date.month - 1, date.day)
+    s.d0 = n - 0.5
+    dec, eot = _norway_sun(s.d0 + (720 - s.off) / 1440)
+    s.dec = dec
+    s.sp, s.cp = math.sin(lat * RAD), math.cos(lat * RAD)
+    s.noon = 720 - 4 * lon - eot
+
+    def shadow(k):
+        return s.noon + s.hour_angle(math.atan(1 / (k + math.tan(abs(lat * RAD - dec)))) / RAD, dec)
+
+    h = s.hour_angle(-0.833, dec)
+    s.sunrise, s.sunset = s.noon - h, s.noon + h
+    s.shadow1, s.shadow2 = shadow(1), shadow(2)
+    s.up = s.sp * math.sin(dec) + s.cp * math.cos(dec) > 0
+    return s
+
+
+def _norway_south_year(lat, lon, year):
+    first = _norway_index(year, 0, 1)
+    count = _norway_index(year + 1, 0, 1) - first
+    sol = _norway_index(year, 5, 21) - first
+    suns, dawn, red = [], [], []
+    for i in range(count):
+        s = _norway_sun_of(lat, lon, first + i)
+
+        def twilight(altitude, sign):
+            dec, t = s.dec, NAN
+            for _ in range(4):
+                t = s.noon + sign * s.hour_angle(altitude, dec)
+                if not math.isfinite(t):
+                    return NAN
+                dec = _norway_sun(s.d0 + t / 1440)[0]
+            return t
+
+        suns.append(s)
+        dawn.append(twilight(-16, -1))
+        red.append(twilight(-15, 1))
+    raw_dawn, raw_red = list(dawn), list(red)
+
+    def moves(i, j):
+        return (math.isfinite(raw_dawn[i]) and math.isfinite(raw_dawn[j])
+                and abs(_nsecond(raw_dawn[i]) - _nsecond(raw_dawn[j])) <= 300)
+
+    kept = -1
+    for a, b, y, (km, kd) in NORWAY_DAWN_PRINTED_THROUGH:
+        if a == lat and b == lon and y == year:
+            kept = _norway_index(year, km - 1, kd) - first
+    for i in range(1, sol + 1):
+        if moves(i, i - 1) or i == kept:
+            continue
+        for k in range(i, sol + 1):
+            dawn[k] = NAN
+        break
+    for i in range(count - 2, sol, -1):
+        if moves(i, i + 1):
+            continue
+        for k in range(i, sol, -1):
+            dawn[k] = NAN
+        break
+
+    def passed(i):   # the red end is past 20:00:00 UT, or there is none
+        return not (math.isfinite(raw_red[i]) and _nsecond(raw_red[i]) <= 72000)
+
+    for i in range(1, sol + 1):
+        if not passed(i - 1):
+            continue
+        for k in range(i, sol + 1):
+            red[k] = NAN
+        break
+    for i in range(count - 2, sol, -1):
+        if not passed(i + 1):
+            continue
+        for k in range(i, sol, -1):
+            red[k] = NAN
+        break
+
+    out = []
+    for i, s in enumerate(suns):
+        date = datetime.date.fromordinal(first + i + _NORWAY_EPOCH)
+        out.append({
+            'fajr': _nminute(dawn[i]) + s.off if math.isfinite(dawn[i]) else NAN,
+            'sunrise': _nminute(s.sunrise) + s.off,
+            'dhuhr': _nminute(s.noon) + s.off + (10 if _norway_summer_dhuhr(date.month - 1, date.day) else 5),
+            'asr': _nminute(s.shadow1 if s.off == 120 else s.shadow2) + s.off,
+            'maghrib': _nminute(s.sunset) + s.off + 5,
+            'isha': _nminute(red[i]) + s.off if math.isfinite(red[i]) else NAN,
+        })
+    fajr = [o['fajr'] for o in out]
+    isha = [o['isha'] for o in out]
+
+    def nearest(i, values):
+        j = i
+        if i <= sol:
+            while j >= 0 and not math.isfinite(values[j]):
+                j -= 1
+        else:
+            while j < count and not math.isfinite(values[j]):
+                j += 1
+        return j
+
+    for i in range(count):
+        if not math.isfinite(fajr[i]):
+            j = nearest(i, fajr)
+            held = fajr[j] if 0 <= j < count else NAN
+            out[i]['fajr'] = min(held, out[i]['sunrise'] - 60) if math.isfinite(held) else NAN
+        if not math.isfinite(isha[i]):
+            j = nearest(i, isha)
+            if j < 0 or j >= count:
+                continue
+            a = _nsecond(raw_red[j]) / 60
+            b = _nsecond(suns[sol].sunset) / 60 + 45
+            line = math.floor(a + ((b - a) * (i - j)) / (sol - j)) + suns[i].off
+            out[i]['isha'] = max(out[i]['maghrib'] + 40, line)
+    return out
+
+
+def _norway_north_day(lat, lon, n):
+    s = _norway_sun_of(lat, lon, n)
+
+    def dec_at(t):
+        return _norway_sun(s.d0 + t / 1440)[0]
+
+    def twilight(altitude, sign):
+        t = s.noon + sign * 720
+        for _ in range(8):
+            h = s.hour_angle(altitude, dec_at(t))
+            if not math.isfinite(h):
+                return NAN
+            t = s.noon + sign * h
+        return t
+
+    s.dawn = twilight(-16, -1)
+    s.red = twilight(-15, 1)
+    # their loop: the time rounded to the second before the declination is taken, stopping within 0.01 s
+    s.dawn_unsettled = False
+    if math.isfinite(s.dawn):
+        def step(t):
+            return s.noon - s.hour_angle(-16, dec_at(_nround(t * 60) / 60))
+        t = step(s.dawn)
+        s.dawn_unsettled = True
+        for _ in range(30):
+            if not math.isfinite(t):
+                break
+            nxt = step(t)
+            if abs(nxt - t) * 60 < 0.01:
+                s.dawn_unsettled = False
+                break
+            t = nxt
+    low_dec = dec_at(s.noon - 720)
+    s.low = math.asin(s.sp * math.sin(low_dec) - s.cp * math.cos(low_dec)) / RAD
+    ms, mc = math.sin(NORWAY_MAKKAH_LATITUDE * RAD), math.cos(NORWAY_MAKKAH_LATITUDE * RAD)
+
+    def makkah(altitude, dec):
+        return (4 * math.acos((math.sin(altitude * RAD) - ms * math.sin(dec)) / (mc * math.cos(dec)))) / RAD
+
+    def makkah_twilight(sign):
+        t = s.noon + sign * makkah(-18, s.dec)
+        for _ in range(6):
+            t = s.noon + sign * makkah(-18, dec_at(t))
+        return t - s.noon
+
+    s.makkah_fajr = makkah_twilight(-1)
+    s.makkah_sunset = makkah(-0.833, s.dec)
+    s.makkah_isha = makkah_twilight(1)
+    return s
+
+
+def _norway_north_year(lat, lon, year):
+    first = _norway_index(year, 0, 1)
+    count = _norway_index(year + 1, 0, 1) - first
+    days = {}
+
+    def at(n):
+        d = days.get(n)
+        if d is None:
+            d = days[n] = _norway_north_day(lat, lon, n)
+        return d
+
+    INF = float('inf')
+
+    def cut(d):
+        return math.floor(d.noon * 60) / 60
+
+    def ordinary_sunset(d):
+        return min(max(d.sunset if math.isfinite(d.sunset) else -INF, d.noon + 120), cut(d) + 480)
+
+    def ordinary_fajr(d):
+        return max(d.dawn if math.isfinite(d.dawn) else -INF, cut(d) - 540)
+
+    def ordinary_isha(d):
+        return min(d.red if math.isfinite(d.red) else INF, cut(d) + 540)
+
+    def makkah(d):
+        return d.noon + d.makkah_sunset, d.noon + d.makkah_fajr, d.noon + d.makkah_isha   # sunset, fajr, isha
+
+    def line(a, b, k, n):
+        a, b = _nround(a * 60) / 60, _nround(b * 60) / 60
+        return math.floor((a + ((b - a) * k) / n) * 60) / 60
+
+    def is_short(d):
+        return (not math.isfinite(d.sunset)) or _nsecond(d.sunset) - _nsecond(d.noon) <= 7200
+
+    plan = {}
+
+    def put(n, **kw):
+        plan.setdefault(n, {}).update(kw)
+
+    # the light nights
+    sol = _norway_index(year, 5, 21)
+
+    def has_dawn(d):
+        return d.low < -16 and math.isfinite(d.dawn) and not d.dawn_unsettled
+
+    flagged = []
+    for n in range(first, first + count):
+        d = at(n)
+        own = has_dawn(d) and d.dawn + d.off >= 0
+        nxt = at(n + 1)
+        following = has_dawn(nxt) and nxt.dawn + d.off < 0
+        if own or following:
+            continue
+        if not ((d.noon * 60) % 1.0 < 0.5):
+            continue
+        flagged.append(n if d.noon - 720 + d.off >= 0 else n - 1)
+    spring = [n for n in flagged if n < sol]
+    autumn = [n for n in flagged if n >= sol]
+    if spring and autumn:
+        A = min(spring) + 14
+        last_flag = max(autumn)
+        F = last_flag - 28
+        for n in range(A, F + 15):
+            d = at(n)
+            m_sunset, m_fajr, m_isha = makkah(d)
+            if n <= A + 7:
+                put(n, sunset=min(line(at(A).sunset, makkah(at(A + 7))[0], n - A, 7), cut(d) + 480))
+            elif n < F + 7:
+                put(n, sunset=m_sunset)
+            else:
+                put(n, sunset=min(line(makkah(at(F + 7))[0], at(F + 14).sunset, n - (F + 7), 7), cut(d) + 480))
+            if A + 7 <= n <= A + 14:
+                put(n, fajr=line(at(A + 7).noon - 540, makkah(at(A + 14))[1], n - (A + 7), 7),
+                    isha=line(at(A + 7).noon + 540, makkah(at(A + 14))[2], n - (A + 7), 7))
+            elif A + 14 < n < F - 1:
+                put(n, fajr=m_fajr, isha=m_isha)
+            elif F - 1 <= n <= F + 6:
+                put(n, fajr=line(makkah(at(F - 1))[1], at(F + 6).noon - 540, n - (F - 1), 7),
+                    isha=line(makkah(at(F - 1))[2], at(F + 6).noon + 540, n - (F - 1), 7))
+        after = at(last_flag + 1)
+        if after.noon - 720 + after.off < 0:
+            m = makkah(at(last_flag))
+            put(last_flag, sunset=m[0], fajr=m[1], isha=m[2])
+
+    # the polar night: the winter that ends in this year, and the one that begins in it
+    for y in (year - 1, year):
+        solstice = _norway_index(y, 11, 21)
+        stamps = []
+        for n in range(solstice - 80, solstice + 81):
+            d = at(n)
+            if is_short(d):
+                stamps.append(n if d.noon + d.off >= 720 else n - 1)
+        if len(stamps) < 61:
+            continue
+        a0 = min(stamps) - 15
+        a1 = a0 + 30
+        b0 = max(stamps) - 15
+        b1 = b0 + 30
+        for n in range(max(a0, first), min(b1, first + count - 1) + 1):
+            m = makkah(at(n))
+            if n <= a1:
+                frm, to = at(a0), makkah(at(a1))
+                put(n, sunset=line(ordinary_sunset(frm), to[0], n - a0, 30), fajr=line(ordinary_fajr(frm), to[1], n - a0, 30),
+                    isha=line(ordinary_isha(frm), to[2], n - a0, 30))
+            elif n < b0:
+                put(n, sunset=m[0], fajr=m[1], isha=m[2])
+            else:
+                frm, to = makkah(at(b0)), at(b1)
+                put(n, sunset=line(frm[0], ordinary_sunset(to), n - b0, 30), fajr=line(frm[1], ordinary_fajr(to), n - b0, 30),
+                    isha=line(frm[2], ordinary_isha(to), n - b0, 30))
+
+    out = []
+    for n in range(first, first + count):
+        d = at(n)
+        date = datetime.date.fromordinal(n + _NORWAY_EPOCH)
+        m = makkah(d)
+        p = {'sunset': m[0], 'fajr': m[1], 'isha': m[2]} if lat > NORWAY_ALL_YEAR_LATITUDE else plan.get(n, {})
+        floored = is_short(at(n + 1)) or not math.isfinite(d.sunset)
+        sunset = p['sunset'] if 'sunset' in p else (ordinary_sunset(d) if floored else min(d.sunset, cut(d) + 480))
+        half = math.floor((_nsecond(d.noon) + _nsecond(sunset)) / 2) / 60
+        asr = max(half, d.noon + 60) if (floored or 'sunset' in p) else half
+        sunrise = _nminute(d.sunrise) if math.isfinite(d.sunrise) else (_nminute(d.noon - 720) if d.up else _nminute(d.noon))
+        out.append({
+            'fajr': _nminute(p['fajr'] if 'fajr' in p else ordinary_fajr(d)) + d.off,
+            'sunrise': sunrise + d.off,
+            'dhuhr': _nminute(d.noon) + d.off + (10 if _norway_summer_dhuhr(date.month - 1, date.day) else 5),
+            'asr': _nminute(asr) + d.off,
+            'maghrib': _nminute(sunset) + 5 + d.off,
+            'isha': _nminute(p['isha'] if 'isha' in p else ordinary_isha(d)) + d.off,
+        })
+    return out
+
+
+def norway_clock_minutes(lat, lon, year, month0, day, method=None):
+    """Whole minutes on Norway's clock from the date's 00:00. `method`: 3 the south, 2 the north; by latitude if None."""
+    if method is None:
+        method = 2 if lat > NORWAY_NORTH_FROM_LATITUDE else 3
+    key = (method, lat, lon, year)
+    table = _norway_cache.get(key)
+    if table is None:
+        if len(_norway_cache) > 1024:
+            _norway_cache.clear()
+        table = _norway_cache[key] = (_norway_south_year if method == 3 else _norway_north_year)(lat, lon, year)
+    return table[_norway_index(year, month0, day) - _norway_index(year, 0, 1)]
+
+
+def norway_minutes(lat, lon, year, month0, day, method=None):
+    """Whole minutes of UT from the date's 00:00 UT. None where a time does not form."""
+    c = norway_clock_minutes(lat, lon, year, month0, day, method)
+    if not all(math.isfinite(v) for v in c.values()):
+        return None
+    off = norway_offset(year, month0, day)
+    return {k: v - off for k, v in c.items()}

@@ -25,6 +25,7 @@ import { tehranTimes } from '../methods/tehran.js';
 import { wifaqTimes } from '../methods/wifaq.js';
 import { tunisiaTimes, tunisiaTwilightDip } from '../methods/tunisia.js';
 import { saudiTimes } from '../methods/saudi.js';
+import { norwayTimes } from '../methods/norway.js';
 import { authorityData } from './registry.js';
 import { placeClockAt } from './clock.js';
 import type { AsrChoice, Authority, Instants, Place, PrayerKey } from './types.js';
@@ -115,9 +116,12 @@ export function candidateInstants(place: Place, year: number, month: number, day
     case 'tehran':
     case 'wifaq':
     case 'tunisia':
-    case 'saudi': {
+    case 'saudi':
+    case 'norway': {
       const t =
-        place.authority === 'saudi'
+        place.authority === 'norway'
+          ? norwayTimes(place.lat, place.lon, year, month, day)
+          : place.authority === 'saudi'
           ? saudiTimes(place.lat, place.lon, year, month, day, shadow)
           : place.authority === 'tunisia'
           ? tunisiaTimes(place.lat, place.lon, year, month, day, shadow, tunisiaTwilightDip(place, year), place.dipMaghribDeg)

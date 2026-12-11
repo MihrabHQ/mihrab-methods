@@ -1,7 +1,7 @@
 {
   "name": "mihrab-methods",
   "version": "1.31.0",
-  "description": "Accurate, offline-first Islamic prayer times library: the calculation methods of national Islamic authorities (Diyanet, Islamiska Förbundet in Sweden, Morocco’s Habous, Indonesia’s Kemenag, Egypt, the UAE, Qatar, Kuwait, Saudi Arabia’s Umm al-Qura and more), each reproducing its published timetable to the minute. Fajr, Dhuhr, Asr, Maghrib, Isha. TypeScript, no dependencies; free HTTP API.",
+  "description": "Accurate, offline-first Islamic prayer times library: the calculation methods of national Islamic authorities (Diyanet, Islamiska Förbundet in Sweden, Morocco’s Habous, Indonesia’s Kemenag, Egypt, the UAE, Qatar, Kuwait, Saudi Arabia’s Umm al-Qura, Norway (Islamsk Råd) and more), each reproducing its published timetable to the minute. Fajr, Dhuhr, Asr, Maghrib, Isha. TypeScript, no dependencies; free HTTP API.",
   "license": "MPL-2.0",
   "author": "Hassan El Ghamri",
   "repository": {
@@ -61,6 +61,7 @@
     "./dist/*/wifaq.js",
     "./dist/*/tunisia.js",
     "./dist/*/saudi.js",
+    "./dist/*/norway.js",
     "./dist/*/authorities/*.js",
     "./src/index.ts",
     "./src/sweden.ts",
@@ -85,6 +86,7 @@
     "./src/wifaq.ts",
     "./src/tunisia.ts",
     "./src/saudi.ts",
+    "./src/norway.ts",
     "./src/authorities/*.ts"
   ],
   "engines": {
@@ -341,6 +343,16 @@
         "default": "./dist/cjs/saudi.js"
       }
     },
+    "./norway": {
+      "import": {
+        "types": "./dist/esm/norway.d.ts",
+        "default": "./dist/esm/norway.js"
+      },
+      "require": {
+        "types": "./dist/cjs/norway.d.ts",
+        "default": "./dist/cjs/norway.js"
+      }
+    },
     "./locate": {
       "import": {
         "types": "./dist/esm/locate.d.ts",
@@ -436,6 +448,9 @@
       ],
       "saudi": [
         "./dist/cjs/saudi.d.ts"
+      ],
+      "norway": [
+        "./dist/cjs/norway.d.ts"
       ],
       "locate": [
         "./dist/cjs/locate.d.ts"

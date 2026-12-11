@@ -1424,3 +1424,380 @@ DayMinutes congressMinutes(double lat, double lon, int year, int month0, int day
   }
   return cy.times(dayKey(year, month0, day), asrShadow: asrShadow);
 }
+
+// ---------------------------------------------------------------- Norway: Islamsk Råd Norge (src/methods/norway.ts)
+
+const double norwayMakkahLatitude = 21.424;
+const double norwayNorthFromLatitude = 63.5;
+const double norwayAllYearLatitude = 75.0;
+
+/// lat, lon, year, month0, day: the last date the south's dawn is printed at one place within a second of the 300 s edge.
+const List<List<num>> _norwayDawnPrintedThrough = [
+  [60.405973, 5.782025, 2026, 3, 11],
+];
+
+/// NOAA's sun, the equation of time on the nutation-corrected obliquity.
+SunPosition _nwSun(double d) {
+  final t = d / 36525.0;
+  final l0 = wrap360(280.46646 + t * (36000.76983 + 0.0003032 * t));
+  final m = 357.52911 + t * (35999.05029 - 0.0001537 * t);
+  final ecc = 0.016708634 - t * (0.000042037 + 0.0000001267 * t);
+  final mr = m * rad;
+  final c = (1.914602 - t * (0.004817 + 0.000014 * t)) * sin(mr) + (0.019993 - 0.000101 * t) * sin(2 * mr) + 0.000289 * sin(3 * mr);
+  final om = (125.04 - 1934.136 * t) * rad;
+  final lambda = l0 + c - 0.00569 - 0.00478 * sin(om);
+  final eps = 23 + (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60 + 0.00256 * cos(om);
+  final dec = asin(sin(eps * rad) * sin(lambda * rad));
+  final ty = tan((eps * rad) / 2);
+  final y = ty * ty;
+  final l0r = l0 * rad;
+  final eot = (4 / rad) *
+      (y * sin(2 * l0r) - 2 * ecc * sin(mr) + 4 * ecc * y * sin(mr) * cos(2 * l0r) - 0.5 * y * y * sin(4 * l0r) - 1.25 * ecc * ecc * sin(2 * mr));
+  return SunPosition(dec, eot);
+}
+
+double _nwRound(double x) => (x + 0.5).floorToDouble();
+
+/// Rounded to the second, then down to the minute.
+double _nwMinute(double t) => (_nwRound(t * 60) / 60).floorToDouble();
+double _nwSecond(double t) => _nwRound(t * 60);
+int _nwLastSunday(int year, int month0) {
+  final last = dayKey(year, month0 + 1, 1) - 1;
+  return last - (last + 4) % 7;
+}
+
+/// Norway's clock, minutes ahead of UT, for the whole of a civil date.
+double norwayOffset(int key) {
+  final y = _yearOf(key);
+  return key >= _nwLastSunday(y, 2) && key < _nwLastSunday(y, 9) ? 120.0 : 60.0;
+}
+
+bool _nwSummerDhuhr(int key) {
+  final y = _yearOf(key);
+  return key >= dayKey(y, 2, 21) && key <= dayKey(y, 8, 20);
+}
+
+class _NwDay {
+  final double lat, lon;
+  final int key;
+  late final double off, d0, sp, cp, dec, noon, sunrise, sunset, shadow1, shadow2;
+  late final bool up;
+
+  _NwDay(this.lat, this.lon, this.key) {
+    off = norwayOffset(key);
+    d0 = (key - _j2000Days).toDouble() - 0.5;
+    sp = sin(lat * rad);
+    cp = cos(lat * rad);
+    final s = _nwSun(d0 + (720 - off) / 1440);
+    dec = s.dec;
+    noon = 720 - 4 * lon - s.eot;
+    final h = hourAngle(-0.833, dec);
+    sunrise = noon - h;
+    sunset = noon + h;
+    shadow1 = _shadow(1.0);
+    shadow2 = _shadow(2.0);
+    up = sp * sin(dec) + cp * cos(dec) > 0;
+  }
+
+  double hourAngle(double altitude, double dec) {
+    final c = (sin(altitude * rad) - sp * sin(dec)) / (cp * cos(dec));
+    return c.abs() <= 1 ? (4 * acos(c)) / rad : double.nan;
+  }
+
+  double _shadow(double k) => noon + hourAngle(atan(1 / (k + tan((lat * rad - dec).abs()))) / rad, dec);
+  double decAt(double t) => _nwSun(d0 + t / 1440).dec;
+
+  /// The south's twilight: from the day's declination, taken again at the moment found.
+  double twilightSouth(double altitude, double sign) {
+    var dc = dec;
+    var t = double.nan;
+    for (var k = 0; k < 4; k++) {
+      t = noon + sign * hourAngle(altitude, dc);
+      if (!t.isFinite) return double.nan;
+      dc = decAt(t);
+    }
+    return t;
+  }
+
+  double _twilightNorth(double altitude, double sign) {
+    var t = noon + sign * 720;
+    for (var k = 0; k < 8; k++) {
+      final h = hourAngle(altitude, decAt(t));
+      if (!h.isFinite) return double.nan;
+      t = noon + sign * h;
+    }
+    return t;
+  }
+
+  late final double dawn = _twilightNorth(-16.0, -1.0);
+  late final double red = _twilightNorth(-15.0, 1.0);
+
+  /// Their loop: the time rounded to the second before the declination is taken, stopping within 0.01 s.
+  late final bool dawnUnsettled = _unsettled();
+  bool _unsettled() {
+    if (!dawn.isFinite) return false;
+    double step(double t) => noon - hourAngle(-16.0, decAt(_nwRound(t * 60) / 60));
+    var t = step(dawn);
+    for (var k = 0; k < 30 && t.isFinite; k++) {
+      final next = step(t);
+      if ((next - t).abs() * 60 < 0.01) return false;
+      t = next;
+    }
+    return true;
+  }
+
+  late final double low = _low();
+  double _low() {
+    final ld = decAt(noon - 720);
+    return asin(sp * sin(ld) - cp * cos(ld)) / rad;
+  }
+
+  double _makkah(double altitude, double dec) {
+    final ms = sin(norwayMakkahLatitude * rad), mc = cos(norwayMakkahLatitude * rad);
+    return (4 * acos((sin(altitude * rad) - ms * sin(dec)) / (mc * cos(dec)))) / rad;
+  }
+
+  double _makkahTwilight(double sign) {
+    var t = noon + sign * _makkah(-18.0, dec);
+    for (var k = 0; k < 6; k++) {
+      t = noon + sign * _makkah(-18.0, decAt(t));
+    }
+    return t - noon;
+  }
+
+  late final double makkahFajr = _makkahTwilight(-1.0);
+  late final double makkahSunset = _makkah(-0.833, dec);
+  late final double makkahIsha = _makkahTwilight(1.0);
+}
+
+/// A year of the south's times, minutes on Norway's clock: [fajr, sunrise, dhuhr, asr, maghrib, isha] per day.
+List<List<double>> _nwSouthYear(double lat, double lon, int year) {
+  final first = dayKey(year, 0, 1);
+  final count = dayKey(year + 1, 0, 1) - first;
+  final sol = dayKey(year, 5, 21) - first;
+  final days = List.generate(count, (i) => _NwDay(lat, lon, first + i));
+  final rawDawn = [for (final d in days) d.twilightSouth(-16.0, -1.0)];
+  final rawRed = [for (final d in days) d.twilightSouth(-15.0, 1.0)];
+  final dawn = List<double>.of(rawDawn);
+  final red = List<double>.of(rawRed);
+  bool moves(int i, int j) => rawDawn[i].isFinite && (_nwSecond(rawDawn[i]) - _nwSecond(rawDawn[j])).abs() <= 300;
+  var kept = -1;
+  for (final e in _norwayDawnPrintedThrough) {
+    if (e[0] == lat && e[1] == lon && e[2] == year) kept = dayKey(year, e[3].toInt(), e[4].toInt()) - first;
+  }
+  for (var i = 1; i <= sol; i++) {
+    if (moves(i, i - 1) || i == kept) continue;
+    for (var k = i; k <= sol; k++) {
+      dawn[k] = double.nan;
+    }
+    break;
+  }
+  for (var i = count - 2; i > sol; i--) {
+    if (moves(i, i + 1)) continue;
+    for (var k = i; k > sol; k--) {
+      dawn[k] = double.nan;
+    }
+    break;
+  }
+  bool within(int i) => _nwSecond(rawRed[i]) <= 72000; // the red end has not passed 20:00:00 UT
+  for (var i = 1; i <= sol; i++) {
+    if (within(i - 1)) continue;
+    for (var k = i; k <= sol; k++) {
+      red[k] = double.nan;
+    }
+    break;
+  }
+  for (var i = count - 2; i > sol; i--) {
+    if (within(i + 1)) continue;
+    for (var k = i; k > sol; k--) {
+      red[k] = double.nan;
+    }
+    break;
+  }
+  final out = List.generate(count, (i) {
+    final s = days[i];
+    return <double>[
+      dawn[i].isFinite ? _nwMinute(dawn[i]) + s.off : double.nan,
+      _nwMinute(s.sunrise) + s.off,
+      _nwMinute(s.noon) + s.off + (_nwSummerDhuhr(first + i) ? 10 : 5),
+      _nwMinute(s.off == 120 ? s.shadow1 : s.shadow2) + s.off,
+      _nwMinute(s.sunset) + s.off + 5,
+      red[i].isFinite ? _nwMinute(red[i]) + s.off : double.nan,
+    ];
+  });
+  final fajr = [for (final o in out) o[0]];
+  final isha = [for (final o in out) o[5]];
+  int nearest(int i, List<double> values) {
+    var j = i;
+    if (i <= sol) {
+      while (j >= 0 && !values[j].isFinite) {
+        j--;
+      }
+    } else {
+      while (j < count && !values[j].isFinite) {
+        j++;
+      }
+    }
+    return j;
+  }
+
+  for (var i = 0; i < count; i++) {
+    if (!fajr[i].isFinite) {
+      final j = nearest(i, fajr);
+      out[i][0] = j >= 0 && j < count ? min(fajr[j], out[i][1] - 60) : double.nan;
+    }
+    if (!isha[i].isFinite) {
+      final j = nearest(i, isha);
+      if (j < 0 || j >= count) continue;
+      final a = _nwSecond(rawRed[j]) / 60;
+      final b = _nwSecond(days[sol].sunset) / 60 + 45;
+      final line = (a + ((b - a) * (i - j)) / (sol - j)).floorToDouble() + days[i].off;
+      out[i][5] = max(out[i][4] + 40, line);
+    }
+  }
+  return out;
+}
+
+/// A year of the north's times, minutes on Norway's clock.
+List<List<double>> _nwNorthYear(double lat, double lon, int year) {
+  final first = dayKey(year, 0, 1);
+  final count = dayKey(year + 1, 0, 1) - first;
+  final days = <int, _NwDay>{};
+  _NwDay at(int n) => days.putIfAbsent(n, () => _NwDay(lat, lon, n));
+  double cut(_NwDay d) => (d.noon * 60).floorToDouble() / 60;
+  double ordinarySunset(_NwDay d) => min(max(d.sunset.isFinite ? d.sunset : double.negativeInfinity, d.noon + 120), cut(d) + 480);
+  double ordinaryFajr(_NwDay d) => max(d.dawn.isFinite ? d.dawn : double.negativeInfinity, cut(d) - 540);
+  double ordinaryIsha(_NwDay d) => min(d.red.isFinite ? d.red : double.infinity, cut(d) + 540);
+  double mSunset(_NwDay d) => d.noon + d.makkahSunset;
+  double mFajr(_NwDay d) => d.noon + d.makkahFajr;
+  double mIsha(_NwDay d) => d.noon + d.makkahIsha;
+  double line(double a, double b, int k, int n) {
+    final from = _nwRound(a * 60) / 60;
+    final to = _nwRound(b * 60) / 60;
+    return ((from + ((to - from) * k) / n) * 60).floorToDouble() / 60;
+  }
+
+  bool isShort(_NwDay d) => !d.sunset.isFinite || _nwSecond(d.sunset) - _nwSecond(d.noon) <= 7200;
+  // the plan: [sunset, fajr, isha], NaN where the ordinary rule stands
+  final plan = <int, List<double>>{};
+  List<double> slot(int n) => plan.putIfAbsent(n, () => [double.nan, double.nan, double.nan]);
+
+  // the light nights
+  final sol = dayKey(year, 5, 21);
+  bool hasDawn(_NwDay d) => d.low < -16 && d.dawn.isFinite && !d.dawnUnsettled;
+  final flagged = <int>[];
+  for (var n = first; n < first + count; n++) {
+    final d = at(n);
+    final own = hasDawn(d) && d.dawn + d.off >= 0;
+    final next = at(n + 1);
+    final following = hasDawn(next) && next.dawn + d.off < 0;
+    if (own || following) continue;
+    final seconds = d.noon * 60;
+    if (!(seconds - seconds.floorToDouble() < 0.5)) continue;
+    flagged.add(d.noon - 720 + d.off >= 0 ? n : n - 1);
+  }
+  final spring = flagged.where((n) => n < sol).toList();
+  final autumn = flagged.where((n) => n >= sol).toList();
+  if (spring.isNotEmpty && autumn.isNotEmpty) {
+    final a = spring.reduce(min) + 14;
+    final lastFlag = autumn.reduce(max);
+    final f = lastFlag - 28;
+    for (var n = a; n <= f + 14; n++) {
+      final d = at(n);
+      final p = slot(n);
+      if (n <= a + 7) {
+        p[0] = min(line(at(a).sunset, mSunset(at(a + 7)), n - a, 7), cut(d) + 480);
+      } else if (n < f + 7) {
+        p[0] = mSunset(d);
+      } else {
+        p[0] = min(line(mSunset(at(f + 7)), at(f + 14).sunset, n - (f + 7), 7), cut(d) + 480);
+      }
+      if (n >= a + 7 && n <= a + 14) {
+        p[1] = line(at(a + 7).noon - 540, mFajr(at(a + 14)), n - (a + 7), 7);
+        p[2] = line(at(a + 7).noon + 540, mIsha(at(a + 14)), n - (a + 7), 7);
+      } else if (n > a + 14 && n < f - 1) {
+        p[1] = mFajr(d);
+        p[2] = mIsha(d);
+      } else if (n >= f - 1 && n <= f + 6) {
+        p[1] = line(mFajr(at(f - 1)), at(f + 6).noon - 540, n - (f - 1), 7);
+        p[2] = line(mIsha(at(f - 1)), at(f + 6).noon + 540, n - (f - 1), 7);
+      }
+    }
+    final after = at(lastFlag + 1);
+    if (after.noon - 720 + after.off < 0) {
+      final d = at(lastFlag);
+      final p = slot(lastFlag);
+      p[0] = mSunset(d);
+      p[1] = mFajr(d);
+      p[2] = mIsha(d);
+    }
+  }
+
+  // the polar night: the winter that ends in this year, and the one that begins in it
+  for (final y in [year - 1, year]) {
+    final solstice = dayKey(y, 11, 21);
+    final stamps = <int>[];
+    for (var n = solstice - 80; n <= solstice + 80; n++) {
+      final d = at(n);
+      if (isShort(d)) stamps.add(d.noon + d.off >= 720 ? n : n - 1);
+    }
+    if (stamps.length < 61) continue;
+    final a0 = stamps.reduce(min) - 15;
+    final a1 = a0 + 30;
+    final b0 = stamps.reduce(max) - 15;
+    final b1 = b0 + 30;
+    for (var n = max(a0, first); n <= min(b1, first + count - 1); n++) {
+      final d = at(n);
+      final p = slot(n);
+      if (n <= a1) {
+        final from = at(a0), to = at(a1);
+        p[0] = line(ordinarySunset(from), mSunset(to), n - a0, 30);
+        p[1] = line(ordinaryFajr(from), mFajr(to), n - a0, 30);
+        p[2] = line(ordinaryIsha(from), mIsha(to), n - a0, 30);
+      } else if (n < b0) {
+        p[0] = mSunset(d);
+        p[1] = mFajr(d);
+        p[2] = mIsha(d);
+      } else {
+        final from = at(b0), to = at(b1);
+        p[0] = line(mSunset(from), ordinarySunset(to), n - b0, 30);
+        p[1] = line(mFajr(from), ordinaryFajr(to), n - b0, 30);
+        p[2] = line(mIsha(from), ordinaryIsha(to), n - b0, 30);
+      }
+    }
+  }
+
+  return List.generate(count, (i) {
+    final n = first + i;
+    final d = at(n);
+    final p = lat > norwayAllYearLatitude ? [mSunset(d), mFajr(d), mIsha(d)] : (plan[n] ?? [double.nan, double.nan, double.nan]);
+    final planned = !p[0].isNaN;
+    final floored = isShort(at(n + 1)) || !d.sunset.isFinite;
+    final sunset = planned ? p[0] : (floored ? ordinarySunset(d) : min(d.sunset, cut(d) + 480));
+    final half = ((_nwSecond(d.noon) + _nwSecond(sunset)) / 2).floorToDouble() / 60;
+    final asr = floored || planned ? max(half, d.noon + 60) : half;
+    final sunrise = d.sunrise.isFinite ? _nwMinute(d.sunrise) : (d.up ? _nwMinute(d.noon - 720) : _nwMinute(d.noon));
+    return <double>[
+      _nwMinute(p[1].isNaN ? ordinaryFajr(d) : p[1]) + d.off,
+      sunrise + d.off,
+      _nwMinute(d.noon) + d.off + (_nwSummerDhuhr(n) ? 10 : 5),
+      _nwMinute(asr) + d.off,
+      _nwMinute(sunset) + 5 + d.off,
+      _nwMinute(p[2].isNaN ? ordinaryIsha(d) : p[2]) + d.off,
+    ];
+  });
+}
+
+final Map<String, List<List<double>>> _norwayYears = {};
+
+/// Whole minutes of UT from the date's 00:00 UT. [method]: 3 the south, 2 the north; by latitude when null.
+DayMinutes? norwayMinutes(double lat, double lon, int year, int month0, int day, {int? method}) {
+  final m = method ?? (lat > norwayNorthFromLatitude ? 2 : 3);
+  if (_norwayYears.length > 1024) _norwayYears.clear();
+  final table = _norwayYears.putIfAbsent('$m|$lat|$lon|$year', () => m == 3 ? _nwSouthYear(lat, lon, year) : _nwNorthYear(lat, lon, year));
+  final key = dayKey(year, month0, day);
+  final c = table[key - dayKey(year, 0, 1)];
+  if (!c.every((v) => v.isFinite)) return null;
+  final off = norwayOffset(key);
+  return DayMinutes(c[0] - off, c[1] - off, c[2] - off, c[3] - off, c[4] - off, c[5] - off);
+}

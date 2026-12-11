@@ -9,7 +9,24 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **Norway, revision 1: a twenty-third method.** The times Islamsk Råd
+  Norge publishes at bonnetid.no, for the 358 places of the Council's own
+  list (Norway's municipalities and Svalbard): `mihrab-methods/norway`,
+  authority `norway`. Two methods, the south's and — north of 63.5° N —
+  the north's, on NOAA's sun with every event rounded to its second and
+  cut to its minute: in the south Fajr at 16° and Isha at the red
+  twilight's end (15°) while they hold, a held dawn and a line to 21 June
+  when they do not; in the north the times kept within three hours of
+  midnight, Makkah's intervals from noon through the light nights and the
+  polar night, and straight lines into and out of them
+  (docs/methods.md). Certified over 2026–2027, 0 of 1,568,040 off, the
+  method alone on all but 67. `certification.json` gains a `norway` entry
+  and `data/corrections/norway.json` is new; `defaultAuthorityFor`
+  answers `norway` in Norway and on Svalbard (its outline whole;
+  Finland's and Russia's strips extended). In every port
+  (`norway_minutes` / `norwayMinutes`, `REVISIONS` with `norway: 1`).
+  The test vectors gain Norway’s regimes at six places. No other
+  method's output changes.
 
 ## 1.31.0 — 2026-12-11
 

@@ -9,7 +9,7 @@
  * add it to `npm run certify` (tools/certify.ts), not to type it in.
  */
 
-export const AUTHORITY_ORDER = ['sweden', 'diyanet', 'morocco', 'algeria', 'indonesia', 'turkiyetakvimi', 'kazakhstan', 'egypt', 'brunei', 'qatar', 'kuwait', 'jordan', 'tatarstan', 'cdum', 'albania', 'bulgaria', 'banuri', 'uae', 'tehran', 'wifaq', 'tunisia', 'saudi'];
+export const AUTHORITY_ORDER = ['sweden', 'diyanet', 'morocco', 'algeria', 'indonesia', 'turkiyetakvimi', 'kazakhstan', 'egypt', 'brunei', 'qatar', 'kuwait', 'jordan', 'tatarstan', 'cdum', 'albania', 'bulgaria', 'banuri', 'uae', 'tehran', 'wifaq', 'tunisia', 'saudi', 'norway'];
 
 /** Who prints the tables each method matches, in words — names, not figures. */
 export const AUTHORITY_NAMES = {
@@ -35,6 +35,7 @@ export const AUTHORITY_NAMES = {
   wifaq: { short: 'United Kingdom (Wifaqul Ulama)', authority: 'Wifaqul Ulama (Britain)' },
   tunisia: { short: 'Tunisia', authority: 'Institut National de la Météorologie' },
   saudi: { short: 'Saudi Arabia', authority: 'the Umm al-Qura calendar (King Abdulaziz City for Science and Technology)' },
+  norway: { short: 'Norway', authority: 'Islamsk Råd Norge (bonnetid.no)' },
 };
 
 class MissingFigure extends Error {

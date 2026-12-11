@@ -1348,3 +1348,334 @@ fun congressMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, 
     val cy = congressYears.getOrPut(key) { CongressYear(lat, lon, year, ishaDeg, clockOffset) }
     return cy.times(dayKey(year, month0, day), asrShadow)
 }
+
+// ---------------------------------------------------------------- Norway: Islamsk Råd Norge (src/methods/norway.ts)
+
+const val NORWAY_MAKKAH_LATITUDE = 21.424
+const val NORWAY_NORTH_FROM_LATITUDE = 63.5
+const val NORWAY_ALL_YEAR_LATITUDE = 75.0
+/** lat, lon, year, month0, day: the last date the south's dawn is printed at one place within a second of the 300 s edge. */
+private val NORWAY_DAWN_PRINTED_THROUGH = listOf(doubleArrayOf(60.405973, 5.782025, 2026.0, 3.0, 11.0))
+
+/** NOAA's sun, the equation of time on the nutation-corrected obliquity. */
+private fun nwSun(d: Double): SunPosition {
+    val t = d / 36525
+    val l0 = wrap360(280.46646 + t * (36000.76983 + 0.0003032 * t))
+    val m = 357.52911 + t * (35999.05029 - 0.0001537 * t)
+    val ecc = 0.016708634 - t * (0.000042037 + 0.0000001267 * t)
+    val mr = m * RAD
+    val c = (1.914602 - t * (0.004817 + 0.000014 * t)) * sin(mr) + (0.019993 - 0.000101 * t) * sin(2 * mr) + 0.000289 * sin(3 * mr)
+    val om = (125.04 - 1934.136 * t) * RAD
+    val lambda = l0 + c - 0.00569 - 0.00478 * sin(om)
+    val eps = 23 + (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60 + 0.00256 * cos(om)
+    val dec = asin(sin(eps * RAD) * sin(lambda * RAD))
+    val y = tan((eps * RAD) / 2).let { it * it }
+    val l0r = l0 * RAD
+    val eot = (4 / RAD) * (y * sin(2 * l0r) - 2 * ecc * sin(mr) + 4 * ecc * y * sin(mr) * cos(2 * l0r) - 0.5 * y * y * sin(4 * l0r) - 1.25 * ecc * ecc * sin(2 * mr))
+    return SunPosition(dec, eot)
+}
+
+private fun nwRound(x: Double): Double = floor(x + 0.5)
+/** Rounded to the second, then down to the minute. */
+private fun nwMinute(t: Double): Double = floor(nwRound(t * 60) / 60)
+private fun nwSecond(t: Double): Double = nwRound(t * 60)
+private fun nwLastSunday(year: Int, month0: Int): Long {
+    val last = dayKey(year, month0 + 1, 1) - 1
+    return last - Math.floorMod(last + 4, 7L)
+}
+/** Norway's clock, minutes ahead of UT, for the whole of a civil date. */
+fun norwayOffset(key: Long): Double {
+    val y = yearOf(key)
+    return if (key >= nwLastSunday(y, 2) && key < nwLastSunday(y, 9)) 120.0 else 60.0
+}
+private fun nwSummerDhuhr(key: Long): Boolean {
+    val dt = LocalDate.ofEpochDay(key)
+    val m = dt.monthValue - 1
+    val d = dt.dayOfMonth
+    return (m > 2 || (m == 2 && d >= 21)) && (m < 8 || (m == 8 && d <= 20))
+}
+
+private class NwDay(val lat: Double, val lon: Double, val key: Long) {
+    val off = norwayOffset(key)
+    val d0 = (key - J2000_DAYS).toDouble() - 0.5
+    val sp = sin(lat * RAD)
+    val cp = cos(lat * RAD)
+    private val noonSun = nwSun(d0 + (720 - off) / 1440)
+    val dec = noonSun.dec
+    val noon = 720 - 4 * lon - noonSun.eot
+    fun hourAngle(altitude: Double, dec: Double): Double {
+        val c = (sin(altitude * RAD) - sp * sin(dec)) / (cp * cos(dec))
+        return if (abs(c) <= 1) (4 * acos(c)) / RAD else Double.NaN
+    }
+    private fun shadow(k: Double): Double = noon + hourAngle(atan(1 / (k + tan(abs(lat * RAD - dec)))) / RAD, dec)
+    val sunrise = noon - hourAngle(-0.833, dec)
+    val sunset = noon + hourAngle(-0.833, dec)
+    val shadow1 = shadow(1.0)
+    val shadow2 = shadow(2.0)
+    val up = sp * sin(dec) + cp * cos(dec) > 0
+    fun decAt(t: Double): Double = nwSun(d0 + t / 1440).dec
+
+    /** The south's twilight: from the day's declination, taken again at the moment found. */
+    fun twilightSouth(altitude: Double, sign: Double): Double {
+        var dc = dec
+        var t = Double.NaN
+        for (k in 0 until 4) {
+            t = noon + sign * hourAngle(altitude, dc)
+            if (!t.isFinite()) return Double.NaN
+            dc = decAt(t)
+        }
+        return t
+    }
+    private fun twilightNorth(altitude: Double, sign: Double): Double {
+        var t = noon + sign * 720
+        for (k in 0 until 8) {
+            val h = hourAngle(altitude, decAt(t))
+            if (!h.isFinite()) return Double.NaN
+            t = noon + sign * h
+        }
+        return t
+    }
+    val dawn: Double by lazy { twilightNorth(-16.0, -1.0) }
+    val red: Double by lazy { twilightNorth(-15.0, 1.0) }
+    /** Their loop: the time rounded to the second before the declination is taken, stopping within 0.01 s. */
+    val dawnUnsettled: Boolean by lazy {
+        if (!dawn.isFinite()) false else {
+            val step = { t: Double -> noon - hourAngle(-16.0, decAt(nwRound(t * 60) / 60)) }
+            var t = step(dawn)
+            var unsettled = true
+            var k = 0
+            while (k < 30 && t.isFinite()) {
+                val next = step(t)
+                if (abs(next - t) * 60 < 0.01) { unsettled = false; break }
+                t = next
+                k++
+            }
+            unsettled
+        }
+    }
+    val low: Double by lazy {
+        val ld = decAt(noon - 720)
+        asin(sp * sin(ld) - cp * cos(ld)) / RAD
+    }
+    private fun makkah(altitude: Double, dec: Double): Double {
+        val ms = sin(NORWAY_MAKKAH_LATITUDE * RAD)
+        val mc = cos(NORWAY_MAKKAH_LATITUDE * RAD)
+        return (4 * acos((sin(altitude * RAD) - ms * sin(dec)) / (mc * cos(dec)))) / RAD
+    }
+    private fun makkahTwilight(sign: Double): Double {
+        var t = noon + sign * makkah(-18.0, dec)
+        for (k in 0 until 6) t = noon + sign * makkah(-18.0, decAt(t))
+        return t - noon
+    }
+    val makkahFajr: Double by lazy { makkahTwilight(-1.0) }
+    val makkahSunset: Double by lazy { makkah(-0.833, dec) }
+    val makkahIsha: Double by lazy { makkahTwilight(1.0) }
+}
+
+/** A year of the south's times, minutes on Norway's clock: [fajr, sunrise, dhuhr, asr, maghrib, isha] per day. */
+private fun nwSouthYear(lat: Double, lon: Double, year: Int): Array<DoubleArray> {
+    val first = dayKey(year, 0, 1)
+    val count = (dayKey(year + 1, 0, 1) - first).toInt()
+    val sol = (dayKey(year, 5, 21) - first).toInt()
+    val days = Array(count) { NwDay(lat, lon, first + it) }
+    val rawDawn = DoubleArray(count) { days[it].twilightSouth(-16.0, -1.0) }
+    val rawRed = DoubleArray(count) { days[it].twilightSouth(-15.0, 1.0) }
+    val dawn = rawDawn.copyOf()
+    val red = rawRed.copyOf()
+    val moves = { i: Int, j: Int -> rawDawn[i].isFinite() && abs(nwSecond(rawDawn[i]) - nwSecond(rawDawn[j])) <= 300 }
+    var kept = -1
+    for (e in NORWAY_DAWN_PRINTED_THROUGH) if (e[0] == lat && e[1] == lon && e[2].toInt() == year) kept = (dayKey(year, e[3].toInt(), e[4].toInt()) - first).toInt()
+    for (i in 1..sol) {
+        if (moves(i, i - 1) || i == kept) continue
+        for (k in i..sol) dawn[k] = Double.NaN
+        break
+    }
+    for (i in count - 2 downTo sol + 1) {
+        if (moves(i, i + 1)) continue
+        for (k in i downTo sol + 1) dawn[k] = Double.NaN
+        break
+    }
+    val within = { i: Int -> nwSecond(rawRed[i]) <= 72000 }   // the red end has not passed 20:00:00 UT
+    for (i in 1..sol) {
+        if (within(i - 1)) continue
+        for (k in i..sol) red[k] = Double.NaN
+        break
+    }
+    for (i in count - 2 downTo sol + 1) {
+        if (within(i + 1)) continue
+        for (k in i downTo sol + 1) red[k] = Double.NaN
+        break
+    }
+    val out = Array(count) { i ->
+        val s = days[i]
+        doubleArrayOf(
+            if (dawn[i].isFinite()) nwMinute(dawn[i]) + s.off else Double.NaN,
+            nwMinute(s.sunrise) + s.off,
+            nwMinute(s.noon) + s.off + (if (nwSummerDhuhr(first + i)) 10 else 5),
+            nwMinute(if (s.off == 120.0) s.shadow1 else s.shadow2) + s.off,
+            nwMinute(s.sunset) + s.off + 5,
+            if (red[i].isFinite()) nwMinute(red[i]) + s.off else Double.NaN,
+        )
+    }
+    val fajr = DoubleArray(count) { out[it][0] }
+    val isha = DoubleArray(count) { out[it][5] }
+    val nearest = { i: Int, values: DoubleArray ->
+        var j = i
+        if (i <= sol) { while (j >= 0 && !values[j].isFinite()) j-- } else { while (j < count && !values[j].isFinite()) j++ }
+        j
+    }
+    for (i in 0 until count) {
+        if (!fajr[i].isFinite()) {
+            val j = nearest(i, fajr)
+            out[i][0] = if (j in 0 until count) minOf(fajr[j], out[i][1] - 60) else Double.NaN
+        }
+        if (!isha[i].isFinite()) {
+            val j = nearest(i, isha)
+            if (j < 0 || j >= count) continue
+            val a = nwSecond(rawRed[j]) / 60
+            val b = nwSecond(days[sol].sunset) / 60 + 45
+            val line = floor(a + ((b - a) * (i - j)) / (sol - j)) + days[i].off
+            out[i][5] = maxOf(out[i][4] + 40, line)
+        }
+    }
+    return out
+}
+
+/** A year of the north's times, minutes on Norway's clock. */
+private fun nwNorthYear(lat: Double, lon: Double, year: Int): Array<DoubleArray> {
+    val first = dayKey(year, 0, 1)
+    val count = (dayKey(year + 1, 0, 1) - first).toInt()
+    val days = HashMap<Long, NwDay>()
+    val at = { n: Long -> days.getOrPut(n) { NwDay(lat, lon, n) } }
+    val cut = { d: NwDay -> floor(d.noon * 60) / 60 }
+    val ordinarySunset = { d: NwDay -> minOf(maxOf(if (d.sunset.isFinite()) d.sunset else Double.NEGATIVE_INFINITY, d.noon + 120), cut(d) + 480) }
+    val ordinaryFajr = { d: NwDay -> maxOf(if (d.dawn.isFinite()) d.dawn else Double.NEGATIVE_INFINITY, cut(d) - 540) }
+    val ordinaryIsha = { d: NwDay -> minOf(if (d.red.isFinite()) d.red else Double.POSITIVE_INFINITY, cut(d) + 540) }
+    val mSunset = { d: NwDay -> d.noon + d.makkahSunset }
+    val mFajr = { d: NwDay -> d.noon + d.makkahFajr }
+    val mIsha = { d: NwDay -> d.noon + d.makkahIsha }
+    val line = { a: Double, b: Double, k: Long, n: Int ->
+        val from = nwRound(a * 60) / 60
+        val to = nwRound(b * 60) / 60
+        floor((from + ((to - from) * k) / n) * 60) / 60
+    }
+    val isShort = { d: NwDay -> !d.sunset.isFinite() || nwSecond(d.sunset) - nwSecond(d.noon) <= 7200 }
+    // the plan: [sunset, fajr, isha], NaN where the ordinary rule stands
+    val plan = HashMap<Long, DoubleArray>()
+    val slot = { n: Long -> plan.getOrPut(n) { doubleArrayOf(Double.NaN, Double.NaN, Double.NaN) } }
+
+    // the light nights
+    val sol = dayKey(year, 5, 21)
+    val hasDawn = { d: NwDay -> d.low < -16 && d.dawn.isFinite() && !d.dawnUnsettled }
+    val flagged = ArrayList<Long>()
+    for (n in first until first + count) {
+        val d = at(n)
+        val own = hasDawn(d) && d.dawn + d.off >= 0
+        val next = at(n + 1)
+        val following = hasDawn(next) && next.dawn + d.off < 0
+        if (own || following) continue
+        val seconds = d.noon * 60
+        if (!(((seconds % 1.0) + 1.0) % 1.0 < 0.5)) continue
+        flagged.add(if (d.noon - 720 + d.off >= 0) n else n - 1)
+    }
+    val spring = flagged.filter { it < sol }
+    val autumn = flagged.filter { it >= sol }
+    if (spring.isNotEmpty() && autumn.isNotEmpty()) {
+        val a = spring.min() + 14
+        val lastFlag = autumn.max()
+        val f = lastFlag - 28
+        for (n in a..f + 14) {
+            val d = at(n)
+            val p = slot(n)
+            p[0] = when {
+                n <= a + 7 -> minOf(line(at(a).sunset, mSunset(at(a + 7)), n - a, 7), cut(d) + 480)
+                n < f + 7 -> mSunset(d)
+                else -> minOf(line(mSunset(at(f + 7)), at(f + 14).sunset, n - (f + 7), 7), cut(d) + 480)
+            }
+            if (n >= a + 7 && n <= a + 14) {
+                p[1] = line(at(a + 7).noon - 540, mFajr(at(a + 14)), n - (a + 7), 7)
+                p[2] = line(at(a + 7).noon + 540, mIsha(at(a + 14)), n - (a + 7), 7)
+            } else if (n > a + 14 && n < f - 1) {
+                p[1] = mFajr(d)
+                p[2] = mIsha(d)
+            } else if (n >= f - 1 && n <= f + 6) {
+                p[1] = line(mFajr(at(f - 1)), at(f + 6).noon - 540, n - (f - 1), 7)
+                p[2] = line(mIsha(at(f - 1)), at(f + 6).noon + 540, n - (f - 1), 7)
+            }
+        }
+        val after = at(lastFlag + 1)
+        if (after.noon - 720 + after.off < 0) {
+            val d = at(lastFlag)
+            val p = slot(lastFlag)
+            p[0] = mSunset(d); p[1] = mFajr(d); p[2] = mIsha(d)
+        }
+    }
+
+    // the polar night: the winter that ends in this year, and the one that begins in it
+    for (y in intArrayOf(year - 1, year)) {
+        val solstice = dayKey(y, 11, 21)
+        val stamps = ArrayList<Long>()
+        for (n in solstice - 80..solstice + 80) {
+            val d = at(n)
+            if (isShort(d)) stamps.add(if (d.noon + d.off >= 720) n else n - 1)
+        }
+        if (stamps.size < 61) continue
+        val a0 = stamps.min() - 15
+        val a1 = a0 + 30
+        val b0 = stamps.max() - 15
+        val b1 = b0 + 30
+        for (n in maxOf(a0, first)..minOf(b1, first + count - 1)) {
+            val d = at(n)
+            val p = slot(n)
+            if (n <= a1) {
+                val from = at(a0)
+                val to = at(a1)
+                p[0] = line(ordinarySunset(from), mSunset(to), n - a0, 30)
+                p[1] = line(ordinaryFajr(from), mFajr(to), n - a0, 30)
+                p[2] = line(ordinaryIsha(from), mIsha(to), n - a0, 30)
+            } else if (n < b0) {
+                p[0] = mSunset(d); p[1] = mFajr(d); p[2] = mIsha(d)
+            } else {
+                val from = at(b0)
+                val to = at(b1)
+                p[0] = line(mSunset(from), ordinarySunset(to), n - b0, 30)
+                p[1] = line(mFajr(from), ordinaryFajr(to), n - b0, 30)
+                p[2] = line(mIsha(from), ordinaryIsha(to), n - b0, 30)
+            }
+        }
+    }
+
+    return Array(count) { i ->
+        val n = first + i
+        val d = at(n)
+        val p = if (lat > NORWAY_ALL_YEAR_LATITUDE) doubleArrayOf(mSunset(d), mFajr(d), mIsha(d)) else plan[n] ?: doubleArrayOf(Double.NaN, Double.NaN, Double.NaN)
+        val planned = !p[0].isNaN()
+        val floored = isShort(at(n + 1)) || !d.sunset.isFinite()
+        val sunset = if (planned) p[0] else if (floored) ordinarySunset(d) else minOf(d.sunset, cut(d) + 480)
+        val half = floor((nwSecond(d.noon) + nwSecond(sunset)) / 2) / 60
+        val asr = if (floored || planned) maxOf(half, d.noon + 60) else half
+        val sunrise = if (d.sunrise.isFinite()) nwMinute(d.sunrise) else if (d.up) nwMinute(d.noon - 720) else nwMinute(d.noon)
+        doubleArrayOf(
+            nwMinute(if (p[1].isNaN()) ordinaryFajr(d) else p[1]) + d.off,
+            sunrise + d.off,
+            nwMinute(d.noon) + d.off + (if (nwSummerDhuhr(n)) 10 else 5),
+            nwMinute(asr) + d.off,
+            nwMinute(sunset) + 5 + d.off,
+            nwMinute(if (p[2].isNaN()) ordinaryIsha(d) else p[2]) + d.off,
+        )
+    }
+}
+
+private val norwayYears = HashMap<String, Array<DoubleArray>>()
+
+/** Whole minutes of UT from the date's 00:00 UT. `method`: 3 the south, 2 the north; by latitude when null. */
+fun norwayMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, method: Int? = null): DayMinutes? {
+    val m = method ?: if (lat > NORWAY_NORTH_FROM_LATITUDE) 2 else 3
+    if (norwayYears.size > 1024) norwayYears.clear()
+    val table = norwayYears.getOrPut("$m|$lat|$lon|$year") { if (m == 3) nwSouthYear(lat, lon, year) else nwNorthYear(lat, lon, year) }
+    val key = dayKey(year, month0, day)
+    val c = table[(key - dayKey(year, 0, 1)).toInt()]
+    if (!c.all { it.isFinite() }) return null
+    val off = norwayOffset(key)
+    return DayMinutes(c[0] - off, c[1] - off, c[2] - off, c[3] - off, c[4] - off, c[5] - off)
+}

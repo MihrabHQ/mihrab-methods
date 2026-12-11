@@ -52,8 +52,9 @@ each method.
 | **United Kingdom (Wifaqul Ulama)** | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
 | **Tunisia** | the Institute’s times | 26 | 142,305 | **0** | 99.162 % | 1,192 | 1 Jan 2025 → 31 Dec 2027 |
 | **Saudi Arabia** | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
+| **Norway** | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
 
-22 of 22 methods certified; 0 of 80,782,023 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+23 of 23 methods certified; 0 of 82,350,063 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -640,6 +641,45 @@ places): the method gives <!--fig:saudi.alonePct-->99.663<!--/fig--> % alone, an
 > to fifth of the Hijri month, but no rule found fits them, so they are
 > listed for the years read. The reference is to be read again each year,
 > and the new year's dates added.
+
+## Norway
+
+Certified over <!--fig:norway.span-->1 Jan 2026 → 31 Dec 2027<!--/fig--> (<!--fig:norway.check0.places-->358<!--/fig-->
+places): the method gives <!--fig:norway.alonePct-->99.995<!--/fig--> % alone, and a list of
+<!--fig:norway.corrections-->67<!--/fig--> corrections the rest.
+
+> **Research note, 2026-12-11** (not generated). bonnetid.no reads the
+> Council's database a place and a month at a time, and each row carries
+> more than the six times: dawn, both twilights' ends, midnight, the Asr
+> shadows, the sun's height at noon and at midnight. That is what let the
+> method be read exactly — the events could be told from the rules laid
+> on them. The database holds 2026 and 2027 only, and one method a place.
+>
+> What told it from a plain 16°/15° method. The sun is one sun a day (that
+> of 12:00 on the clock) for everything but the twilights. Seconds are
+> rounded, then minutes cut. In the south, dawn is dropped when it moves
+> more than five minutes a day, and the red end when it passes 20:00 UT.
+> In the north the summer does not start when dawn is lost but a
+> fortnight after a row in which it is lost *and* the seconds of midnight
+> round down — the code compares a cut-off midnight with a rounded one,
+> so half the lost rows do not count, and a place can start a day or two
+> after its neighbour. Makkah's intervals are taken at Makkah's latitude
+> but the place's own longitude. The polar night's lines are centred on
+> the first and last day shorter than four hours, and are drawn only
+> where 61 days are that short (Vågan has them, Flakstad next to it does
+> not).
+>
+> Three things looked like noise and were not: six springs that began
+> one to five days early (a dawn their iteration loses when its answer is
+> half-way between two seconds; and, in the far east, the night before
+> the clocks change, whose dawn falls on the day before), single days of
+> Makkah's times in September in the far east (the last flagged date,
+> where midnight is before 00:00), and a Maghrib two to four minutes
+> early on one day each January (the two-hour floor ends a day before
+> the short days do).
+>
+> A place the Council lists in Sweden (Strömstad) has no rows and is not
+> here. The reference is to be read again when the Council adds 2028.
 
 ## Not here, and why
 

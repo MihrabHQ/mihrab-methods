@@ -34,6 +34,7 @@ const PICK: Record<string, string[]> = {
   wifaq: ['wifaq:13', 'wifaq:1', 'wifaq:69', 'wifaq:25'],
   tunisia: ['tunisia:1', 'tunisia:16', 'tunisia:3', 'tunisia:13'],
   saudi: ['saudi:1002', 'saudi:1001', 'saudi:74'],
+  norway: ['norway:NO0301', 'norway:NO4623', 'norway:NO1804', 'norway:NO5501', 'norway:NO5634', 'norway:NO2100'],
 };
 
 /**
@@ -44,7 +45,7 @@ const PICK: Record<string, string[]> = {
  * kept table (before 1448, Ramadan's Maghrib, the September minutes, 29 February); and Tunisia's change of
  * sun on 1 January 2027 (the last day of the old sun, the first and a midsummer day of the new).
  */
-const EDGES: Record<string, string[]> = { 'wifaq:25': ['2026-08-02'], 'bulgaria:2': ['2025-02-24', '2027-02-04', '2027-03-15', '2028-02-29', '2028-12-31'], 'qatar:3': ['2026-03-01', '2026-06-15', '2026-09-13', '2026-09-17', '2027-02-08', '2027-03-08', '2027-03-09', '2027-09-27', '2028-02-29'], 'tunisia:1': ['2026-12-31', '2027-01-01', '2027-06-21'] };
+const EDGES: Record<string, string[]> = { 'wifaq:25': ['2026-08-02'], 'bulgaria:2': ['2025-02-24', '2027-02-04', '2027-03-15', '2028-02-29', '2028-12-31'], 'qatar:3': ['2026-03-01', '2026-06-15', '2026-09-13', '2026-09-17', '2027-02-08', '2027-03-08', '2027-03-09', '2027-09-27', '2028-02-29'], 'tunisia:1': ['2026-12-31', '2027-01-01', '2027-06-21'], 'norway:NO5501': ['2026-03-29', '2026-04-20', '2026-04-27', '2026-08-20', '2026-08-27', '2026-11-10', '2027-01-25'], 'norway:NO5634': ['2026-03-28', '2026-09-06', '2026-09-07'], 'norway:NO1804': ['2026-05-10', '2027-01-16', '2027-01-17'], 'norway:NO2100': ['2026-06-21'], 'norway:NO0301': ['2026-05-20', '2026-06-21', '2026-07-25'], 'norway:NO4623': ['2026-04-11', '2026-04-12', '2026-05-01'] };
 
 function dates(from: string, to: string): string[] {
   const a = Date.parse(from), b = Date.parse(to);

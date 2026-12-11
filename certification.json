@@ -518,5 +518,28 @@
       "sha256": "b0c3d0e360ecca7fdce92b2599d4dad501e3ce87557489f0d154e413811fd53f"
     },
     "revision": 1
+  },
+  "norway": {
+    "certified": true,
+    "checkedAt": "2026-12-11",
+    "places": 358,
+    "checks": [
+      {
+        "tables": "Norway — Islamsk Råd Norge’s times",
+        "places": 358,
+        "times": 1568040,
+        "off": 0,
+        "offWithoutCorrections": 67,
+        "from": "2026-01-01",
+        "to": "2027-12-31"
+      }
+    ],
+    "corrections": {
+      "from": "2026-01-01",
+      "to": "2027-12-31",
+      "entries": 67,
+      "sha256": "ed10d616e19e0841bed4b03135350d3b6c14fd1e690643eb24e1da39ecf716ae"
+    },
+    "revision": 1
   }
 }
