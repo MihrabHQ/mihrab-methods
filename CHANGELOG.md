@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.31.0 — 2026-12-11
+
 - **Saudi Arabia, revision 1: a twenty-second method.** The prayer times of
   the Umm al-Qura calendar's own service (King Abdulaziz City for Science
   and Technology) for the 173 cities the calendar's site lists:
