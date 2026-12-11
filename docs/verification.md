@@ -10,8 +10,8 @@ Every method in Mihrab Methods is compared, time by time, with the
 timetable its authority publishes. This page says precisely what that
 means, so you can decide how far to rely on it.
 
-**In one line:** <!--fig:total.times-->80,024,283<!--/fig--> printed times compared
-across <!--fig:total.methods-->21<!--/fig--> methods;
+**In one line:** <!--fig:total.times-->80,782,023<!--/fig--> printed times compared
+across <!--fig:total.methods-->22<!--/fig--> methods;
 <!--fig:total.off-->0<!--/fig--> differ. Last checked
 <!--fig:total.checkedAtLong-->9 December 2026<!--/fig-->.
 
@@ -59,8 +59,9 @@ off is **zero**; a method at 99.9 % is not shipped.
 | **Iran (Tehran Institute of Geophysics)** | the Institute of Geophysics’ sheets | 31 | 90,520 | **0** | 99.002 % | 903 | 21 Mar 2025 → 20 Mar 2027 |
 | **United Kingdom (Wifaqul Ulama)** | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
 | **Tunisia** | the Institute’s times | 26 | 142,305 | **0** | 99.162 % | 1,192 | 1 Jan 2025 → 31 Dec 2027 |
+| **Saudi Arabia** | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
 
-21 of 21 methods certified; 0 of 80,024,283 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+22 of 22 methods certified; 0 of 80,782,023 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 

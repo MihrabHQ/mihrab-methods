@@ -51,8 +51,9 @@ each method.
 | **Iran (Tehran Institute of Geophysics)** | the Institute of Geophysics’ sheets | 31 | 90,520 | **0** | 99.002 % | 903 | 21 Mar 2025 → 20 Mar 2027 |
 | **United Kingdom (Wifaqul Ulama)** | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
 | **Tunisia** | the Institute’s times | 26 | 142,305 | **0** | 99.162 % | 1,192 | 1 Jan 2025 → 31 Dec 2027 |
+| **Saudi Arabia** | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
 
-21 of 21 methods certified; 0 of 80,024,283 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+22 of 22 methods certified; 0 of 80,782,023 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -618,6 +619,27 @@ places): the method gives <!--fig:tunisia.alonePct-->99.162<!--/fig--> % alone, 
 > is 97.2–97.3 %; NOAA's is 99.0–99.1 % there and 97.5 % in 2027. Revision
 > 4 takes it from 2027. Truncating the equation of time, or reading it
 > from a table every 1–20 days, were tried and come nowhere near.
+
+## Saudi Arabia
+
+Certified over <!--fig:saudi.span-->1 Jan 2026 → 31 Dec 2027<!--/fig--> (<!--fig:saudi.check0.places-->173<!--/fig-->
+places): the method gives <!--fig:saudi.alonePct-->99.663<!--/fig--> % alone, and a list of
+<!--fig:saudi.corrections-->2,552<!--/fig--> corrections the rest.
+
+> **Research note, 2026-12-11** (not generated). The calendar's site sends
+> a point to the service for each of its 173 cities, and the service
+> answers a whole Gregorian year: the reference is 2026 and 2027 at every
+> city. What told the method from a plain one: the declination of 21 h UT
+> for Fajr and Asr, the rounding to the safe side with a second's margin,
+> Isha as a fixed interval after the printed Maghrib — and dates on which
+> the whole day is the day before's sun. Before those dates were found the
+> method alone was 97.45 % on the minute with 116 times two minutes off,
+> all on them; rounding the sun's equation of time or declination, as a
+> daily table might, made it worse (97.26 %, 97.08 %). The dates fall
+> 29 or 30 days apart, two to five days after the new moon, on the second
+> to fifth of the Hijri month, but no rule found fits them, so they are
+> listed for the years read. The reference is to be read again each year,
+> and the new year's dates added.
 
 ## Not here, and why
 

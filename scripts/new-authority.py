@@ -147,13 +147,16 @@ dup_line('tools/vectors.ts', re.compile(rf'^  {pv}: \['), f"  {i}: [{', '.join(r
 dup_line('src/index.ts', f"import './authorities/{pv}.js';", lambda l: l.replace(pv, i))
 edit('test/server.test.ts', [(f"'{pv}']", f"'{pv}', '{i}']", 1)])
 s = rd('src/core/compute.ts')
-imp = re.search(rf"(?m)^import \{{ {pv}Times \}} from '../methods/{pv}.js';$", s).group(0)
+# the previous authority's import, whatever else it imports from its method beside {pv}Times
+imp = re.search(rf"(?m)^import \{{ {pv}Times(?:, [A-Za-z0-9_]+)* \}} from '../methods/{pv}.js';$", s).group(0)
 s = s.replace(imp, imp + f"\nimport {{ {i}Times }} from '../methods/{i}.js';", 1)
 assert s.count(f"    case '{pv}': {{") == 1
 s = s.replace(f"    case '{pv}': {{", f"    case '{pv}':\n    case '{i}': {{", 1)
-first = "        place.authority === 'morocco'\n"
+# above whichever authority the chain asks first (each new one goes on top)
+head = re.search(r"(?m)^        place\.authority === '([a-z0-9]+)'\n", s)
+first = head.group(0)
 assert s.count(first) == 1
-s = s.replace(first, f"        place.authority === '{i}'\n          ? {D['call']}\n          : place.authority === 'morocco'\n", 1)
+s = s.replace(first, f"        place.authority === '{i}'\n          ? {D['call']}\n          : place.authority === '{head.group(1)}'\n", 1)
 wr('src/core/compute.ts', s)
 
 p = json.loads(rd('package.json'))
@@ -178,8 +181,9 @@ for k, v in p.items():
     if k not in ('exports', 'typesVersions'): walk(v)
 assert n[0] == 2, n
 if D.get('packagePhrase'):
-    assert p['description'].endswith('.')
-    p['description'] = p['description'][:-1] + f", {D['packagePhrase']}."
+    # into the list of authorities, before its closing "and more)"
+    assert p['description'].count(' and more)') == 1
+    p['description'] = p['description'].replace(' and more)', f", {D['packagePhrase']} and more)")
 wr('package.json', json.dumps(p, indent=2, ensure_ascii=False) + '\n')
 
 # ---------------------------------------------------------------- the ports' registries (the methods are written by hand)

@@ -55,9 +55,10 @@ const FILES = {
   tehranCities: ['data/places/tehranCities.json', '{ id: number; name: string; lat: number; lon: number }[]'],
   wifaqTowns: ['data/places/wifaqTowns.json', '{ id: number; name: string; lat: number; lon: number; country: string }[]'],
   tunisiaPlaces: ['data/places/tunisiaPlaces.json', '{ id: number; name: string; lat: number; lon: number; dip: number; dipSunset: number; dipEarlier?: number; dipEarlierUntil?: number }[]'],
+  saudiCities: ['data/places/saudiCities.json', '{ id: number; name: string; nameAr: string; lat: number; lon: number }[]'],
   countryOutlines: ['data/locate/countryOutlines.json', '{ scale: number; countries: Record<string, number[][][]> }'],
 };
-for (const a of ['sweden', 'diyanet', 'morocco', 'algeria', 'indonesia', 'turkiyetakvimi', 'kazakhstan', 'egypt', 'brunei', 'qatar', 'kuwait', 'jordan', 'tatarstan', 'cdum', 'albania', 'bulgaria', 'banuri', 'uae', 'tehran', 'wifaq', 'tunisia']) {
+for (const a of ['sweden', 'diyanet', 'morocco', 'algeria', 'indonesia', 'turkiyetakvimi', 'kazakhstan', 'egypt', 'brunei', 'qatar', 'kuwait', 'jordan', 'tatarstan', 'cdum', 'albania', 'bulgaria', 'banuri', 'uae', 'tehran', 'wifaq', 'tunisia', 'saudi']) {
   FILES[`${a}Corrections`] = [`data/corrections/${a}.json`, 'CorrectionsFile'];
 }
 
@@ -80,7 +81,7 @@ for (const [name, [src, type]] of Object.entries(FILES)) {
 
 // certification.json, one module per authority (an entry point carries only its own)
 const cert = JSON.parse(fs.readFileSync(path.join(ROOT, 'certification.json'), 'utf8'));
-for (const a of ['sweden', 'diyanet', 'morocco', 'algeria', 'indonesia', 'turkiyetakvimi', 'kazakhstan', 'egypt', 'brunei', 'qatar', 'kuwait', 'jordan', 'tatarstan', 'cdum', 'albania', 'bulgaria', 'banuri', 'uae', 'tehran', 'wifaq', 'tunisia']) {
+for (const a of ['sweden', 'diyanet', 'morocco', 'algeria', 'indonesia', 'turkiyetakvimi', 'kazakhstan', 'egypt', 'brunei', 'qatar', 'kuwait', 'jordan', 'tatarstan', 'cdum', 'albania', 'bulgaria', 'banuri', 'uae', 'tehran', 'wifaq', 'tunisia', 'saudi']) {
   write(
     `${a}Certification`,
     `import type { Certification } from '../../core/types.js';\nconst data: Certification | null = ${JSON.stringify(cert[a] ?? null)};\nexport default data;\n`,

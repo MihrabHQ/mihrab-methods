@@ -88,7 +88,7 @@ for the same town.
   to the nearest.
 - **It has no per-prayer offsets.** A mosque that adds its own minutes is
   an adjustment your app applies on top.
-- **It covers <!--fig:total.methods-->21<!--/fig--> authorities' methods,
+- **It covers <!--fig:total.methods-->22<!--/fig--> authorities' methods,
   not the world.** Elsewhere it offers five standard conventions (MWL,
   ISNA, Egypt, Karachi, Umm al-Qura) without margins or a high-latitude
   rule; Adhan JS and AlAdhan offer more conventions and more control.
@@ -129,6 +129,7 @@ distance, if you would rather fall back than use a far town.
 | `new PrayerTimes(coordinates, date, params)` | `timesFor(nearestPlace(authority, lat, lng).place, 'YYYY-MM-DD')` |
 | `CalculationMethod.Turkey()` / `method=13` | `'diyanet'` (or `'sweden'`, `'turkiyetakvimi'`) |
 | `CalculationMethod.Qatar()`, `.Kuwait()`, `.Dubai()` / `method=10`, `9`, `16` | `'qatar'`, `'kuwait'`, `'uae'` |
+| `CalculationMethod.UmmAlQura()` / `method=4`, in Saudi Arabia | `'saudi'`: the calendar's own times, not the 18.5° convention alone |
 | `method=21`, `19`, `20`, `18`, `23`, `5`, `7` | `'morocco'`, `'algeria'`, `'indonesia'`, `'tunisia'`, `'jordan'`, `'egypt'`, `'tehran'` |
 | `Madhab.Hanafi` / `school=1` | `{ asr: 'hanafi' }` |
 | `prayerTimes.fajr` (a `Date`) | `day.times.fajr.instant` (a `Date`) and `.printed` (`'HH:MM'` on the timetable's clock) |

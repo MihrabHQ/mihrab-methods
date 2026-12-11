@@ -901,6 +901,77 @@ func tunisiaMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ 
     return r.mapped { floor($0 + 0.5) }
 }
 
+// ---------------------------------------------------------------- Saudi Arabia: the Umm al-Qura calendar
+
+let SAUDI_FAJR = 18.5
+let SAUDI_DECLINATION_HOUR = 21.0
+let SAUDI_RAMADAN: [(String, String)] = [
+    ("2026-02-18", "2026-03-19"),
+    ("2027-02-08", "2027-03-08"),
+    ("2028-01-28", "2028-02-25"),
+    ("2029-01-16", "2029-02-13"),
+    ("2030-01-05", "2030-02-03"),
+    ("2030-12-26", "2031-01-23"),
+    ("2031-12-16", "2032-01-13"),
+    ("2032-12-04", "2033-01-01"),
+    ("2033-11-23", "2033-12-22"),
+    ("2034-11-12", "2034-12-11"),
+    ("2035-11-01", "2035-11-30"),
+    ("2036-10-21", "2036-11-18"),
+    ("2037-10-10", "2037-11-07"),
+    ("2038-09-30", "2038-10-28"),
+]
+let SAUDI_PREVIOUS_DAY: Set<String> = [
+    "2026-01-23", "2026-02-21", "2026-02-22", "2026-03-23", "2026-04-21", "2026-05-20", "2026-05-21", "2026-06-19",
+    "2026-07-18", "2026-07-19", "2026-08-17", "2026-09-15", "2026-09-16", "2026-10-15", "2026-11-13", "2026-11-14",
+    "2026-12-12", "2026-12-13", "2027-01-11", "2027-02-09", "2027-02-10", "2027-03-11", "2027-04-09", "2027-04-10",
+    "2027-05-09", "2027-06-07", "2027-06-08", "2027-07-06", "2027-07-07", "2027-08-05", "2027-09-03", "2027-09-04",
+    "2027-10-03", "2027-11-01", "2027-11-02", "2027-12-01", "2027-12-30", "2027-12-31",
+]
+
+/// Before rounding. The Umm al-Qura calendar's service (Saudi Arabia): the precise apparent sun; Dhuhr the transit; Fajr 18.5° and Asr from the transit on the declination of 21 h UT; sunrise and Maghrib at −0.8333° iterated; a second's margin (two at sunrise), sunrise down and the rest up; Isha Maghrib + 90 (120 in its Ramadan); on SAUDI_PREVIOUS_DAY the day before's sun.
+func saudiRawMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ day: Int, asrShadow: Double = 1) -> DayMinutes {
+    let date = String(format: "%04d-%02d-%02d", year, month0 + 1, day)
+    let d0 = d0Of(year, month0, SAUDI_PREVIOUS_DAY.contains(date) ? day - 1 : day)
+    func at(_ t: Double) -> SunPosition { return preciseApparentSun(d0 + t / 1440) }
+    let sp = sin(lat * RAD), cp = cos(lat * RAD)
+    func hourAngle(_ alt: Double, _ dec: Double) -> Double {
+        let c = (sin(alt * RAD) - sp * sin(dec)) / (cp * cos(dec))
+        return abs(c) <= 1 ? 4 * acos(c) / RAD : Double.nan
+    }
+    var transit = 720 - 4 * lon
+    for _ in 0..<4 { transit = 720 - 4 * lon - at(transit).eot }
+    let dayDec = at(SAUDI_DECLINATION_HOUR * 60).dec
+    let asrAlt = atan(1 / (asrShadow + tan(abs(lat * RAD - dayDec)))) / RAD
+    func event(_ alt: Double, _ sign: Double) -> Double {
+        var t = transit + sign * 360
+        for _ in 0..<4 {
+            let s = at(t)
+            t = 720 - 4 * lon - s.eot + sign * hourAngle(alt, s.dec)
+        }
+        return t
+    }
+    let ramadan = SAUDI_RAMADAN.contains { date >= $0.0 && date <= $0.1 }
+    let maghrib = event(-0.8333, 1) + 1.0 / 60
+    return DayMinutes(
+        fajr: transit - hourAngle(-SAUDI_FAJR, dayDec) + 1.0 / 60,
+        sunrise: event(-0.8333, -1) + 2.0 / 60,
+        dhuhr: transit + 1.0 / 60,
+        asr: transit + hourAngle(asrAlt, dayDec) + 1.0 / 60,
+        maghrib: maghrib,
+        isha: maghrib.isFinite ? ceil(maghrib) + (ramadan ? 120 : 90) : Double.nan)
+}
+
+/// On the minute the calendar prints: sunrise down, the rest up. Nil where a time does not form.
+func saudiMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ day: Int, asrShadow: Double = 1) -> DayMinutes? {
+    var r = saudiRawMinutes(lat, lon, year, month0, day, asrShadow: asrShadow)
+    if r.all.contains(where: { !$0.isFinite }) { return nil }
+    let sunrise = floor(r.sunrise)
+    r = r.mapped { ceil($0) }
+    r.sunrise = sunrise
+    return r
+}
+
 // ---------------------------------------------------------------- United Kingdom: Wifaqul Ulama
 
 /// Wifaqul Ulama's timetables: Fajr 18° (on the sun of 0h UT where the event's own does not reach it, else the middle of that date's sunset and the day before's sunrise), sunrise −0.8333°, Zuhr transit + 4, Asr on the noon shadow of the sun 90 minutes before 0h UT, Maghrib sunset + 5, Isha the earlier of 15° and a seventh of the night; nearest minute, the Shafi'i Asr rounded down. Nil where a time does not form.

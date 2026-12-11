@@ -709,6 +709,41 @@ sun of 2025–2026 gives 97.50 %; on 2023–2026 it is the other way round
 (97.2–97.3 % against 98.9–99.0 %), so the change is a change of program
 at the turn of the year, not a better fit for every year.
 
+## Saudi Arabia: the Umm al-Qura calendar
+
+`src/methods/saudi.ts`. The prayer times the Umm al-Qura calendar's own
+service (King Abdulaziz City for Science and Technology, for the
+calendar's site) gives for a point, read off two years of its answers —
+2026 and 2027 — at the 173 cities the site lists, each at the point the
+site sends for it (`data/places/saudiCities.json`).
+
+- **The precise apparent sun** (`src/sun/preciseSun.ts`).
+- **Dhuhr** at the transit, the equation of time iterated at it.
+- **Fajr** with the sun 18.5° below the horizon and **Asr** where the
+  shadow is one length beyond the noon shadow, both counted from the
+  transit with the sun's **declination read at 21 h UT of the date** —
+  midnight on the kingdom's clock at the date's end — and not at the
+  time itself. Plain geometry, no refraction.
+- **Sunrise** and **Maghrib** with the sun's centre 0.8333° below the
+  horizon, the sun at each time's own moment (iterated).
+- **A second's margin**, two at sunrise, and every time rounded to the
+  safe side: sunrise down to its minute, the others up.
+- **Isha ninety minutes after the Maghrib printed**, 120 in Ramadan as
+  the calendar dates it (`SAUDI_RAMADAN`, 1447–1460 AH from the service
+  itself; a later year has no Ramadan here until it is added).
+- **On some dates, the day before's sun.** Once or twice a lunar month
+  — 38 dates in 2026–2027, two to five days after the new moon — the
+  service computes every time of the date with the sun of the day
+  before: on those dates the day before's computation gives the printed
+  minute for 25,677 of the 25,777 city times the date's own misses, at
+  every city alike. No rule found names the dates, so they are listed
+  (`SAUDI_PREVIOUS_DAY`) for the years read; on a later date like them
+  the method is a minute off, and the correction list of that year has
+  it.
+
+The method alone is on the printed minute for 99.66 % of the times and
+never more than a minute from it; the correction list has the rest.
+
 ## Checking a port
 
 1. Take `test/vectors.json`. For each case, compute the six times at the

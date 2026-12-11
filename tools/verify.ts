@@ -243,6 +243,7 @@ export function checkAuthority(a: CheckRun): Result | null {
     tehran: 'Iran — the Institute of Geophysics’ sheets',
     wifaq: 'United Kingdom — Wifaqul Ulama’s timetables',
     tunisia: 'Tunisia — the Institute’s times',
+    saudi: 'Saudi Arabia — the Umm al-Qura calendar’s times',
   };
   return check(names[a], placesOf(a), path.join(TABLES, a, 'v1/cities'));
 }

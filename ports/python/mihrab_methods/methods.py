@@ -994,6 +994,82 @@ def tunisia_minutes(lat, lon, year, month0, day, asr_shadow=1, dip_deg=0, dip_su
     return {k: math.floor(v + 0.5) for k, v in r.items()}
 
 
+# ---------------------------------------------------------------- Saudi Arabia: the Umm al-Qura calendar
+
+SAUDI_FAJR = 18.5
+SAUDI_DECLINATION_HOUR = 21
+SAUDI_RAMADAN = [
+    ('2026-02-18', '2026-03-19'),
+    ('2027-02-08', '2027-03-08'),
+    ('2028-01-28', '2028-02-25'),
+    ('2029-01-16', '2029-02-13'),
+    ('2030-01-05', '2030-02-03'),
+    ('2030-12-26', '2031-01-23'),
+    ('2031-12-16', '2032-01-13'),
+    ('2032-12-04', '2033-01-01'),
+    ('2033-11-23', '2033-12-22'),
+    ('2034-11-12', '2034-12-11'),
+    ('2035-11-01', '2035-11-30'),
+    ('2036-10-21', '2036-11-18'),
+    ('2037-10-10', '2037-11-07'),
+    ('2038-09-30', '2038-10-28'),
+]
+SAUDI_PREVIOUS_DAY = frozenset([
+    '2026-01-23', '2026-02-21', '2026-02-22', '2026-03-23', '2026-04-21', '2026-05-20', '2026-05-21', '2026-06-19',
+    '2026-07-18', '2026-07-19', '2026-08-17', '2026-09-15', '2026-09-16', '2026-10-15', '2026-11-13', '2026-11-14',
+    '2026-12-12', '2026-12-13', '2027-01-11', '2027-02-09', '2027-02-10', '2027-03-11', '2027-04-09', '2027-04-10',
+    '2027-05-09', '2027-06-07', '2027-06-08', '2027-07-06', '2027-07-07', '2027-08-05', '2027-09-03', '2027-09-04',
+    '2027-10-03', '2027-11-01', '2027-11-02', '2027-12-01', '2027-12-30', '2027-12-31',
+])
+
+
+def saudi_raw_minutes(lat, lon, year, month0, day, asr_shadow=1):
+    """Before rounding. The Umm al-Qura calendar's service (Saudi Arabia): the precise apparent sun; Dhuhr the transit; Fajr 18.5° and Asr from the transit on the declination of 21 h UT; sunrise and Maghrib at −0.8333° iterated; a second's margin (two at sunrise), sunrise down and the rest up; Isha Maghrib + 90 (120 in its Ramadan); on SAUDI_PREVIOUS_DAY the day before's sun."""
+    date = '%04d-%02d-%02d' % (year, month0 + 1, day)
+    d0 = _d0(year, month0, day - 1 if date in SAUDI_PREVIOUS_DAY else day)
+
+    def at(t):
+        return precise_apparent_sun(d0 + t / 1440)
+
+    sp, cp = math.sin(lat * RAD), math.cos(lat * RAD)
+
+    def hour_angle(alt, dec):
+        c = (math.sin(alt * RAD) - sp * math.sin(dec)) / (cp * math.cos(dec))
+        return 4 * math.acos(c) / RAD if abs(c) <= 1 else NAN
+
+    transit = 720 - 4 * lon
+    for _ in range(4):
+        transit = 720 - 4 * lon - at(transit)[1]
+    day_dec = at(SAUDI_DECLINATION_HOUR * 60)[0]
+    asr_alt = math.atan(1 / (asr_shadow + math.tan(abs(lat * RAD - day_dec)))) / RAD
+
+    def event(alt, sign):
+        t = transit + sign * 360
+        for _ in range(4):
+            dec, eot = at(t)
+            t = 720 - 4 * lon - eot + sign * hour_angle(alt, dec)
+        return t
+
+    ramadan = any(a <= date <= b for a, b in SAUDI_RAMADAN)
+    maghrib = event(-0.8333, 1) + 1 / 60
+    return {
+        'fajr': transit - hour_angle(-SAUDI_FAJR, day_dec) + 1 / 60,
+        'sunrise': event(-0.8333, -1) + 2 / 60,
+        'dhuhr': transit + 1 / 60,
+        'asr': transit + hour_angle(asr_alt, day_dec) + 1 / 60,
+        'maghrib': maghrib,
+        'isha': (math.ceil(maghrib) + (120 if ramadan else 90)) if math.isfinite(maghrib) else NAN,
+    }
+
+
+def saudi_minutes(lat, lon, year, month0, day, asr_shadow=1):
+    """On the minute the calendar prints: sunrise down, the rest up. None where a time does not form."""
+    r = saudi_raw_minutes(lat, lon, year, month0, day, asr_shadow)
+    if not all(math.isfinite(v) for v in r.values()):
+        return None
+    return {k: (math.floor(v) if k == 'sunrise' else math.ceil(v)) for k, v in r.items()}
+
+
 # ---------------------------------------------------------------- United Kingdom: Wifaqul Ulama
 
 

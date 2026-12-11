@@ -9,7 +9,25 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **Saudi Arabia, revision 1: a twenty-second method.** The prayer times of
+  the Umm al-Qura calendar's own service (King Abdulaziz City for Science
+  and Technology) for the 173 cities the calendar's site lists:
+  `mihrab-methods/saudi`, authority `saudi`. The precise apparent sun;
+  Dhuhr at the transit; Fajr at 18.5° and Asr on the declination of 21 h
+  UT; sunrise and Maghrib at 0.8333°; a second's margin and every time
+  rounded to the safe side; Isha ninety minutes after Maghrib, 120 in
+  Ramadan; and, on 38 listed dates of 2026–2027, every time on the day
+  before's sun (`docs/methods.md`). With its correction list the method
+  matches every printed time of 2026 and 2027 at every city.
+  `certification.json` gains a `saudi` entry and
+  `data/corrections/saudi.json` is new; `defaultAuthorityFor` answers
+  `saudi` in Saudi Arabia (its outline whole; Yemen's, Oman's, Iraq's and
+  Bahrain's strips extended). In every port (`saudi_minutes` /
+  `saudiMinutes`, `REVISIONS` with `saudi: 1`). No other method's output
+  changes.
+- **`scripts/new-authority.py`** finds the import line of a method file
+  that already imports more than one name, and puts the new authority's
+  branch above whichever authority comes first in `compute.ts`.
 
 ## 1.30.0 — 2026-12-10
 

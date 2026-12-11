@@ -33,6 +33,7 @@ const PICK: Record<string, string[]> = {
   tehran: ['tehran:26', 'tehran:25', 'tehran:4'],
   wifaq: ['wifaq:13', 'wifaq:1', 'wifaq:69', 'wifaq:25'],
   tunisia: ['tunisia:1', 'tunisia:16', 'tunisia:3', 'tunisia:13'],
+  saudi: ['saudi:1002', 'saudi:1001', 'saudi:74'],
 };
 
 /**

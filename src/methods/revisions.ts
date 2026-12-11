@@ -28,4 +28,5 @@ export const METHOD_REVISION = {
   tehran: 1,
   wifaq: 2,
   tunisia: 4,
+  saudi: 1,
 } as const;

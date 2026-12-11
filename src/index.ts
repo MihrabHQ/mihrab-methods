@@ -31,6 +31,7 @@ import './authorities/uae.js';
 import './authorities/tehran.js';
 import './authorities/wifaq.js';
 import './authorities/tunisia.js';
+import './authorities/saudi.js';
 
 export * from './core/index.js';
 export { diyanetCountry } from './authorities/diyanet.js';

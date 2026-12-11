@@ -880,6 +880,76 @@ fun tunisiaMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, a
     return if (r.allFinite) r.mapped { floor(it + 0.5) } else null
 }
 
+// ---------------------------------------------------------------- Saudi Arabia: the Umm al-Qura calendar
+
+const val SAUDI_FAJR = 18.5
+const val SAUDI_DECLINATION_HOUR = 21.0
+val SAUDI_RAMADAN: List<Pair<String, String>> = listOf(
+    "2026-02-18" to "2026-03-19",
+    "2027-02-08" to "2027-03-08",
+    "2028-01-28" to "2028-02-25",
+    "2029-01-16" to "2029-02-13",
+    "2030-01-05" to "2030-02-03",
+    "2030-12-26" to "2031-01-23",
+    "2031-12-16" to "2032-01-13",
+    "2032-12-04" to "2033-01-01",
+    "2033-11-23" to "2033-12-22",
+    "2034-11-12" to "2034-12-11",
+    "2035-11-01" to "2035-11-30",
+    "2036-10-21" to "2036-11-18",
+    "2037-10-10" to "2037-11-07",
+    "2038-09-30" to "2038-10-28",
+)
+val SAUDI_PREVIOUS_DAY: Set<String> = setOf(
+    "2026-01-23", "2026-02-21", "2026-02-22", "2026-03-23", "2026-04-21", "2026-05-20", "2026-05-21", "2026-06-19",
+    "2026-07-18", "2026-07-19", "2026-08-17", "2026-09-15", "2026-09-16", "2026-10-15", "2026-11-13", "2026-11-14",
+    "2026-12-12", "2026-12-13", "2027-01-11", "2027-02-09", "2027-02-10", "2027-03-11", "2027-04-09", "2027-04-10",
+    "2027-05-09", "2027-06-07", "2027-06-08", "2027-07-06", "2027-07-07", "2027-08-05", "2027-09-03", "2027-09-04",
+    "2027-10-03", "2027-11-01", "2027-11-02", "2027-12-01", "2027-12-30", "2027-12-31",
+)
+
+/** Before rounding. The Umm al-Qura calendar's service (Saudi Arabia): the precise apparent sun; Dhuhr the transit; Fajr 18.5° and Asr from the transit on the declination of 21 h UT; sunrise and Maghrib at −0.8333° iterated; a second's margin (two at sunrise), sunrise down and the rest up; Isha Maghrib + 90 (120 in its Ramadan); on SAUDI_PREVIOUS_DAY the day before's sun. */
+fun saudiRawMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, asrShadow: Double = 1.0): DayMinutes {
+    val date = "%04d-%02d-%02d".format(year, month0 + 1, day)
+    val d0 = d0Of(year, month0, if (date in SAUDI_PREVIOUS_DAY) day - 1 else day)
+    fun at(t: Double) = preciseApparentSun(d0 + t / 1440)
+    val sp = sin(lat * RAD)
+    val cp = cos(lat * RAD)
+    fun hourAngle(alt: Double, dec: Double): Double {
+        val c = (sin(alt * RAD) - sp * sin(dec)) / (cp * cos(dec))
+        return if (abs(c) <= 1) 4 * acos(c) / RAD else Double.NaN
+    }
+    var transit = 720 - 4 * lon
+    repeat(4) { transit = 720 - 4 * lon - at(transit).eot }
+    val dayDec = at(SAUDI_DECLINATION_HOUR * 60).dec
+    val asrAlt = atan(1 / (asrShadow + tan(abs(lat * RAD - dayDec)))) / RAD
+    fun event(alt: Double, sign: Double): Double {
+        var t = transit + sign * 360
+        repeat(4) {
+            val s = at(t)
+            t = 720 - 4 * lon - s.eot + sign * hourAngle(alt, s.dec)
+        }
+        return t
+    }
+    val ramadan = SAUDI_RAMADAN.any { (a, b) -> date >= a && date <= b }
+    val maghrib = event(-0.8333, 1.0) + 1.0 / 60
+    return DayMinutes(
+        transit - hourAngle(-SAUDI_FAJR, dayDec) + 1.0 / 60,
+        event(-0.8333, -1.0) + 2.0 / 60,
+        transit + 1.0 / 60,
+        transit + hourAngle(asrAlt, dayDec) + 1.0 / 60,
+        maghrib,
+        if (maghrib.isFinite()) ceil(maghrib) + (if (ramadan) 120 else 90) else Double.NaN,
+    )
+}
+
+/** On the minute the calendar prints: sunrise down, the rest up. Null where a time does not form. */
+fun saudiMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, asrShadow: Double = 1.0): DayMinutes? {
+    val r = saudiRawMinutes(lat, lon, year, month0, day, asrShadow)
+    if (!r.allFinite) return null
+    return r.mapped { ceil(it) }.also { it.sunrise = floor(r.sunrise) }
+}
+
 // ---------------------------------------------------------------- United Kingdom: Wifaqul Ulama
 
 /** Wifaqul Ulama's timetables: Fajr 18° (on the sun of 0h UT where the event's own does not reach it, else the middle of that date's sunset and the day before's sunrise), sunrise −0.8333°, Zuhr transit + 4, Asr on the noon shadow of the sun 90 minutes before 0h UT, Maghrib sunset + 5, Isha the earlier of 15° and a seventh of the night; nearest minute, the Shafi'i Asr rounded down. Null where a time does not form. */
