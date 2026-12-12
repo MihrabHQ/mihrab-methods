@@ -83,3 +83,56 @@ them, and fails when an app would refuse a list or fall back to the method
 alone. A red `feed` badge in the README is the one thing here that needs
 action at once: fix or revert on a branch, then check that
 `npm run feed-check` passes before merging.
+
+## 6. Adding an authority
+
+1. **The method first, outside the registries**: `src/methods/<x>.ts`, pure
+   functions of a point and a date that give the minute the timetable
+   prints. Fit it against the reference tables until what is left is a
+   minute here and there; a correction list only ever moves a time by one
+   minute, so a difference of two is the method's (or a slip in the table,
+   which is set aside and said in `docs/status.md`).
+2. **Wire it**: `python3 scripts/new-authority.py <definition>.json` (its
+   header says what the definition holds) writes the authority, its entry
+   point and the registries. The places go in `data/places/`, each at the
+   point the authority computes it at; a place may carry what the method
+   needs of it (a horizon, its own minutes).
+3. **The record**, in this order:
+   `npm run embed && npm run corrections -- <x> && npm run certify -- <x> &&
+   npm run vectors && npm run openapi && npm run readme && npm run preflight`.
+   `certify` must print 0 off. `tools/vectors.ts` gets the dates that test
+   the method's edges (a leap day, a clock change, a rule's first and last
+   day).
+4. **Where it is the default**: `src/locate.ts`, and the country's outline in
+   `data/locate/countryOutlines.json` if the country is not drawn yet. Check
+   that every listed place is found in its own country: small islands and
+   border towns fall outside a coarse outline.
+5. **The ports**: the same method in Python, Swift, Kotlin and Dart under
+   `ports/`, each passing the vectors (0 off).
+6. **The words**: its section in `docs/methods.md` and `docs/status.md`, a
+   `CHANGELOG.md` line under Unreleased. Then push; npm and the API follow by
+   themselves. The Mihrab app takes it in afterwards, by its own guide.
+
+## 7. How long a method is certified, and the turn of the year
+
+- A method is `certified` over the dates its tables were checked on
+  (`certifiedFrom` to `certifiedUntil`) and `method-only` outside them: the
+  same calculation, without the list, a minute off now and then. When an
+  authority publishes more days the list is renewed and the span grows, with
+  no release needed: installed apps read the list from `main`.
+- **A table printed again every year** (Bulgaria's, the Maldives') is
+  certified for every year from the first date checked, with
+  `certifiedUntil` null: `REPEATS` in `src/core/compute.ts` names the year
+  whose list stands for the others, by day of the year or
+  (`REPEATS_BY_MONTH_DAY`) by month and day. `src/core/api.ts` and
+  `test/api.test.ts` hold it; every port's correction lookup does the same.
+  Claim it only for a table read as the same in more than one year.
+- **A new year can be the one thing a year of tables did not show**: a
+  method fitted on one year may need the year before's sun, or a parameter
+  that changed in January. Before a list grows into a new year, compare the
+  method alone on the new year's days with the year before; a list that
+  mends a whole year a minute at a time is a method that no longer fits, and
+  the answer is a new revision, not a longer list.
+- Dates the method names itself (a calendar's Ramadan, days computed on the
+  day before's sun) are listed in the method only as far as they were read.
+  Say in the method how far, and extend them with the tables.
