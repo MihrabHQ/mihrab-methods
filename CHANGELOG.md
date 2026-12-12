@@ -9,7 +9,21 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **Maldives, revision 1: a twenty-fourth method.** The Ministry of Islamic
+  Affairs' prayer times for its 42 island groups: `mihrab-methods/maldives`,
+  authority `maldives`. The Ministry prints one table again every year, by
+  the month and the day; the method takes the precise apparent sun of 1970
+  on the same month and day at noon on the islands' clock, Dhuhr at the
+  transit, Fajr 19.2°, sunrise 1.6°, Maghrib 1.8°, Isha 19.6°, Asr at one
+  shadow, at each group's own point with the group's own minutes
+  (`Place.prayerMinutes`, new), rounded to the nearest minute
+  (docs/methods.md). Certified over 2026–2028, 0 of 276,144 off; the method
+  alone is on 90.5 % of the times and its correction list, 2028's, stands
+  for every year: a correction list can now repeat by the month and the day
+  (`REPEATS_BY_MONTH_DAY`, `CorrectionList.correction`'s `monthDay`, in
+  every port). `defaultAuthorityFor` answers `maldives` across the atolls.
+  In every port (`maldives_minutes` / `maldivesMinutes`, `REVISIONS` with
+  `maldives: 1`). No other method's output changes.
 
 ## 1.32.0 — 2026-12-12
 

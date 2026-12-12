@@ -1,7 +1,7 @@
 {
   "name": "mihrab-methods",
   "version": "1.32.0",
-  "description": "Accurate, offline-first Islamic prayer times library: the calculation methods of national Islamic authorities (Diyanet, Islamiska Förbundet in Sweden, Morocco’s Habous, Indonesia’s Kemenag, Egypt, the UAE, Qatar, Kuwait, Saudi Arabia’s Umm al-Qura, Norway (Islamsk Råd) and more), each reproducing its published timetable to the minute. Fajr, Dhuhr, Asr, Maghrib, Isha. TypeScript, no dependencies; free HTTP API.",
+  "description": "Accurate, offline-first Islamic prayer times library: the calculation methods of national Islamic authorities (Diyanet, Islamiska Förbundet in Sweden, Morocco’s Habous, Indonesia’s Kemenag, Egypt, the UAE, Qatar, Kuwait, Saudi Arabia’s Umm al-Qura, Norway (Islamsk Råd), the Maldives and more), each reproducing its published timetable to the minute. Fajr, Dhuhr, Asr, Maghrib, Isha. TypeScript, no dependencies; free HTTP API.",
   "license": "MPL-2.0",
   "author": "Hassan El Ghamri",
   "repository": {
@@ -62,6 +62,7 @@
     "./dist/*/tunisia.js",
     "./dist/*/saudi.js",
     "./dist/*/norway.js",
+    "./dist/*/maldives.js",
     "./dist/*/authorities/*.js",
     "./src/index.ts",
     "./src/sweden.ts",
@@ -87,6 +88,7 @@
     "./src/tunisia.ts",
     "./src/saudi.ts",
     "./src/norway.ts",
+    "./src/maldives.ts",
     "./src/authorities/*.ts"
   ],
   "engines": {
@@ -353,6 +355,16 @@
         "default": "./dist/cjs/norway.js"
       }
     },
+    "./maldives": {
+      "import": {
+        "types": "./dist/esm/maldives.d.ts",
+        "default": "./dist/esm/maldives.js"
+      },
+      "require": {
+        "types": "./dist/cjs/maldives.d.ts",
+        "default": "./dist/cjs/maldives.js"
+      }
+    },
     "./locate": {
       "import": {
         "types": "./dist/esm/locate.d.ts",
@@ -451,6 +463,9 @@
       ],
       "norway": [
         "./dist/cjs/norway.d.ts"
+      ],
+      "maldives": [
+        "./dist/cjs/maldives.d.ts"
       ],
       "locate": [
         "./dist/cjs/locate.d.ts"

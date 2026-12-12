@@ -9,12 +9,12 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
 
-enum class Authority { sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway }
+enum class Authority { sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway, maldives }
 
 enum class Prayer { fajr, sunrise, dhuhr, asr, maghrib, isha }
 
 /** The method revisions this port reproduces. A correction list belongs to one revision. */
-val REVISIONS: Map<String, Int> = mapOf("sweden" to 1, "diyanet" to 2, "morocco" to 3, "algeria" to 1, "indonesia" to 2, "turkiyetakvimi" to 2, "kazakhstan" to 1, "egypt" to 1, "brunei" to 1, "qatar" to 3, "kuwait" to 1, "jordan" to 1, "tatarstan" to 1, "cdum" to 1, "albania" to 1, "bulgaria" to 2, "banuri" to 1, "uae" to 1, "tehran" to 1, "wifaq" to 2, "tunisia" to 4, "saudi" to 1, "norway" to 1)
+val REVISIONS: Map<String, Int> = mapOf("sweden" to 1, "diyanet" to 2, "morocco" to 3, "algeria" to 1, "indonesia" to 2, "turkiyetakvimi" to 2, "kazakhstan" to 1, "egypt" to 1, "brunei" to 1, "qatar" to 3, "kuwait" to 1, "jordan" to 1, "tatarstan" to 1, "cdum" to 1, "albania" to 1, "bulgaria" to 2, "banuri" to 1, "uae" to 1, "tehran" to 1, "wifaq" to 2, "tunisia" to 4, "saudi" to 1, "norway" to 1, "maldives" to 1)
 
 /**
  * A place as the library's lists have it (data/places). Use the coordinates
@@ -36,6 +36,8 @@ class Place(
     val dipMaghribDeg: Double? = null,
     /** Jordan: the zone's margin on Fajr, minutes. */
     val fajrMinutes: Double? = null,
+    /** Maldives: the island group's own minutes, added to each time (Fajr, sunrise, Dhuhr, Asr, Maghrib, Isha). */
+    val prayerMinutes: DoubleArray? = null,
     val highland: Boolean = false,
     val twilightDip: Boolean = false,
     val afternoon: Pair<Double, Double>? = null,
@@ -71,10 +73,15 @@ class CorrectionList(points: Map<String, List<String>>, private val from: String
         }
     }
 
-    /** A table reprinted every year (Bulgaria): outside the list's span, the entry for the same day of the year in `repeatsYear`. */
-    fun correction(lat: Double, lon: Double, date: String, repeatsYear: Int? = null): Map<Prayer, Int>? {
+    /**
+     * A table reprinted every year (Bulgaria): outside the list's span, the entry for the same day of the year in `repeatsYear`.
+     * `monthDay` (the Maldives): the entry for the same month and day in `repeatsYear` instead.
+     */
+    fun correction(lat: Double, lon: Double, date: String, repeatsYear: Int? = null, monthDay: Boolean = false): Map<Prayer, Int>? {
         var d = date
-        if (repeatsYear != null && from.isNotEmpty() && (date < from || date > to)) {
+        if (repeatsYear != null && monthDay && from.isNotEmpty() && (date < from || date > to)) {
+            d = repeatsYear.toString().padStart(4, '0') + date.substring(4)
+        } else if (repeatsYear != null && from.isNotEmpty() && (date < from || date > to)) {
             val at = LocalDate.parse(date)
             d = at.plusDays(LocalDate.of(repeatsYear, 1, 1).toEpochDay() - LocalDate.of(at.year, 1, 1).toEpochDay()).toString()
         }
@@ -161,6 +168,7 @@ fun timesFor(place: Place, date: String, corrections: CorrectionList? = null, as
         Authority.albania -> albaniaMinutes(place.lon, year, month0, day, asrShadow)
         Authority.bulgaria -> bulgariaMinutes(place.lon, year, month0, day, asrShadow)
         Authority.banuri -> banuriMinutes(place.lat, place.lon, year, month0, day)
+        Authority.maldives -> maldivesMinutes(place.lat, place.lon, year, month0, day, place.prayerMinutes ?: doubleArrayOf(0.0, 0.0, 0.0, 0.0, 0.0, 0.0), asrShadow)
         Authority.norway -> norwayMinutes(place.lat, place.lon, year, month0, day)
         Authority.saudi -> saudiMinutes(place.lat, place.lon, year, month0, day, asrShadow)
         Authority.tunisia -> tunisiaMinutes(place.lat, place.lon, year, month0, day, asrShadow,
@@ -175,7 +183,11 @@ fun timesFor(place: Place, date: String, corrections: CorrectionList? = null, as
         Prayer.fajr to t.fajr.toInt(), Prayer.sunrise to t.sunrise.toInt(), Prayer.dhuhr to t.dhuhr.toInt(),
         Prayer.asr to t.asr.toInt(), Prayer.maghrib to t.maghrib.toInt(), Prayer.isha to t.isha.toInt(),
     )
-    corrections?.correction(place.lat, place.lon, date, if (place.authority == Authority.bulgaria) BULGARIA_SUN_YEAR else null)?.forEach { (k, step) ->
+    corrections?.correction(
+        place.lat, place.lon, date,
+        when (place.authority) { Authority.bulgaria -> BULGARIA_SUN_YEAR; Authority.maldives -> MALDIVES_LIST_YEAR; else -> null },
+        place.authority == Authority.maldives,
+    )?.forEach { (k, step) ->
         // the lists are of the standard Asr only
         if (!(k == Prayer.asr && asrShadow != 1.0)) out[k] = out.getValue(k) + step
     }

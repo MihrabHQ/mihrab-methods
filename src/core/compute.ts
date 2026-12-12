@@ -26,6 +26,7 @@ import { wifaqTimes } from '../methods/wifaq.js';
 import { tunisiaTimes, tunisiaTwilightDip } from '../methods/tunisia.js';
 import { saudiTimes } from '../methods/saudi.js';
 import { norwayTimes } from '../methods/norway.js';
+import { maldivesTimes, MALDIVES_LIST_YEAR } from '../methods/maldives.js';
 import { authorityData } from './registry.js';
 import { placeClockAt } from './clock.js';
 import type { AsrChoice, Authority, Instants, Place, PrayerKey } from './types.js';
@@ -70,11 +71,16 @@ export function asrFor(authority: Authority, asrShadow: 1 | 2 = 1, asr?: AsrChoi
  * correction entries stand for every other (CorrectionList.correction). Bulgaria: the Office's page
  * has been 2026's table, day for day, in every Internet Archive capture from September 2020 to 2025.
  */
-export const REPEATS: Partial<Record<Authority, number>> = { bulgaria: BULGARIA_SUN_YEAR };
+export const REPEATS: Partial<Record<Authority, number>> = { bulgaria: BULGARIA_SUN_YEAR, maldives: MALDIVES_LIST_YEAR };
+/**
+ * Of those, the ones reprinted by the month and the day rather than the day of the year: the
+ * Maldives' table has a row for 29 February, used only in a leap year, and its list is a leap year's.
+ */
+export const REPEATS_BY_MONTH_DAY: ReadonlySet<Authority> = new Set<Authority>(['maldives']);
 
 /** What the correction list moves on a day at a place: minutes by prayer, or undefined. Asr is the printed one's. */
 export function correctionAt(place: Place, year: number, month: number, day: number): Partial<Record<PrayerKey, number>> | undefined {
-  return authorityData(place.authority).corrections.correction(place.lat, place.lon, year, month, day, REPEATS[place.authority]) ?? undefined;
+  return authorityData(place.authority).corrections.correction(place.lat, place.lon, year, month, day, REPEATS[place.authority], REPEATS_BY_MONTH_DAY.has(place.authority)) ?? undefined;
 }
 
 /**
@@ -117,9 +123,12 @@ export function candidateInstants(place: Place, year: number, month: number, day
     case 'wifaq':
     case 'tunisia':
     case 'saudi':
-    case 'norway': {
+    case 'norway':
+    case 'maldives': {
       const t =
-        place.authority === 'norway'
+        place.authority === 'maldives'
+          ? maldivesTimes(place.lat, place.lon, year, month, day, place.prayerMinutes ?? [0, 0, 0, 0, 0, 0], shadow)
+          : place.authority === 'norway'
           ? norwayTimes(place.lat, place.lon, year, month, day)
           : place.authority === 'saudi'
           ? saudiTimes(place.lat, place.lon, year, month, day, shadow)
@@ -161,7 +170,7 @@ export function candidateInstants(place: Place, year: number, month: number, day
               ? takvimTimes(place.lat, place.lon, year, month, day, place.temkin, shadow)
               : kemenagTimes(place.lat, place.lon, year, month, day, { highland: place.highland, twilightDip: place.twilightDip, asrShadow: shadow, afternoon: place.afternoon });
       // the correction list: the authority's few times on the other side of a minute (the standard Asr only)
-      const c = !t || !fix ? undefined : fix.correction(place.lat, place.lon, year, month, day, REPEATS[place.authority]);
+      const c = !t || !fix ? undefined : fix.correction(place.lat, place.lon, year, month, day, REPEATS[place.authority], REPEATS_BY_MONTH_DAY.has(place.authority));
       if (!t || !c) return t;
       const mv = (d: Date, k: PrayerKey) => new Date(d.getTime() + (k === 'asr' && !printedAsr ? 0 : (c[k] ?? 0)) * 60_000);
       return { fajr: mv(t.fajr, 'fajr'), sunrise: mv(t.sunrise, 'sunrise'), dhuhr: mv(t.dhuhr, 'dhuhr'), asr: mv(t.asr, 'asr'), maghrib: mv(t.maghrib, 'maghrib'), isha: mv(t.isha, 'isha') };

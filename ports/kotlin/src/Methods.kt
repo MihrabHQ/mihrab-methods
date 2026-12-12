@@ -1679,3 +1679,42 @@ fun norwayMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, me
     val off = norwayOffset(key)
     return DayMinutes(c[0] - off, c[1] - off, c[2] - off, c[3] - off, c[4] - off, c[5] - off)
 }
+
+// ---------------------------------------------------------------- Maldives: the Ministry of Islamic Affairs' table (src/methods/maldives.ts)
+
+const val MALDIVES_SUN_YEAR = 1970
+const val MALDIVES_LIST_YEAR = 2028
+private const val MALDIVES_FAJR = 19.2
+private const val MALDIVES_SUNRISE = 1.6
+private const val MALDIVES_MAGHRIB = 1.8
+private const val MALDIVES_ISHA = 19.6
+
+/** Before rounding, minutes of UT: the sun of 1970 on the same month and day at 07:00 UT; the group's own minutes added. */
+fun maldivesRawMinutes(lat: Double, lon: Double, month0: Int, day: Int, minutes: DoubleArray, asrShadow: Double = 1.0): DayMinutes {
+    val days = (dayKey(MALDIVES_SUN_YEAR, month0, day) - J2000_DAYS).toDouble()
+    val s = preciseApparentSun(days - 5.0 / 24)
+    val sp = sin(lat * RAD)
+    val cp = cos(lat * RAD)
+    fun hourAngle(alt: Double): Double {
+        val c = (sin(alt * RAD) - sp * sin(s.dec)) / (cp * cos(s.dec))
+        return if (abs(c) <= 1) 4 * acos(c) / RAD else Double.NaN
+    }
+    val transit = 720 - 4 * lon - s.eot
+    val asrAlt = atan(1 / (asrShadow + tan(abs(lat * RAD - s.dec)))) / RAD
+    return DayMinutes(
+        transit - hourAngle(-MALDIVES_FAJR) + minutes[0],
+        transit - hourAngle(-MALDIVES_SUNRISE) + minutes[1],
+        transit + minutes[2],
+        transit + hourAngle(asrAlt) + minutes[3],
+        transit + hourAngle(-MALDIVES_MAGHRIB) + minutes[4],
+        transit + hourAngle(-MALDIVES_ISHA) + minutes[5],
+    )
+}
+
+/** On the nearest minute, minutes of UT. The year is not used: the table is the same every year. */
+@Suppress("UNUSED_PARAMETER")
+fun maldivesMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, minutes: DoubleArray, asrShadow: Double = 1.0): DayMinutes? {
+    val r = maldivesRawMinutes(lat, lon, month0, day, minutes, asrShadow)
+    if (!r.allFinite) return null
+    return r.mapped { floor(it + 0.5) }
+}

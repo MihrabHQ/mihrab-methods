@@ -36,6 +36,10 @@ export class CorrectionList {
    * year, and its method takes that year's sun (Bulgaria: BULGARIA_SUN_YEAR). Outside the list's
    * span the list then answers with that year's entry for the same day of the year — the same
    * minutes the table moves, because it is the same table. Inside the span, the date's own.
+   *
+   * `monthDay`: the table is reprinted by the month and the day instead (the Maldives), so a date
+   * outside the span is looked up as the same month and day in `repeatsYear` — a leap year, for
+   * 29 February.
    */
   correction(
     lat: number,
@@ -44,9 +48,12 @@ export class CorrectionList {
     month: number,
     day: number,
     repeatsYear?: number,
+    monthDay = false,
   ): Partial<Record<PrayerKey, number>> | undefined {
     let date = isoOf(year, month, day);
-    if (repeatsYear !== undefined && (date < this.source.from || date > this.source.to)) {
+    if (repeatsYear !== undefined && monthDay && (date < this.source.from || date > this.source.to)) {
+      date = `${String(repeatsYear).padStart(4, '0')}${date.slice(4)}`;
+    } else if (repeatsYear !== undefined && (date < this.source.from || date > this.source.to)) {
       const at = new Date(Date.UTC(year, month, day) + (Date.UTC(repeatsYear, 0, 1) - Date.UTC(year, 0, 1)));
       date = isoOf(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate());
     }

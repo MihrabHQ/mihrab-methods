@@ -17,7 +17,7 @@ from . import methods
 
 PRAYERS = ('fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha')
 #: The method revisions this port reproduces. A correction list belongs to one revision.
-REVISIONS = {'sweden': 1, 'diyanet': 2, 'morocco': 3, 'algeria': 1, 'indonesia': 2, 'turkiyetakvimi': 2, 'kazakhstan': 1, 'egypt': 1, 'brunei': 1, 'qatar': 3, 'kuwait': 1, 'jordan': 1, 'tatarstan': 1, 'cdum': 1, 'albania': 1, 'bulgaria': 2, 'banuri': 1, 'uae': 1, 'tehran': 1, 'wifaq': 2, 'tunisia': 4, 'saudi': 1, 'norway': 1}
+REVISIONS = {'sweden': 1, 'diyanet': 2, 'morocco': 3, 'algeria': 1, 'indonesia': 2, 'turkiyetakvimi': 2, 'kazakhstan': 1, 'egypt': 1, 'brunei': 1, 'qatar': 3, 'kuwait': 1, 'jordan': 1, 'tatarstan': 1, 'cdum': 1, 'albania': 1, 'bulgaria': 2, 'banuri': 1, 'uae': 1, 'tehran': 1, 'wifaq': 2, 'tunisia': 4, 'saudi': 1, 'norway': 1, 'maldives': 1}
 
 _UTC = datetime.timezone.utc
 
@@ -56,11 +56,14 @@ class CorrectionList:
         with open(path, encoding='utf-8') as f:
             return cls(json.load(f))
 
-    def correction(self, lat, lon, date, repeats_year=None):
-        """A table reprinted every year (Bulgaria): outside the list's span, the entry for the same day of the year in repeatsYear."""
+    def correction(self, lat, lon, date, repeats_year=None, month_day=False):
+        """A table reprinted every year (Bulgaria): outside the list's span, the entry for the same day of the year in repeatsYear.
+        `month_day` (the Maldives): the entry for the same month and day in repeatsYear instead."""
         d = date
         lo, hi = self.source.get('from', ''), self.source.get('to', '')
-        if repeats_year is not None and lo and (date < lo or date > hi):
+        if repeats_year is not None and month_day and lo and (date < lo or date > hi):
+            d = '%04d%s' % (repeats_year, date[4:])
+        elif repeats_year is not None and lo and (date < lo or date > hi):
             at = datetime.date.fromisoformat(date)
             d = (at + (datetime.date(repeats_year, 1, 1) - datetime.date(at.year, 1, 1))).isoformat()
         return self._index.get(point_key(lat, lon), {}).get(d)
@@ -142,6 +145,8 @@ def minutes_for(place, date, corrections=None, asr_shadow=1):
         t = methods.bulgaria_minutes(place['lon'], year, month0, day, asr_shadow)
     elif a == 'banuri':
         t = methods.banuri_minutes(place['lat'], place['lon'], year, month0, day)
+    elif a == 'maldives':
+        t = methods.maldives_minutes(place['lat'], place['lon'], year, month0, day, place.get('prayerMinutes') or [0] * 6, asr_shadow)
     elif a == 'norway':
         t = methods.norway_minutes(place['lat'], place['lon'], year, month0, day)
     elif a == 'saudi':
@@ -161,7 +166,8 @@ def minutes_for(place, date, corrections=None, asr_shadow=1):
         raise ValueError('unknown authority: %r' % (a,))
     if t is None:
         return None
-    c = corrections.correction(place['lat'], place['lon'], date, methods.BULGARIA_SUN_YEAR if a == 'bulgaria' else None) if corrections else None
+    repeats = methods.BULGARIA_SUN_YEAR if a == 'bulgaria' else methods.MALDIVES_LIST_YEAR if a == 'maldives' else None
+    c = corrections.correction(place['lat'], place['lon'], date, repeats, a == 'maldives') if corrections else None
     if c:
         for k, step in c.items():
             if not (k == 'asr' and asr_shadow != 1):  # the lists are of the standard Asr only

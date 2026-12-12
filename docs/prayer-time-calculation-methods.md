@@ -87,8 +87,9 @@ formulas in [the methods reference](methods.md).
 | **Tunisia** | the Institute’s times | 26 | 142,305 | **0** | 99.162 % | 1,192 | 1 Jan 2025 → 31 Dec 2027 |
 | **Saudi Arabia** | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
 | **Norway** | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
+| **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
 
-23 of 23 methods certified; 0 of 82,350,063 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+24 of 24 methods certified; 0 of 82,626,207 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 

@@ -30,4 +30,5 @@ export const METHOD_REVISION = {
   tunisia: 4,
   saudi: 1,
   norway: 1,
+  maldives: 1,
 } as const;

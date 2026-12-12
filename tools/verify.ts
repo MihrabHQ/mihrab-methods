@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AUTHORITIES, placesOf, candidateInstants, type Authority, type Instants, type Place } from '../src/index.js';
 import { authorityData } from '../src/core/registry.js';
+import { correctionAt } from '../src/core/compute.js';
 
 const ROOT = path.join(__dirname, '..');
 export const TABLES = process.env.MIHRAB_TABLES ?? path.join(ROOT, '.tables');
@@ -97,7 +98,8 @@ export const minutes = (s: string | undefined) => {
  * listed times.
  */
 export function withCorrections(place: Place, alone: Instants, year: number, month0: number, day: number): Instants {
-  const c = authorityData(place.authority).corrections.correction(place.lat, place.lon, year, month0, day);
+  // as the library looks it up: a table reprinted every year finds its list's year (REPEATS)
+  const c = correctionAt(place, year, month0, day);
   if (!c) return alone;
   const out = { ...alone };
   for (const k of KEYS) if (c[k]) out[k] = new Date(alone[k].getTime() + c[k]! * 60_000);
@@ -245,6 +247,7 @@ export function checkAuthority(a: CheckRun): Result | null {
     tunisia: 'Tunisia — the Institute’s times',
     saudi: 'Saudi Arabia — the Umm al-Qura calendar’s times',
     norway: 'Norway — Islamsk Råd Norge’s times',
+    maldives: 'Maldives — the Ministry of Islamic Affairs’ table',
   };
   return check(names[a], placesOf(a), path.join(TABLES, a, 'v1/cities'));
 }

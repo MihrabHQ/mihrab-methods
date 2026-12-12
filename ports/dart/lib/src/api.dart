@@ -9,12 +9,12 @@ import 'dart:convert';
 
 import 'methods.dart';
 
-enum Authority { sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway }
+enum Authority { sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway, maldives }
 
 enum Prayer { fajr, sunrise, dhuhr, asr, maghrib, isha }
 
 /// The method revisions this port reproduces. A correction list belongs to one revision.
-const Map<String, int> revisions = {'sweden': 1, 'diyanet': 2, 'morocco': 3, 'algeria': 1, 'indonesia': 2, 'turkiyetakvimi': 2, 'kazakhstan': 1, 'egypt': 1, 'brunei': 1, 'qatar': 3, 'kuwait': 1, 'jordan': 1, 'tatarstan': 1, 'cdum': 1, 'albania': 1, 'bulgaria': 2, 'banuri': 1, 'uae': 1, 'tehran': 1, 'wifaq': 2, 'tunisia': 4, 'saudi': 1, 'norway': 1};
+const Map<String, int> revisions = {'sweden': 1, 'diyanet': 2, 'morocco': 3, 'algeria': 1, 'indonesia': 2, 'turkiyetakvimi': 2, 'kazakhstan': 1, 'egypt': 1, 'brunei': 1, 'qatar': 3, 'kuwait': 1, 'jordan': 1, 'tatarstan': 1, 'cdum': 1, 'albania': 1, 'bulgaria': 2, 'banuri': 1, 'uae': 1, 'tehran': 1, 'wifaq': 2, 'tunisia': 4, 'saudi': 1, 'norway': 1, 'maldives': 1};
 
 /// One change of a table's own clock: from a date on, minutes east of UTC.
 class ClockChange {
@@ -44,6 +44,9 @@ class Place {
 
   /// Jordan: the zone's margin on Fajr, minutes.
   final double? fajrMinutes;
+
+  /// Maldives: the island group's own minutes, added to each time (Fajr, sunrise, Dhuhr, Asr, Maghrib, Isha).
+  final List<double>? prayerMinutes;
   final bool highland, twilightDip;
 
   /// Indonesia: the point [lat, lon] the afternoon's times are taken at, where the list gives one.
@@ -67,6 +70,7 @@ class Place {
     this.dipDeg,
     this.dipMaghribDeg,
     this.fajrMinutes,
+    this.prayerMinutes,
     this.highland = false,
     this.twilightDip = false,
     this.afternoon,
@@ -101,9 +105,12 @@ class CorrectionList {
   }
 
   /// A table reprinted every year (Bulgaria): outside the list's span, the entry for the same day of the year in `repeatsYear`.
-  Map<Prayer, int>? correction(double lat, double lon, String date, [int? repeatsYear]) {
+  /// [monthDay] (the Maldives): the entry for the same month and day in `repeatsYear` instead.
+  Map<Prayer, int>? correction(double lat, double lon, String date, [int? repeatsYear, bool monthDay = false]) {
     var d = date;
-    if (repeatsYear != null && _from.isNotEmpty && (date.compareTo(_from) < 0 || date.compareTo(_to) > 0)) {
+    if (repeatsYear != null && monthDay && _from.isNotEmpty && (date.compareTo(_from) < 0 || date.compareTo(_to) > 0)) {
+      d = repeatsYear.toString().padLeft(4, '0') + date.substring(4);
+    } else if (repeatsYear != null && _from.isNotEmpty && (date.compareTo(_from) < 0 || date.compareTo(_to) > 0)) {
       final at = DateTime.parse('${date}T00:00:00Z');
       final shifted = at.add(DateTime.utc(repeatsYear).difference(DateTime.utc(at.year)));
       d = shifted.toIso8601String().substring(0, 10);
@@ -234,6 +241,9 @@ Day? timesFor(Place place, String date, {int? zoneOffsetMinutes, CorrectionList?
     case Authority.banuri:
       t = banuriMinutes(place.lat, place.lon, year, month0, day);
       break;
+    case Authority.maldives:
+      t = maldivesMinutes(place.lat, place.lon, year, month0, day, place.prayerMinutes ?? const [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], asrShadow: asrShadow);
+      break;
     case Authority.norway:
       t = norwayMinutes(place.lat, place.lon, year, month0, day);
       break;
@@ -269,7 +279,8 @@ Day? timesFor(Place place, String date, {int? zoneOffsetMinutes, CorrectionList?
     Prayer.maghrib: t.maghrib.toInt(),
     Prayer.isha: t.isha.toInt(),
   };
-  final c = corrections?.correction(place.lat, place.lon, date, place.authority == Authority.bulgaria ? bulgariaSunYear : null);
+  final repeats = place.authority == Authority.bulgaria ? bulgariaSunYear : place.authority == Authority.maldives ? maldivesListYear : null;
+  final c = corrections?.correction(place.lat, place.lon, date, repeats, place.authority == Authority.maldives);
   if (c != null) {
     c.forEach((k, step) {
       // the lists are of the standard Asr only

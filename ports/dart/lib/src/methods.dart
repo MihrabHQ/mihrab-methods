@@ -1801,3 +1801,38 @@ DayMinutes? norwayMinutes(double lat, double lon, int year, int month0, int day,
   final off = norwayOffset(key);
   return DayMinutes(c[0] - off, c[1] - off, c[2] - off, c[3] - off, c[4] - off, c[5] - off);
 }
+
+// ---------------------------------------------------------------- Maldives: the Ministry of Islamic Affairs' table (src/methods/maldives.ts)
+
+const int maldivesSunYear = 1970;
+const int maldivesListYear = 2028;
+const double _maldivesFajr = 19.2, _maldivesSunrise = 1.6, _maldivesMaghrib = 1.8, _maldivesIsha = 19.6;
+
+/// Before rounding, minutes of UT: the sun of 1970 on the same month and day at 07:00 UT; the group's own minutes added.
+DayMinutes maldivesRawMinutes(double lat, double lon, int month0, int day, List<double> minutes, {double asrShadow = 1.0}) {
+  final days = (dayKey(maldivesSunYear, month0, day) - _j2000Days).toDouble();
+  final s = preciseApparentSun(days - 5.0 / 24);
+  final sp = sin(lat * rad), cp = cos(lat * rad);
+  double hourAngle(double alt) {
+    final c = (sin(alt * rad) - sp * sin(s.dec)) / (cp * cos(s.dec));
+    return c.abs() <= 1 ? 4 * acos(c) / rad : double.nan;
+  }
+
+  final transit = 720 - 4 * lon - s.eot;
+  final asrAlt = atan(1 / (asrShadow + tan((lat * rad - s.dec).abs()))) / rad;
+  return DayMinutes(
+    transit - hourAngle(-_maldivesFajr) + minutes[0],
+    transit - hourAngle(-_maldivesSunrise) + minutes[1],
+    transit + minutes[2],
+    transit + hourAngle(asrAlt) + minutes[3],
+    transit + hourAngle(-_maldivesMaghrib) + minutes[4],
+    transit + hourAngle(-_maldivesIsha) + minutes[5],
+  );
+}
+
+/// On the nearest minute, minutes of UT. The year is not used: the table is the same every year.
+DayMinutes? maldivesMinutes(double lat, double lon, int year, int month0, int day, List<double> minutes, {double asrShadow = 1.0}) {
+  final r = maldivesRawMinutes(lat, lon, month0, day, minutes, asrShadow: asrShadow);
+  if (!r.allFinite) return null;
+  return r.mapped((v) => (v + 0.5).floorToDouble());
+}

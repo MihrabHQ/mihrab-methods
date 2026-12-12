@@ -43,6 +43,7 @@ void main(List<String> args) {
       dipDeg: (p['dipDeg'] as num?)?.toDouble(),
       dipMaghribDeg: (p['dipMaghribDeg'] as num?)?.toDouble(),
       fajrMinutes: (p['fajrMinutes'] as num?)?.toDouble(),
+      prayerMinutes: (p['prayerMinutes'] as List<dynamic>?)?.map((v) => (v as num).toDouble()).toList(),
       highland: p['highland'] == true,
       twilightDip: p['twilightDip'] == true,
       afternoon: p['afternoon'] == null ? null : _pair(p['afternoon']),

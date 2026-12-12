@@ -62,7 +62,7 @@ date outside the certified span instead of answering `method-only`.
 
 ## Places no authority here covers
 
-Where none of the <!--fig:total.methods-->23<!--/fig--> authorities publishes
+Where none of the <!--fig:total.methods-->24<!--/fig--> authorities publishes
 for the point, the API answers **404** rather than quietly applying another
 country's method. Two ways on from there:
 

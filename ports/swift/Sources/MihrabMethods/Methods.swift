@@ -1759,3 +1759,39 @@ func norwayMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ d
     let off = norwayOffset(key)
     return DayMinutes(fajr: c[0] - off, sunrise: c[1] - off, dhuhr: c[2] - off, asr: c[3] - off, maghrib: c[4] - off, isha: c[5] - off)
 }
+
+// MARK: - Maldives: the Ministry of Islamic Affairs' table (src/methods/maldives.ts)
+
+public let MALDIVES_SUN_YEAR = 1970
+public let MALDIVES_LIST_YEAR = 2028
+private let MALDIVES_FAJR = 19.2
+private let MALDIVES_SUNRISE = 1.6
+private let MALDIVES_MAGHRIB = 1.8
+private let MALDIVES_ISHA = 19.6
+
+/// Before rounding, minutes of UT: the sun of 1970 on the same month and day at 07:00 UT; the group's own minutes added.
+func maldivesRawMinutes(_ lat: Double, _ lon: Double, _ month0: Int, _ day: Int, _ minutes: [Double], asrShadow: Double = 1) -> DayMinutes {
+    let days = Double(dayKey(MALDIVES_SUN_YEAR, month0, day) - J2000_DAYS)
+    let s = preciseApparentSun(days - 5.0 / 24)
+    let sp = sin(lat * RAD), cp = cos(lat * RAD)
+    func hourAngle(_ alt: Double) -> Double {
+        let c = (sin(alt * RAD) - sp * sin(s.dec)) / (cp * cos(s.dec))
+        return abs(c) <= 1 ? 4 * acos(c) / RAD : Double.nan
+    }
+    let transit = 720 - 4 * lon - s.eot
+    let asrAlt = atan(1 / (asrShadow + tan(abs(lat * RAD - s.dec)))) / RAD
+    return DayMinutes(
+        fajr: transit - hourAngle(-MALDIVES_FAJR) + minutes[0],
+        sunrise: transit - hourAngle(-MALDIVES_SUNRISE) + minutes[1],
+        dhuhr: transit + minutes[2],
+        asr: transit + hourAngle(asrAlt) + minutes[3],
+        maghrib: transit + hourAngle(-MALDIVES_MAGHRIB) + minutes[4],
+        isha: transit + hourAngle(-MALDIVES_ISHA) + minutes[5])
+}
+
+/// On the nearest minute, minutes of UT. The year is not used: the table is the same every year.
+func maldivesMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ day: Int, _ minutes: [Double], asrShadow: Double = 1) -> DayMinutes? {
+    let r = maldivesRawMinutes(lat, lon, month0, day, minutes, asrShadow: asrShadow)
+    if r.all.contains(where: { !$0.isFinite }) { return nil }
+    return r.mapped { floor($0 + 0.5) }
+}

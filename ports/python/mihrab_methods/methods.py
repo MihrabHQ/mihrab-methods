@@ -1852,3 +1852,42 @@ def norway_minutes(lat, lon, year, month0, day, method=None):
         return None
     off = norway_offset(year, month0, day)
     return {k: v - off for k, v in c.items()}
+
+
+# ───────────────────────── Maldives — the Ministry of Islamic Affairs' table (src/methods/maldives.ts) ─────────────────────────
+
+MALDIVES_SUN_YEAR = 1970
+MALDIVES_LIST_YEAR = 2028
+MALDIVES_FAJR, MALDIVES_SUNRISE, MALDIVES_MAGHRIB, MALDIVES_ISHA = 19.2, 1.6, 1.8, 19.6
+
+
+def maldives_raw_minutes(lat, lon, month0, day, minutes, asr_shadow=1):
+    """Before rounding, minutes of UT. The sun of 1970 on the same month and day at 07:00 UT (29 February: 1 March's);
+    Dhuhr the transit, Fajr 19.2°, sunrise 1.6°, Maghrib 1.8°, Isha 19.6°, Asr one shadow; the group's own minutes added."""
+    first = datetime.date(MALDIVES_SUN_YEAR, month0 + 1, 1)
+    days = (first - datetime.date(2000, 1, 1)).days + day - 1
+    dec, eot = precise_apparent_sun(days - 5 / 24)
+    sp, cp = math.sin(lat * RAD), math.cos(lat * RAD)
+
+    def hour_angle(alt):
+        c = (math.sin(alt * RAD) - sp * math.sin(dec)) / (cp * math.cos(dec))
+        return 4 * math.acos(c) / RAD if abs(c) <= 1 else NAN
+
+    transit = 720 - 4 * lon - eot
+    asr_alt = math.atan(1 / (asr_shadow + math.tan(abs(lat * RAD - dec)))) / RAD
+    return {
+        'fajr': transit - hour_angle(-MALDIVES_FAJR) + minutes[0],
+        'sunrise': transit - hour_angle(-MALDIVES_SUNRISE) + minutes[1],
+        'dhuhr': transit + minutes[2],
+        'asr': transit + hour_angle(asr_alt) + minutes[3],
+        'maghrib': transit + hour_angle(-MALDIVES_MAGHRIB) + minutes[4],
+        'isha': transit + hour_angle(-MALDIVES_ISHA) + minutes[5],
+    }
+
+
+def maldives_minutes(lat, lon, year, month0, day, minutes, asr_shadow=1):
+    """On the nearest minute, minutes of UT. The year is not used: the table is the same every year. None where a time does not form."""
+    r = maldives_raw_minutes(lat, lon, month0, day, minutes, asr_shadow)
+    if not all(math.isfinite(v) for v in r.values()):
+        return None
+    return {k: math.floor(v + 0.5) for k, v in r.items()}

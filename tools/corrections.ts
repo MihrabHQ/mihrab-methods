@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { candidateInstants, placesOf, pointKey, type CorrectionsFile, type Place } from '../src/index.js';
 import { clockIn, copiedYearsOf, DIYANET_ROOT, KEYS, minutes, tableClock, TABLES } from './verify.js';
+import { REPEATS, REPEATS_BY_MONTH_DAY } from '../src/core/compute.js';
 
 const DIR = path.join(__dirname, '..', 'data', 'corrections');
 const CORRECTIONS_FILE = path.join(DIR, 'sweden.json');
@@ -30,7 +31,7 @@ type SwedenCorrections = CorrectionsFile;
 
 const WORLD = process.argv.includes('diyanet');
 /** A national authority's own tables (Morocco, Algeria, Indonesia), at its places' points. */
-const NATIONAL = (['morocco', 'algeria', 'indonesia', 'turkiyetakvimi', 'kazakhstan', 'egypt', 'brunei', 'qatar', 'kuwait', 'jordan', 'tatarstan', 'cdum', 'albania', 'bulgaria', 'banuri', 'uae', 'tehran', 'wifaq', 'tunisia', 'saudi', 'norway'] as const).find(a => process.argv.includes(a));
+const NATIONAL = (['morocco', 'algeria', 'indonesia', 'turkiyetakvimi', 'kazakhstan', 'egypt', 'brunei', 'qatar', 'kuwait', 'jordan', 'tatarstan', 'cdum', 'albania', 'bulgaria', 'banuri', 'uae', 'tehran', 'wifaq', 'tunisia', 'saudi', 'norway', 'maldives'] as const).find(a => process.argv.includes(a));
 const MOROCCO = NATIONAL !== undefined;
 const FILE =
   NATIONAL === 'morocco' ? MOROCCO_CORRECTIONS_FILE
@@ -54,6 +55,7 @@ const FILE =
   : NATIONAL === 'tunisia' ? path.join(DIR, 'tunisia.json')
   : NATIONAL === 'saudi' ? path.join(DIR, 'saudi.json')
   : NATIONAL === 'norway' ? path.join(DIR, 'norway.json')
+  : NATIONAL === 'maldives' ? path.join(DIR, 'maldives.json')
   : WORLD ? DIYANET_CORRECTIONS_FILE : CORRECTIONS_FILE;
 const TZ = 'Europe/Stockholm';
 const pts = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/places/diyanet-sweden-points.json'), 'utf8')) as Record<string, { name: string; lat: number; lon: number }>;
@@ -145,10 +147,17 @@ for (const place of WORLD || MOROCCO ? [] : placesOf('sweden')) {
   }
 }
 
+// A table reprinted by the month and the day (the Maldives): its list is one year's — that year's
+// entries stand for every other year (REPEATS, REPEATS_BY_MONTH_DAY in src/core/compute.ts).
+const ONE_YEAR = NATIONAL && REPEATS_BY_MONTH_DAY.has(NATIONAL) ? REPEATS[NATIONAL] : undefined;
+if (ONE_YEAR !== undefined) {
+  from = `${ONE_YEAR}-01-01`;
+  to = `${ONE_YEAR}-12-31`;
+}
 const out: SwedenCorrections = { from, to, points: {} };
 let n = 0;
 for (const key of Object.keys(points).sort()) {
-  const list = [...points[key].values()].sort();
+  const list = [...points[key].values()].filter(e => ONE_YEAR === undefined || e.startsWith(`${ONE_YEAR}-`)).sort();
   if (list.length) {
     out.points[key] = list;
     n += list.length;

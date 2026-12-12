@@ -834,6 +834,53 @@ The method alone is on the printed minute for all but 67 of 1,568,040
 times, each a single minute at a half-second's edge; the correction list
 has them.
 
+## Maldives: the Ministry of Islamic Affairs' table
+
+`src/methods/maldives.ts`. The prayer times of the Ministry of Islamic
+Affairs: one table of 366 rows for each of 42 island groups — an atoll,
+part of one, or a single island — made once and printed again every year
+(`data/places/maldivesGroups.json`, each group named by its islands).
+
+**The table is keyed by the month and the day.** It has a row for
+29 February, and in a year without one the next row is still 1 March's: the
+Ministry's page for 24 November 2017 printed the 24 November row, not the
+year's 328th. So the method takes **the same month and day in 1970**
+(`MALDIVES_SUN_YEAR`), whatever the year, and the year's own sun does not
+enter.
+
+- **The precise apparent sun** (`src/sun/preciseSun.ts`) of that day at
+  07:00 UT — noon on the islands' clock — for every time of the day
+  (29 February takes 1 March's sun).
+- **Dhuhr** at the transit; **Fajr** with the sun 19.2° below the horizon;
+  **sunrise** 1.6°; **Maghrib** 1.8°; **Isha** 19.6°; **Asr** where the
+  shadow is one length beyond the noon shadow.
+- **At the island group's own point**, with **the group's own minutes**
+  added to each of the six times (`Place.prayerMinutes`), and every time
+  rounded to the nearest minute on UTC+5.
+
+No rule found puts the table on the minute. The transit alone — Dhuhr,
+which depends on nothing but the sun's equation of time and the group's
+longitude — is off the nearest minute on seven days a year at every group,
+by a few seconds each, whichever year's sun, whichever ephemeris and
+whichever hour of the day the sun is taken at; the other five are a minute
+either side on a tenth of the days. The method alone is on the printed
+minute for 90.5 % of the times, never more than a minute from it, and the
+correction list has the rest.
+
+**The correction list is one year's: 2028** (`MALDIVES_LIST_YEAR`, a leap
+year, so that it has 29 February). The table is the same every year, so
+2028's entry for a month and a day is the table's minute in any year: the
+library looks a Maldivian date up in the list as the same month and day in
+2028 (`REPEATS` and `REPEATS_BY_MONTH_DAY` in `src/core/compute.ts`,
+`CorrectionList.correction`'s `monthDay`; the four ports do the same).
+
+Sixteen cells of the table are left out of the reference, each a slip of the
+pen rather than a time: a sunrise printed an hour late on a few days of
+August, November and December (06:59 among 06:00s, and once 07:59), two
+sunrises eight minutes late in September, an Isha ten minutes early on
+31 January in one group, and a Dhuhr two minutes out of its line on 5 July
+in another. The method gives the time the rows around them give.
+
 ## Checking a port
 
 1. Take `test/vectors.json`. For each case, compute the six times at the

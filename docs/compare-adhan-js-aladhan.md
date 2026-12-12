@@ -88,7 +88,7 @@ for the same town.
   to the nearest.
 - **It has no per-prayer offsets.** A mosque that adds its own minutes is
   an adjustment your app applies on top.
-- **It covers <!--fig:total.methods-->23<!--/fig--> authorities' methods,
+- **It covers <!--fig:total.methods-->24<!--/fig--> authorities' methods,
   not the world.** Elsewhere it offers five standard conventions (MWL,
   ISNA, Egypt, Karachi, Umm al-Qura) without margins or a high-latitude
   rule; Adhan JS and AlAdhan offer more conventions and more control.

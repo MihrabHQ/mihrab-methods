@@ -139,6 +139,7 @@ fun main(args: Array<String>) {
             dipDeg = p["dipDeg"] as Double?,
             dipMaghribDeg = p["dipMaghribDeg"] as Double?,
             fajrMinutes = p["fajrMinutes"] as Double?,
+            prayerMinutes = p["prayerMinutes"]?.let { pm -> arr(pm).map { (it as Number).toDouble() }.toDoubleArray() },
             highland = p["highland"] == true,
             twilightDip = p["twilightDip"] == true,
             afternoon = p["afternoon"]?.let(::pair),

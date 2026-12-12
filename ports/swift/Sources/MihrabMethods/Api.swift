@@ -3,7 +3,7 @@
 import Foundation
 
 public enum Authority: String {
-    case sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway
+    case sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway, maldives
 }
 
 public enum Prayer: String, CaseIterable {
@@ -11,7 +11,7 @@ public enum Prayer: String, CaseIterable {
 }
 
 /// The method revisions this port reproduces. A correction list belongs to one revision.
-public let REVISIONS: [String: Int] = ["sweden": 1, "diyanet": 2, "morocco": 3, "algeria": 1, "indonesia": 2, "turkiyetakvimi": 2, "kazakhstan": 1, "egypt": 1, "brunei": 1, "qatar": 3, "kuwait": 1, "jordan": 1, "tatarstan": 1, "cdum": 1, "albania": 1, "bulgaria": 2, "banuri": 1, "uae": 1, "tehran": 1, "wifaq": 2, "tunisia": 4, "saudi": 1, "norway": 1]
+public let REVISIONS: [String: Int] = ["sweden": 1, "diyanet": 2, "morocco": 3, "algeria": 1, "indonesia": 2, "turkiyetakvimi": 2, "kazakhstan": 1, "egypt": 1, "brunei": 1, "qatar": 3, "kuwait": 1, "jordan": 1, "tatarstan": 1, "cdum": 1, "albania": 1, "bulgaria": 2, "banuri": 1, "uae": 1, "tehran": 1, "wifaq": 2, "tunisia": 4, "saudi": 1, "norway": 1, "maldives": 1]
 
 /// A place as the library's lists have it (data/places). Use the coordinates
 /// exactly as the list gives them: the correction lists are looked up by them.
@@ -32,6 +32,8 @@ public struct Place {
     public var dipMaghribDeg: Double?
     /// Jordan: the zone's margin on Fajr, minutes.
     public var fajrMinutes: Double?
+    /// Maldives: the island group's own minutes, added to each time (Fajr, sunrise, Dhuhr, Asr, Maghrib, Isha).
+    public var prayerMinutes: [Double]?
     /// Indonesia.
     public var highland = false
     public var twilightDip = false
@@ -111,7 +113,12 @@ public struct CorrectionList {
     }
 
     /// A table reprinted every year (Bulgaria): outside the list's span, the entry for the same day of the year in `repeatsYear`.
-    public func correction(lat: Double, lon: Double, date: String, repeatsYear: Int? = nil) -> [Prayer: Int]? {
+    /// `monthDay` (the Maldives): the entry for the same month and day in `repeatsYear` instead.
+    public func correction(lat: Double, lon: Double, date: String, repeatsYear: Int? = nil, monthDay: Bool = false) -> [Prayer: Int]? {
+        if let ry = repeatsYear, monthDay, !from.isEmpty, date < from || date > to {
+            let d = String(format: "%04d", ry) + String(date.dropFirst(4))
+            return index[pointKey(lat, lon)]?[d]
+        }
         var d = date
         let parts = date.split(separator: "-").compactMap { Int($0) }
         if let ry = repeatsYear, !from.isEmpty, date < from || date > to, parts.count == 3 {
@@ -218,6 +225,8 @@ public func timesFor(_ place: Place, _ date: String, corrections: CorrectionList
         t = bulgariaMinutes(place.lon, year, month0, day, asrShadow: asrShadow)
     case .banuri:
         t = banuriMinutes(place.lat, place.lon, year, month0, day)
+    case .maldives:
+        t = maldivesMinutes(place.lat, place.lon, year, month0, day, place.prayerMinutes ?? [0, 0, 0, 0, 0, 0], asrShadow: asrShadow)
     case .norway:
         t = norwayMinutes(place.lat, place.lon, year, month0, day)
     case .saudi:
@@ -241,7 +250,8 @@ public func timesFor(_ place: Place, _ date: String, corrections: CorrectionList
     }
     guard let m = t else { return nil }
     var out: [Prayer: Int] = [.fajr: Int(m.fajr), .sunrise: Int(m.sunrise), .dhuhr: Int(m.dhuhr), .asr: Int(m.asr), .maghrib: Int(m.maghrib), .isha: Int(m.isha)]
-    if let c = corrections?.correction(lat: place.lat, lon: place.lon, date: date, repeatsYear: place.authority == .bulgaria ? BULGARIA_SUN_YEAR : nil) {
+    let repeats: Int? = place.authority == .bulgaria ? BULGARIA_SUN_YEAR : place.authority == .maldives ? MALDIVES_LIST_YEAR : nil
+    if let c = corrections?.correction(lat: place.lat, lon: place.lon, date: date, repeatsYear: repeats, monthDay: place.authority == .maldives) {
         for (k, step) in c where !(k == .asr && asrShadow != 1) {  // the lists are of the standard Asr only
             out[k]! += step
         }

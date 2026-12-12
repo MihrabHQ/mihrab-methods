@@ -53,8 +53,9 @@ each method.
 | **Tunisia** | the Institute’s times | 26 | 142,305 | **0** | 99.162 % | 1,192 | 1 Jan 2025 → 31 Dec 2027 |
 | **Saudi Arabia** | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
 | **Norway** | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
+| **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
 
-23 of 23 methods certified; 0 of 82,350,063 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+24 of 24 methods certified; 0 of 82,626,207 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -680,6 +681,33 @@ places): the method gives <!--fig:norway.alonePct-->99.995<!--/fig--> % alone, a
 >
 > A place the Council lists in Sweden (Strömstad) has no rows and is not
 > here. The reference is to be read again when the Council adds 2028.
+
+## Maldives
+
+Certified over <!--fig:maldives.span-->1 Jan 2026 → 31 Dec 2028<!--/fig--> (<!--fig:maldives.check0.places-->42<!--/fig-->
+places): the method gives <!--fig:maldives.alonePct-->90.477<!--/fig--> % alone, and a list of
+<!--fig:maldives.corrections-->8,787<!--/fig--> corrections the rest.
+
+> **Research note, 2026-12-12** (not generated). The Ministry's table is one
+> table for every year, 42 island groups by 366 rows, keyed by the month and
+> the day: the Ministry's page for 24 November 2017 printed that row, and
+> timetables for December 2026 print the same table. The reference is that
+> table written out for 2026, 2027 and 2028 (for 29 February).
+>
+> The table is computed — each group's times follow its own latitude through
+> the year — but not by any rule found to the minute. The sun of 1970 fits it
+> best, and the 4-year cycle of the calendar shows it: years of the same
+> place in the leap cycle fit alike, and the fit falls off a few seconds a
+> year away from 1970. Even then Dhuhr, a pure function of the sun and the
+> longitude, is off on 7 days of 366 at every group by up to three seconds,
+> whichever sun (NOAA's, Meeus', the precise one), whichever hour of the day
+> and whichever average of years; the other times are off on a tenth of the
+> days, by small seasonal amounts no one angle or latitude removes. The
+> method keeps one set of angles for all groups and fits each group a point
+> and six minutes; the list, written once, covers the rest for good.
+>
+> Sixteen cells are slips (an hour too late, a few minutes out of line with
+> every neighbour) and are not reproduced; docs/methods.md lists them.
 
 ## Not here, and why
 

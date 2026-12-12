@@ -23,7 +23,8 @@
   "wifaq": 2,
   "tunisia": 4,
   "saudi": 1,
-  "norway": 1
+  "norway": 1,
+  "maldives": 1
  },
  "cases": [
   {
@@ -11082,6 +11083,825 @@
     "asr": "2026-06-21T14:20:00.000Z",
     "maghrib": "2026-06-21T17:47:00.000Z",
     "isha": "2026-06-21T19:07:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:57",
+    "name": "Kaafu: Malé",
+    "lat": 4.14,
+    "lon": 73.51,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.22,
+     1.66,
+     4.06,
+     0.95,
+     -2.14,
+     -2.3
+    ]
+   },
+   "date": "2026-01-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:54",
+    "sunrise": "06:11",
+    "dhuhr": "12:13",
+    "asr": "15:34",
+    "maghrib": "18:08",
+    "isha": "19:25"
+   },
+   "instants": {
+    "fajr": "2025-12-31T23:54:00.000Z",
+    "sunrise": "2026-01-01T01:11:00.000Z",
+    "dhuhr": "2026-01-01T07:13:00.000Z",
+    "asr": "2026-01-01T10:34:00.000Z",
+    "maghrib": "2026-01-01T13:08:00.000Z",
+    "isha": "2026-01-01T14:25:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:57",
+    "name": "Kaafu: Malé",
+    "lat": 4.14,
+    "lon": 73.51,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.22,
+     1.66,
+     4.06,
+     0.95,
+     -2.14,
+     -2.3
+    ]
+   },
+   "date": "2027-01-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:54",
+    "sunrise": "06:11",
+    "dhuhr": "12:13",
+    "asr": "15:34",
+    "maghrib": "18:08",
+    "isha": "19:25"
+   },
+   "instants": {
+    "fajr": "2026-12-31T23:54:00.000Z",
+    "sunrise": "2027-01-01T01:11:00.000Z",
+    "dhuhr": "2027-01-01T07:13:00.000Z",
+    "asr": "2027-01-01T10:34:00.000Z",
+    "maghrib": "2027-01-01T13:08:00.000Z",
+    "isha": "2027-01-01T14:25:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:57",
+    "name": "Kaafu: Malé",
+    "lat": 4.14,
+    "lon": 73.51,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.22,
+     1.66,
+     4.06,
+     0.95,
+     -2.14,
+     -2.3
+    ]
+   },
+   "date": "2028-01-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:54",
+    "sunrise": "06:11",
+    "dhuhr": "12:13",
+    "asr": "15:34",
+    "maghrib": "18:08",
+    "isha": "19:25"
+   },
+   "instants": {
+    "fajr": "2027-12-31T23:54:00.000Z",
+    "sunrise": "2028-01-01T01:11:00.000Z",
+    "dhuhr": "2028-01-01T07:13:00.000Z",
+    "asr": "2028-01-01T10:34:00.000Z",
+    "maghrib": "2028-01-01T13:08:00.000Z",
+    "isha": "2028-01-01T14:25:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:57",
+    "name": "Kaafu: Malé",
+    "lat": 4.14,
+    "lon": 73.51,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.22,
+     1.66,
+     4.06,
+     0.95,
+     -2.14,
+     -2.3
+    ]
+   },
+   "date": "2028-12-31",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:54",
+    "sunrise": "06:10",
+    "dhuhr": "12:13",
+    "asr": "15:33",
+    "maghrib": "18:07",
+    "isha": "19:25"
+   },
+   "instants": {
+    "fajr": "2028-12-30T23:54:00.000Z",
+    "sunrise": "2028-12-31T01:10:00.000Z",
+    "dhuhr": "2028-12-31T07:13:00.000Z",
+    "asr": "2028-12-31T10:33:00.000Z",
+    "maghrib": "2028-12-31T13:07:00.000Z",
+    "isha": "2028-12-31T14:25:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:57",
+    "name": "Kaafu: Malé",
+    "lat": 4.14,
+    "lon": 73.51,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.22,
+     1.66,
+     4.06,
+     0.95,
+     -2.14,
+     -2.3
+    ]
+   },
+   "date": "2026-11-24",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:38",
+    "sunrise": "05:53",
+    "dhuhr": "11:57",
+    "asr": "15:17",
+    "maghrib": "17:52",
+    "isha": "19:08"
+   },
+   "instants": {
+    "fajr": "2026-11-23T23:38:00.000Z",
+    "sunrise": "2026-11-24T00:53:00.000Z",
+    "dhuhr": "2026-11-24T06:57:00.000Z",
+    "asr": "2026-11-24T10:17:00.000Z",
+    "maghrib": "2026-11-24T12:52:00.000Z",
+    "isha": "2026-11-24T14:08:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:57",
+    "name": "Kaafu: Malé",
+    "lat": 4.14,
+    "lon": 73.51,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.22,
+     1.66,
+     4.06,
+     0.95,
+     -2.14,
+     -2.3
+    ]
+   },
+   "date": "2027-02-28",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "05:05",
+    "sunrise": "06:16",
+    "dhuhr": "12:23",
+    "asr": "15:36",
+    "maghrib": "18:21",
+    "isha": "19:33"
+   },
+   "instants": {
+    "fajr": "2027-02-28T00:05:00.000Z",
+    "sunrise": "2027-02-28T01:16:00.000Z",
+    "dhuhr": "2027-02-28T07:23:00.000Z",
+    "asr": "2027-02-28T10:36:00.000Z",
+    "maghrib": "2027-02-28T13:21:00.000Z",
+    "isha": "2027-02-28T14:33:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:57",
+    "name": "Kaafu: Malé",
+    "lat": 4.14,
+    "lon": 73.51,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.22,
+     1.66,
+     4.06,
+     0.95,
+     -2.14,
+     -2.3
+    ]
+   },
+   "date": "2027-03-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "05:04",
+    "sunrise": "06:16",
+    "dhuhr": "12:23",
+    "asr": "15:36",
+    "maghrib": "18:21",
+    "isha": "19:33"
+   },
+   "instants": {
+    "fajr": "2027-03-01T00:04:00.000Z",
+    "sunrise": "2027-03-01T01:16:00.000Z",
+    "dhuhr": "2027-03-01T07:23:00.000Z",
+    "asr": "2027-03-01T10:36:00.000Z",
+    "maghrib": "2027-03-01T13:21:00.000Z",
+    "isha": "2027-03-01T14:33:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:57",
+    "name": "Kaafu: Malé",
+    "lat": 4.14,
+    "lon": 73.51,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.22,
+     1.66,
+     4.06,
+     0.95,
+     -2.14,
+     -2.3
+    ]
+   },
+   "date": "2028-02-29",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "05:04",
+    "sunrise": "06:16",
+    "dhuhr": "12:23",
+    "asr": "15:36",
+    "maghrib": "18:21",
+    "isha": "19:33"
+   },
+   "instants": {
+    "fajr": "2028-02-29T00:04:00.000Z",
+    "sunrise": "2028-02-29T01:16:00.000Z",
+    "dhuhr": "2028-02-29T07:23:00.000Z",
+    "asr": "2028-02-29T10:36:00.000Z",
+    "maghrib": "2028-02-29T13:21:00.000Z",
+    "isha": "2028-02-29T14:33:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:57",
+    "name": "Kaafu: Malé",
+    "lat": 4.14,
+    "lon": 73.51,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.22,
+     1.66,
+     4.06,
+     0.95,
+     -2.14,
+     -2.3
+    ]
+   },
+   "date": "2028-03-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "05:04",
+    "sunrise": "06:16",
+    "dhuhr": "12:23",
+    "asr": "15:36",
+    "maghrib": "18:21",
+    "isha": "19:33"
+   },
+   "instants": {
+    "fajr": "2028-03-01T00:04:00.000Z",
+    "sunrise": "2028-03-01T01:16:00.000Z",
+    "dhuhr": "2028-03-01T07:23:00.000Z",
+    "asr": "2028-03-01T10:36:00.000Z",
+    "maghrib": "2028-03-01T13:21:00.000Z",
+    "isha": "2028-03-01T14:33:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:41",
+    "name": "Haa Alif: Thuraakunu, Uligamu, Berinmadhoo, Hathifushi, Mulhadhoo, Hoarafushi, Ihavandhoo, Kelaa, Vashafaru, Dhiddhoo, Filladhoo, Maarandhoo, Thakandhoo, Utheemu, Muraidhoo, Baarah",
+    "lat": 6.9,
+    "lon": 73.06,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.21,
+     0.79,
+     4.26,
+     0.94,
+     -1.97,
+     -2.25
+    ]
+   },
+   "date": "2026-01-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "05:01",
+    "sunrise": "06:17",
+    "dhuhr": "12:15",
+    "asr": "15:34",
+    "maghrib": "18:05",
+    "isha": "19:23"
+   },
+   "instants": {
+    "fajr": "2026-01-01T00:01:00.000Z",
+    "sunrise": "2026-01-01T01:17:00.000Z",
+    "dhuhr": "2026-01-01T07:15:00.000Z",
+    "asr": "2026-01-01T10:34:00.000Z",
+    "maghrib": "2026-01-01T13:05:00.000Z",
+    "isha": "2026-01-01T14:23:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:41",
+    "name": "Haa Alif: Thuraakunu, Uligamu, Berinmadhoo, Hathifushi, Mulhadhoo, Hoarafushi, Ihavandhoo, Kelaa, Vashafaru, Dhiddhoo, Filladhoo, Maarandhoo, Thakandhoo, Utheemu, Muraidhoo, Baarah",
+    "lat": 6.9,
+    "lon": 73.06,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.21,
+     0.79,
+     4.26,
+     0.94,
+     -1.97,
+     -2.25
+    ]
+   },
+   "date": "2027-01-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "05:01",
+    "sunrise": "06:17",
+    "dhuhr": "12:15",
+    "asr": "15:34",
+    "maghrib": "18:05",
+    "isha": "19:23"
+   },
+   "instants": {
+    "fajr": "2027-01-01T00:01:00.000Z",
+    "sunrise": "2027-01-01T01:17:00.000Z",
+    "dhuhr": "2027-01-01T07:15:00.000Z",
+    "asr": "2027-01-01T10:34:00.000Z",
+    "maghrib": "2027-01-01T13:05:00.000Z",
+    "isha": "2027-01-01T14:23:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:41",
+    "name": "Haa Alif: Thuraakunu, Uligamu, Berinmadhoo, Hathifushi, Mulhadhoo, Hoarafushi, Ihavandhoo, Kelaa, Vashafaru, Dhiddhoo, Filladhoo, Maarandhoo, Thakandhoo, Utheemu, Muraidhoo, Baarah",
+    "lat": 6.9,
+    "lon": 73.06,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.21,
+     0.79,
+     4.26,
+     0.94,
+     -1.97,
+     -2.25
+    ]
+   },
+   "date": "2028-01-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "05:01",
+    "sunrise": "06:17",
+    "dhuhr": "12:15",
+    "asr": "15:34",
+    "maghrib": "18:05",
+    "isha": "19:23"
+   },
+   "instants": {
+    "fajr": "2028-01-01T00:01:00.000Z",
+    "sunrise": "2028-01-01T01:17:00.000Z",
+    "dhuhr": "2028-01-01T07:15:00.000Z",
+    "asr": "2028-01-01T10:34:00.000Z",
+    "maghrib": "2028-01-01T13:05:00.000Z",
+    "isha": "2028-01-01T14:23:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:41",
+    "name": "Haa Alif: Thuraakunu, Uligamu, Berinmadhoo, Hathifushi, Mulhadhoo, Hoarafushi, Ihavandhoo, Kelaa, Vashafaru, Dhiddhoo, Filladhoo, Maarandhoo, Thakandhoo, Utheemu, Muraidhoo, Baarah",
+    "lat": 6.9,
+    "lon": 73.06,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.21,
+     0.79,
+     4.26,
+     0.94,
+     -1.97,
+     -2.25
+    ]
+   },
+   "date": "2028-12-31",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "05:00",
+    "sunrise": "06:16",
+    "dhuhr": "12:15",
+    "asr": "15:33",
+    "maghrib": "18:05",
+    "isha": "19:22"
+   },
+   "instants": {
+    "fajr": "2028-12-31T00:00:00.000Z",
+    "sunrise": "2028-12-31T01:16:00.000Z",
+    "dhuhr": "2028-12-31T07:15:00.000Z",
+    "asr": "2028-12-31T10:33:00.000Z",
+    "maghrib": "2028-12-31T13:05:00.000Z",
+    "isha": "2028-12-31T14:22:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:81",
+    "name": "Gnaviyani: Fuvahmulah",
+    "lat": -0.34,
+    "lon": 73.427,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.69,
+     1.44,
+     4.73,
+     1.4,
+     -1.65,
+     -1.87
+    ]
+   },
+   "date": "2026-01-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:47",
+    "sunrise": "06:04",
+    "dhuhr": "12:14",
+    "asr": "15:37",
+    "maghrib": "18:16",
+    "isha": "19:34"
+   },
+   "instants": {
+    "fajr": "2025-12-31T23:47:00.000Z",
+    "sunrise": "2026-01-01T01:04:00.000Z",
+    "dhuhr": "2026-01-01T07:14:00.000Z",
+    "asr": "2026-01-01T10:37:00.000Z",
+    "maghrib": "2026-01-01T13:16:00.000Z",
+    "isha": "2026-01-01T14:34:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:81",
+    "name": "Gnaviyani: Fuvahmulah",
+    "lat": -0.34,
+    "lon": 73.427,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.69,
+     1.44,
+     4.73,
+     1.4,
+     -1.65,
+     -1.87
+    ]
+   },
+   "date": "2027-01-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:47",
+    "sunrise": "06:04",
+    "dhuhr": "12:14",
+    "asr": "15:37",
+    "maghrib": "18:16",
+    "isha": "19:34"
+   },
+   "instants": {
+    "fajr": "2026-12-31T23:47:00.000Z",
+    "sunrise": "2027-01-01T01:04:00.000Z",
+    "dhuhr": "2027-01-01T07:14:00.000Z",
+    "asr": "2027-01-01T10:37:00.000Z",
+    "maghrib": "2027-01-01T13:16:00.000Z",
+    "isha": "2027-01-01T14:34:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:81",
+    "name": "Gnaviyani: Fuvahmulah",
+    "lat": -0.34,
+    "lon": 73.427,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.69,
+     1.44,
+     4.73,
+     1.4,
+     -1.65,
+     -1.87
+    ]
+   },
+   "date": "2028-01-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:47",
+    "sunrise": "06:04",
+    "dhuhr": "12:14",
+    "asr": "15:37",
+    "maghrib": "18:16",
+    "isha": "19:34"
+   },
+   "instants": {
+    "fajr": "2027-12-31T23:47:00.000Z",
+    "sunrise": "2028-01-01T01:04:00.000Z",
+    "dhuhr": "2028-01-01T07:14:00.000Z",
+    "asr": "2028-01-01T10:37:00.000Z",
+    "maghrib": "2028-01-01T13:16:00.000Z",
+    "isha": "2028-01-01T14:34:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:81",
+    "name": "Gnaviyani: Fuvahmulah",
+    "lat": -0.34,
+    "lon": 73.427,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.69,
+     1.44,
+     4.73,
+     1.4,
+     -1.65,
+     -1.87
+    ]
+   },
+   "date": "2028-12-31",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:47",
+    "sunrise": "06:03",
+    "dhuhr": "12:14",
+    "asr": "15:36",
+    "maghrib": "18:16",
+    "isha": "19:33"
+   },
+   "instants": {
+    "fajr": "2028-12-30T23:47:00.000Z",
+    "sunrise": "2028-12-31T01:03:00.000Z",
+    "dhuhr": "2028-12-31T07:14:00.000Z",
+    "asr": "2028-12-31T10:36:00.000Z",
+    "maghrib": "2028-12-31T13:16:00.000Z",
+    "isha": "2028-12-31T14:33:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:76",
+    "name": "Laamu: Maavah, Fonadhoo, Gaadhoo, Maamendhoo, Hithadhoo, Kunahandhoo",
+    "lat": 1.9,
+    "lon": 73.391,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.23,
+     1.14,
+     4.58,
+     0.95,
+     -2.03,
+     -2.4
+    ]
+   },
+   "date": "2026-01-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:51",
+    "sunrise": "06:08",
+    "dhuhr": "12:14",
+    "asr": "15:36",
+    "maghrib": "18:12",
+    "isha": "19:30"
+   },
+   "instants": {
+    "fajr": "2025-12-31T23:51:00.000Z",
+    "sunrise": "2026-01-01T01:08:00.000Z",
+    "dhuhr": "2026-01-01T07:14:00.000Z",
+    "asr": "2026-01-01T10:36:00.000Z",
+    "maghrib": "2026-01-01T13:12:00.000Z",
+    "isha": "2026-01-01T14:30:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:76",
+    "name": "Laamu: Maavah, Fonadhoo, Gaadhoo, Maamendhoo, Hithadhoo, Kunahandhoo",
+    "lat": 1.9,
+    "lon": 73.391,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.23,
+     1.14,
+     4.58,
+     0.95,
+     -2.03,
+     -2.4
+    ]
+   },
+   "date": "2027-01-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:51",
+    "sunrise": "06:08",
+    "dhuhr": "12:14",
+    "asr": "15:36",
+    "maghrib": "18:12",
+    "isha": "19:30"
+   },
+   "instants": {
+    "fajr": "2026-12-31T23:51:00.000Z",
+    "sunrise": "2027-01-01T01:08:00.000Z",
+    "dhuhr": "2027-01-01T07:14:00.000Z",
+    "asr": "2027-01-01T10:36:00.000Z",
+    "maghrib": "2027-01-01T13:12:00.000Z",
+    "isha": "2027-01-01T14:30:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:76",
+    "name": "Laamu: Maavah, Fonadhoo, Gaadhoo, Maamendhoo, Hithadhoo, Kunahandhoo",
+    "lat": 1.9,
+    "lon": 73.391,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.23,
+     1.14,
+     4.58,
+     0.95,
+     -2.03,
+     -2.4
+    ]
+   },
+   "date": "2028-01-01",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:51",
+    "sunrise": "06:08",
+    "dhuhr": "12:14",
+    "asr": "15:36",
+    "maghrib": "18:12",
+    "isha": "19:30"
+   },
+   "instants": {
+    "fajr": "2027-12-31T23:51:00.000Z",
+    "sunrise": "2028-01-01T01:08:00.000Z",
+    "dhuhr": "2028-01-01T07:14:00.000Z",
+    "asr": "2028-01-01T10:36:00.000Z",
+    "maghrib": "2028-01-01T13:12:00.000Z",
+    "isha": "2028-01-01T14:30:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "maldives:76",
+    "name": "Laamu: Maavah, Fonadhoo, Gaadhoo, Maamendhoo, Hithadhoo, Kunahandhoo",
+    "lat": 1.9,
+    "lon": 73.391,
+    "tz": "Indian/Maldives",
+    "prayerMinutes": [
+     1.23,
+     1.14,
+     4.58,
+     0.95,
+     -2.03,
+     -2.4
+    ]
+   },
+   "date": "2028-12-31",
+   "clock": {
+    "zone": "Indian/Maldives",
+    "offsetMinutes": 300,
+    "label": "Indian/Maldives"
+   },
+   "printed": {
+    "fajr": "04:51",
+    "sunrise": "06:07",
+    "dhuhr": "12:14",
+    "asr": "15:35",
+    "maghrib": "18:12",
+    "isha": "19:29"
+   },
+   "instants": {
+    "fajr": "2028-12-30T23:51:00.000Z",
+    "sunrise": "2028-12-31T01:07:00.000Z",
+    "dhuhr": "2028-12-31T07:14:00.000Z",
+    "asr": "2028-12-31T10:35:00.000Z",
+    "maghrib": "2028-12-31T13:12:00.000Z",
+    "isha": "2028-12-31T14:29:00.000Z"
    }
   }
  ]
