@@ -12,6 +12,9 @@ test('the root lists the routes and each method', () => {
   const r = get('/');
   assert.equal(r.status, 200);
   assert.ok(r.json.routes.length >= 5);
+  assert.equal(r.json.site, 'https://mihrabhq.github.io/mihrab-methods/');
+  assert.match(r.headers.link, /rel="service-desc"/);
+  assert.match(r.headers.link, /rel="service-doc"/);
   assert.deepEqual(r.json.methods.map((m: { authority: string }) => m.authority), r.json.authorities);
 });
 

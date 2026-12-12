@@ -100,6 +100,7 @@ const HANDLERS: Record<RoutePath, (q: URLSearchParams) => unknown> = {
     name: 'mihrab-methods',
     description: 'The prayer-time authorities’ own calculation methods, each reproducing its published timetable to the minute.',
     docs: 'https://github.com/MihrabHQ/mihrab-methods#readme',
+    site: 'https://mihrabhq.github.io/mihrab-methods/',
     openapi: '/openapi.json',
     routes: ROUTES,
     authorities: AUTHORITIES,
@@ -161,6 +162,7 @@ export function respond(url: URL): { status: number; body: string; headers: Reco
     status = e instanceof HttpError ? e.status : e instanceof UncertifiedMethodError ? 422 : e instanceof RangeError || e instanceof TypeError ? 400 : 500;
     body = { error: (e as Error).message };
   }
+  const path = url.pathname.replace(/\/+$/, '') || '/';
   return {
     status,
     body: JSON.stringify(body),
@@ -170,6 +172,9 @@ export function respond(url: URL): { status: number; body: string; headers: Reco
       'access-control-allow-methods': 'GET, OPTIONS',
       // A day's times never change between releases: let browsers and the edge keep an answer for an hour.
       'cache-control': status === 200 ? 'public, max-age=3600' : 'no-store',
+      ...(status === 200 && path === '/'
+        ? { link: '</openapi.json>; rel="service-desc", <https://mihrabhq.github.io/mihrab-methods/>; rel="service-doc"' }
+        : {}),
     },
   };
 }
