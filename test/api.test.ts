@@ -20,6 +20,7 @@ import {
   parseCivilDate,
 } from '../src/index.js';
 import { tableClock } from '../tools/verify.js';
+import { REPEATS } from '../src/core/compute.js';
 
 test('a civil date is an ISO string or { year, month, day } with January = 1; nothing else', () => {
   assert.deepEqual(parseCivilDate('2026-10-15'), { year: 2026, month0: 9, day: 15, iso: '2026-10-15' });
@@ -110,8 +111,19 @@ test('timesFor: a status, not a throw, outside the certified span; strict throws
     const inside = timesFor(place, span.to);
     assert.equal(inside.status, 'certified');
     assert.equal(inside.certifiedFrom, span.from);
-    assert.equal(inside.certifiedUntil, span.to);
     assert.equal(inside.revision, methodInfo(a).revision);
+    if (REPEATS[a] !== undefined) {
+      // a table printed again every year: certified for every year from the first one checked, never before it
+      assert.equal(inside.certifiedUntil, null);
+      const later = timesFor(place, '2031-03-01', { strict: true });
+      assert.equal(later.status, 'certified');
+      const printed = (t: ReturnType<typeof timesFor>) => Object.fromEntries(Object.entries(t.times!).map(([k, v]) => [k, v.printed]));
+      assert.deepEqual(printed(later), printed(timesFor(place, `${REPEATS[a]}-03-01`)), 'the reprinted table: the same row as the year checked');
+      assert.equal(timesFor(place, '2000-01-01').status, 'method-only');
+      assert.throws(() => timesFor(place, '2000-01-01', { strict: true }), (e: unknown) => e instanceof UncertifiedMethodError);
+      continue;
+    }
+    assert.equal(inside.certifiedUntil, span.to);
     const beyond = timesFor(place, '2031-01-01');
     assert.equal(beyond.status, 'method-only');
     assert.ok(beyond.times, 'the method alone still answers');

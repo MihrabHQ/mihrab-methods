@@ -2,7 +2,7 @@
  * The library's calls. Each works for whichever authorities are loaded —
  * `mihrab-methods` loads all five, `mihrab-methods/<authority>` one.
  */
-import { NOT_PRINTED, asrFor, candidateInstants, correctionAt, type ComputeOptions } from './compute.js';
+import { NOT_PRINTED, REPEATS, asrFor, candidateInstants, correctionAt, type ComputeOptions } from './compute.js';
 import { parseCivilDate, nextDay, type Ymd } from './civilDate.js';
 import { printedAt, tableClockAt } from './clock.js';
 import { authorityData, isLoaded, loadedAuthorities } from './registry.js';
@@ -116,7 +116,8 @@ function dayTimes(place: Place, d: Ymd, instants: Instants | null, status: DayTi
     date: d.iso,
     status,
     certifiedFrom: span?.from ?? null,
-    certifiedUntil: span?.to ?? null,
+    // a table reprinted every year is certified for every year from the first one checked: no end
+    certifiedUntil: span && !reprinted(place.authority) ? span.to : null,
     revision: data.revision,
     clock,
     asrShadow: asr.shadow,
@@ -124,10 +125,18 @@ function dayTimes(place: Place, d: Ymd, instants: Instants | null, status: DayTi
   };
 }
 
+/**
+ * The authority prints one table again every year (REPEATS: Bulgaria, the Maldives), and its
+ * correction list stands for every year: a date past the span checked is the same table's row,
+ * on the minute, so it is as certified as the span itself. Before the span it is not.
+ */
+const reprinted = (authority: Authority): boolean => REPEATS[authority] !== undefined;
+
 function statusFor(authority: Authority, iso: string): DayTimes['status'] {
   const span = certifiedSpan(authority);
   if (!span) return 'uncertified';
-  return iso < span.from || iso > span.to ? 'method-only' : 'certified';
+  if (iso < span.from) return 'method-only';
+  return iso > span.to && !reprinted(authority) ? 'method-only' : 'certified';
 }
 
 /**

@@ -528,9 +528,10 @@ looks a Bulgarian date up in the list as the same day of the year in 2026
 correction for that day is the table's minute: in 2027, and in any year the
 Office keeps reprinting it, the answer is the table to the minute, not the
 method alone's 97.7 %. Inside the span a date's own entries stand. The
-answer's `status` stays `'method-only'` past the span — the year is not
-checked against anything the Office has printed for it — and the minutes
-are the reprinted table's. Only the clock is the year's own: in a year
+answer's `status` is `'certified'` past the span too, and `certifiedUntil`
+is null: every year from 2026 on is the same table, so its row is as
+checked as 2026's (before 2026 it stays `'method-only'`; the captures of
+2019 are another table). Only the clock is the year's own: in a year
 whose summer time starts or ends on another date than 2026's, those few
 days are an hour apart from 2026's row, as the Office's page would print
 them.
@@ -873,6 +874,8 @@ year, so that it has 29 February). The table is the same every year, so
 library looks a Maldivian date up in the list as the same month and day in
 2028 (`REPEATS` and `REPEATS_BY_MONTH_DAY` in `src/core/compute.ts`,
 `CorrectionList.correction`'s `monthDay`; the four ports do the same).
+For the same reason every year from 2026 on is `'certified'`, and the
+answer's `certifiedUntil` is null.
 
 Sixteen cells of the table are left out of the reference, each a slip of the
 pen rather than a time: a sunrise printed an hour late on a few days of

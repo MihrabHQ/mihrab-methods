@@ -627,7 +627,7 @@
               "certified",
               "method-only"
             ],
-            "description": "`certified`: inside the dates the method was checked against the authority’s timetable. `method-only`: outside them, the method alone."
+            "description": "`certified`: inside the dates the method was checked against the authority’s timetable — or, where the authority prints the same table every year (Bulgaria, the Maldives), on any date from the first one checked. `method-only`: outside them, the method alone."
           },
           "certifiedFrom": {
             "anyOf": [
@@ -649,7 +649,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The last date checked; null for an uncertified method, and for a table printed again every year, which is certified for every year from `certifiedFrom` on."
           },
           "revision": {
             "type": "integer",

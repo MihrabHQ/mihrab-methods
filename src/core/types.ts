@@ -164,7 +164,11 @@ export type DayTimes = {
   /** 'YYYY-MM-DD' */
   date: string;
   status: DayStatus;
-  /** The span the method is certified over, or null for an uncertified method. */
+  /**
+   * The span the method is certified over, or null for an uncertified method. `certifiedUntil` is
+   * also null where the authority prints the same table every year (Bulgaria, the Maldives): it is
+   * certified for every year from `certifiedFrom` on.
+   */
   certifiedFrom: string | null;
   certifiedUntil: string | null;
   /** The method's revision that computed this. */

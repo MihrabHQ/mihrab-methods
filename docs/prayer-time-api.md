@@ -77,7 +77,7 @@ country's method. Two ways on from there:
 
 | `status` | Meaning |
 |---|---|
-| `certified` | The date is inside the span over which the method matched its authority's published timetable on every time |
+| `certified` | The date is inside the span over which the method matched its authority's published timetable on every time — or, where the authority prints the same table every year (Bulgaria, the Maldives), any date from the first one checked |
 | `method-only` | The method alone, outside that span: on the printed minute all but rarely, never more than a minute from it |
 | `calculated` | The standard fallback: a convention's angles, held to no timetable |
 

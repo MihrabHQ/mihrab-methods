@@ -55,7 +55,7 @@ const day = timesFor(place, '2026-10-15');                  // or { year: 2026, 
 day.status;          // 'certified': inside the dates the method was checked over
 day.clock.label;     // 'Europe/Istanbul': the clock the table prints the day in
 day.times!.fajr;     // { instant: Date, printed: 'HH:MM' } — show printed, schedule on instant
-day.certifiedUntil;  // the last date checked; past it, status is 'method-only'
+day.certifiedUntil;  // the last date checked; past it, status is 'method-only' (null: a table printed again every year, certified on)
 ```
 
 ### Looking for a prayer-time API?
@@ -161,7 +161,8 @@ minute either way. Why that can be used freely is in
    check that finds a method still at 0 off dates its entry anew.
 4. **The gate.** A method is certified only at **0** off. `timesFor` refuses
    an uncertified method, and says `'method-only'` for a date past the
-   checked span. Every number on this page, on the Mihrab website and in its
+   checked span — unless the authority prints the same table every year,
+   which is certified for every year from the first one checked. Every number on this page, on the Mihrab website and in its
    store listings is generated from that record (`scripts/readme.mjs`).
 
 Times that differ from your mosque's?

@@ -13,7 +13,9 @@ authority's timetable on the printed minute — not one minute off, anywhere.
 `npm run certify` checks each method day by day and writes
 `certification.json`; `timesFor` throws `UncertifiedMethodError` for any
 method not certified there, and says `status: 'method-only'` for a date
-beyond the span it was checked over. `candidateTimes` runs a method
+beyond the span it was checked over — except where the authority prints the
+same table every year (Bulgaria, the Maldives): there every year from the
+first one checked is the same table, and certified. `candidateTimes` runs a method
 regardless, for research and for the check itself — not for showing anyone
 their prayer times.
 

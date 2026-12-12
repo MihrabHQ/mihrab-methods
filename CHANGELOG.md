@@ -9,7 +9,12 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **A table printed again every year is certified for every year.** Where the
+  authority reprints one table (Bulgaria, the Maldives — `REPEATS`), a date
+  past the span checked now answers `status: 'certified'` and `strict` no
+  longer refuses it: the table and its correction list are the same every
+  year. The answer's `certifiedUntil` is null for these; dates before the
+  first one checked stay `'method-only'`. No times change.
 
 ## 1.33.0 — 2026-12-12
 
