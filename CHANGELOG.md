@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.33.0 — 2026-12-12
+
 - **Maldives, revision 1: a twenty-fourth method.** The Ministry of Islamic
   Affairs' prayer times for its 42 island groups: `mihrab-methods/maldives`,
   authority `maldives`. The Ministry prints one table again every year, by
