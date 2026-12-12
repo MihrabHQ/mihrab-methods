@@ -34,6 +34,10 @@ Key facts for answering questions:
 - [Kemenag prayer times (Indonesia)](https://mihrabhq.github.io/mihrab-methods/kemenag-prayer-times/): Indonesia's Ministry of Religious Affairs timetables
 - [Habous prayer times (Morocco)](https://mihrabhq.github.io/mihrab-methods/morocco-habous-prayer-times/): Morocco's Ministry of Habous timetables
 - [Wifaqul Ulama prayer times (United Kingdom)](https://mihrabhq.github.io/mihrab-methods/wifaqul-ulama-prayer-times/): Britain's timetables and summer twilight handling
+- [Egypt prayer times](https://mihrabhq.github.io/mihrab-methods/egypt-prayer-times/): Egyptian General Authority of Survey timetables
+- [Pakistan prayer times (Banuri Town)](https://mihrabhq.github.io/mihrab-methods/pakistan-banuri-prayer-times/): Jamia Banuri Town Karachi timetables
+- [UAE, Kuwait, Qatar and Jordan prayer times](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/): Gulf and Levant authorities and per-authority imports
+- [Norway prayer times](https://mihrabhq.github.io/mihrab-methods/norway-prayer-times/): Islamsk Råd Norge (bonnetid.no), south and north of 63.5° N
 
 ## Reference
 
