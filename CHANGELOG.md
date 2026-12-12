@@ -11,6 +11,8 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+- **Docs and README links:** linked covered authority names in the certification tables (in `README.md` and on the docs site) to their guide pages, and added guides for Algeria, Tunisia, Türkiye Takvimi, Iran (Tehran), and Kazakhstan, Tatarstan & Russia.
+
 ## 1.33.3 — 2026-12-12
 
 No method changed; no revision raised.

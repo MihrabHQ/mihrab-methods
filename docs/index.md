@@ -88,6 +88,11 @@ day.status;              // 'certified'
 <a class="card" href="{{ '/pakistan-banuri-prayer-times/' | relative_url }}"><h3>Pakistan (Banuri Town)</h3><p>Jamia Banuri Town Karachi timetables and Hanafi Asr.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/gulf-prayer-times/' | relative_url }}"><h3>UAE, Kuwait, Qatar &amp; Jordan</h3><p>Each authority's own method, span and per-authority import.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/norway-prayer-times/' | relative_url }}"><h3>Norway (Islamsk Råd Norge)</h3><p>Southern and northern Norway, summer light nights and Svalbard.</p><span class="go">Read →</span></a>
+<a class="card" href="{{ '/algeria-prayer-times/' | relative_url }}"><h3>Algeria</h3><p>Ministry of Religious Affairs and Wakfs timetables and NOAA solar calculation.</p><span class="go">Read →</span></a>
+<a class="card" href="{{ '/tunisia-prayer-times/' | relative_url }}"><h3>Tunisia</h3><p>Institut National de la Météorologie timetables and horizon allowances.</p><span class="go">Read →</span></a>
+<a class="card" href="{{ '/turkiye-takvimi-prayer-times/' | relative_url }}"><h3>Türkiye Takvimi</h3><p>namazvakti.com per-city temkin, Sabâh and 2027 year-before sun.</p><span class="go">Read →</span></a>
+<a class="card" href="{{ '/iran-tehran-prayer-times/' | relative_url }}"><h3>Iran (Tehran)</h3><p>Institute of Geophysics, University of Tehran sheets (Fajr, sunrise, Dhuhr, Maghrib).</p><span class="go">Read →</span></a>
+<a class="card" href="{{ '/kazakhstan-russia-prayer-times/' | relative_url }}"><h3>Kazakhstan, Tatarstan &amp; Russia</h3><p>DUMK, DUM RT and Central Muftiate timetables, Hanafi Asr and summer twilight.</p><span class="go">Read →</span></a>
 </div>
 </div>
 </section>

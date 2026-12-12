@@ -19,17 +19,44 @@ const cert = JSON.parse(fs.readFileSync(path.join(ROOT, 'certification.json'), '
 const { by, total } = figures(cert);
 const named = namedFigures(cert, 'en');
 
-function table(base = '') {
+const SITE_URL = 'https://mihrabhq.github.io/mihrab-methods/';
+const GUIDE_PAGES = {
+  sweden: 'sweden-prayer-times',
+  diyanet: 'diyanet-prayer-time-calculation',
+  morocco: 'morocco-habous-prayer-times',
+  algeria: 'algeria-prayer-times',
+  indonesia: 'kemenag-prayer-times',
+  turkiyetakvimi: 'turkiye-takvimi-prayer-times',
+  kazakhstan: 'kazakhstan-russia-prayer-times',
+  egypt: 'egypt-prayer-times',
+  qatar: 'gulf-prayer-times',
+  kuwait: 'gulf-prayer-times',
+  jordan: 'gulf-prayer-times',
+  tatarstan: 'kazakhstan-russia-prayer-times',
+  cdum: 'kazakhstan-russia-prayer-times',
+  banuri: 'pakistan-banuri-prayer-times',
+  uae: 'gulf-prayer-times',
+  tehran: 'iran-tehran-prayer-times',
+  wifaq: 'wifaqul-ulama-prayer-times',
+  tunisia: 'tunisia-prayer-times',
+  saudi: 'umm-al-qura-prayer-times',
+  norway: 'norway-prayer-times',
+};
+
+function table(base = '', site = false) {
   const rows = [
     '| Authority | Tables matched | Places | Times checked | Off the printed minute | By the method alone | Correction entries | Checked over |',
     '|---|---|---:|---:|---:|---:|---:|---|',
   ];
   for (const id of AUTHORITY_ORDER) {
     const a = by[id];
+    const slug = GUIDE_PAGES[id];
+    const bold = `**${AUTHORITY_NAMES[id].short}**`;
+    const name = slug ? `[${bold}](${site ? `${slug}.md` : `${SITE_URL}${slug}/`})` : bold;
     a.checks.forEach((c, i) => {
       rows.push(
         [
-          i === 0 ? `**${AUTHORITY_NAMES[id].short}**${a.certified ? '' : ' (not certified)'}` : '',
+          i === 0 ? `${name}${a.certified ? '' : ' (not certified)'}` : '',
           c.tables.replace(/^[^—]*— /, ''),
           int(c.places),
           int(c.times),
@@ -59,7 +86,7 @@ for (const rel of docs) {
     // In docs/ (the site, built by Jekyll) the links are absolute, and the table stands clear of
     // its markers by a blank line: kramdown reads no table straight after an HTML comment.
     const site = rel.startsWith('docs/');
-    const body = table(site ? 'https://github.com/MihrabHQ/mihrab-methods/blob/main/' : '');
+    const body = table(site ? 'https://github.com/MihrabHQ/mihrab-methods/blob/main/' : '', site);
     text = fillBlock(text, 'certification-table', site ? `\n${body.replace(/\n+$/, '')}\n` : body, rel);
   }
   if (text.includes('<!-- authorities-list:start -->')) {

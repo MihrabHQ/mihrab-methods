@@ -112,30 +112,30 @@ Coming from Adhan JS or AlAdhan?
 <!-- certification-table:start -->
 | Authority | Tables matched | Places | Times checked | Off the printed minute | By the method alone | Correction entries | Checked over |
 |---|---|---:|---:|---:|---:|---:|---|
-| **Sweden** | Islamiska Förbundet’s tables | 108 | 467,916 | **0** | 99.982 % | 271 | 1 Jan 2026 → 31 Dec 2027 |
+| [**Sweden**](https://mihrabhq.github.io/mihrab-methods/sweden-prayer-times/) | Islamiska Förbundet’s tables | 108 | 467,916 | **0** | 99.982 % | 271 | 1 Jan 2026 → 31 Dec 2027 |
 |  | Diyanet’s own tables | 159 | 1,393,794 | **0** | 99.981 % |  | 1 Jan 2024 → 31 Dec 2027 |
-| **Diyanet** | its tables worldwide | 8,318 | 71,630,078 | **0** | 99.987 % | 9,101 | 1 Jan 2024 → 31 Dec 2027 |
-| **Morocco** | Habous | 164 | 124,668 | **0** | 99.701 % | 372 | 27 Aug 2026 → 31 Dec 2026 |
-| **Algeria** | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
-| **Indonesia** | Kemenag | 517 | 449,790 | **0** | 99.936 % | 284 | 7 Oct 2026 → 28 Feb 2027 |
-| **Türkiye Takvimi** | its cities’ years | 821 | 3,608,568 | **0** | 99.953 % | 1,685 | 31 Dec 2025 → 2 Jan 2028 |
-| **Kazakhstan** | the Spiritual Administration’s times | 84 | 551,880 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2027 |
-| **Egypt** | the Survey Authority’s times | 77 | 168,630 | **0** | 99.373 % | 1,056 | 1 Jan 2026 → 31 Dec 2026 |
+| [**Diyanet**](https://mihrabhq.github.io/mihrab-methods/diyanet-prayer-time-calculation/) | its tables worldwide | 8,318 | 71,630,078 | **0** | 99.987 % | 9,101 | 1 Jan 2024 → 31 Dec 2027 |
+| [**Morocco**](https://mihrabhq.github.io/mihrab-methods/morocco-habous-prayer-times/) | Habous | 164 | 124,668 | **0** | 99.701 % | 372 | 27 Aug 2026 → 31 Dec 2026 |
+| [**Algeria**](https://mihrabhq.github.io/mihrab-methods/algeria-prayer-times/) | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
+| [**Indonesia**](https://mihrabhq.github.io/mihrab-methods/kemenag-prayer-times/) | Kemenag | 517 | 449,790 | **0** | 99.936 % | 284 | 7 Oct 2026 → 28 Feb 2027 |
+| [**Türkiye Takvimi**](https://mihrabhq.github.io/mihrab-methods/turkiye-takvimi-prayer-times/) | its cities’ years | 821 | 3,608,568 | **0** | 99.953 % | 1,685 | 31 Dec 2025 → 2 Jan 2028 |
+| [**Kazakhstan**](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/) | the Spiritual Administration’s times | 84 | 551,880 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2027 |
+| [**Egypt**](https://mihrabhq.github.io/mihrab-methods/egypt-prayer-times/) | the Survey Authority’s times | 77 | 168,630 | **0** | 99.373 % | 1,056 | 1 Jan 2026 → 31 Dec 2026 |
 | **Brunei** | the Ministry’s times | 4 | 17,064 | **0** | 99.671 % | 56 | 9 Jan 2025 → 31 Dec 2026 |
-| **Qatar** | the Calendar House’s times | 1 | 1,194 | **0** | 98.241 % | 21 | 16 Jun 2026 → 31 Dec 2026 |
-| **Kuwait** | the Ministry’s table | 46 | 201,480 | **0** | 95.205 % | 9,660 | 1 Jan 2026 → 31 Dec 2027 |
-| **Jordan** | the Ministry’s times | 17 | 37,230 | **0** | 98.380 % | 603 | 1 Jan 2026 → 31 Dec 2026 |
-| **Tatarstan** | the Administration’s timetable | 44 | 96,360 | **0** | 98.071 % | 1,858 | 1 Jan 2026 → 31 Dec 2026 |
-| **Russia (Central Muftiate)** | the Central Muftiate’s timetables | 18 | 39,342 | **0** | 99.877 % | 48 | 1 Jan 2026 → 31 Dec 2026 |
+| [**Qatar**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Calendar House’s times | 1 | 1,194 | **0** | 98.241 % | 21 | 16 Jun 2026 → 31 Dec 2026 |
+| [**Kuwait**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry’s table | 46 | 201,480 | **0** | 95.205 % | 9,660 | 1 Jan 2026 → 31 Dec 2027 |
+| [**Jordan**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry’s times | 17 | 37,230 | **0** | 98.380 % | 603 | 1 Jan 2026 → 31 Dec 2026 |
+| [**Tatarstan**](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/) | the Administration’s timetable | 44 | 96,360 | **0** | 98.071 % | 1,858 | 1 Jan 2026 → 31 Dec 2026 |
+| [**Russia (Central Muftiate)**](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/) | the Central Muftiate’s timetables | 18 | 39,342 | **0** | 99.877 % | 48 | 1 Jan 2026 → 31 Dec 2026 |
 | **Albania** | the Community’s calendar | 22 | 48,180 | **0** | 98.082 % | 924 | 1 Jan 2026 → 31 Dec 2026 |
 | **Bulgaria** | the Grand Mufti’s Office’s timetable | 48 | 105,120 | **0** | 97.671 % | 2,448 | 1 Jan 2026 → 31 Dec 2026 |
-| **Pakistan (Banuri Town)** | Jamia Banuri Town’s timetable | 100 | 219,000 | **0** | 99.996 % | 8 | 1 Jan 2026 → 31 Dec 2026 |
-| **United Arab Emirates** | the Authority’s times | 41 | 179,580 | **0** | 98.221 % | 3,036 | 1 Jan 2026 → 31 Dec 2027 |
-| **Iran (Tehran Institute of Geophysics)** | the Institute of Geophysics’ sheets | 31 | 90,520 | **0** | 99.002 % | 903 | 21 Mar 2025 → 20 Mar 2027 |
-| **United Kingdom (Wifaqul Ulama)** | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
-| **Tunisia** | the Institute’s times | 26 | 142,305 | **0** | 99.162 % | 1,192 | 1 Jan 2025 → 31 Dec 2027 |
-| **Saudi Arabia** | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
-| **Norway** | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
+| [**Pakistan (Banuri Town)**](https://mihrabhq.github.io/mihrab-methods/pakistan-banuri-prayer-times/) | Jamia Banuri Town’s timetable | 100 | 219,000 | **0** | 99.996 % | 8 | 1 Jan 2026 → 31 Dec 2026 |
+| [**United Arab Emirates**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Authority’s times | 41 | 179,580 | **0** | 98.221 % | 3,036 | 1 Jan 2026 → 31 Dec 2027 |
+| [**Iran (Tehran Institute of Geophysics)**](https://mihrabhq.github.io/mihrab-methods/iran-tehran-prayer-times/) | the Institute of Geophysics’ sheets | 31 | 90,520 | **0** | 99.002 % | 903 | 21 Mar 2025 → 20 Mar 2027 |
+| [**United Kingdom (Wifaqul Ulama)**](https://mihrabhq.github.io/mihrab-methods/wifaqul-ulama-prayer-times/) | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
+| [**Tunisia**](https://mihrabhq.github.io/mihrab-methods/tunisia-prayer-times/) | the Institute’s times | 26 | 142,305 | **0** | 99.162 % | 1,192 | 1 Jan 2025 → 31 Dec 2027 |
+| [**Saudi Arabia**](https://mihrabhq.github.io/mihrab-methods/umm-al-qura-prayer-times/) | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
+| [**Norway**](https://mihrabhq.github.io/mihrab-methods/norway-prayer-times/) | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
 | **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
 
 24 of 24 methods certified; 0 of 82,626,207 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.

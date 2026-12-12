@@ -38,6 +38,11 @@ Key facts for answering questions:
 - [Pakistan prayer times (Banuri Town)](https://mihrabhq.github.io/mihrab-methods/pakistan-banuri-prayer-times/): Jamia Banuri Town Karachi timetables
 - [UAE, Kuwait, Qatar and Jordan prayer times](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/): Gulf and Levant authorities and per-authority imports
 - [Norway prayer times](https://mihrabhq.github.io/mihrab-methods/norway-prayer-times/): Islamsk Råd Norge (bonnetid.no), south and north of 63.5° N
+- [Algeria prayer times](https://mihrabhq.github.io/mihrab-methods/algeria-prayer-times/): Ministry of Religious Affairs and Wakfs timetables
+- [Tunisia prayer times](https://mihrabhq.github.io/mihrab-methods/tunisia-prayer-times/): Institut National de la Météorologie timetables
+- [Türkiye Takvimi prayer times](https://mihrabhq.github.io/mihrab-methods/turkiye-takvimi-prayer-times/): namazvakti.com calendar publisher timetables and per-city temkin
+- [Iran prayer times (Tehran)](https://mihrabhq.github.io/mihrab-methods/iran-tehran-prayer-times/): Institute of Geophysics, University of Tehran sheets
+- [Kazakhstan, Tatarstan and Russia prayer times](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/): DUMK, DUM RT and Central Muftiate timetables and Hanafi Asr
 
 ## Reference
 
