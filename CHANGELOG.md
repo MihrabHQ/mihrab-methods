@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.33.3 — 2026-12-12
+
+No method changed; no revision raised.
+
 - **HTTP API discovery (`GET /`):** added `site` (`https://mihrabhq.github.io/mihrab-methods/`) to the root JSON response and RFC 8631 `Link` headers (`service-desc` for `/openapi.json`, `service-doc` for the docs site).
 
 ## 1.33.2 — 2026-12-12
