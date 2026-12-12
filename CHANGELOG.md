@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.32.0 — 2026-12-12
+
 - **Norway, revision 1: a twenty-third method.** The times Islamsk Råd
   Norge publishes at bonnetid.no, for the 358 places of the Council's own
   list (Norway's municipalities and Svalbard): `mihrab-methods/norway`,
