@@ -49,7 +49,7 @@ function table(base = '') {
 }
 
 const outputs = new Map();
-const docs = ['README.md', ...fs.readdirSync(path.join(ROOT, 'docs')).filter(f => f.endsWith('.md')).map(f => `docs/${f}`), 'CONTRIBUTING.md'];
+const docs = ['README.md', ...fs.readdirSync(path.join(ROOT, 'docs')).filter(f => f.endsWith('.md')).map(f => `docs/${f}`), 'docs/llms.txt', 'CONTRIBUTING.md'];
 for (const rel of docs) {
   const f = path.join(ROOT, rel);
   if (!fs.existsSync(f)) continue;
@@ -61,6 +61,10 @@ for (const rel of docs) {
     const site = rel.startsWith('docs/');
     const body = table(site ? 'https://github.com/MihrabHQ/mihrab-methods/blob/main/' : '');
     text = fillBlock(text, 'certification-table', site ? `\n${body.replace(/\n+$/, '')}\n` : body, rel);
+  }
+  if (text.includes('<!-- authorities-list:start -->')) {
+    const list = AUTHORITY_ORDER.map(id => `${AUTHORITY_NAMES[id].short} (${AUTHORITY_NAMES[id].authority})`).join(', ');
+    text = fillBlock(text, 'authorities-list', `- Authorities (${AUTHORITY_ORDER.length}): ${list}.`, rel);
   }
   outputs.set(rel, text);
 }

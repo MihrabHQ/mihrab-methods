@@ -1,6 +1,6 @@
 ---
 title: Prayer time calculation methods compared – authorities and conventions
-description: Which prayer time calculation method should an app use? The difference between angle conventions (MWL, ISNA, Egypt, Karachi, Umm al-Qura) and the methods national Islamic authorities actually publish by, with the authorities Mihrab Methods reproduces.
+description: Which prayer time calculation method should an app use? The difference between angle conventions (MWL, ISNA, Egypt, Karachi, Umm al-Qura) and the methods Islamic authorities actually publish by, with the authorities Mihrab Methods reproduces.
 permalink: /prayer-time-calculation-methods/
 ---
 

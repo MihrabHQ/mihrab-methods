@@ -1,6 +1,6 @@
 ---
 title: Offline prayer time calculator for mobile apps
-description: Calculate Islamic prayer times on the device with no network - an offline prayer time library for iOS, Android, React Native and Flutter apps, by the verified methods of national Islamic authorities.
+description: Calculate Islamic prayer times on the device with no network - an offline prayer time library for iOS, Android, React Native and Flutter apps, matching published timetables to the minute.
 permalink: /offline-prayer-time-calculator/
 ---
 

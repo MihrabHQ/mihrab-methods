@@ -1,0 +1,32 @@
+name: Bug or port issue
+description: Report a bug in the TypeScript library, Python/Swift/Kotlin/Dart port, or HTTP API
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target
+      options:
+        - TypeScript / JavaScript (npm)
+        - Python (PyPI)
+        - Swift port
+        - Kotlin port
+        - Dart port
+        - HTTP API (mihrab-api.elghamri.se)
+        - Documentation / OpenAPI
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package or commit version
+      placeholder: e.g. 1.33.1
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug, expected behavior, and minimal reproduction.
+    validations:
+      required: true

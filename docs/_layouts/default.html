@@ -10,6 +10,31 @@
 <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
 <link rel="alternate" type="text/plain" title="llms.txt" href="{{ '/llms.txt' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% if page.home %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Mihrab Methods",
+  "description": {{ site.description | jsonify }},
+  "url": "https://mihrabhq.github.io/mihrab-methods/",
+  "codeRepository": "https://github.com/MihrabHQ/mihrab-methods",
+  "programmingLanguage": ["TypeScript", "JavaScript", "Python", "Swift", "Kotlin", "Dart"],
+  "license": "https://www.mozilla.org/en-US/MPL/2.0/",
+  "author": {
+    "@type": "Person",
+    "name": "Hassan El Ghamri",
+    "url": "https://github.com/Hassan-PS"
+  },
+  "sameAs": [
+    "https://github.com/MihrabHQ/mihrab-methods",
+    "https://www.npmjs.com/package/mihrab-methods",
+    "https://pypi.org/project/mihrab-methods/",
+    "https://mihrab-api.elghamri.se/openapi.json"
+  ]
+}
+</script>
+{% endif %}
 </head>
 <body class="{% if page.home %}is-home{% else %}is-doc{% endif %}">
 <a class="skip" href="#content">Skip to the content</a>
@@ -73,7 +98,7 @@
     </div>
     <div>
       <p class="side-head">Project</p>
-      <ul><li><a href="https://github.com/MihrabHQ/mihrab-methods">Source</a></li><li><a href="https://github.com/MihrabHQ/mihrab-methods/issues">Issues</a></li><li><a href="https://github.com/MihrabHQ/mihrab-methods/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="{{ '/llms.txt' | relative_url }}">llms.txt</a></li></ul>
+      <ul><li><a href="https://github.com/MihrabHQ/mihrab-methods">Source</a></li><li><a href="https://github.com/MihrabHQ/mihrab-methods/issues">Issues</a></li><li><a href="https://github.com/MihrabHQ/Mihrab/discussions">Discussions</a></li><li><a href="https://github.com/MihrabHQ/mihrab-methods/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="{{ '/llms.txt' | relative_url }}">llms.txt</a></li></ul>
     </div>
     <div>
       <p class="side-head">Mihrab</p>

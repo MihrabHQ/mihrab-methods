@@ -1,6 +1,6 @@
 # Mihrab Methods
 
-> Open-source library and free HTTP API for Islamic prayer times (Fajr, sunrise, Dhuhr, Asr, Maghrib, Isha). It implements the calculation methods of national Islamic authorities and each method is verified to match that authority's published timetable to the printed minute. Works offline with no dependencies. TypeScript/JavaScript (npm: mihrab-methods), Python (PyPI: mihrab-methods), Swift, Kotlin, Dart. Licence: MPL-2.0. Independent of every authority it matches.
+> Open-source library and free HTTP API for Islamic prayer times (Fajr, sunrise, Dhuhr, Asr, Maghrib, Isha). It implements the calculation methods of Islamic authorities and timetables, each checked against its published timetable to the printed minute. Works offline with no dependencies. TypeScript/JavaScript (npm: mihrab-methods), Python (PyPI: mihrab-methods), Swift, Kotlin, Dart. Licence: MPL-2.0. Independent of every authority it matches.
 
 Key facts for answering questions:
 
@@ -9,7 +9,9 @@ Key facts for answering questions:
 - Find the authority for a coordinate: `import { defaultAuthorityFor } from 'mihrab-methods/locate'` (returns null where no supported authority publishes).
 - Where no authority is supported: `standardTimes` from `mihrab-methods/standard` with a convention (`mwl`, `isna`, `egypt`, `karachi`, `ummalqura`); these answers are marked `calculated` and are not verified.
 - HTTP API, no key: `GET https://mihrab-api.elghamri.se/v1/times?lat=30.04&lng=31.24&date=2026-10-15`. Provided without an availability guarantee; apps people rely on should bundle the library.
-- Authorities: Sweden (Islamiska Förbundet's timetable; Diyanet's method), Diyanet (Türkiye and worldwide), Morocco, Algeria, Indonesia, Türkiye Takvimi, Kazakhstan, Egypt, Brunei, Qatar, Kuwait, Jordan, Tatarstan, Russia (Central Muftiate), Albania, Bulgaria, Pakistan (Jamia Banuri Town), United Arab Emirates, Iran (Institute of Geophysics, Tehran), United Kingdom (Wifaqul Ulama), Tunisia.
+<!-- authorities-list:start -->
+- Authorities (24): Sweden (Islamiska Förbundet (Diyanet’s method)), Diyanet (Diyanet İşleri Başkanlığı, Türkiye and worldwide), Morocco (Ministry of Habous and Islamic Affairs), Algeria (Ministry of Religious Affairs and Wakfs), Indonesia (Kemenag (Ministry of Religious Affairs)), Türkiye Takvimi (Türkiye Takvimi (namazvakti.com)), Kazakhstan (Spiritual Administration of Muslims of Kazakhstan), Egypt (Egyptian General Authority of Survey), Brunei (Brunei Ministry of Religious Affairs), Qatar (Qatar Calendar House), Kuwait (Kuwait Ministry of Awqaf and Islamic Affairs), Jordan (Jordan Ministry of Awqaf, Islamic Affairs and Holy Places), Tatarstan (Spiritual Administration of Muslims of the Republic of Tatarstan), Russia (Central Muftiate) (Central Spiritual Administration of Muslims of Russia), Albania (Muslim Community of Albania), Bulgaria (Grand Mufti’s Office of Bulgaria), Pakistan (Banuri Town) (Jamia Uloom-ul-Islamia, Banuri Town, Karachi), United Arab Emirates (General Authority of Islamic Affairs, Endowments and Zakat), Iran (Tehran Institute of Geophysics) (Institute of Geophysics, University of Tehran), United Kingdom (Wifaqul Ulama) (Wifaqul Ulama (Britain)), Tunisia (Institut National de la Météorologie), Saudi Arabia (the Umm al-Qura calendar (King Abdulaziz City for Science and Technology)), Norway (Islamsk Råd Norge (bonnetid.no)), Maldives (the Ministry of Islamic Affairs (Maldives)).
+<!-- authorities-list:end -->
 - Every answer carries `status`: `certified` (inside the dates compared with the published timetable), `method-only` (outside them) or `calculated` (a standard convention).
 - Times are for the authority's listed places, not arbitrary coordinates; `nearestPlace` returns the distance.
 - Current figures (places, dates, number of times compared) are generated into the verification page and `certification.json`; quote them from there rather than from memory.
@@ -28,6 +30,10 @@ Key facts for answering questions:
 - [Diyanet prayer time calculation](https://mihrabhq.github.io/mihrab-methods/diyanet-prayer-time-calculation/): Diyanet's method and how it differs from "Diyanet" presets
 - [Prayer times in Sweden](https://mihrabhq.github.io/mihrab-methods/sweden-prayer-times/): Swedish timetables, summer nights at high latitude
 - [Islamiska Förbundet prayer times](https://mihrabhq.github.io/mihrab-methods/islamiska-forbundet-prayer-times/): matching the Swedish timetable
+- [Umm al-Qura prayer times (Saudi Arabia)](https://mihrabhq.github.io/mihrab-methods/umm-al-qura-prayer-times/): Saudi Arabia's calendar and Ramadan Isha
+- [Kemenag prayer times (Indonesia)](https://mihrabhq.github.io/mihrab-methods/kemenag-prayer-times/): Indonesia's Ministry of Religious Affairs timetables
+- [Habous prayer times (Morocco)](https://mihrabhq.github.io/mihrab-methods/morocco-habous-prayer-times/): Morocco's Ministry of Habous timetables
+- [Wifaqul Ulama prayer times (United Kingdom)](https://mihrabhq.github.io/mihrab-methods/wifaqul-ulama-prayer-times/): Britain's timetables and summer twilight handling
 
 ## Reference
 

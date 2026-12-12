@@ -1,6 +1,6 @@
 ---
 title: JavaScript prayer time library (TypeScript, Node, React Native)
-description: mihrab-methods is a JavaScript and TypeScript prayer time library with no dependencies - Fajr, Dhuhr, Asr, Maghrib and Isha by the methods of national Islamic authorities, verified against their published timetables. Works in Node, bundlers and React Native.
+description: mihrab-methods is a JavaScript and TypeScript prayer time library with no dependencies - Fajr, Dhuhr, Asr, Maghrib and Isha by the methods of Islamic authorities and timetables, checked against their published timetables. Works in Node, bundlers and React Native.
 permalink: /javascript-prayer-time-library/
 ---
 

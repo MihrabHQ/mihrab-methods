@@ -1,0 +1,37 @@
+name: Request a new authority / timetable
+description: Suggest an Islamic authority or mosque timetable to add to mihrab-methods
+labels: ["authority"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Mihrab Methods includes an authority only when its calculation method matches its published timetable at **0 times off**. Please share the authority's published timetable details below.
+  - type: input
+    id: country
+    attributes:
+      label: Country or region
+      placeholder: e.g. Bosnia and Herzegovina, France, Malaysia
+    validations:
+      required: true
+  - type: input
+    id: authority
+    attributes:
+      label: Authority or publisher name
+      placeholder: e.g. Islamska zajednica u Bosni i Hercegovini
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Where is the published timetable?
+      description: Link to the authority's public timetable page or PDF.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Sample times or method notes
+      description: Any published angles, margins, or a few example printed dates/cities.
+    validations:
+      required: false

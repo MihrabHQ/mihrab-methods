@@ -1,6 +1,6 @@
 ---
 title: Mihrab Methods – accurate Islamic prayer times for developers
-description: An open-source prayer time calculation library for Muslim apps. The calculation methods of national Islamic authorities, each verified against its published timetable to the printed minute. Offline, in TypeScript, Python, Swift, Kotlin and Dart, with a free HTTP API.
+description: An open-source prayer time calculation library for Muslim apps. The calculation methods of Islamic authorities and timetables, each checked against its published timetable to the printed minute. Offline, in TypeScript, Python, Swift, Kotlin and Dart, with a free HTTP API.
 permalink: /
 home: true
 ---

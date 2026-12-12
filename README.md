@@ -23,7 +23,7 @@ mosque to use.
 - **Authority-specific accuracy.** Prayer times by the method a country's
   own Islamic authority publishes by — its angles, margins, rounding and
   high-latitude rules — not a generic preset that lands a few minutes away.
-- **Verified results.** Each method is compared with its authority's
+- **Checked against published timetables.** Each method is compared with its authority's
   published timetable, every place and every day, and is included only at
   zero times off. [What was tested, and its limits](https://mihrabhq.github.io/mihrab-methods/verification/).
 - **Offline-first.** Times are computed on the device. No network, no key,
@@ -94,8 +94,14 @@ times_for(stockholm, '2026-11-12', lists['sweden'])['printed']   # the six times
 ```
 
 Swift, Kotlin and Dart ports are in [ports/](ports/README.md); every port
-is held to the same test vectors as the library on every push. Examples
-for TypeScript, React Native, Flutter, Android and iOS:
+is held to the same test vectors as the library on every push. For Swift
+Package Manager, add this repository directly (root [`Package.swift`](Package.swift)):
+
+```swift
+.package(url: "https://github.com/MihrabHQ/mihrab-methods", from: "1.33.1")
+```
+
+Examples for TypeScript, React Native, Flutter, Android and iOS:
 [examples](https://mihrabhq.github.io/mihrab-methods/examples/) and the
 [mobile integration guide](https://mihrabhq.github.io/mihrab-methods/mobile-integration/).
 Coming from Adhan JS or AlAdhan?
