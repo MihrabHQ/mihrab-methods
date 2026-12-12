@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.33.2 — 2026-12-12
+
+No method changed; no revision raised.
+
 - **Docs, package metadata and `llms.txt`:** tightened descriptions across npm, PyPI and the documentation site, expanded npm/PyPI authority keywords, generated `docs/llms.txt`'s authority list from `certification.json` via `scripts/readme.mjs`, added Swift Package Manager setup to the README, added `docs/assets/social-preview.png` and `SoftwareSourceCode` JSON-LD, added issue templates for new authorities and bug reports, and added developer guides for Saudi Arabia (Umm al-Qura), Indonesia (Kemenag), Morocco (Habous), and the United Kingdom (Wifaqul Ulama).
 
 ## 1.33.1 — 2026-12-12
