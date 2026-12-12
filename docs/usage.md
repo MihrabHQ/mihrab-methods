@@ -1,3 +1,7 @@
+---
+description: Full library and HTTP API reference for mihrab-methods - package entry points, TypeScript types, per-authority imports, CLI scripts, and self-hosting the server.
+---
+
 # Using mihrab-methods
 
 ## As a package

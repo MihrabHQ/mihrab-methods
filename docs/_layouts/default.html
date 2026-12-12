@@ -42,10 +42,10 @@
   <div class="top-in">
     <a class="brand" href="{{ '/' | relative_url }}">{% include mark.html %}<span>Mihrab <b>Methods</b></span></a>
     <nav class="top-links" aria-label="Main">
-      <a href="{{ '/javascript-prayer-time-library/' | relative_url }}">Docs</a>
-      <a href="{{ '/prayer-time-api/' | relative_url }}">API</a>
-      <a href="{{ '/verification/' | relative_url }}">Verification</a>
-      <a href="{{ '/examples/' | relative_url }}">Examples</a>
+      <a href="{{ '/javascript-prayer-time-library/' | relative_url }}"{% if page.url == '/javascript-prayer-time-library/' %} aria-current="page"{% endif %}>Docs</a>
+      <a href="{{ '/prayer-time-api/' | relative_url }}"{% if page.url == '/prayer-time-api/' %} aria-current="page"{% endif %}>API</a>
+      <a href="{{ '/verification/' | relative_url }}"{% if page.url == '/verification/' %} aria-current="page"{% endif %}>Verification</a>
+      <a href="{{ '/examples/' | relative_url }}"{% if page.url == '/examples/' %} aria-current="page"{% endif %}>Examples</a>
       <a class="gh" href="https://github.com/MihrabHQ/mihrab-methods">GitHub</a>
     </nav>
     <details class="menu">
@@ -62,13 +62,56 @@
 {{ content }}
 </main>
 {% else %}
+{%- assign cur_section = nil -%}
+{%- assign cur_item = nil -%}
+{%- assign prev_item = nil -%}
+{%- assign next_item = nil -%}
+{%- assign last_doc = nil -%}
+{%- assign take_next = false -%}
+{%- for section in site.data.nav -%}
+  {%- for item in section.items -%}
+    {%- if item.url == '/' or item.external -%}{%- continue -%}{%- endif -%}
+    {%- if take_next -%}
+      {%- assign next_item = item -%}
+      {%- assign take_next = false -%}
+    {%- endif -%}
+    {%- if item.url == page.url -%}
+      {%- assign cur_section = section.title -%}
+      {%- assign cur_item = item -%}
+      {%- assign prev_item = last_doc -%}
+      {%- assign take_next = true -%}
+    {%- endif -%}
+    {%- assign last_doc = item -%}
+  {%- endfor -%}
+{%- endfor -%}
 <div class="shell">
   <aside class="side">{% include sidebar.html %}</aside>
   <main id="content" class="doc">
+    {%- if cur_item -%}
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a><span aria-hidden="true">/</span><span>{{ cur_section }}</span><span aria-hidden="true">/</span><span aria-current="page">{{ cur_item.title }}</span>
+    </nav>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Mihrab Methods", "item": "{{ site.url }}{{ site.baseurl }}/" },
+        { "@type": "ListItem", "position": 2, "name": {{ cur_item.title | jsonify }}, "item": "{{ site.url }}{{ site.baseurl }}{{ cur_item.url }}" }
+      ]
+    }
+    </script>
+    {%- endif -%}
     <article class="prose">
 {{ content }}
     </article>
-    <p class="edit"><a href="https://github.com/MihrabHQ/mihrab-methods/blob/main/{{ page.path }}">Edit this page on GitHub</a> · <a href="https://github.com/MihrabHQ/mihrab-methods/issues/new">Report a problem</a></p>
+    {%- if prev_item or next_item -%}
+    <nav class="pager" aria-label="Adjacent pages">
+      <div>{%- if prev_item -%}<a href="{{ prev_item.url | relative_url }}"><span>Previous</span><b>&larr; {{ prev_item.title }}</b></a>{%- endif -%}</div>
+      <div class="pager-next">{%- if next_item -%}<a href="{{ next_item.url | relative_url }}"><span>Next</span><b>{{ next_item.title }} &rarr;</b></a>{%- endif -%}</div>
+    </nav>
+    {%- endif -%}
+    <p class="edit"><a href="https://github.com/MihrabHQ/mihrab-methods/blob/main/docs/{{ page.path }}">Edit this page on GitHub</a> · <a href="https://github.com/MihrabHQ/mihrab-methods/issues/new">Report a problem</a></p>
   </main>
   {%- assign parts = content | split: '<h2 id="' -%}
   {%- if parts.size > 3 -%}

@@ -74,6 +74,10 @@ day.status;              // 'certified'
 <a class="card" href="{{ '/offline-prayer-time-calculator/' | relative_url }}"><h3>Working offline</h3><p>Mobile apps that must work with no connection.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/prayer-time-calculation-methods/' | relative_url }}"><h3>Calculation methods</h3><p>Which authority, which convention, which Asr.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/examples/' | relative_url }}"><h3>Examples</h3><p>TypeScript, React Native, Flutter, Kotlin, Swift, Python.</p><span class="go">Read →</span></a>
+<a class="card" href="{{ '/compare-adhan-js-aladhan/' | relative_url }}"><h3>Compared with Adhan JS and AlAdhan</h3><p>What each is for, what differs, and what this does not do.</p><span class="go">Read →</span></a>
+</div>
+<h3 class="guides-head">Authority guides</h3>
+<div class="cards">
 <a class="card" href="{{ '/diyanet-prayer-time-calculation/' | relative_url }}"><h3>Diyanet</h3><p>Reproducing Diyanet's times, in Türkiye and worldwide.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/sweden-prayer-times/' | relative_url }}"><h3>Prayer times in Sweden</h3><p>The tables Swedish mosques follow, and the summer nights.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/umm-al-qura-prayer-times/' | relative_url }}"><h3>Saudi Arabia (Umm al-Qura)</h3><p>Saudi Arabia's calendar and Ramadan Isha, to the printed minute.</p><span class="go">Read →</span></a>
@@ -84,7 +88,6 @@ day.status;              // 'certified'
 <a class="card" href="{{ '/pakistan-banuri-prayer-times/' | relative_url }}"><h3>Pakistan (Banuri Town)</h3><p>Jamia Banuri Town Karachi timetables and Hanafi Asr.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/gulf-prayer-times/' | relative_url }}"><h3>UAE, Kuwait, Qatar &amp; Jordan</h3><p>Each authority's own method, span and per-authority import.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/norway-prayer-times/' | relative_url }}"><h3>Norway (Islamsk Råd Norge)</h3><p>Southern and northern Norway, summer light nights and Svalbard.</p><span class="go">Read →</span></a>
-<a class="card" href="{{ '/compare-adhan-js-aladhan/' | relative_url }}"><h3>Compared with Adhan JS and AlAdhan</h3><p>What each is for, what differs, and what this does not do.</p><span class="go">Read →</span></a>
 </div>
 </div>
 </section>

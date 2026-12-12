@@ -46,6 +46,7 @@ printed in, and each of the six times twice — as an instant and as the
 
 | Route | What it answers |
 |---|---|
+| `GET /` | Service overview (`site`, `docs`, `openapi`, `routes`, `methods`) with RFC 8631 `Link` discovery headers |
 | `GET /v1/times?lat=&lng=&date=` | The day's times at a point, from the authority that publishes for it |
 | `GET /v1/times?authority=diyanet&lat=&lng=&date=` | The same, from an authority you name |
 | `GET /v1/times?place=algeria:27&from=2026-10-01&to=2026-10-31` | A range of days for a listed place |

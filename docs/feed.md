@@ -1,3 +1,7 @@
+---
+description: How installed apps consume certification.json and yearly correction lists as a versioned, SHA-256-checked live feed without an app update.
+---
+
 # certification.json and the lists, as a feed
 
 `certification.json` is meant to be read by apps. For each authority it

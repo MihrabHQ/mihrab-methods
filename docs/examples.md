@@ -145,7 +145,7 @@ In Xcode: File → Add Package Dependencies →
 `https://github.com/MihrabHQ/mihrab-methods`. Or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/MihrabHQ/mihrab-methods", from: "1.3.2")
+.package(url: "https://github.com/MihrabHQ/mihrab-methods", from: "1.33.2")
 ```
 
 ```swift

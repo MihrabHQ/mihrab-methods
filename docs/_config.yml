@@ -28,5 +28,8 @@ defaults:
     values:
       layout: default
       image: /assets/social-preview.png
+  - scope: { path: "methods.md" }
+    values:
+      description: Every prayer-time calculation method in mihrab-methods documented in words and formulas — solar models, angles, margins, rounding, and port verification.
 include:
   - llms.txt

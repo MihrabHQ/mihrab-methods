@@ -1,0 +1,64 @@
+# Single source of truth for sidebar navigation, breadcrumbs, and prev/next links.
+- title: Start
+  items:
+    - title: Overview
+      url: /
+    - title: JavaScript library
+      url: /javascript-prayer-time-library/
+    - title: Prayer time API
+      url: /prayer-time-api/
+    - title: Examples
+      url: /examples/
+    - title: Mobile apps
+      url: /mobile-integration/
+    - title: Working offline
+      url: /offline-prayer-time-calculator/
+- title: Choose
+  items:
+    - title: Calculation methods
+      url: /prayer-time-calculation-methods/
+    - title: Verification
+      url: /verification/
+    - title: Compared with Adhan JS and AlAdhan
+      url: /compare-adhan-js-aladhan/
+- title: Authorities
+  items:
+    - title: Diyanet
+      url: /diyanet-prayer-time-calculation/
+    - title: Sweden
+      url: /sweden-prayer-times/
+    - title: Islamiska Förbundet
+      url: /islamiska-forbundet-prayer-times/
+    - title: Saudi Arabia (Umm al-Qura)
+      url: /umm-al-qura-prayer-times/
+    - title: Indonesia (Kemenag)
+      url: /kemenag-prayer-times/
+    - title: Morocco (Habous)
+      url: /morocco-habous-prayer-times/
+    - title: United Kingdom (Wifaqul Ulama)
+      url: /wifaqul-ulama-prayer-times/
+    - title: Egypt
+      url: /egypt-prayer-times/
+    - title: Pakistan (Banuri Town)
+      url: /pakistan-banuri-prayer-times/
+    - title: UAE, Kuwait, Qatar & Jordan
+      url: /gulf-prayer-times/
+    - title: Norway (Islamsk Råd Norge)
+      url: /norway-prayer-times/
+    - title: Diyanet worldwide in depth
+      url: /diyanet.html
+- title: Reference
+  items:
+    - title: Library and API reference
+      url: /usage.html
+    - title: The methods in formulas
+      url: /methods.html
+    - title: Where each method stands
+      url: /status.html
+    - title: Correction feed
+      url: /feed.html
+    - title: OpenAPI description
+      url: /openapi.json
+      external: true
+    - title: Why it can be used freely
+      url: /legal.html

@@ -1,3 +1,7 @@
+---
+description: Technical notes on Diyanet's worldwide prayer-time tables - country-specific Isha angles, high-latitude rules, district points, and tables printed on custom clocks.
+---
+
 # Sweden's and Diyanet's methods, worldwide
 
 ## The correction lists

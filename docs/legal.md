@@ -1,3 +1,7 @@
+---
+description: Why mathematical prayer-time formulas and small factual correction lists in mihrab-methods can be used and distributed freely under MPL-2.0.
+---
+
 # Formulas and correction lists: why this can be used freely
 
 Under EU and Swedish law, this approach is lawful use and "insubstantial

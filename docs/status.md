@@ -1,3 +1,7 @@
+---
+description: Current certification status, coverage spans, edge cases, and known gaps for every authority method in mihrab-methods.
+---
+
 # Where each method stands
 
 Every figure in the table and in the paragraphs below is generated from
