@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.33.1 — 2026-12-12
+
 - **A table printed again every year is certified for every year.** Where the
   authority reprints one table (Bulgaria, the Maldives — `REPEATS`), a date
   past the span checked now answers `status: 'certified'` and `strict` no
