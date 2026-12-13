@@ -112,6 +112,13 @@ action at once: fix or revert on a branch, then check that
 6. **The words**: its section in `docs/methods.md` and `docs/status.md`, a
    `CHANGELOG.md` line under Unreleased. Then push; npm and the API follow by
    themselves. The Mihrab app takes it in afterwards, by its own guide.
+7. **Columns beyond the six** (optional): where a timetable prints more
+   (Iran's sunset and midnight, Wifaqul Ulama's Shafi'i Asr), name them in
+   `EXTRA_COLUMNS` (`src/core/compute.ts`), put their tables at
+   `<tables>/<x>/v1/extra/<key>.json`, write their list with
+   `npm run extra -- corrections <x>` (`data/corrections/<x>.extra.json`,
+   embedded by `scripts/embed.mjs`), and `npm run certify` adds the `extra`
+   entry. No revision moves; the six are untouched.
 
 ## 7. How long a method is certified, and the turn of the year
 
