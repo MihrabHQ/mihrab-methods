@@ -67,7 +67,7 @@ for (const a of ['sweden', 'diyanet', 'morocco', 'algeria', 'indonesia', 'turkiy
   FILES[`${a}Corrections`] = [`data/corrections/${a}.json`, 'CorrectionsFile'];
 }
 // the extra columns' lists (Certification.extra)
-const EXTRA = ['tehran', 'wifaq'];
+const EXTRA = ['tehran', 'wifaq', 'srilanka'];
 EXTRA.forEach(a => (FILES[`${a}ExtraCorrections`] = [`data/corrections/${a}.extra.json`, 'CorrectionsFile']));
 
 fs.mkdirSync(OUT, { recursive: true });

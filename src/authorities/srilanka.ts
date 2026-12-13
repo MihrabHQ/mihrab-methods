@@ -4,6 +4,7 @@
  */
 import list from '../data/generated/srilankaZones.js';
 import corrections from '../data/generated/srilankaCorrections.js';
+import extraCorrections from '../data/generated/srilankaExtraCorrections.js';
 import certification from '../data/generated/srilankaCertification.js';
 import { METHOD_REVISION } from '../methods/revisions.js';
 import { registerAuthority } from '../core/registry.js';
@@ -34,6 +35,7 @@ export const srilanka = registerAuthority({
   revision: METHOD_REVISION.srilanka,
   places: buildPlaces(),
   corrections,
+  extraCorrections,
   certification,
   description: {
     "name": "Sri Lanka — the All Ceylon Jamiyyathul Ulama’s table",

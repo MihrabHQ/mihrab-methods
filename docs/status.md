@@ -56,7 +56,7 @@ each method.
 | [**United Arab Emirates**](gulf-prayer-times.md) | the Authority’s times | 41 | 179,580 | **0** | 98.221 % | 3,036 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Iran (Tehran Institute of Geophysics)**](iran-tehran-prayer-times.md) | the Institute of Geophysics’ sheets | 31 | 90,520 | **0** | 99.002 % | 903 | 21 Mar 2025 → 20 Mar 2027 |
 | [**United Kingdom (Wifaqul Ulama)**](wifaqul-ulama-prayer-times.md) | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
-| [**Tunisia**](tunisia-prayer-times.md) | the Institute’s times | 258 | 915,390 | **0** | 99.254 % | 6,820 | 1 Jan 2025 → 31 Dec 2027 |
+| [**Tunisia**](tunisia-prayer-times.md) | the Institute’s times | 258 | 984,165 | **0** | 99.278 % | 7,097 | 1 Jan 2025 → 31 Dec 2027 |
 | [**Saudi Arabia**](umm-al-qura-prayer-times.md) | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Norway**](norway-prayer-times.md) | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
 | **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
@@ -64,7 +64,7 @@ each method.
 | **Sri Lanka** | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 | **Austria (IGGÖ)** | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 
-27 of 27 methods certified; 0 of 83,561,490 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+27 of 27 methods certified; 0 of 83,630,265 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -612,8 +612,8 @@ towns): the method gives <!--fig:wifaq.alonePct-->98.625<!--/fig--> % alone, and
 ## Tunisia
 
 Certified over <!--fig:tunisia.span-->1 Jan 2025 → 31 Dec 2027<!--/fig--> (<!--fig:tunisia.check0.places-->258<!--/fig-->
-places): the method gives <!--fig:tunisia.alonePct-->99.254<!--/fig--> % alone, and a list of
-<!--fig:tunisia.corrections-->6,820<!--/fig--> corrections the rest.
+places): the method gives <!--fig:tunisia.alonePct-->99.278<!--/fig--> % alone, and a list of
+<!--fig:tunisia.corrections-->7,097<!--/fig--> corrections the rest.
 
 > **Research note, 2026-11-12** (not generated). The Institute answers for
 > a governorate and a delegation, a day at a time; the reference here is a

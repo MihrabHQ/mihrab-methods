@@ -9,6 +9,7 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+- **Sri Lanka: the Hanafi Asr, certified** (no revision moves): ACJU's Hanafi Asr column is held to the table by an extra list (`data/corrections/srilanka.extra.json`, one year's, repeated by month and day like the main list; `asr: 'hanafi'`), 0 off. An extra list now repeats where its authority's main list does. **Tunisia:** the 2027 tables of all 258 delegations (no point moved).
 No method changed; no revision raised.
 
 ## 1.37.0 — 2026-12-13

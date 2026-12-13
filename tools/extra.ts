@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { candidateInstants, placesOf, pointKey, type Authority, type CheckRecord, type Place } from '../src/index.js';
-import { EXTRA_COLUMNS, extraInstants } from '../src/core/compute.js';
+import { EXTRA_COLUMNS, REPEATS, REPEATS_BY_MONTH_DAY, extraInstants } from '../src/core/compute.js';
 import { minutes, tableClock, TABLES } from './verify.js';
 
 const DIR = path.join(__dirname, '..', 'data', 'corrections');
@@ -23,8 +23,9 @@ export const extraTables = (a: Authority): string => path.join(TABLES, a, 'v1', 
 /** The method's extra times for a day, with the extra list or without it. */
 function times(place: Place, y: number, m0: number, d: number, corrections: boolean): Record<string, Date> | null {
   if (place.authority === 'tehran') return extraInstants(place, y, m0, d, { corrections }) as Record<string, Date> | null;
-  if (place.authority === 'wifaq') {
-    const t = candidateInstants(place, y, m0, d, 1, { asr: 'shafii', corrections });
+  // the Asr the main table does not print: Wifaqul Ulama's Shafi'i one, the ACJU's Hanafi one
+  if (place.authority === 'wifaq' || place.authority === 'srilanka') {
+    const t = candidateInstants(place, y, m0, d, 1, { asr: place.authority === 'wifaq' ? 'shafii' : 'hanafi', corrections });
     return t ? { asr: t.asr } : null;
   }
   return null;
@@ -92,6 +93,16 @@ export function writeExtraCorrections(a: Authority): void {
   if (!from) {
     console.error(`No extra tables for ${a} under ${extraTables(a)} — set MIHRAB_TABLES. Nothing written.`);
     process.exit(1);
+  }
+  // A table reprinted by the month and the day: its list is one year's, standing for every other (as the main list).
+  const oneYear = REPEATS_BY_MONTH_DAY.has(a) ? REPEATS[a] : undefined;
+  if (oneYear !== undefined) {
+    from = `${oneYear}-01-01`;
+    to = `${oneYear}-12-31`;
+    for (const k of Object.keys(points)) {
+      points[k] = points[k].filter(e => e.startsWith(`${oneYear}-`));
+      if (!points[k].length) delete points[k];
+    }
   }
   for (const k of Object.keys(points)) points[k].sort();
   const sorted = Object.fromEntries(Object.entries(points).sort(([x], [y]) => (x < y ? -1 : 1)));

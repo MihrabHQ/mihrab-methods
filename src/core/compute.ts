@@ -88,14 +88,16 @@ export function correctionAt(place: Place, year: number, month: number, day: num
 /**
  * The columns a timetable prints beside the six that its method gives too, each held to the table
  * with a list of its own (`Certification.extra`, `data/corrections/<authority>.extra.json`): Iran's
- * sunset and midnight (`DayTimes.extra`), and Wifaqul Ulama's Shafi'i Asr (the Asr its main table
- * does not print, asked for by `asr: 'shafii'`).
+ * sunset and midnight (`DayTimes.extra`), Wifaqul Ulama's Shafi'i Asr (the Asr its main table
+ * does not print, asked for by `asr: 'shafii'`) and the All Ceylon Jamiyyathul Ulama's Hanafi Asr
+ * (`asr: 'hanafi'`).
  */
-export const EXTRA_COLUMNS: Partial<Record<Authority, readonly string[]>> = { tehran: ['sunset', 'midnight'], wifaq: ['asr'] };
+export const EXTRA_COLUMNS: Partial<Record<Authority, readonly string[]>> = { tehran: ['sunset', 'midnight'], wifaq: ['asr'], srilanka: ['asr'] };
 
 /** What the extra columns' list moves on a day at a place, or undefined. */
 export function extraCorrectionAt(place: Place, year: number, month: number, day: number): Partial<Record<string, number>> | undefined {
-  return (authorityData(place.authority).extraCorrections?.correction(place.lat, place.lon, year, month, day) as Partial<Record<string, number>> | undefined) ?? undefined;
+  // a table reprinted every year (Sri Lanka's) has an extra list of one year too, standing for every other
+  return (authorityData(place.authority).extraCorrections?.correction(place.lat, place.lon, year, month, day, REPEATS[place.authority], REPEATS_BY_MONTH_DAY.has(place.authority)) as Partial<Record<string, number>> | undefined) ?? undefined;
 }
 
 /**

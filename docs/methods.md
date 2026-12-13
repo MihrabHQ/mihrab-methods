@@ -949,8 +949,11 @@ to the minute by any rule found. What reproduces it best:
 
 On the minute for seven times in eight, never more than a minute off; the
 correction list, written for 2028 (SRILANKA_LIST_YEAR) and repeated by
-month and day, has the rest. The Hanafi Asr is not held to the table: its
-late-March rows stand up to three minutes later than their own neighbours.
+month and day, has the rest. The Hanafi Asr column is held to the table too,
+by a list of its own (`data/corrections/srilanka.extra.json`, also one year's,
+repeated by month and day) — except its late-March rows (26–31 March), which
+stand up to three minutes later than their own neighbours and are left out
+as slips.
 
 ## Austria: IGGÖ, Diyanet's tables
 
