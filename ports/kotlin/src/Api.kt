@@ -9,12 +9,12 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
 
-enum class Authority { sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway, maldives, oman, srilanka, iggo }
+enum class Authority { sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway, maldives, oman, srilanka, iggo, mjc }
 
 enum class Prayer { fajr, sunrise, dhuhr, asr, maghrib, isha }
 
 /** The method revisions this port reproduces. A correction list belongs to one revision. */
-val REVISIONS: Map<String, Int> = mapOf("sweden" to 1, "diyanet" to 2, "morocco" to 3, "algeria" to 1, "indonesia" to 2, "turkiyetakvimi" to 2, "kazakhstan" to 1, "egypt" to 1, "brunei" to 1, "qatar" to 3, "kuwait" to 1, "jordan" to 1, "tatarstan" to 1, "cdum" to 1, "albania" to 1, "bulgaria" to 2, "banuri" to 1, "uae" to 1, "tehran" to 1, "wifaq" to 2, "tunisia" to 5, "saudi" to 1, "norway" to 1, "maldives" to 1, "oman" to 1, "srilanka" to 1, "iggo" to 1)
+val REVISIONS: Map<String, Int> = mapOf("sweden" to 1, "diyanet" to 2, "morocco" to 3, "algeria" to 1, "indonesia" to 2, "turkiyetakvimi" to 2, "kazakhstan" to 1, "egypt" to 1, "brunei" to 1, "qatar" to 3, "kuwait" to 1, "jordan" to 1, "tatarstan" to 1, "cdum" to 1, "albania" to 1, "bulgaria" to 2, "banuri" to 1, "uae" to 1, "tehran" to 1, "wifaq" to 2, "tunisia" to 5, "saudi" to 1, "norway" to 1, "maldives" to 1, "oman" to 1, "srilanka" to 1, "iggo" to 1, "mjc" to 1)
 
 /**
  * A place as the library's lists have it (data/places). Use the coordinates
@@ -168,6 +168,7 @@ fun timesFor(place: Place, date: String, corrections: CorrectionList? = null, as
         Authority.albania -> albaniaMinutes(place.lon, year, month0, day, asrShadow)
         Authority.bulgaria -> bulgariaMinutes(place.lon, year, month0, day, asrShadow)
         Authority.banuri -> banuriMinutes(place.lat, place.lon, year, month0, day)
+        Authority.mjc -> mjcMinutes(place.lat, place.lon, year, month0, day, asrShadow)
         Authority.srilanka -> srilankaMinutes(place.lat, place.lon, year, month0, day, place.prayerMinutes ?: doubleArrayOf(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), asrShadow)
         Authority.oman -> omanMinutes(place.lat, place.lon, year, month0, day, asrShadow)
         Authority.maldives -> maldivesMinutes(place.lat, place.lon, year, month0, day, place.prayerMinutes ?: doubleArrayOf(0.0, 0.0, 0.0, 0.0, 0.0, 0.0), asrShadow)

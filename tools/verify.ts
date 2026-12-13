@@ -251,6 +251,7 @@ export function checkAuthority(a: CheckRun): Result | null {
     oman: 'Oman — the Ministry of Endowments and Religious Affairs’ times',
     srilanka: 'Sri Lanka — the All Ceylon Jamiyyathul Ulama’s table',
     iggo: 'Austria — IGGÖ’s unified prayer times (Diyanet’s tables)',
+    mjc: 'South Africa — the Muslim Judicial Council’s salaah times for Cape Town',
   };
   return check(names[a], placesOf(a), path.join(TABLES, a, 'v1/cities'));
 }

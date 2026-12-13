@@ -9,12 +9,12 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **South Africa: the Muslim Judicial Council (`mjc`, revision 1).** Its Cape Town salaah times: the Muslim World League's convention with the PrayTimes arithmetic, certified on October and December 2026 (372 times, 0 off; 30 corrections). `defaultAuthorityFor` answers `mjc` within 60 km of Cape Town.
+No existing method changed; a new authority, so the next release is a minor version.
 
 ## 1.37.1 — 2026-12-13
 
 - **Sri Lanka: the Hanafi Asr, certified** (no revision moves): ACJU's Hanafi Asr column is held to the table by an extra list (`data/corrections/srilanka.extra.json`, one year's, repeated by month and day like the main list; `asr: 'hanafi'`), 0 off. An extra list now repeats where its authority's main list does. **Tunisia:** the 2027 tables of all 258 delegations (no point moved).
-No method changed; no revision raised.
 
 ## 1.37.0 — 2026-12-13
 

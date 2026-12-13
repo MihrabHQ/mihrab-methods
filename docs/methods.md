@@ -979,6 +979,28 @@ the name Austria's mosques print and people there know; `defaultAuthorityFor`
 answers `iggo` in Austria. Held to IGGÖ's own published times: June 2026 to
 May 2027 at all nine cities, and Vienna's from 2023 to 2025.
 
+## South Africa: the Muslim Judicial Council's salaah times
+
+`mjc` (`data/places/mjcPlaces.json`). The Muslim Judicial Council publishes
+salaah times for Cape Town, calculated, it says, for Cape Town. **They are the
+Muslim World League's convention**, with the arithmetic of PrayTimes, the
+calculator many sites copy:
+
+- Fajr at 18° and Isha at 17° below the horizon, sunrise and Maghrib with the
+  sun 0.833° below it, Dhuhr at the transit, Asr at one shadow length (two
+  for the Hanafi Asr);
+- the sun by its low-precision formula, taken once for each time at a fixed
+  first guess of the hour (Fajr 05:00, sunrise 06:00, Dhuhr 12:00, Asr 13:00,
+  Maghrib and Isha 18:00 local mean time), not iterated;
+- Cape Town at −33.9249°, 18.4241°; UTC+2; each time to the nearest minute.
+
+The method alone gives 342 of the 372 times read to the minute; the other 30,
+all Asr but three, a minute either side, are the correction list's. Held to
+the MJC's own published times for October and December 2026 (the page shows
+only the current month). It is an entry of its own because the MJC is the
+body Cape Town's mosques follow; `defaultAuthorityFor` answers `mjc` within
+60 km of Cape Town and nowhere else in South Africa.
+
 ## Checking a port
 
 1. Take `test/vectors.json`. For each case, compute the six times at the

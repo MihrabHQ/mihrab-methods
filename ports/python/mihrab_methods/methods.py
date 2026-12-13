@@ -1977,3 +1977,60 @@ def oman_minutes(lat, lon, year, month0, day, asr_shadow=1):
         s = math.floor(x * 3600 + 0.5)  # JavaScript's Math.round
         return s // 60 + (1 if s % 60 >= 30 else 0) - OMAN_CLOCK
     return dict(zip(('fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'), (minute(v) for v in h)))
+
+
+# ---------------------------------------------------------------- South Africa: the Muslim Judicial Council (Cape Town)
+MJC_CLOCK = 120
+
+
+def _mjc_fix(a, b):
+    x = a - b * math.floor(a / b)
+    return x + b if x < 0 else x
+
+
+def _mjc_julian(year, month, day):
+    if month <= 2:
+        year -= 1
+        month += 12
+    a = math.floor(year / 100)
+    b = 2 - a + math.floor(a / 4)
+    return math.floor(365.25 * (year + 4716)) + math.floor(30.6001 * (month + 1)) + day + b - 1524.5
+
+
+def _mjc_sun(jd):
+    d = jd - 2451545.0
+    g = _mjc_fix(357.529 + 0.98560028 * d, 360)
+    q = _mjc_fix(280.459 + 0.98564736 * d, 360)
+    lam = _mjc_fix(q + 1.915 * math.sin(g * RAD) + 0.02 * math.sin(2 * g * RAD), 360)
+    e = 23.439 - 0.00000036 * d
+    ra = math.atan2(math.cos(e * RAD) * math.sin(lam * RAD), math.cos(lam * RAD)) / RAD / 15
+    return math.asin(math.sin(e * RAD) * math.sin(lam * RAD)) / RAD, q / 15 - _mjc_fix(ra, 24)
+
+
+def mjc_raw_hours(lat, lon, year, month, day, asr_shadow=1):
+    """The six times in hours of UTC+2 (month 1-based), before rounding: the PrayTimes arithmetic, Muslim World League."""
+    jdate = _mjc_julian(year, month, day) - lon / (15 * 24)
+
+    def mid(t):
+        return _mjc_fix(12 - _mjc_sun(jdate + t)[1], 24)
+
+    def at(angle, t, ccw):
+        dec = _mjc_sun(jdate + t)[0]
+        noon = mid(t)
+        c = (-math.sin(angle * RAD) - math.sin(dec * RAD) * math.sin(lat * RAD)) / (math.cos(dec * RAD) * math.cos(lat * RAD))
+        if not -1 <= c <= 1:
+            return float('nan')
+        h = math.acos(c) / RAD / 15
+        return noon - h if ccw else noon + h
+    asr_dec = _mjc_sun(jdate + 13 / 24)[0]
+    asr_angle = -math.atan(1 / (asr_shadow + math.tan(abs(lat - asr_dec) * RAD))) / RAD
+    raw = [at(18, 5 / 24, True), at(0.833, 6 / 24, True), mid(12 / 24), at(asr_angle, 13 / 24, False), at(0.833, 18 / 24, False), at(17, 18 / 24, False)]
+    return [x + MJC_CLOCK / 60 - lon / 15 for x in raw]
+
+
+def mjc_minutes(lat, lon, year, month0, day, asr_shadow=1):
+    """On the MJC's minute (the nearest), minutes of UT. None where a time does not form."""
+    h = mjc_raw_hours(lat, lon, year, month0 + 1, day, asr_shadow)
+    if not all(math.isfinite(v) for v in h):
+        return None
+    return dict(zip(('fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'), (math.floor(v * 60 + 0.5) - MJC_CLOCK for v in h)))

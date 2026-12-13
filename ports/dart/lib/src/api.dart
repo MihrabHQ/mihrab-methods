@@ -9,12 +9,12 @@ import 'dart:convert';
 
 import 'methods.dart';
 
-enum Authority { sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway, maldives, oman, srilanka, iggo }
+enum Authority { sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway, maldives, oman, srilanka, iggo, mjc }
 
 enum Prayer { fajr, sunrise, dhuhr, asr, maghrib, isha }
 
 /// The method revisions this port reproduces. A correction list belongs to one revision.
-const Map<String, int> revisions = {'sweden': 1, 'diyanet': 2, 'morocco': 3, 'algeria': 1, 'indonesia': 2, 'turkiyetakvimi': 2, 'kazakhstan': 1, 'egypt': 1, 'brunei': 1, 'qatar': 3, 'kuwait': 1, 'jordan': 1, 'tatarstan': 1, 'cdum': 1, 'albania': 1, 'bulgaria': 2, 'banuri': 1, 'uae': 1, 'tehran': 1, 'wifaq': 2, 'tunisia': 5, 'saudi': 1, 'norway': 1, 'maldives': 1, 'oman': 1, 'srilanka': 1, 'iggo': 1};
+const Map<String, int> revisions = {'sweden': 1, 'diyanet': 2, 'morocco': 3, 'algeria': 1, 'indonesia': 2, 'turkiyetakvimi': 2, 'kazakhstan': 1, 'egypt': 1, 'brunei': 1, 'qatar': 3, 'kuwait': 1, 'jordan': 1, 'tatarstan': 1, 'cdum': 1, 'albania': 1, 'bulgaria': 2, 'banuri': 1, 'uae': 1, 'tehran': 1, 'wifaq': 2, 'tunisia': 5, 'saudi': 1, 'norway': 1, 'maldives': 1, 'oman': 1, 'srilanka': 1, 'iggo': 1, 'mjc': 1};
 
 /// One change of a table's own clock: from a date on, minutes east of UTC.
 class ClockChange {
@@ -241,6 +241,9 @@ Day? timesFor(Place place, String date, {int? zoneOffsetMinutes, CorrectionList?
       break;
     case Authority.banuri:
       t = banuriMinutes(place.lat, place.lon, year, month0, day);
+      break;
+    case Authority.mjc:
+      t = mjcMinutes(place.lat, place.lon, year, month0, day, asrShadow: asrShadow);
       break;
     case Authority.srilanka:
       t = srilankaMinutes(place.lat, place.lon, year, month0, day, place.prayerMinutes ?? const [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], asrShadow: asrShadow);

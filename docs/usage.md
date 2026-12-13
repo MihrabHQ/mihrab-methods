@@ -16,7 +16,7 @@ an Indonesian app does not carry Diyanet's worldwide points:
 | Import | Loads |
 |---|---|
 | `mihrab-methods` | all of them |
-| `mihrab-methods/sweden`, `/diyanet`, `/morocco`, `/algeria`, `/indonesia`, `/turkiyetakvimi`, `/kazakhstan`, `/egypt`, `/brunei`, `/qatar`, `/kuwait`, `/jordan`, `/tatarstan`, `/cdum`, `/albania`, `/bulgaria`, `/banuri`, `/uae`, `/tehran`, `/wifaq`, `/tunisia`, `/saudi`, `/norway`, `/maldives`, `/oman`, `/srilanka`, `/iggo` | one authority: its places, list and certification |
+| `mihrab-methods/sweden`, `/diyanet`, `/morocco`, `/algeria`, `/indonesia`, `/turkiyetakvimi`, `/kazakhstan`, `/egypt`, `/brunei`, `/qatar`, `/kuwait`, `/jordan`, `/tatarstan`, `/cdum`, `/albania`, `/bulgaria`, `/banuri`, `/uae`, `/tehran`, `/wifaq`, `/tunisia`, `/saudi`, `/norway`, `/maldives`, `/oman`, `/srilanka`, `/iggo`, `/mjc` | one authority: its places, list and certification |
 | `mihrab-methods/locate` | `countryAt`, `defaultAuthorityFor`, `publishedNameAt` — the country at a point, the authority whose table it prays by, and, for an authority whose tables a country's own body republishes under its own name, that body and its entry (`publishedNameAt('diyanet', …)` in Austria: IGGÖ, `iggo`) (the country outlines, kept apart because most apps already know their country) |
 | `mihrab-methods/standard` | `standardTimes` — a calculated day by a named convention for a point no authority here publishes for; `status: 'calculated'`, never certified |
 | `mihrab-methods/core` | the calls and types with no data (load authorities yourself) |

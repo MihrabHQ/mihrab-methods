@@ -6,6 +6,7 @@ import '../src/morocco.js';
 import '../src/tatarstan.js';
 import '../src/cdum.js';
 import '../src/wifaq.js';
+import '../src/mjc.js';
 
 test('countryAt answers the country, border towns included', () => {
   assert.equal(countryAt(59.3293, 18.0686), 'SE'); // Stockholm
@@ -73,4 +74,11 @@ test('Austria prays by IGGÖ’s calendar, an entry of its own, which is Diyanet
   assert.equal(publishedNameAt('diyanet', 48.1351, 11.582), null);
   assert.equal(publishedNameAt('diyanet', 41.0082, 28.9784), null); // Istanbul: Diyanet's own name
   assert.equal(publishedNameAt('sweden', 48.2082, 16.3738), null);
+});
+
+test('Cape Town and its towns are the Muslim Judicial Council\'s; the rest of South Africa is no one\'s', () => {
+  assert.equal(defaultAuthorityFor(-33.92, 18.42), 'mjc'); // Cape Town
+  assert.equal(defaultAuthorityFor(-33.93, 18.86), 'mjc'); // Stellenbosch
+  assert.equal(defaultAuthorityFor(-26.2, 28.05), null); // Johannesburg
+  assert.equal(defaultAuthorityFor(-29.86, 31.03), null); // Durban
 });

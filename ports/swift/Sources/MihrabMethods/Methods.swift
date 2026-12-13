@@ -1875,3 +1875,58 @@ func omanMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ day
     }
     return DayMinutes(fajr: minute(h[0]), sunrise: minute(h[1]), dhuhr: minute(h[2]), asr: minute(h[3]), maghrib: minute(h[4]), isha: minute(h[5]))
 }
+
+// MARK: - South Africa: the Muslim Judicial Council (Cape Town)
+
+let mjcClock = 120.0
+
+private func mjcFix(_ a: Double, _ b: Double) -> Double {
+    let x = a - b * floor(a / b)
+    return x < 0 ? x + b : x
+}
+
+private func mjcJulian(_ year: Int, _ month: Int, _ day: Int) -> Double {
+    var y = Double(year), m = Double(month)
+    if month <= 2 { y -= 1; m += 12 }
+    let a = floor(y / 100)
+    let b = 2 - a + floor(a / 4)
+    return floor(365.25 * (y + 4716)) + floor(30.6001 * (m + 1)) + Double(day) + b - 1524.5
+}
+
+private func mjcSun(_ jd: Double) -> (dec: Double, eqt: Double) {
+    let r = Double.pi / 180
+    let d = jd - 2451545.0
+    let g = mjcFix(357.529 + 0.98560028 * d, 360)
+    let q = mjcFix(280.459 + 0.98564736 * d, 360)
+    let l = mjcFix(q + 1.915 * sin(g * r) + 0.02 * sin(2 * g * r), 360)
+    let e = 23.439 - 0.00000036 * d
+    let ra = atan2(cos(e * r) * sin(l * r), cos(l * r)) / r / 15
+    return (asin(sin(e * r) * sin(l * r)) / r, q / 15 - mjcFix(ra, 24))
+}
+
+/// The six times in hours of UTC+2 (month 1-based), before rounding: the PrayTimes arithmetic, Muslim World League.
+func mjcRawHours(_ lat: Double, _ lon: Double, _ year: Int, _ month: Int, _ day: Int, asrShadow: Double = 1) -> [Double] {
+    let r = Double.pi / 180
+    let jdate = mjcJulian(year, month, day) - lon / (15 * 24)
+    func mid(_ t: Double) -> Double { return mjcFix(12 - mjcSun(jdate + t).eqt, 24) }
+    func at(_ angle: Double, _ t: Double, _ ccw: Bool) -> Double {
+        let dec = mjcSun(jdate + t).dec
+        let noon = mid(t)
+        let c = (-sin(angle * r) - sin(dec * r) * sin(lat * r)) / (cos(dec * r) * cos(lat * r))
+        if !(c >= -1 && c <= 1) { return .nan }
+        let h = acos(c) / r / 15
+        return ccw ? noon - h : noon + h
+    }
+    let asrDec = mjcSun(jdate + 13.0 / 24).dec
+    let asrAngle = -atan(1 / (asrShadow + tan(abs(lat - asrDec) * r))) / r
+    let raw = [at(18, 5.0 / 24, true), at(0.833, 6.0 / 24, true), mid(12.0 / 24), at(asrAngle, 13.0 / 24, false), at(0.833, 18.0 / 24, false), at(17, 18.0 / 24, false)]
+    return raw.map { $0 + mjcClock / 60 - lon / 15 }
+}
+
+/// On the MJC's minute (the nearest), minutes of UT. Nil where a time does not form.
+func mjcMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ day: Int, asrShadow: Double = 1) -> DayMinutes? {
+    let h = mjcRawHours(lat, lon, year, month0 + 1, day, asrShadow: asrShadow)
+    if h.contains(where: { !$0.isFinite }) { return nil }
+    func minute(_ x: Double) -> Double { return floor(x * 60 + 0.5) - mjcClock }
+    return DayMinutes(fajr: minute(h[0]), sunrise: minute(h[1]), dhuhr: minute(h[2]), asr: minute(h[3]), maghrib: minute(h[4]), isha: minute(h[5]))
+}

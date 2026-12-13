@@ -1917,3 +1917,60 @@ DayMinutes? omanMinutes(double lat, double lon, int year, int month0, int day, {
   }
   return DayMinutes(minute(h[0]), minute(h[1]), minute(h[2]), minute(h[3]), minute(h[4]), minute(h[5]));
 }
+
+// ---------------------------------------------------------------- South Africa: the Muslim Judicial Council (Cape Town)
+const double mjcClock = 120;
+
+double _mjcFix(double a, double b) {
+  final x = a - b * (a / b).floorToDouble();
+  return x < 0 ? x + b : x;
+}
+
+double _mjcJulian(int year, int month, int day) {
+  var y = year.toDouble(), m = month.toDouble();
+  if (month <= 2) {
+    y -= 1;
+    m += 12;
+  }
+  final a = (y / 100).floorToDouble();
+  final b = 2 - a + (a / 4).floorToDouble();
+  return (365.25 * (y + 4716)).floorToDouble() + (30.6001 * (m + 1)).floorToDouble() + day + b - 1524.5;
+}
+
+List<double> _mjcSun(double jd) {
+  const r = pi / 180;
+  final d = jd - 2451545.0;
+  final g = _mjcFix(357.529 + 0.98560028 * d, 360);
+  final q = _mjcFix(280.459 + 0.98564736 * d, 360);
+  final l = _mjcFix(q + 1.915 * sin(g * r) + 0.02 * sin(2 * g * r), 360);
+  final e = 23.439 - 0.00000036 * d;
+  final ra = atan2(cos(e * r) * sin(l * r), cos(l * r)) / r / 15;
+  return [asin(sin(e * r) * sin(l * r)) / r, q / 15 - _mjcFix(ra, 24)];
+}
+
+/// The six times in hours of UTC+2 (month 1-based), before rounding: the PrayTimes arithmetic, Muslim World League.
+List<double> mjcRawHours(double lat, double lon, int year, int month, int day, {double asrShadow = 1.0}) {
+  const r = pi / 180;
+  final jdate = _mjcJulian(year, month, day) - lon / (15 * 24);
+  double mid(double t) => _mjcFix(12 - _mjcSun(jdate + t)[1], 24);
+  double at(double angle, double t, bool ccw) {
+    final dec = _mjcSun(jdate + t)[0];
+    final noon = mid(t);
+    final c = (-sin(angle * r) - sin(dec * r) * sin(lat * r)) / (cos(dec * r) * cos(lat * r));
+    if (!(c >= -1 && c <= 1)) return double.nan;
+    final h = acos(c) / r / 15;
+    return ccw ? noon - h : noon + h;
+  }
+  final asrDec = _mjcSun(jdate + 13 / 24)[0];
+  final asrAngle = -atan(1 / (asrShadow + tan((lat - asrDec).abs() * r))) / r;
+  final raw = [at(18, 5 / 24, true), at(0.833, 6 / 24, true), mid(12 / 24), at(asrAngle, 13 / 24, false), at(0.833, 18 / 24, false), at(17, 18 / 24, false)];
+  return [for (final x in raw) x + mjcClock / 60 - lon / 15];
+}
+
+/// On the MJC's minute (the nearest), minutes of UT. Null where a time does not form.
+DayMinutes? mjcMinutes(double lat, double lon, int year, int month0, int day, {double asrShadow = 1.0}) {
+  final h = mjcRawHours(lat, lon, year, month0 + 1, day, asrShadow: asrShadow);
+  if (h.any((v) => !v.isFinite)) return null;
+  double minute(double x) => (x * 60 + 0.5).floorToDouble() - mjcClock;
+  return DayMinutes(minute(h[0]), minute(h[1]), minute(h[2]), minute(h[3]), minute(h[4]), minute(h[5]));
+}

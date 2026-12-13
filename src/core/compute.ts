@@ -29,6 +29,7 @@ import { norwayTimes } from '../methods/norway.js';
 import { maldivesTimes, MALDIVES_LIST_YEAR } from '../methods/maldives.js';
 import { omanTimes } from '../methods/oman.js';
 import { srilankaTimes, SRILANKA_LIST_YEAR } from '../methods/srilanka.js';
+import { mjcTimes } from '../methods/mjc.js';
 import { authorityData } from './registry.js';
 import { placeClockAt } from './clock.js';
 import type { AsrChoice, Authority, ExtraKey, Instants, Place, PrayerKey } from './types.js';
@@ -159,9 +160,12 @@ export function candidateInstants(place: Place, year: number, month: number, day
     case 'norway':
     case 'maldives':
     case 'oman':
-    case 'srilanka': {
+    case 'srilanka':
+    case 'mjc': {
       const t =
-        place.authority === 'srilanka'
+        place.authority === 'mjc'
+          ? mjcTimes(place.lat, place.lon, year, month, day, shadow)
+          : place.authority === 'srilanka'
           ? srilankaTimes(place.lat, place.lon, year, month, day, place.prayerMinutes ?? [0, 0, 0, 0, 0, 0, 0], shadow)
           : place.authority === 'oman'
           ? omanTimes(place.lat, place.lon, year, month, day, shadow)

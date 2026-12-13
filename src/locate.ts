@@ -191,6 +191,9 @@ const NATIONAL: Readonly<Record<string, Authority>> = {
   OM: 'oman',
 };
 
+/** How far from Cape Town the Muslim Judicial Council's times are the default (the metropole and its towns). */
+const CAPE_TOWN_KM = 60;
+
 const near = (authority: Authority, latitude: number, longitude: number, maxKm: number) =>
   isLoaded(authority) ? nearestPlace(authority, latitude, longitude, { maxKm }) : null;
 
@@ -244,8 +247,9 @@ export function publishedNameAt(authority: Authority, latitude: number, longitud
  * In Russia, where no one body publishes for the whole country, a point
  * within 30 km of a place Tatarstan's Administration or the Central
  * Muftiate lists is given to whichever lists the nearer one (when those
- * methods are loaded), and in Britain a point within 15 km of a town of
- * Wifaqul Ulama's timetables is given to it. Null elsewhere: Diyanet publishes tables for places
+ * methods are loaded), in Britain a point within 15 km of a town of
+ * Wifaqul Ulama's timetables is given to it, and a point within 60 km of Cape
+ * Town to the Muslim Judicial Council. Null elsewhere: Diyanet publishes tables for places
  * in 197 other countries, but it is not those countries' own authority, so
  * an app offers it there as a choice, not as the default.
  */
@@ -267,6 +271,8 @@ export function defaultAuthorityFor(latitude: number, longitude: number): Author
       const central = near('cdum', latitude, longitude, RUSSIAN_PLACE_KM);
       if (tatar && central) return tatar.distanceKm <= central.distanceKm ? 'tatarstan' : 'cdum';
       if (tatar || central) return tatar ? 'tatarstan' : 'cdum';
+      // Nor has South Africa: the Muslim Judicial Council publishes for Cape Town, found by its point.
+      if (near('mjc', latitude, longitude, CAPE_TOWN_KM)) return 'mjc';
       // Britain has no outline here either: a town Wifaqul Ulama publishes for is found by its point.
       return near('wifaq', latitude, longitude, BRITISH_TOWN_KM) ? 'wifaq' : null;
     }

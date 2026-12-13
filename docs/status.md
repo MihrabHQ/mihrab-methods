@@ -63,8 +63,9 @@ each method.
 | [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 | **Sri Lanka** | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 | **Austria (IGGÖ)** | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
+| **South Africa (MJC)** | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 91.935 % | 30 | 1 Oct 2026 → 31 Dec 2026 |
 
-27 of 27 methods certified; 0 of 83,630,265 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 83,630,637 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -766,6 +767,17 @@ places): the method gives <!--fig:iggo.alonePct-->99.981<!--/fig--> % alone, and
 > Diyanet's tables: its nine cities' times, June 2026 to May 2027, are what
 > Diyanet's program gives at Diyanet's points (Linz at Diyanet's Leonding),
 > and Vienna's from 2023 to 2025 as well. The method is Diyanet's.
+
+## South Africa (MJC)
+
+Certified over <!--fig:mjc.span-->1 Oct 2026 → 31 Dec 2026<!--/fig--> (<!--fig:mjc.check0.places-->1<!--/fig-->
+places): the method gives <!--fig:mjc.alonePct-->91.935<!--/fig--> % alone, and a list of
+<!--fig:mjc.corrections-->30<!--/fig--> corrections the rest.
+
+> **Research note, 2026-12-13** (not generated). The MJC's page shows the
+> current month only: December 2026 was read there, October 2026 from the
+> Internet Archive. Asr is a minute early on 20 of October's days, which no
+> variant of the convention tried explains; the list holds them.
 
 ## Not here, and why
 

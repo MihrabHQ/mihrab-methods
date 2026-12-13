@@ -1802,3 +1802,58 @@ fun omanMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, asrS
     }
     return DayMinutes(minute(h[0]), minute(h[1]), minute(h[2]), minute(h[3]), minute(h[4]), minute(h[5]))
 }
+
+// ---------------------------------------------------------------- South Africa: the Muslim Judicial Council (Cape Town)
+const val MJC_CLOCK = 120.0
+
+private fun mjcFix(a: Double, b: Double): Double {
+    val x = a - b * Math.floor(a / b)
+    return if (x < 0) x + b else x
+}
+
+private fun mjcJulian(year: Int, month: Int, day: Int): Double {
+    var y = year.toDouble()
+    var m = month.toDouble()
+    if (month <= 2) { y -= 1; m += 12 }
+    val a = Math.floor(y / 100)
+    val b = 2 - a + Math.floor(a / 4)
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + b - 1524.5
+}
+
+private fun mjcSun(jd: Double): DoubleArray {
+    val r = Math.PI / 180
+    val d = jd - 2451545.0
+    val g = mjcFix(357.529 + 0.98560028 * d, 360.0)
+    val q = mjcFix(280.459 + 0.98564736 * d, 360.0)
+    val l = mjcFix(q + 1.915 * Math.sin(g * r) + 0.02 * Math.sin(2 * g * r), 360.0)
+    val e = 23.439 - 0.00000036 * d
+    val ra = Math.atan2(Math.cos(e * r) * Math.sin(l * r), Math.cos(l * r)) / r / 15
+    return doubleArrayOf(Math.asin(Math.sin(e * r) * Math.sin(l * r)) / r, q / 15 - mjcFix(ra, 24.0))
+}
+
+/** The six times in hours of UTC+2 (month 1-based), before rounding: the PrayTimes arithmetic, Muslim World League. */
+fun mjcRawHours(lat: Double, lon: Double, year: Int, month: Int, day: Int, asrShadow: Double = 1.0): DoubleArray {
+    val r = Math.PI / 180
+    val jdate = mjcJulian(year, month, day) - lon / (15 * 24)
+    fun mid(t: Double) = mjcFix(12 - mjcSun(jdate + t)[1], 24.0)
+    fun at(angle: Double, t: Double, ccw: Boolean): Double {
+        val dec = mjcSun(jdate + t)[0]
+        val noon = mid(t)
+        val c = (-Math.sin(angle * r) - Math.sin(dec * r) * Math.sin(lat * r)) / (Math.cos(dec * r) * Math.cos(lat * r))
+        if (!(c >= -1 && c <= 1)) return Double.NaN
+        val h = Math.acos(c) / r / 15
+        return if (ccw) noon - h else noon + h
+    }
+    val asrDec = mjcSun(jdate + 13.0 / 24)[0]
+    val asrAngle = -Math.atan(1 / (asrShadow + Math.tan(Math.abs(lat - asrDec) * r))) / r
+    val raw = doubleArrayOf(at(18.0, 5.0 / 24, true), at(0.833, 6.0 / 24, true), mid(12.0 / 24), at(asrAngle, 13.0 / 24, false), at(0.833, 18.0 / 24, false), at(17.0, 18.0 / 24, false))
+    return DoubleArray(6) { raw[it] + MJC_CLOCK / 60 - lon / 15 }
+}
+
+/** On the MJC's minute (the nearest), minutes of UT. Null where a time does not form. */
+fun mjcMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, asrShadow: Double = 1.0): DayMinutes? {
+    val h = mjcRawHours(lat, lon, year, month0 + 1, day, asrShadow)
+    if (h.any { !it.isFinite() }) return null
+    fun minute(x: Double) = Math.floor(x * 60 + 0.5) - MJC_CLOCK
+    return DayMinutes(minute(h[0]), minute(h[1]), minute(h[2]), minute(h[3]), minute(h[4]), minute(h[5]))
+}
