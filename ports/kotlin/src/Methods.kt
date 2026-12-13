@@ -1719,6 +1719,45 @@ fun maldivesMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, 
     return r.mapped { floor(it + 0.5) }
 }
 
+
+// ---------------------------------------------------------------- Sri Lanka: the All Ceylon Jamiyyathul Ulama's table (src/methods/srilanka.ts)
+
+const val SRILANKA_SUN_YEAR = 1972
+const val SRILANKA_LIST_YEAR = 2028
+private const val SRILANKA_FAJR = 20.1
+private const val SRILANKA_SUNRISE = 1.55
+private const val SRILANKA_MAGHRIB = 1.5
+private const val SRILANKA_ISHA = 18.25
+
+/** Before rounding, minutes of UT: the sun of 1972 on the same month and day at 12:00 UT; the zone's own minutes added. */
+fun srilankaRawMinutes(lat: Double, lon: Double, month0: Int, day: Int, minutes: DoubleArray, asrShadow: Double = 1.0): DayMinutes {
+    val days = (dayKey(SRILANKA_SUN_YEAR, month0, day) - J2000_DAYS).toDouble()
+    val s = preciseApparentSun(days)
+    val sp = sin(lat * RAD)
+    val cp = cos(lat * RAD)
+    fun hourAngle(alt: Double): Double {
+        val c = (sin(alt * RAD) - sp * sin(s.dec)) / (cp * cos(s.dec))
+        return if (abs(c) <= 1) 4 * acos(c) / RAD else Double.NaN
+    }
+    val transit = 720 - 4 * lon - s.eot
+    val asrAlt = atan(1 / (asrShadow + tan(abs(lat * RAD - s.dec)))) / RAD
+    return DayMinutes(
+        transit - hourAngle(-SRILANKA_FAJR) + minutes[0],
+        transit - hourAngle(-SRILANKA_SUNRISE) + minutes[1],
+        transit + minutes[2],
+        transit + hourAngle(asrAlt) + (if (asrShadow == 2.0 && minutes.size > 6) minutes[6] else minutes[3]),
+        transit + hourAngle(-SRILANKA_MAGHRIB) + minutes[4],
+        transit + hourAngle(-SRILANKA_ISHA) + minutes[5],
+    )
+}
+
+/** On the nearest minute, minutes of UT. The year is not used: the table is the same every year. */
+@Suppress("UNUSED_PARAMETER")
+fun srilankaMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, minutes: DoubleArray, asrShadow: Double = 1.0): DayMinutes? {
+    val r = srilankaRawMinutes(lat, lon, month0, day, minutes, asrShadow)
+    if (!r.allFinite) return null
+    return r.mapped { floor(it + 0.5) }
+}
 // ---------------------------------------------------------------- Oman
 
 const val OMAN_CLOCK = 240.0  // UTC+4, minutes

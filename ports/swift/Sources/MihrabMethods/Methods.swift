@@ -1796,6 +1796,42 @@ func maldivesMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _
     return r.mapped { floor($0 + 0.5) }
 }
 
+
+// MARK: - Sri Lanka: the All Ceylon Jamiyyathul Ulama's table (src/methods/srilanka.ts)
+
+public let SRILANKA_SUN_YEAR = 1972
+public let SRILANKA_LIST_YEAR = 2028
+private let SRILANKA_FAJR = 20.1
+private let SRILANKA_SUNRISE = 1.55
+private let SRILANKA_MAGHRIB = 1.5
+private let SRILANKA_ISHA = 18.25
+
+/// Before rounding, minutes of UT: the sun of 1972 on the same month and day at 12:00 UT; the zone's own minutes added.
+func srilankaRawMinutes(_ lat: Double, _ lon: Double, _ month0: Int, _ day: Int, _ minutes: [Double], asrShadow: Double = 1) -> DayMinutes {
+    let days = Double(dayKey(SRILANKA_SUN_YEAR, month0, day) - J2000_DAYS)
+    let s = preciseApparentSun(days)
+    let sp = sin(lat * RAD), cp = cos(lat * RAD)
+    func hourAngle(_ alt: Double) -> Double {
+        let c = (sin(alt * RAD) - sp * sin(s.dec)) / (cp * cos(s.dec))
+        return abs(c) <= 1 ? 4 * acos(c) / RAD : Double.nan
+    }
+    let transit = 720 - 4 * lon - s.eot
+    let asrAlt = atan(1 / (asrShadow + tan(abs(lat * RAD - s.dec)))) / RAD
+    return DayMinutes(
+        fajr: transit - hourAngle(-SRILANKA_FAJR) + minutes[0],
+        sunrise: transit - hourAngle(-SRILANKA_SUNRISE) + minutes[1],
+        dhuhr: transit + minutes[2],
+        asr: transit + hourAngle(asrAlt) + (asrShadow == 2 && minutes.count > 6 ? minutes[6] : minutes[3]),
+        maghrib: transit + hourAngle(-SRILANKA_MAGHRIB) + minutes[4],
+        isha: transit + hourAngle(-SRILANKA_ISHA) + minutes[5])
+}
+
+/// On the nearest minute, minutes of UT. The year is not used: the table is the same every year.
+func srilankaMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ day: Int, _ minutes: [Double], asrShadow: Double = 1) -> DayMinutes? {
+    let r = srilankaRawMinutes(lat, lon, month0, day, minutes, asrShadow: asrShadow)
+    if r.all.contains(where: { !$0.isFinite }) { return nil }
+    return r.mapped { floor($0 + 0.5) }
+}
 // ---------------------------------------------------------------- Oman
 
 let omanClock = 240.0  // UTC+4, minutes

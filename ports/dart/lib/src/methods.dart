@@ -1837,6 +1837,41 @@ DayMinutes? maldivesMinutes(double lat, double lon, int year, int month0, int da
   return r.mapped((v) => (v + 0.5).floorToDouble());
 }
 
+
+// ---------------------------------------------------------------- Sri Lanka: the All Ceylon Jamiyyathul Ulama's table (src/methods/srilanka.ts)
+
+const int srilankaSunYear = 1972;
+const int srilankaListYear = 2028;
+const double _srilankaFajr = 20.1, _srilankaSunrise = 1.55, _srilankaMaghrib = 1.5, _srilankaIsha = 18.25;
+
+/// Before rounding, minutes of UT: the sun of 1972 on the same month and day at 12:00 UT; the zone's own minutes added.
+DayMinutes srilankaRawMinutes(double lat, double lon, int month0, int day, List<double> minutes, {double asrShadow = 1.0}) {
+  final days = (dayKey(srilankaSunYear, month0, day) - _j2000Days).toDouble();
+  final s = preciseApparentSun(days);
+  final sp = sin(lat * rad), cp = cos(lat * rad);
+  double hourAngle(double alt) {
+    final c = (sin(alt * rad) - sp * sin(s.dec)) / (cp * cos(s.dec));
+    return c.abs() <= 1 ? 4 * acos(c) / rad : double.nan;
+  }
+
+  final transit = 720 - 4 * lon - s.eot;
+  final asrAlt = atan(1 / (asrShadow + tan((lat * rad - s.dec).abs()))) / rad;
+  return DayMinutes(
+    transit - hourAngle(-_srilankaFajr) + minutes[0],
+    transit - hourAngle(-_srilankaSunrise) + minutes[1],
+    transit + minutes[2],
+    transit + hourAngle(asrAlt) + (asrShadow == 2 && minutes.length > 6 ? minutes[6] : minutes[3]),
+    transit + hourAngle(-_srilankaMaghrib) + minutes[4],
+    transit + hourAngle(-_srilankaIsha) + minutes[5],
+  );
+}
+
+/// On the nearest minute, minutes of UT. The year is not used: the table is the same every year.
+DayMinutes? srilankaMinutes(double lat, double lon, int year, int month0, int day, List<double> minutes, {double asrShadow = 1.0}) {
+  final r = srilankaRawMinutes(lat, lon, month0, day, minutes, asrShadow: asrShadow);
+  if (!r.allFinite) return null;
+  return r.mapped((v) => (v + 0.5).floorToDouble());
+}
 // ---------------------------------------------------------------- Oman
 
 const double omanClock = 240; // UTC+4, minutes

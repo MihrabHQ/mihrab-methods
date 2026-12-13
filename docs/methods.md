@@ -924,6 +924,31 @@ the method needs no correction list. The Ministry's month for February has
 28 rows in every year; the method gives 29 February as it gives any other
 day.
 
+## Sri Lanka: the All Ceylon Jamiyyathul Ulama's table
+
+`src/methods/srilanka.ts`. The prayer times the All Ceylon Jamiyyathul Ulama
+(ACJU) publishes for 13 zones (`data/places/srilankaZones.json`). Like the
+Maldives' table it is one table, printed again every year by the month and
+the day (366 rows, 29 February used only in a leap year), computed but not
+to the minute by any rule found. What reproduces it best:
+
+- **The precise apparent sun of 1972** on the same month and day, its
+  declination and equation of time at 12:00 UT, for every time of the day.
+  Dhuhr pins it: with that sun, one zone's Dhuhr plus the equation of time
+  falls in one minute's window on 365 of 366 days.
+- **Dhuhr** at the transit; **Fajr** with the sun 20.1° below the horizon,
+  **sunrise** 1.55°, **Maghrib** 1.5°, **Isha** 18.25°; **Asr** where the
+  shadow is one length beyond the noon shadow (Shafi'i). The table prints
+  the Hanafi Asr (two lengths) beside it; the method gives it too.
+- **At the zone's own point, with the zone's own minutes** added to each
+  time (`Place.prayerMinutes`: Fajr, sunrise, Dhuhr, Shafi'i Asr, Maghrib,
+  Isha, then the Hanafi Asr's), on UTC+5:30, rounded to the nearest minute.
+
+On the minute for seven times in eight, never more than a minute off; the
+correction list, written for 2028 (SRILANKA_LIST_YEAR) and repeated by
+month and day, has the rest. The Hanafi Asr is not held to the table: its
+late-March rows stand up to three minutes later than their own neighbours.
+
 ## Checking a port
 
 1. Take `test/vectors.json`. For each case, compute the six times at the

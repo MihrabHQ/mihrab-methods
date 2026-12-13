@@ -31,7 +31,7 @@ type SwedenCorrections = CorrectionsFile;
 
 const WORLD = process.argv.includes('diyanet');
 /** A national authority's own tables (Morocco, Algeria, Indonesia), at its places' points. */
-const NATIONAL = (['morocco', 'algeria', 'indonesia', 'turkiyetakvimi', 'kazakhstan', 'egypt', 'brunei', 'qatar', 'kuwait', 'jordan', 'tatarstan', 'cdum', 'albania', 'bulgaria', 'banuri', 'uae', 'tehran', 'wifaq', 'tunisia', 'saudi', 'norway', 'maldives', 'oman'] as const).find(a => process.argv.includes(a));
+const NATIONAL = (['morocco', 'algeria', 'indonesia', 'turkiyetakvimi', 'kazakhstan', 'egypt', 'brunei', 'qatar', 'kuwait', 'jordan', 'tatarstan', 'cdum', 'albania', 'bulgaria', 'banuri', 'uae', 'tehran', 'wifaq', 'tunisia', 'saudi', 'norway', 'maldives', 'oman', 'srilanka'] as const).find(a => process.argv.includes(a));
 const MOROCCO = NATIONAL !== undefined;
 const FILE =
   NATIONAL === 'morocco' ? MOROCCO_CORRECTIONS_FILE
@@ -57,6 +57,7 @@ const FILE =
   : NATIONAL === 'norway' ? path.join(DIR, 'norway.json')
   : NATIONAL === 'maldives' ? path.join(DIR, 'maldives.json')
   : NATIONAL === 'oman' ? path.join(DIR, 'oman.json')
+  : NATIONAL === 'srilanka' ? path.join(DIR, 'srilanka.json')
   : WORLD ? DIYANET_CORRECTIONS_FILE : CORRECTIONS_FILE;
 const TZ = 'Europe/Stockholm';
 const pts = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/places/diyanet-sweden-points.json'), 'utf8')) as Record<string, { name: string; lat: number; lon: number }>;

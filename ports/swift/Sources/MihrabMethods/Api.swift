@@ -3,7 +3,7 @@
 import Foundation
 
 public enum Authority: String {
-    case sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway, maldives, oman
+    case sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway, maldives, oman, srilanka
 }
 
 public enum Prayer: String, CaseIterable {
@@ -11,7 +11,7 @@ public enum Prayer: String, CaseIterable {
 }
 
 /// The method revisions this port reproduces. A correction list belongs to one revision.
-public let REVISIONS: [String: Int] = ["sweden": 1, "diyanet": 2, "morocco": 3, "algeria": 1, "indonesia": 2, "turkiyetakvimi": 2, "kazakhstan": 1, "egypt": 1, "brunei": 1, "qatar": 3, "kuwait": 1, "jordan": 1, "tatarstan": 1, "cdum": 1, "albania": 1, "bulgaria": 2, "banuri": 1, "uae": 1, "tehran": 1, "wifaq": 2, "tunisia": 5, "saudi": 1, "norway": 1, "maldives": 1, "oman": 1]
+public let REVISIONS: [String: Int] = ["sweden": 1, "diyanet": 2, "morocco": 3, "algeria": 1, "indonesia": 2, "turkiyetakvimi": 2, "kazakhstan": 1, "egypt": 1, "brunei": 1, "qatar": 3, "kuwait": 1, "jordan": 1, "tatarstan": 1, "cdum": 1, "albania": 1, "bulgaria": 2, "banuri": 1, "uae": 1, "tehran": 1, "wifaq": 2, "tunisia": 5, "saudi": 1, "norway": 1, "maldives": 1, "oman": 1, "srilanka": 1]
 
 /// A place as the library's lists have it (data/places). Use the coordinates
 /// exactly as the list gives them: the correction lists are looked up by them.
@@ -225,6 +225,8 @@ public func timesFor(_ place: Place, _ date: String, corrections: CorrectionList
         t = bulgariaMinutes(place.lon, year, month0, day, asrShadow: asrShadow)
     case .banuri:
         t = banuriMinutes(place.lat, place.lon, year, month0, day)
+    case .srilanka:
+        t = srilankaMinutes(place.lat, place.lon, year, month0, day, place.prayerMinutes ?? [0, 0, 0, 0, 0, 0, 0], asrShadow: asrShadow)
     case .oman:
         t = omanMinutes(place.lat, place.lon, year, month0, day, asrShadow: asrShadow)
     case .maldives:
@@ -252,8 +254,8 @@ public func timesFor(_ place: Place, _ date: String, corrections: CorrectionList
     }
     guard let m = t else { return nil }
     var out: [Prayer: Int] = [.fajr: Int(m.fajr), .sunrise: Int(m.sunrise), .dhuhr: Int(m.dhuhr), .asr: Int(m.asr), .maghrib: Int(m.maghrib), .isha: Int(m.isha)]
-    let repeats: Int? = place.authority == .bulgaria ? BULGARIA_SUN_YEAR : place.authority == .maldives ? MALDIVES_LIST_YEAR : nil
-    if let c = corrections?.correction(lat: place.lat, lon: place.lon, date: date, repeatsYear: repeats, monthDay: place.authority == .maldives) {
+    let repeats: Int? = place.authority == .bulgaria ? BULGARIA_SUN_YEAR : place.authority == .maldives ? MALDIVES_LIST_YEAR : place.authority == .srilanka ? SRILANKA_LIST_YEAR : nil
+    if let c = corrections?.correction(lat: place.lat, lon: place.lon, date: date, repeatsYear: repeats, monthDay: place.authority == .maldives || place.authority == .srilanka) {
         for (k, step) in c where !(k == .asr && asrShadow != 1) {  // the lists are of the standard Asr only
             out[k]! += step
         }

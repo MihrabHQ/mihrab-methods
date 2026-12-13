@@ -28,6 +28,7 @@ import { saudiTimes } from '../methods/saudi.js';
 import { norwayTimes } from '../methods/norway.js';
 import { maldivesTimes, MALDIVES_LIST_YEAR } from '../methods/maldives.js';
 import { omanTimes } from '../methods/oman.js';
+import { srilankaTimes, SRILANKA_LIST_YEAR } from '../methods/srilanka.js';
 import { authorityData } from './registry.js';
 import { placeClockAt } from './clock.js';
 import type { AsrChoice, Authority, ExtraKey, Instants, Place, PrayerKey } from './types.js';
@@ -72,12 +73,12 @@ export function asrFor(authority: Authority, asrShadow: 1 | 2 = 1, asr?: AsrChoi
  * correction entries stand for every other (CorrectionList.correction). Bulgaria: the Office's page
  * has been 2026's table, day for day, in every Internet Archive capture from September 2020 to 2025.
  */
-export const REPEATS: Partial<Record<Authority, number>> = { bulgaria: BULGARIA_SUN_YEAR, maldives: MALDIVES_LIST_YEAR };
+export const REPEATS: Partial<Record<Authority, number>> = { bulgaria: BULGARIA_SUN_YEAR, maldives: MALDIVES_LIST_YEAR, srilanka: SRILANKA_LIST_YEAR };
 /**
  * Of those, the ones reprinted by the month and the day rather than the day of the year: the
  * Maldives' table has a row for 29 February, used only in a leap year, and its list is a leap year's.
  */
-export const REPEATS_BY_MONTH_DAY: ReadonlySet<Authority> = new Set<Authority>(['maldives']);
+export const REPEATS_BY_MONTH_DAY: ReadonlySet<Authority> = new Set<Authority>(['maldives', 'srilanka']);
 
 /** What the correction list moves on a day at a place: minutes by prayer, or undefined. Asr is the printed one's. */
 export function correctionAt(place: Place, year: number, month: number, day: number): Partial<Record<PrayerKey, number>> | undefined {
@@ -153,9 +154,12 @@ export function candidateInstants(place: Place, year: number, month: number, day
     case 'saudi':
     case 'norway':
     case 'maldives':
-    case 'oman': {
+    case 'oman':
+    case 'srilanka': {
       const t =
-        place.authority === 'oman'
+        place.authority === 'srilanka'
+          ? srilankaTimes(place.lat, place.lon, year, month, day, place.prayerMinutes ?? [0, 0, 0, 0, 0, 0, 0], shadow)
+          : place.authority === 'oman'
           ? omanTimes(place.lat, place.lon, year, month, day, shadow)
           : place.authority === 'maldives'
           ? maldivesTimes(place.lat, place.lon, year, month, day, place.prayerMinutes ?? [0, 0, 0, 0, 0, 0], shadow)

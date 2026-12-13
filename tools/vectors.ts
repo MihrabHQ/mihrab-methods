@@ -37,6 +37,7 @@ const PICK: Record<string, string[]> = {
   norway: ['norway:NO0301', 'norway:NO4623', 'norway:NO1804', 'norway:NO5501', 'norway:NO5634', 'norway:NO2100'],
   maldives: ['maldives:57', 'maldives:41', 'maldives:81', 'maldives:76'],
   oman: ['oman:0', 'oman:56', 'oman:73', 'oman:42'],
+  srilanka: ['srilanka:1', 'srilanka:2', 'srilanka:8', 'srilanka:13'],
 };
 
 /**

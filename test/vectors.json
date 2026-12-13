@@ -25,7 +25,8 @@
   "saudi": 1,
   "norway": 1,
   "maldives": 1,
-  "oman": 1
+  "oman": 1,
+  "srilanka": 1
  },
  "cases": [
   {
@@ -12523,6 +12524,646 @@
     "asr": "2028-12-31T11:43:00.000Z",
     "maghrib": "2028-12-31T14:06:00.000Z",
     "isha": "2028-12-31T15:18:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:1",
+    "name": "Colombo, Gampaha, Kalutara",
+    "lat": 6.95,
+    "lon": 79.86,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     1.407,
+     3.284,
+     1.417,
+     1.384,
+     -1.301,
+     -0.174,
+     1.387
+    ]
+   },
+   "date": "2026-01-01",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "05:00",
+    "sunrise": "06:22",
+    "dhuhr": "12:15",
+    "asr": "15:37",
+    "maghrib": "18:07",
+    "isha": "19:21"
+   },
+   "instants": {
+    "fajr": "2025-12-31T23:30:00.000Z",
+    "sunrise": "2026-01-01T00:52:00.000Z",
+    "dhuhr": "2026-01-01T06:45:00.000Z",
+    "asr": "2026-01-01T10:07:00.000Z",
+    "maghrib": "2026-01-01T12:37:00.000Z",
+    "isha": "2026-01-01T13:51:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:1",
+    "name": "Colombo, Gampaha, Kalutara",
+    "lat": 6.95,
+    "lon": 79.86,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     1.407,
+     3.284,
+     1.417,
+     1.384,
+     -1.301,
+     -0.174,
+     1.387
+    ]
+   },
+   "date": "2027-01-01",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "05:00",
+    "sunrise": "06:22",
+    "dhuhr": "12:15",
+    "asr": "15:37",
+    "maghrib": "18:07",
+    "isha": "19:21"
+   },
+   "instants": {
+    "fajr": "2026-12-31T23:30:00.000Z",
+    "sunrise": "2027-01-01T00:52:00.000Z",
+    "dhuhr": "2027-01-01T06:45:00.000Z",
+    "asr": "2027-01-01T10:07:00.000Z",
+    "maghrib": "2027-01-01T12:37:00.000Z",
+    "isha": "2027-01-01T13:51:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:1",
+    "name": "Colombo, Gampaha, Kalutara",
+    "lat": 6.95,
+    "lon": 79.86,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     1.407,
+     3.284,
+     1.417,
+     1.384,
+     -1.301,
+     -0.174,
+     1.387
+    ]
+   },
+   "date": "2028-01-01",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "05:00",
+    "sunrise": "06:22",
+    "dhuhr": "12:15",
+    "asr": "15:37",
+    "maghrib": "18:07",
+    "isha": "19:21"
+   },
+   "instants": {
+    "fajr": "2027-12-31T23:30:00.000Z",
+    "sunrise": "2028-01-01T00:52:00.000Z",
+    "dhuhr": "2028-01-01T06:45:00.000Z",
+    "asr": "2028-01-01T10:07:00.000Z",
+    "maghrib": "2028-01-01T12:37:00.000Z",
+    "isha": "2028-01-01T13:51:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:1",
+    "name": "Colombo, Gampaha, Kalutara",
+    "lat": 6.95,
+    "lon": 79.86,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     1.407,
+     3.284,
+     1.417,
+     1.384,
+     -1.301,
+     -0.174,
+     1.387
+    ]
+   },
+   "date": "2028-12-31",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "04:59",
+    "sunrise": "06:22",
+    "dhuhr": "12:15",
+    "asr": "15:36",
+    "maghrib": "18:07",
+    "isha": "19:21"
+   },
+   "instants": {
+    "fajr": "2028-12-30T23:29:00.000Z",
+    "sunrise": "2028-12-31T00:52:00.000Z",
+    "dhuhr": "2028-12-31T06:45:00.000Z",
+    "asr": "2028-12-31T10:06:00.000Z",
+    "maghrib": "2028-12-31T12:37:00.000Z",
+    "isha": "2028-12-31T13:51:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:2",
+    "name": "Jaffna, Nallur",
+    "lat": 9.58,
+    "lon": 80.01,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     2.119,
+     4.065,
+     2.08,
+     2.039,
+     -0.704,
+     0.442,
+     2.062
+    ]
+   },
+   "date": "2026-01-01",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "05:04",
+    "sunrise": "06:27",
+    "dhuhr": "12:15",
+    "asr": "15:34",
+    "maghrib": "18:03",
+    "isha": "19:17"
+   },
+   "instants": {
+    "fajr": "2025-12-31T23:34:00.000Z",
+    "sunrise": "2026-01-01T00:57:00.000Z",
+    "dhuhr": "2026-01-01T06:45:00.000Z",
+    "asr": "2026-01-01T10:04:00.000Z",
+    "maghrib": "2026-01-01T12:33:00.000Z",
+    "isha": "2026-01-01T13:47:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:2",
+    "name": "Jaffna, Nallur",
+    "lat": 9.58,
+    "lon": 80.01,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     2.119,
+     4.065,
+     2.08,
+     2.039,
+     -0.704,
+     0.442,
+     2.062
+    ]
+   },
+   "date": "2027-01-01",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "05:04",
+    "sunrise": "06:27",
+    "dhuhr": "12:15",
+    "asr": "15:34",
+    "maghrib": "18:03",
+    "isha": "19:17"
+   },
+   "instants": {
+    "fajr": "2026-12-31T23:34:00.000Z",
+    "sunrise": "2027-01-01T00:57:00.000Z",
+    "dhuhr": "2027-01-01T06:45:00.000Z",
+    "asr": "2027-01-01T10:04:00.000Z",
+    "maghrib": "2027-01-01T12:33:00.000Z",
+    "isha": "2027-01-01T13:47:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:2",
+    "name": "Jaffna, Nallur",
+    "lat": 9.58,
+    "lon": 80.01,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     2.119,
+     4.065,
+     2.08,
+     2.039,
+     -0.704,
+     0.442,
+     2.062
+    ]
+   },
+   "date": "2028-01-01",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "05:04",
+    "sunrise": "06:27",
+    "dhuhr": "12:15",
+    "asr": "15:34",
+    "maghrib": "18:03",
+    "isha": "19:17"
+   },
+   "instants": {
+    "fajr": "2027-12-31T23:34:00.000Z",
+    "sunrise": "2028-01-01T00:57:00.000Z",
+    "dhuhr": "2028-01-01T06:45:00.000Z",
+    "asr": "2028-01-01T10:04:00.000Z",
+    "maghrib": "2028-01-01T12:33:00.000Z",
+    "isha": "2028-01-01T13:47:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:2",
+    "name": "Jaffna, Nallur",
+    "lat": 9.58,
+    "lon": 80.01,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     2.119,
+     4.065,
+     2.08,
+     2.039,
+     -0.704,
+     0.442,
+     2.062
+    ]
+   },
+   "date": "2028-12-31",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "05:04",
+    "sunrise": "06:27",
+    "dhuhr": "12:15",
+    "asr": "15:34",
+    "maghrib": "18:03",
+    "isha": "19:17"
+   },
+   "instants": {
+    "fajr": "2028-12-30T23:34:00.000Z",
+    "sunrise": "2028-12-31T00:57:00.000Z",
+    "dhuhr": "2028-12-31T06:45:00.000Z",
+    "asr": "2028-12-31T10:04:00.000Z",
+    "maghrib": "2028-12-31T12:33:00.000Z",
+    "isha": "2028-12-31T13:47:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:8",
+    "name": "Batticaloa, Ampara",
+    "lat": 7.77,
+    "lon": 81.69,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     1.338,
+     3.244,
+     1.338,
+     1.255,
+     -1.391,
+     -0.362,
+     1.329
+    ]
+   },
+   "date": "2026-01-01",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "04:53",
+    "sunrise": "06:16",
+    "dhuhr": "12:08",
+    "asr": "15:29",
+    "maghrib": "17:58",
+    "isha": "19:13"
+   },
+   "instants": {
+    "fajr": "2025-12-31T23:23:00.000Z",
+    "sunrise": "2026-01-01T00:46:00.000Z",
+    "dhuhr": "2026-01-01T06:38:00.000Z",
+    "asr": "2026-01-01T09:59:00.000Z",
+    "maghrib": "2026-01-01T12:28:00.000Z",
+    "isha": "2026-01-01T13:43:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:8",
+    "name": "Batticaloa, Ampara",
+    "lat": 7.77,
+    "lon": 81.69,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     1.338,
+     3.244,
+     1.338,
+     1.255,
+     -1.391,
+     -0.362,
+     1.329
+    ]
+   },
+   "date": "2027-01-01",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "04:53",
+    "sunrise": "06:16",
+    "dhuhr": "12:08",
+    "asr": "15:29",
+    "maghrib": "17:58",
+    "isha": "19:13"
+   },
+   "instants": {
+    "fajr": "2026-12-31T23:23:00.000Z",
+    "sunrise": "2027-01-01T00:46:00.000Z",
+    "dhuhr": "2027-01-01T06:38:00.000Z",
+    "asr": "2027-01-01T09:59:00.000Z",
+    "maghrib": "2027-01-01T12:28:00.000Z",
+    "isha": "2027-01-01T13:43:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:8",
+    "name": "Batticaloa, Ampara",
+    "lat": 7.77,
+    "lon": 81.69,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     1.338,
+     3.244,
+     1.338,
+     1.255,
+     -1.391,
+     -0.362,
+     1.329
+    ]
+   },
+   "date": "2028-01-01",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "04:53",
+    "sunrise": "06:16",
+    "dhuhr": "12:08",
+    "asr": "15:29",
+    "maghrib": "17:58",
+    "isha": "19:13"
+   },
+   "instants": {
+    "fajr": "2027-12-31T23:23:00.000Z",
+    "sunrise": "2028-01-01T00:46:00.000Z",
+    "dhuhr": "2028-01-01T06:38:00.000Z",
+    "asr": "2028-01-01T09:59:00.000Z",
+    "maghrib": "2028-01-01T12:28:00.000Z",
+    "isha": "2028-01-01T13:43:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:8",
+    "name": "Batticaloa, Ampara",
+    "lat": 7.77,
+    "lon": 81.69,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     1.338,
+     3.244,
+     1.338,
+     1.255,
+     -1.391,
+     -0.362,
+     1.329
+    ]
+   },
+   "date": "2028-12-31",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "04:53",
+    "sunrise": "06:16",
+    "dhuhr": "12:08",
+    "asr": "15:28",
+    "maghrib": "17:58",
+    "isha": "19:13"
+   },
+   "instants": {
+    "fajr": "2028-12-30T23:23:00.000Z",
+    "sunrise": "2028-12-31T00:46:00.000Z",
+    "dhuhr": "2028-12-31T06:38:00.000Z",
+    "asr": "2028-12-31T09:58:00.000Z",
+    "maghrib": "2028-12-31T12:28:00.000Z",
+    "isha": "2028-12-31T13:43:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:13",
+    "name": "Hambantota",
+    "lat": 6.04,
+    "lon": 81.12,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     2.677,
+     4.628,
+     2.723,
+     2.686,
+     0.048,
+     1.061,
+     2.75
+    ]
+   },
+   "date": "2026-01-01",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "04:54",
+    "sunrise": "06:17",
+    "dhuhr": "12:12",
+    "asr": "15:34",
+    "maghrib": "18:05",
+    "isha": "19:19"
+   },
+   "instants": {
+    "fajr": "2025-12-31T23:24:00.000Z",
+    "sunrise": "2026-01-01T00:47:00.000Z",
+    "dhuhr": "2026-01-01T06:42:00.000Z",
+    "asr": "2026-01-01T10:04:00.000Z",
+    "maghrib": "2026-01-01T12:35:00.000Z",
+    "isha": "2026-01-01T13:49:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:13",
+    "name": "Hambantota",
+    "lat": 6.04,
+    "lon": 81.12,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     2.677,
+     4.628,
+     2.723,
+     2.686,
+     0.048,
+     1.061,
+     2.75
+    ]
+   },
+   "date": "2027-01-01",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "04:54",
+    "sunrise": "06:17",
+    "dhuhr": "12:12",
+    "asr": "15:34",
+    "maghrib": "18:05",
+    "isha": "19:19"
+   },
+   "instants": {
+    "fajr": "2026-12-31T23:24:00.000Z",
+    "sunrise": "2027-01-01T00:47:00.000Z",
+    "dhuhr": "2027-01-01T06:42:00.000Z",
+    "asr": "2027-01-01T10:04:00.000Z",
+    "maghrib": "2027-01-01T12:35:00.000Z",
+    "isha": "2027-01-01T13:49:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:13",
+    "name": "Hambantota",
+    "lat": 6.04,
+    "lon": 81.12,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     2.677,
+     4.628,
+     2.723,
+     2.686,
+     0.048,
+     1.061,
+     2.75
+    ]
+   },
+   "date": "2028-01-01",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "04:54",
+    "sunrise": "06:17",
+    "dhuhr": "12:12",
+    "asr": "15:34",
+    "maghrib": "18:05",
+    "isha": "19:19"
+   },
+   "instants": {
+    "fajr": "2027-12-31T23:24:00.000Z",
+    "sunrise": "2028-01-01T00:47:00.000Z",
+    "dhuhr": "2028-01-01T06:42:00.000Z",
+    "asr": "2028-01-01T10:04:00.000Z",
+    "maghrib": "2028-01-01T12:35:00.000Z",
+    "isha": "2028-01-01T13:49:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "srilanka:13",
+    "name": "Hambantota",
+    "lat": 6.04,
+    "lon": 81.12,
+    "tz": "Asia/Colombo",
+    "prayerMinutes": [
+     2.677,
+     4.628,
+     2.723,
+     2.686,
+     0.048,
+     1.061,
+     2.75
+    ]
+   },
+   "date": "2028-12-31",
+   "clock": {
+    "zone": "Asia/Colombo",
+    "offsetMinutes": 330,
+    "label": "Asia/Colombo"
+   },
+   "printed": {
+    "fajr": "04:54",
+    "sunrise": "06:17",
+    "dhuhr": "12:11",
+    "asr": "15:33",
+    "maghrib": "18:05",
+    "isha": "19:19"
+   },
+   "instants": {
+    "fajr": "2028-12-30T23:24:00.000Z",
+    "sunrise": "2028-12-31T00:47:00.000Z",
+    "dhuhr": "2028-12-31T06:41:00.000Z",
+    "asr": "2028-12-31T10:03:00.000Z",
+    "maghrib": "2028-12-31T12:35:00.000Z",
+    "isha": "2028-12-31T13:49:00.000Z"
    }
   }
  ]

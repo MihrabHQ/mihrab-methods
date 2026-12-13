@@ -185,6 +185,7 @@ const NATIONAL: Readonly<Record<string, Authority>> = {
   SA: 'saudi',
   NO: 'norway',
   MV: 'maldives',
+  LK: 'srilanka',
   OM: 'oman',
 };
 

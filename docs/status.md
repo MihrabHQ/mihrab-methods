@@ -61,8 +61,9 @@ each method.
 | [**Norway**](norway-prayer-times.md) | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
 | **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
+| **Sri Lanka** | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 
-25 of 25 methods certified; 0 of 83,454,654 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+26 of 26 methods certified; 0 of 83,540,142 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -741,6 +742,18 @@ places): the method gives <!--fig:oman.alonePct-->100.000<!--/fig--> % alone, an
 > and December at fourteen places across the country, and June and December
 > 2026 at all 86. The published February has no 29th, in 2024 as in other
 > years.
+
+## Sri Lanka
+
+Certified over <!--fig:srilanka.span-->1 Jan 2026 → 31 Dec 2028<!--/fig--> (<!--fig:srilanka.check0.places-->13<!--/fig-->
+places): the method gives <!--fig:srilanka.alonePct-->87.383<!--/fig--> % alone, and a list of
+<!--fig:srilanka.corrections-->3,596<!--/fig--> corrections the rest.
+
+> **Research note, 2026-12-13** (not generated). ACJU's monthly timetables
+> carry no year: one table of 366 rows for each of 13 zones, the same every
+> year. The reference is that table written out for 2026, 2027 and 2028 (for
+> 29 February). The method keeps one set of angles for all zones and fits
+> each zone a point and its own minutes, like the Maldives'.
 
 ## Not here, and why
 
