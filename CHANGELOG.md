@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.38.2 — 2026-12-13
+
+No method changed; no revision raised.
+
 - **Indonesia: three regencies that answered for a neighbour.** North Labuhanbatu (32) and North Padang Lawas (40) had their parent regency's coordinates (Labuhanbatu's, Padang Lawas's), and Nias (35) stood 30 m from Gunungsitoli (50), the city split from it; `nearestPlace` gave a reader there the other place. Each now stands at the point the Ministry computes it at, its seat (Aek Kanopan, Gunung Tua, Gido). The times computed for each place are unchanged.
 
 ## 1.38.1 — 2026-12-13
