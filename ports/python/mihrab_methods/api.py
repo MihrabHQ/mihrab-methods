@@ -17,7 +17,7 @@ from . import methods
 
 PRAYERS = ('fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha')
 #: The method revisions this port reproduces. A correction list belongs to one revision.
-REVISIONS = {'sweden': 1, 'diyanet': 2, 'morocco': 3, 'algeria': 1, 'indonesia': 2, 'turkiyetakvimi': 2, 'kazakhstan': 1, 'egypt': 1, 'brunei': 1, 'qatar': 3, 'kuwait': 1, 'jordan': 1, 'tatarstan': 1, 'cdum': 1, 'albania': 1, 'bulgaria': 2, 'banuri': 1, 'uae': 1, 'tehran': 1, 'wifaq': 2, 'tunisia': 5, 'saudi': 1, 'norway': 1, 'maldives': 1, 'oman': 1, 'srilanka': 1}
+REVISIONS = {'sweden': 1, 'diyanet': 2, 'morocco': 3, 'algeria': 1, 'indonesia': 2, 'turkiyetakvimi': 2, 'kazakhstan': 1, 'egypt': 1, 'brunei': 1, 'qatar': 3, 'kuwait': 1, 'jordan': 1, 'tatarstan': 1, 'cdum': 1, 'albania': 1, 'bulgaria': 2, 'banuri': 1, 'uae': 1, 'tehran': 1, 'wifaq': 2, 'tunisia': 5, 'saudi': 1, 'norway': 1, 'maldives': 1, 'oman': 1, 'srilanka': 1, 'iggo': 1}
 
 _UTC = datetime.timezone.utc
 
@@ -112,7 +112,7 @@ def minutes_for(place, date, corrections=None, asr_shadow=1):
     year, month, day = (int(p) for p in date.split('-'))
     month0 = month - 1
     a = place['authority']
-    if a in ('sweden', 'diyanet'):
+    if a in ('sweden', 'diyanet', 'iggo'):  # IGGÖ's times are Diyanet's tables
         t = _congress(place, year, month0, day, asr_shadow)
     elif a == 'morocco':
         t = methods.morocco_minutes(place['lat'], place['lon'], year, month0, day, place.get('dipDeg'), asr_shadow,

@@ -3,7 +3,7 @@
 import Foundation
 
 public enum Authority: String {
-    case sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway, maldives, oman, srilanka
+    case sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, kazakhstan, egypt, brunei, qatar, kuwait, jordan, tatarstan, cdum, albania, bulgaria, banuri, uae, tehran, wifaq, tunisia, saudi, norway, maldives, oman, srilanka, iggo
 }
 
 public enum Prayer: String, CaseIterable {
@@ -11,7 +11,7 @@ public enum Prayer: String, CaseIterable {
 }
 
 /// The method revisions this port reproduces. A correction list belongs to one revision.
-public let REVISIONS: [String: Int] = ["sweden": 1, "diyanet": 2, "morocco": 3, "algeria": 1, "indonesia": 2, "turkiyetakvimi": 2, "kazakhstan": 1, "egypt": 1, "brunei": 1, "qatar": 3, "kuwait": 1, "jordan": 1, "tatarstan": 1, "cdum": 1, "albania": 1, "bulgaria": 2, "banuri": 1, "uae": 1, "tehran": 1, "wifaq": 2, "tunisia": 5, "saudi": 1, "norway": 1, "maldives": 1, "oman": 1, "srilanka": 1]
+public let REVISIONS: [String: Int] = ["sweden": 1, "diyanet": 2, "morocco": 3, "algeria": 1, "indonesia": 2, "turkiyetakvimi": 2, "kazakhstan": 1, "egypt": 1, "brunei": 1, "qatar": 3, "kuwait": 1, "jordan": 1, "tatarstan": 1, "cdum": 1, "albania": 1, "bulgaria": 2, "banuri": 1, "uae": 1, "tehran": 1, "wifaq": 2, "tunisia": 5, "saudi": 1, "norway": 1, "maldives": 1, "oman": 1, "srilanka": 1, "iggo": 1]
 
 /// A place as the library's lists have it (data/places). Use the coordinates
 /// exactly as the list gives them: the correction lists are looked up by them.
@@ -194,7 +194,7 @@ public func timesFor(_ place: Place, _ date: String, corrections: CorrectionList
     guard let clock = placeClockAt(place, year, month0, day) else { return nil }
     let t: DayMinutes?
     switch place.authority {
-    case .sweden, .diyanet:
+    case .sweden, .diyanet, .iggo: // IGGÖ's times are Diyanet's tables
         t = congress(place, year, month0, day, asrShadow, clock)
     case .morocco:
         t = moroccoMinutes(place.lat, place.lon, year, month0, day, dipDeg: place.dipDeg, asrShadow: asrShadow, dipMaghribDeg: place.dipMaghribDeg)

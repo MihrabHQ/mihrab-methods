@@ -250,6 +250,7 @@ export function checkAuthority(a: CheckRun): Result | null {
     maldives: 'Maldives — the Ministry of Islamic Affairs’ table',
     oman: 'Oman — the Ministry of Endowments and Religious Affairs’ times',
     srilanka: 'Sri Lanka — the All Ceylon Jamiyyathul Ulama’s table',
+    iggo: 'Austria — IGGÖ’s unified prayer times (Diyanet’s tables)',
   };
   return check(names[a], placesOf(a), path.join(TABLES, a, 'v1/cities'));
 }

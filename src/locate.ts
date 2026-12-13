@@ -170,8 +170,8 @@ const NATIONAL: Readonly<Record<string, Authority>> = {
   DZ: 'algeria',
   ID: 'indonesia',
   TR: 'diyanet',
-  // Austria: IGGÖ's unified calendar is Diyanet's tables (PUBLISHED_AS).
-  AT: 'diyanet',
+  // Austria: IGGÖ's unified calendar, an entry of its own (it is Diyanet's tables).
+  AT: 'iggo',
   KZ: 'kazakhstan',
   EG: 'egypt',
   BN: 'brunei',
@@ -203,6 +203,8 @@ export type PublishedName = {
   /** ISO 3166-1 alpha-2 of the country where it is the name. */
   country: string;
   url: string;
+  /** The entry of its own the body has here, the one to use there. */
+  authority: Authority;
 };
 
 /**
@@ -210,6 +212,8 @@ export type PublishedName = {
  * minute, under its own name — which is the name people there know and
  * choose: IGGÖ's unified Austrian calendar is Diyanet's tables for its nine
  * cities (every day compared, June 2026 – May 2027, and Vienna back to 2023).
+ * Each such body is an authority of its own here too (`authority`: `iggo`),
+ * held to its own published times; this says whose tables they are.
  */
 export const PUBLISHED_AS: Readonly<Partial<Record<Authority, readonly PublishedName[]>>> = {
   diyanet: [
@@ -218,6 +222,7 @@ export const PUBLISHED_AS: Readonly<Partial<Record<Authority, readonly Published
       fullName: 'Islamische Glaubensgemeinschaft in Österreich',
       country: 'AT',
       url: 'https://www.derislam.at/service/einheitliche-gebetszeiten/',
+      authority: 'iggo',
     },
   ],
 };

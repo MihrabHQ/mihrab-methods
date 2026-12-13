@@ -36,6 +36,7 @@ import './authorities/norway.js';
 import './authorities/maldives.js';
 import './authorities/oman.js';
 import './authorities/srilanka.js';
+import './authorities/iggo.js';
 
 export * from './core/index.js';
 export { diyanetCountry } from './authorities/diyanet.js';

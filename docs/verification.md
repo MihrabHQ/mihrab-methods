@@ -10,8 +10,8 @@ Every method in Mihrab Methods is compared, time by time, with the
 timetable its authority publishes. This page says precisely what that
 means, so you can decide how far to rely on it.
 
-**In one line:** <!--fig:total.times-->83,540,142<!--/fig--> printed times compared
-across <!--fig:total.methods-->26<!--/fig--> methods;
+**In one line:** <!--fig:total.times-->83,561,490<!--/fig--> printed times compared
+across <!--fig:total.methods-->27<!--/fig--> methods;
 <!--fig:total.off-->0<!--/fig--> differ. Last checked
 <!--fig:total.checkedAtLong-->13 December 2026<!--/fig-->.
 
@@ -64,8 +64,9 @@ off is **zero**; a method at 99.9 % is not shipped.
 | **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 | **Sri Lanka** | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
+| **Austria (IGGÖ)** | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 
-26 of 26 methods certified; 0 of 83,540,142 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+27 of 27 methods certified; 0 of 83,561,490 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 

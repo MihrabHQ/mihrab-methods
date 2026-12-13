@@ -62,8 +62,9 @@ each method.
 | **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 | **Sri Lanka** | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
+| **Austria (IGGÖ)** | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 
-26 of 26 methods certified; 0 of 83,540,142 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+27 of 27 methods certified; 0 of 83,561,490 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -754,6 +755,17 @@ places): the method gives <!--fig:srilanka.alonePct-->87.383<!--/fig--> % alone,
 > year. The reference is that table written out for 2026, 2027 and 2028 (for
 > 29 February). The method keeps one set of angles for all zones and fits
 > each zone a point and its own minutes, like the Maldives'.
+
+## Austria (IGGÖ)
+
+Certified over <!--fig:iggo.span-->1 Mar 2023 → 31 May 2027<!--/fig--> (<!--fig:iggo.check0.places-->9<!--/fig-->
+places): the method gives <!--fig:iggo.alonePct-->99.981<!--/fig--> % alone, and a list of
+<!--fig:iggo.corrections-->4<!--/fig--> corrections the rest.
+
+> **Research note, 2026-12-13** (not generated). IGGÖ's unified times are
+> Diyanet's tables: its nine cities' times, June 2026 to May 2027, are what
+> Diyanet's program gives at Diyanet's points (Linz at Diyanet's Leonding),
+> and Vienna's from 2023 to 2025 as well. The method is Diyanet's.
 
 ## Not here, and why
 

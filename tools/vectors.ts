@@ -38,6 +38,7 @@ const PICK: Record<string, string[]> = {
   maldives: ['maldives:57', 'maldives:41', 'maldives:81', 'maldives:76'],
   oman: ['oman:0', 'oman:56', 'oman:73', 'oman:42'],
   srilanka: ['srilanka:1', 'srilanka:2', 'srilanka:8', 'srilanka:13'],
+  iggo: ['iggo:wien', 'iggo:linz', 'iggo:innsbruck', 'iggo:bregenz'],
 };
 
 /**

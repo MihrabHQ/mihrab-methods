@@ -9,7 +9,7 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **Austria: IGGÖ, an entry of its own** (`iggo`, revision 1): the Islamische Glaubensgemeinschaft in Österreich's unified prayer times for its nine cities, which are Diyanet's tables — Diyanet's method at Diyanet's points, Linz at Diyanet's Leonding (which Diyanet's own Linz is not, by up to a minute). Held to IGGÖ's published times. `defaultAuthorityFor` answers `iggo` in Austria (it answered `diyanet` in 1.36.1), and `PublishedName` gains `authority` (`publishedNameAt('diyanet', …)` in Austria names IGGÖ and `iggo`).
 
 ## 1.36.1 — 2026-12-13
 

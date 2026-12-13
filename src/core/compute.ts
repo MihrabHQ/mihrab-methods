@@ -122,7 +122,9 @@ export function candidateInstants(place: Place, year: number, month: number, day
   const { shadow, printed: printedAsr } = asrFor(place.authority, asrShadow, opts.asr);
   switch (place.authority) {
     case 'sweden':
-    case 'diyanet': {
+    case 'diyanet':
+    // IGGÖ's unified Austrian times are Diyanet's tables: the same method, at its own nine cities' points.
+    case 'iggo': {
       // The Congress method's own rounding is inside it; its instants land on the minute (rounded, as the app does).
       const clock = placeClockAt(place, year, month, day);
       const t = place.prayerPoints ? perPrayer(place, place.prayerPoints, year, month, day, shadow) : congressTimes(place.lat, place.lon, year, month, day, shadow, place.ishaDeg, clock);

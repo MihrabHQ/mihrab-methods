@@ -1,7 +1,7 @@
 {
   "name": "mihrab-methods",
   "version": "1.36.1",
-  "description": "Offline-first Islamic prayer times library: the calculation methods of Islamic authorities and timetables (Diyanet, Islamiska Förbundet in Sweden, Morocco’s Habous, Indonesia’s Kemenag, Egypt, the UAE, Qatar, Kuwait, Saudi Arabia’s Umm al-Qura, Norway (Islamsk Råd), the Maldives, Oman, Sri Lanka and more), each reproducing its published timetable to the minute. Fajr, Dhuhr, Asr, Maghrib, Isha. TypeScript, no dependencies; free HTTP API.",
+  "description": "Offline-first Islamic prayer times library: the calculation methods of Islamic authorities and timetables (Diyanet, Islamiska Förbundet in Sweden, Morocco’s Habous, Indonesia’s Kemenag, Egypt, the UAE, Qatar, Kuwait, Saudi Arabia’s Umm al-Qura, Norway (Islamsk Råd), the Maldives, Oman, Sri Lanka, Austria (IGGÖ) and more), each reproducing its published timetable to the minute. Fajr, Dhuhr, Asr, Maghrib, Isha. TypeScript, no dependencies; free HTTP API.",
   "license": "MPL-2.0",
   "author": "Hassan El Ghamri",
   "repository": {
@@ -74,6 +74,7 @@
     "./dist/*/maldives.js",
     "./dist/*/oman.js",
     "./dist/*/srilanka.js",
+    "./dist/*/iggo.js",
     "./dist/*/authorities/*.js",
     "./src/index.ts",
     "./src/sweden.ts",
@@ -102,6 +103,7 @@
     "./src/maldives.ts",
     "./src/oman.ts",
     "./src/srilanka.ts",
+    "./src/iggo.ts",
     "./src/authorities/*.ts"
   ],
   "engines": {
@@ -398,6 +400,16 @@
         "default": "./dist/cjs/srilanka.js"
       }
     },
+    "./iggo": {
+      "import": {
+        "types": "./dist/esm/iggo.d.ts",
+        "default": "./dist/esm/iggo.js"
+      },
+      "require": {
+        "types": "./dist/cjs/iggo.d.ts",
+        "default": "./dist/cjs/iggo.js"
+      }
+    },
     "./locate": {
       "import": {
         "types": "./dist/esm/locate.d.ts",
@@ -505,6 +517,9 @@
       ],
       "srilanka": [
         "./dist/cjs/srilanka.d.ts"
+      ],
+      "iggo": [
+        "./dist/cjs/iggo.d.ts"
       ],
       "locate": [
         "./dist/cjs/locate.d.ts"

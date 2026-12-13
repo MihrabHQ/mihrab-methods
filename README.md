@@ -12,8 +12,8 @@ websites.** Unlike generic prayer-time calculators, Mihrab Methods
 reproduces the calculation methods of recognised Islamic authorities — a
 ministry's, a muftiate's, a council of scholars' — and checks every result
 against the timetables they publish: <!--fig:total.off-->0<!--/fig--> of
-<!--fig:total.times-->83,540,142<!--/fig--> times off the printed minute, across
-<!--fig:total.methods-->26<!--/fig--> methods. Free for any app, site or
+<!--fig:total.times-->83,561,490<!--/fig--> times off the printed minute, across
+<!--fig:total.methods-->27<!--/fig--> methods. Free for any app, site or
 mosque to use.
 
 [Installation](#installation) · [Documentation](https://mihrabhq.github.io/mihrab-methods/) · [Supported authorities](#what-is-certified) · [API reference](docs/openapi.json) · [Verification](https://mihrabhq.github.io/mihrab-methods/verification/) · [Examples](https://mihrabhq.github.io/mihrab-methods/examples/)
@@ -139,8 +139,9 @@ Coming from Adhan JS or AlAdhan?
 | **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Oman**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 | **Sri Lanka** | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
+| **Austria (IGGÖ)** | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 
-26 of 26 methods certified; 0 of 83,540,142 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
+27 of 27 methods certified; 0 of 83,561,490 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
 <!-- certification-table:end -->
 
 "By the method alone" is the formula without its correction list. The list

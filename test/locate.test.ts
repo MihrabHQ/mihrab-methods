@@ -61,11 +61,12 @@ test('defaultAuthorityFor: the authority whose table the community prays by', ()
   assert.equal(defaultAuthorityFor(52.52, 13.405), null); // Berlin: Diyanet has a table, but is not Germany's authority
 });
 
-test('Austria prays by IGGÖ’s calendar, which is Diyanet’s tables: the authority is Diyanet, the name IGGÖ', () => {
+test('Austria prays by IGGÖ’s calendar, an entry of its own, which is Diyanet’s tables', () => {
   for (const [lat, lng] of [[48.2082, 16.3738], [47.2692, 11.4041], [47.5031, 9.7471]] as const) {
     assert.equal(countryAt(lat, lng), 'AT');
-    assert.equal(defaultAuthorityFor(lat, lng), 'diyanet');
+    assert.equal(defaultAuthorityFor(lat, lng), 'iggo');
     assert.equal(publishedNameAt('diyanet', lat, lng)?.name, 'IGGÖ');
+    assert.equal(publishedNameAt('diyanet', lat, lng)?.authority, 'iggo');
   }
   // across the border: neither
   assert.notEqual(countryAt(48.1351, 11.582), 'AT'); // München

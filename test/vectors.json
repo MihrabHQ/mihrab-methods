@@ -26,7 +26,8 @@
   "norway": 1,
   "maldives": 1,
   "oman": 1,
-  "srilanka": 1
+  "srilanka": 1,
+  "iggo": 1
  },
  "cases": [
   {
@@ -13164,6 +13165,518 @@
     "asr": "2028-12-31T10:03:00.000Z",
     "maghrib": "2028-12-31T12:35:00.000Z",
     "isha": "2028-12-31T13:49:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:wien",
+    "name": "Wien",
+    "lat": 48.21,
+    "lon": 16.344,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2023-03-01",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 60,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "04:54",
+    "sunrise": "06:30",
+    "dhuhr": "12:12",
+    "asr": "15:07",
+    "maghrib": "17:44",
+    "isha": "19:09"
+   },
+   "instants": {
+    "fajr": "2023-03-01T03:54:00.000Z",
+    "sunrise": "2023-03-01T05:30:00.000Z",
+    "dhuhr": "2023-03-01T11:12:00.000Z",
+    "asr": "2023-03-01T14:07:00.000Z",
+    "maghrib": "2023-03-01T16:44:00.000Z",
+    "isha": "2023-03-01T18:09:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:wien",
+    "name": "Wien",
+    "lat": 48.21,
+    "lon": 16.344,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2024-07-30",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 120,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "03:25",
+    "sunrise": "05:21",
+    "dhuhr": "13:06",
+    "asr": "17:11",
+    "maghrib": "20:41",
+    "isha": "22:17"
+   },
+   "instants": {
+    "fajr": "2024-07-30T01:25:00.000Z",
+    "sunrise": "2024-07-30T03:21:00.000Z",
+    "dhuhr": "2024-07-30T11:06:00.000Z",
+    "asr": "2024-07-30T15:11:00.000Z",
+    "maghrib": "2024-07-30T18:41:00.000Z",
+    "isha": "2024-07-30T20:17:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:wien",
+    "name": "Wien",
+    "lat": 48.21,
+    "lon": 16.344,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2025-12-30",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 60,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "05:51",
+    "sunrise": "07:38",
+    "dhuhr": "12:02",
+    "asr": "13:56",
+    "maghrib": "16:16",
+    "isha": "17:50"
+   },
+   "instants": {
+    "fajr": "2025-12-30T04:51:00.000Z",
+    "sunrise": "2025-12-30T06:38:00.000Z",
+    "dhuhr": "2025-12-30T11:02:00.000Z",
+    "asr": "2025-12-30T12:56:00.000Z",
+    "maghrib": "2025-12-30T15:16:00.000Z",
+    "isha": "2025-12-30T16:50:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:wien",
+    "name": "Wien",
+    "lat": 48.21,
+    "lon": 16.344,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2027-05-31",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 120,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "03:17",
+    "sunrise": "04:53",
+    "dhuhr": "12:57",
+    "asr": "17:09",
+    "maghrib": "20:52",
+    "isha": "22:24"
+   },
+   "instants": {
+    "fajr": "2027-05-31T01:17:00.000Z",
+    "sunrise": "2027-05-31T02:53:00.000Z",
+    "dhuhr": "2027-05-31T10:57:00.000Z",
+    "asr": "2027-05-31T15:09:00.000Z",
+    "maghrib": "2027-05-31T18:52:00.000Z",
+    "isha": "2027-05-31T20:24:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:linz",
+    "name": "Linz",
+    "lat": 48.284,
+    "lon": 14.242,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2023-03-01",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 60,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "05:02",
+    "sunrise": "06:39",
+    "dhuhr": "12:20",
+    "asr": "15:16",
+    "maghrib": "17:52",
+    "isha": "19:17"
+   },
+   "instants": {
+    "fajr": "2023-03-01T04:02:00.000Z",
+    "sunrise": "2023-03-01T05:39:00.000Z",
+    "dhuhr": "2023-03-01T11:20:00.000Z",
+    "asr": "2023-03-01T14:16:00.000Z",
+    "maghrib": "2023-03-01T16:52:00.000Z",
+    "isha": "2023-03-01T18:17:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:linz",
+    "name": "Linz",
+    "lat": 48.284,
+    "lon": 14.242,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2024-07-30",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 120,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "03:34",
+    "sunrise": "05:29",
+    "dhuhr": "13:14",
+    "asr": "17:20",
+    "maghrib": "20:50",
+    "isha": "22:25"
+   },
+   "instants": {
+    "fajr": "2024-07-30T01:34:00.000Z",
+    "sunrise": "2024-07-30T03:29:00.000Z",
+    "dhuhr": "2024-07-30T11:14:00.000Z",
+    "asr": "2024-07-30T15:20:00.000Z",
+    "maghrib": "2024-07-30T18:50:00.000Z",
+    "isha": "2024-07-30T20:25:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:linz",
+    "name": "Linz",
+    "lat": 48.284,
+    "lon": 14.242,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2025-12-30",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 60,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "06:00",
+    "sunrise": "07:47",
+    "dhuhr": "12:10",
+    "asr": "14:04",
+    "maghrib": "16:24",
+    "isha": "17:59"
+   },
+   "instants": {
+    "fajr": "2025-12-30T05:00:00.000Z",
+    "sunrise": "2025-12-30T06:47:00.000Z",
+    "dhuhr": "2025-12-30T11:10:00.000Z",
+    "asr": "2025-12-30T13:04:00.000Z",
+    "maghrib": "2025-12-30T15:24:00.000Z",
+    "isha": "2025-12-30T16:59:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:linz",
+    "name": "Linz",
+    "lat": 48.284,
+    "lon": 14.242,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2027-05-31",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 120,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "03:26",
+    "sunrise": "05:01",
+    "dhuhr": "13:06",
+    "asr": "17:18",
+    "maghrib": "21:01",
+    "isha": "22:31"
+   },
+   "instants": {
+    "fajr": "2027-05-31T01:26:00.000Z",
+    "sunrise": "2027-05-31T03:01:00.000Z",
+    "dhuhr": "2027-05-31T11:06:00.000Z",
+    "asr": "2027-05-31T15:18:00.000Z",
+    "maghrib": "2027-05-31T19:01:00.000Z",
+    "isha": "2027-05-31T20:31:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:innsbruck",
+    "name": "Innsbruck",
+    "lat": 47.27,
+    "lon": 11.404,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2023-03-01",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 60,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "05:14",
+    "sunrise": "06:49",
+    "dhuhr": "12:32",
+    "asr": "15:29",
+    "maghrib": "18:05",
+    "isha": "19:28"
+   },
+   "instants": {
+    "fajr": "2023-03-01T04:14:00.000Z",
+    "sunrise": "2023-03-01T05:49:00.000Z",
+    "dhuhr": "2023-03-01T11:32:00.000Z",
+    "asr": "2023-03-01T14:29:00.000Z",
+    "maghrib": "2023-03-01T17:05:00.000Z",
+    "isha": "2023-03-01T18:28:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:innsbruck",
+    "name": "Innsbruck",
+    "lat": 47.27,
+    "lon": 11.404,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2024-07-30",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 120,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "03:39",
+    "sunrise": "05:44",
+    "dhuhr": "13:26",
+    "asr": "17:30",
+    "maghrib": "20:58",
+    "isha": "22:42"
+   },
+   "instants": {
+    "fajr": "2024-07-30T01:39:00.000Z",
+    "sunrise": "2024-07-30T03:44:00.000Z",
+    "dhuhr": "2024-07-30T11:26:00.000Z",
+    "asr": "2024-07-30T15:30:00.000Z",
+    "maghrib": "2024-07-30T18:58:00.000Z",
+    "isha": "2024-07-30T20:42:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:innsbruck",
+    "name": "Innsbruck",
+    "lat": 47.27,
+    "lon": 11.404,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2025-12-30",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 60,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "06:09",
+    "sunrise": "07:54",
+    "dhuhr": "12:22",
+    "asr": "14:19",
+    "maghrib": "16:39",
+    "isha": "18:12"
+   },
+   "instants": {
+    "fajr": "2025-12-30T05:09:00.000Z",
+    "sunrise": "2025-12-30T06:54:00.000Z",
+    "dhuhr": "2025-12-30T11:22:00.000Z",
+    "asr": "2025-12-30T13:19:00.000Z",
+    "maghrib": "2025-12-30T15:39:00.000Z",
+    "isha": "2025-12-30T17:12:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:innsbruck",
+    "name": "Innsbruck",
+    "lat": 47.27,
+    "lon": 11.404,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2027-05-31",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 120,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "03:30",
+    "sunrise": "05:16",
+    "dhuhr": "13:17",
+    "asr": "17:27",
+    "maghrib": "21:08",
+    "isha": "22:48"
+   },
+   "instants": {
+    "fajr": "2027-05-31T01:30:00.000Z",
+    "sunrise": "2027-05-31T03:16:00.000Z",
+    "dhuhr": "2027-05-31T11:17:00.000Z",
+    "asr": "2027-05-31T15:27:00.000Z",
+    "maghrib": "2027-05-31T19:08:00.000Z",
+    "isha": "2027-05-31T20:48:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:bregenz",
+    "name": "Bregenz",
+    "lat": 47.51,
+    "lon": 9.724,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2023-03-01",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 60,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "05:21",
+    "sunrise": "06:56",
+    "dhuhr": "12:39",
+    "asr": "15:35",
+    "maghrib": "18:11",
+    "isha": "19:35"
+   },
+   "instants": {
+    "fajr": "2023-03-01T04:21:00.000Z",
+    "sunrise": "2023-03-01T05:56:00.000Z",
+    "dhuhr": "2023-03-01T11:39:00.000Z",
+    "asr": "2023-03-01T14:35:00.000Z",
+    "maghrib": "2023-03-01T17:11:00.000Z",
+    "isha": "2023-03-01T18:35:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:bregenz",
+    "name": "Bregenz",
+    "lat": 47.51,
+    "lon": 9.724,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2024-07-30",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 120,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "03:46",
+    "sunrise": "05:50",
+    "dhuhr": "13:33",
+    "asr": "17:37",
+    "maghrib": "21:06",
+    "isha": "22:47"
+   },
+   "instants": {
+    "fajr": "2024-07-30T01:46:00.000Z",
+    "sunrise": "2024-07-30T03:50:00.000Z",
+    "dhuhr": "2024-07-30T11:33:00.000Z",
+    "asr": "2024-07-30T15:37:00.000Z",
+    "maghrib": "2024-07-30T19:06:00.000Z",
+    "isha": "2024-07-30T20:47:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:bregenz",
+    "name": "Bregenz",
+    "lat": 47.51,
+    "lon": 9.724,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2025-12-30",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 60,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "06:16",
+    "sunrise": "08:02",
+    "dhuhr": "12:28",
+    "asr": "14:25",
+    "maghrib": "16:45",
+    "isha": "18:18"
+   },
+   "instants": {
+    "fajr": "2025-12-30T05:16:00.000Z",
+    "sunrise": "2025-12-30T07:02:00.000Z",
+    "dhuhr": "2025-12-30T11:28:00.000Z",
+    "asr": "2025-12-30T13:25:00.000Z",
+    "maghrib": "2025-12-30T15:45:00.000Z",
+    "isha": "2025-12-30T17:18:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "iggo:bregenz",
+    "name": "Bregenz",
+    "lat": 47.51,
+    "lon": 9.724,
+    "tz": "Europe/Vienna",
+    "ishaDeg": 16
+   },
+   "date": "2027-05-31",
+   "clock": {
+    "zone": "Europe/Vienna",
+    "offsetMinutes": 120,
+    "label": "Europe/Vienna"
+   },
+   "printed": {
+    "fajr": "03:37",
+    "sunrise": "05:22",
+    "dhuhr": "13:24",
+    "asr": "17:34",
+    "maghrib": "21:16",
+    "isha": "22:54"
+   },
+   "instants": {
+    "fajr": "2027-05-31T01:37:00.000Z",
+    "sunrise": "2027-05-31T03:22:00.000Z",
+    "dhuhr": "2027-05-31T11:24:00.000Z",
+    "asr": "2027-05-31T15:34:00.000Z",
+    "maghrib": "2027-05-31T19:16:00.000Z",
+    "isha": "2027-05-31T20:54:00.000Z"
    }
   }
  ]

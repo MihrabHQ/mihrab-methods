@@ -34,14 +34,8 @@ Research) as Diyanet's program realises it. Islamiska Förbundet's Swedish
 tables are Diyanet's, row for row. Diyanet's worldwide tables are the same
 program with Isha's angle by country.
 
-**Published under another name.** The Islamische Glaubensgemeinschaft in
-Österreich's unified calendar (IGGÖ, since 2023) is Diyanet's tables for its
-nine cities to the minute — eight of them equal Diyanet's place of the same
-name on every day compared (June 2026 to May 2027), Vienna back to 2023;
-Linz is a point a little west of Diyanet's, up to a minute later. So in
-Austria `defaultAuthorityFor` answers `diyanet`, and `publishedNameAt`
-(`mihrab-methods/locate`, `PUBLISHED_AS`) gives the name to show there:
-IGGÖ, the name Austria's mosques print it under.
+**Published under another name.** Austria's IGGÖ publishes Diyanet's tables
+as its own unified calendar; it is an entry of its own here (`iggo`, below).
 
 **Published rules** (awqatsalah.com, "Tespit Kriterleri"):
 
@@ -957,6 +951,30 @@ On the minute for seven times in eight, never more than a minute off; the
 correction list, written for 2028 (SRILANKA_LIST_YEAR) and repeated by
 month and day, has the rest. The Hanafi Asr is not held to the table: its
 late-March rows stand up to three minutes later than their own neighbours.
+
+## Austria: IGGÖ, Diyanet's tables
+
+`iggo` (`data/places/iggoCities.json`). The Islamische Glaubensgemeinschaft in
+Österreich publishes one unified set of prayer times for the whole country
+(since 1 January 2023), for nine cities: Wien, Bregenz, Eisenstadt, Graz,
+Innsbruck, Klagenfurt, Linz, Salzburg and St. Pölten. **It uses Diyanet's
+tables**: every time IGGÖ publishes is what Diyanet's program gives — the
+Congress method as Diyanet computes it (see *Sweden and Diyanet* above):
+
+- Fajr at 18°, Isha at 16° (Diyanet's angle for Austria), sunrise and
+  sunset at −0.833°, Asr at one shadow length (two for the Hanafi Asr);
+- Diyanet's precautions (*temkin*): sunrise −7 min, Dhuhr +5, Asr +4,
+  Maghrib +7; the high-latitude rule and the rounding as Diyanet's;
+- each city at the point Diyanet's program computes it at. Eight are
+  Diyanet's own place of the same name; **Linz is at the point of Diyanet's
+  Leonding** (48.284° N, 14.242° E), 10 km south-west of Diyanet's Linz, which
+  is up to a minute earlier on about half the days.
+
+So the method is Diyanet's, line for line; what is IGGÖ's is the list of
+cities, their points and the name. It is an entry of its own because IGGÖ is
+the name Austria's mosques print and people there know; `defaultAuthorityFor`
+answers `iggo` in Austria. Held to IGGÖ's own published times: June 2026 to
+May 2027 at all nine cities, and Vienna's from 2023 to 2025.
 
 ## Checking a port
 

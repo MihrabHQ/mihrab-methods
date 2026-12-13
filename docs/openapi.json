@@ -109,7 +109,8 @@
                 "norway",
                 "maldives",
                 "oman",
-                "srilanka"
+                "srilanka",
+                "iggo"
               ]
             }
           }
@@ -228,7 +229,8 @@
                 "norway",
                 "maldives",
                 "oman",
-                "srilanka"
+                "srilanka",
+                "iggo"
               ]
             }
           },
@@ -346,7 +348,8 @@
                 "norway",
                 "maldives",
                 "oman",
-                "srilanka"
+                "srilanka",
+                "iggo"
               ]
             }
           },
@@ -619,7 +622,8 @@
               "norway",
               "maldives",
               "oman",
-              "srilanka"
+              "srilanka",
+              "iggo"
             ]
           },
           "placeId": {
@@ -1126,7 +1130,8 @@
                   "norway",
                   "maldives",
                   "oman",
-                  "srilanka"
+                  "srilanka",
+                  "iggo"
                 ]
               },
               {
@@ -1138,7 +1143,7 @@
             "anyOf": [
               {
                 "type": "object",
-                "description": "The name the country’s own body publishes the authority’s tables under, where it is not the authority’s (Austria: IGGÖ for Diyanet’s) — the name to show.",
+                "description": "Where the authority answered publishes another’s tables under its own name, nothing; where it is the other (asked by name), the body that republishes them there and its own entry (Austria: IGGÖ, authority iggo, for Diyanet’s).",
                 "properties": {
                   "name": {
                     "type": "string"
@@ -1151,13 +1156,46 @@
                   },
                   "url": {
                     "type": "string"
+                  },
+                  "authority": {
+                    "type": "string",
+                    "enum": [
+                      "sweden",
+                      "diyanet",
+                      "morocco",
+                      "algeria",
+                      "indonesia",
+                      "turkiyetakvimi",
+                      "kazakhstan",
+                      "egypt",
+                      "brunei",
+                      "qatar",
+                      "kuwait",
+                      "jordan",
+                      "tatarstan",
+                      "cdum",
+                      "albania",
+                      "bulgaria",
+                      "banuri",
+                      "uae",
+                      "tehran",
+                      "wifaq",
+                      "tunisia",
+                      "saudi",
+                      "norway",
+                      "maldives",
+                      "oman",
+                      "srilanka",
+                      "iggo"
+                    ]
                   }
                 },
                 "required": [
                   "name",
                   "fullName",
                   "country",
-                  "url"
+                  "url",
+                  "authority"
                 ]
               },
               {
