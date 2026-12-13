@@ -1,7 +1,7 @@
 /** Which authority a point belongs to: by the country's outline, the side of the border it is on. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { countryAt, defaultAuthorityFor } from '../src/locate.js';
+import { countryAt, defaultAuthorityFor, publishedNameAt } from '../src/locate.js';
 import '../src/morocco.js';
 import '../src/tatarstan.js';
 import '../src/cdum.js';
@@ -59,4 +59,17 @@ test('defaultAuthorityFor: the authority whose table the community prays by', ()
   assert.equal(defaultAuthorityFor(53.48, -2.24), 'wifaq'); // Manchester
   assert.equal(defaultAuthorityFor(57.48, -4.22), null); // Inverness: no town of the timetables near
   assert.equal(defaultAuthorityFor(52.52, 13.405), null); // Berlin: Diyanet has a table, but is not Germany's authority
+});
+
+test('Austria prays by IGGÖ’s calendar, which is Diyanet’s tables: the authority is Diyanet, the name IGGÖ', () => {
+  for (const [lat, lng] of [[48.2082, 16.3738], [47.2692, 11.4041], [47.5031, 9.7471]] as const) {
+    assert.equal(countryAt(lat, lng), 'AT');
+    assert.equal(defaultAuthorityFor(lat, lng), 'diyanet');
+    assert.equal(publishedNameAt('diyanet', lat, lng)?.name, 'IGGÖ');
+  }
+  // across the border: neither
+  assert.notEqual(countryAt(48.1351, 11.582), 'AT'); // München
+  assert.equal(publishedNameAt('diyanet', 48.1351, 11.582), null);
+  assert.equal(publishedNameAt('diyanet', 41.0082, 28.9784), null); // Istanbul: Diyanet's own name
+  assert.equal(publishedNameAt('sweden', 48.2082, 16.3738), null);
 });

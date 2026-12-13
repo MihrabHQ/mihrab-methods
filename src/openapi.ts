@@ -137,7 +137,7 @@ const SCHEMAS: Record<string, unknown> = {
   },
   Times: { oneOf: [ref('StandardTimes'), { allOf: [object(found, ['place', 'authorityFrom']), ref('DayTimes')] }, object({ ...found, days: { type: 'array', items: ref('DayTimes') } }, ['place', 'authorityFrom', 'days'])] },
   Nearest: object(found, ['place', 'distanceKm', 'authorityFrom']),
-  AuthorityAt: object({ country: nullable({ type: 'string', description: 'ISO 3166-1 alpha-2, among the countries with a method here and their neighbours.' }), authority: nullable({ type: 'string', enum: [...AUTHORITIES] }), place: nullable(ref('Place')), distanceKm: nullable(numb) }),
+  AuthorityAt: object({ country: nullable({ type: 'string', description: 'ISO 3166-1 alpha-2, among the countries with a method here and their neighbours.' }), authority: nullable({ type: 'string', enum: [...AUTHORITIES] }), publishedAs: nullable({ type: 'object', description: 'The name the country’s own body publishes the authority’s tables under, where it is not the authority’s (Austria: IGGÖ for Diyanet’s) — the name to show.', properties: { name: { type: 'string' }, fullName: { type: 'string' }, country: { type: 'string' }, url: { type: 'string' } }, required: ['name', 'fullName', 'country', 'url'] }), place: nullable(ref('Place')), distanceKm: nullable(numb) }),
   Places: { type: 'array', items: ref('Place') },
   Methods: { type: 'array', items: { type: 'object', description: 'As the library’s methodInfo gives it.', required: ['authority', 'name', 'revision', 'certified', 'places'] } },
   Index: { type: 'object', required: ['name', 'routes', 'authorities', 'methods'] },

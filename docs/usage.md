@@ -17,7 +17,7 @@ an Indonesian app does not carry Diyanet's worldwide points:
 |---|---|
 | `mihrab-methods` | all of them |
 | `mihrab-methods/sweden`, `/diyanet`, `/morocco`, `/algeria`, `/indonesia`, `/turkiyetakvimi`, `/kazakhstan`, `/egypt`, `/brunei`, `/qatar`, `/kuwait`, `/jordan`, `/tatarstan`, `/cdum`, `/albania`, `/bulgaria`, `/banuri`, `/uae`, `/tehran`, `/wifaq`, `/tunisia`, `/saudi`, `/norway`, `/maldives`, `/oman`, `/srilanka` | one authority: its places, list and certification |
-| `mihrab-methods/locate` | `countryAt`, `defaultAuthorityFor` — the country at a point, and the authority whose table it prays by (the country outlines, kept apart because most apps already know their country) |
+| `mihrab-methods/locate` | `countryAt`, `defaultAuthorityFor`, `publishedNameAt` — the country at a point, the authority whose table it prays by, and the name the country's own body publishes that table under where it is another (Austria: IGGÖ for Diyanet's) (the country outlines, kept apart because most apps already know their country) |
 | `mihrab-methods/standard` | `standardTimes` — a calculated day by a named convention for a point no authority here publishes for; `status: 'calculated'`, never certified |
 | `mihrab-methods/core` | the calls and types with no data (load authorities yourself) |
 
@@ -29,6 +29,7 @@ import { placesOf, placeById, nearestPlace, timesFor, timesForRange, candidateTi
 import { defaultAuthorityFor } from 'mihrab-methods/locate';
 
 defaultAuthorityFor(59.33, 18.07);            // 'sweden' (null where none of them publishes for the point)
+defaultAuthorityFor(48.21, 16.37);            // 'diyanet' — and publishedNameAt('diyanet', 48.21, 16.37)?.name is 'IGGÖ': show that
 const { place, distanceKm } = nearestPlace('sweden', 59.33, 18.07)!;
 place.id;                                     // 'sweden:stockholm' — stable; place.country 'SE'
 placeById('diyanet:9146');                    // Adana

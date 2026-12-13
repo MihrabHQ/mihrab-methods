@@ -1134,6 +1134,37 @@
               }
             ]
           },
+          "publishedAs": {
+            "anyOf": [
+              {
+                "type": "object",
+                "description": "The name the country’s own body publishes the authority’s tables under, where it is not the authority’s (Austria: IGGÖ for Diyanet’s) — the name to show.",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "fullName": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "fullName",
+                  "country",
+                  "url"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "place": {
             "anyOf": [
               {
@@ -1158,6 +1189,7 @@
         "required": [
           "country",
           "authority",
+          "publishedAs",
           "place",
           "distanceKm"
         ]

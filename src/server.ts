@@ -22,7 +22,7 @@
  * authority here publishes for, instead of a 404.
  */
 import { AUTHORITIES, methodInfo, nearestPlace, placeById, placesOf, timesFor, timesForRange, UncertifiedMethodError, type AsrChoice, type Authority, type Place } from './index.js';
-import { countryAt, defaultAuthorityFor } from './locate.js';
+import { countryAt, defaultAuthorityFor, publishedNameAt } from './locate.js';
 import { openapi, ROUTES, type RoutePath } from './openapi.js';
 import { STANDARD_CONVENTION_IDS, standardConventionFor, standardTimes, type StandardConvention } from './standard.js';
 
@@ -122,7 +122,7 @@ const HANDLERS: Record<RoutePath, (q: URLSearchParams) => unknown> = {
       lng = num(q, 'lng');
     const authority = defaultAuthorityFor(lat, lng);
     const near = authority && nearestPlace(authority, lat, lng);
-    return { country: countryAt(lat, lng), authority, place: near ? brief(near.place) : null, distanceKm: near ? km(near.distanceKm) : null };
+    return { country: countryAt(lat, lng), authority, publishedAs: authority ? publishedNameAt(authority, lat, lng) : null, place: near ? brief(near.place) : null, distanceKm: near ? km(near.distanceKm) : null };
   },
   '/v1/times': q => {
     const asked = q.get('asr');

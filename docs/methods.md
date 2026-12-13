@@ -34,6 +34,15 @@ Research) as Diyanet's program realises it. Islamiska Förbundet's Swedish
 tables are Diyanet's, row for row. Diyanet's worldwide tables are the same
 program with Isha's angle by country.
 
+**Published under another name.** The Islamische Glaubensgemeinschaft in
+Österreich's unified calendar (IGGÖ, since 2023) is Diyanet's tables for its
+nine cities to the minute — eight of them equal Diyanet's place of the same
+name on every day compared (June 2026 to May 2027), Vienna back to 2023;
+Linz is a point a little west of Diyanet's, up to a minute later. So in
+Austria `defaultAuthorityFor` answers `diyanet`, and `publishedNameAt`
+(`mihrab-methods/locate`, `PUBLISHED_AS`) gives the name to show there:
+IGGÖ, the name Austria's mosques print it under.
+
 **Published rules** (awqatsalah.com, "Tespit Kriterleri"):
 
 - Dhuhr five minutes after transit. Asr at one shadow length, four minutes

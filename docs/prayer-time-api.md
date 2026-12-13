@@ -51,7 +51,7 @@ printed in, and each of the six times twice — as an instant and as the
 | `GET /v1/times?authority=diyanet&lat=&lng=&date=` | The same, from an authority you name |
 | `GET /v1/times?place=algeria:27&from=2026-10-01&to=2026-10-31` | A range of days for a listed place |
 | `GET /v1/nearest?authority=morocco&lat=&lng=` | The authority's nearest listed place |
-| `GET /v1/authority?lat=&lng=` | Which authority publishes for a point |
+| `GET /v1/authority?lat=&lng=` | Which authority publishes for a point, and `publishedAs`: the name its tables go by there where a country's own body publishes them (Vienna: Diyanet's, as IGGÖ) |
 | `GET /v1/places?authority=indonesia` | An authority's places |
 | `GET /v1/methods` | Every method, its revision and its certification |
 | `GET /openapi.json` | The API described in OpenAPI 3.1 |

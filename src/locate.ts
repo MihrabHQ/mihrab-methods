@@ -170,6 +170,8 @@ const NATIONAL: Readonly<Record<string, Authority>> = {
   DZ: 'algeria',
   ID: 'indonesia',
   TR: 'diyanet',
+  // Austria: IGGÖ's unified calendar is Diyanet's tables (PUBLISHED_AS).
+  AT: 'diyanet',
   KZ: 'kazakhstan',
   EG: 'egypt',
   BN: 'brunei',
@@ -191,6 +193,42 @@ const NATIONAL: Readonly<Record<string, Authority>> = {
 
 const near = (authority: Authority, latitude: number, longitude: number, maxKm: number) =>
   isLoaded(authority) ? nearestPlace(authority, latitude, longitude, { maxKm }) : null;
+
+/** The name a country's own body publishes an authority's tables under, where it is not the authority's. */
+export type PublishedName = {
+  /** The name people there know it by. */
+  name: string;
+  /** The body, in full. */
+  fullName: string;
+  /** ISO 3166-1 alpha-2 of the country where it is the name. */
+  country: string;
+  url: string;
+};
+
+/**
+ * Where a country's own body publishes another authority's tables, to the
+ * minute, under its own name — which is the name people there know and
+ * choose: IGGÖ's unified Austrian calendar is Diyanet's tables for its nine
+ * cities (every day compared, June 2026 – May 2027, and Vienna back to 2023).
+ */
+export const PUBLISHED_AS: Readonly<Partial<Record<Authority, readonly PublishedName[]>>> = {
+  diyanet: [
+    {
+      name: 'IGGÖ',
+      fullName: 'Islamische Glaubensgemeinschaft in Österreich',
+      country: 'AT',
+      url: 'https://www.derislam.at/service/einheitliche-gebetszeiten/',
+    },
+  ],
+};
+
+/** The name an authority's tables go by at a point, where a country's own body publishes them under its own; or null. */
+export function publishedNameAt(authority: Authority, latitude: number, longitude: number): PublishedName | null {
+  const list = PUBLISHED_AS[authority];
+  if (!list) return null;
+  const code = countryAt(latitude, longitude);
+  return list.find(p => p.country === code) ?? null;
+}
 
 /**
  * The authority whose table a point's community prays by: Sweden's inside
