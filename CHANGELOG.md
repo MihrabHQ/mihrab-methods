@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.34.0 — 2026-12-13
+
 - **Oman, revision 1** (`oman`): the Ministry of Endowments and Religious Affairs' times for 86 places, the Ministry's own arithmetic — every published time on the minute, no correction list.
 
 - **Docs and README links:** linked covered authority names in the certification tables (in `README.md` and on the docs site) to their guide pages, and added guides for Algeria, Tunisia, Türkiye Takvimi, Iran (Tehran), and Kazakhstan, Tatarstan & Russia.
