@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.34.1 — 2026-12-13
+
 - **Extra printed columns, certified** (no method's revision moves): Iran's sunset and midnight are on `timesFor`'s answer as `extra.sunset` and `extra.midnight`, and Wifaqul Ulama's Shafi'i Asr (`asr: 'shafii'`) is held to its timetables — each by a correction list of its own (`data/corrections/tehran.extra.json`, `wifaq.extra.json`) and an `extra` entry in certification.json, 0 off: 45,260 and 58,400 times. `npm run extra -- corrections <authority>` writes the lists; `npm run certify` checks them. TypeScript and the HTTP API; the ports give the six times as before.
 No method changed; no revision raised.
 
