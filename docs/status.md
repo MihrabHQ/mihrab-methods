@@ -51,7 +51,7 @@ each method.
 | [**Tatarstan**](kazakhstan-russia-prayer-times.md) | the Administration’s timetable | 44 | 96,360 | **0** | 98.071 % | 1,858 | 1 Jan 2026 → 31 Dec 2026 |
 | [**Russia (Central Muftiate)**](kazakhstan-russia-prayer-times.md) | the Central Muftiate’s timetables | 18 | 39,342 | **0** | 99.877 % | 48 | 1 Jan 2026 → 31 Dec 2026 |
 | **Albania** | the Community’s calendar | 22 | 48,180 | **0** | 98.082 % | 924 | 1 Jan 2026 → 31 Dec 2026 |
-| **Bulgaria** | the Grand Mufti’s Office’s timetable | 48 | 105,120 | **0** | 97.671 % | 2,448 | 1 Jan 2026 → 31 Dec 2026 |
+| **Bulgaria** | the Grand Mufti’s Office’s timetable | 48 | 114,048 | **0** | 97.727 % | 2,448 | 1 Jan 2026 → 31 Jan 2027 |
 | [**Pakistan (Banuri Town)**](pakistan-banuri-prayer-times.md) | Jamia Banuri Town’s timetable | 100 | 219,000 | **0** | 99.996 % | 8 | 1 Jan 2026 → 31 Dec 2026 |
 | [**United Arab Emirates**](gulf-prayer-times.md) | the Authority’s times | 41 | 179,580 | **0** | 98.221 % | 3,036 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Iran (Tehran Institute of Geophysics)**](iran-tehran-prayer-times.md) | the Institute of Geophysics’ sheets | 31 | 90,520 | **0** | 99.002 % | 903 | 21 Mar 2025 → 20 Mar 2027 |
@@ -65,7 +65,7 @@ each method.
 | **Austria (IGGÖ)** | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 | **South Africa (MJC)** | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 91.935 % | 30 | 1 Oct 2026 → 31 Dec 2026 |
 
-28 of 28 methods certified; 0 of 83,630,637 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 83,639,565 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -494,8 +494,8 @@ towns): the method gives <!--fig:albania.alonePct-->98.082<!--/fig--> % alone, a
 
 ## Bulgaria
 
-Certified over <!--fig:bulgaria.span-->1 Jan 2026 → 31 Dec 2026<!--/fig--> (<!--fig:bulgaria.check0.places-->48<!--/fig-->
-towns): the method gives <!--fig:bulgaria.alonePct-->97.671<!--/fig--> % alone, and a list of
+Certified over <!--fig:bulgaria.span-->1 Jan 2026 → 31 Jan 2027<!--/fig--> (<!--fig:bulgaria.check0.places-->48<!--/fig-->
+towns): the method gives <!--fig:bulgaria.alonePct-->97.727<!--/fig--> % alone, and a list of
 <!--fig:bulgaria.corrections-->2,448<!--/fig--> corrections the rest.
 
 > **Research note, 2026-11-12** (not generated). Both are one town's table
