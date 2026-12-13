@@ -99,6 +99,66 @@
           "type": "integer",
           "minimum": 1,
           "description": "The method's revision the list is for. An app computing another revision must not apply the list."
+        },
+        "extra": {
+          "type": "object",
+          "description": "Columns the timetable prints beside the six that the method gives too (Iran's sunset and midnight, Wifaqul Ulama's Shafi'i Asr), checked against their own tables and held to them with a list of their own. Certified only at 0 off; the six times' certification does not depend on it.",
+          "required": [
+            "certified",
+            "columns",
+            "checks",
+            "corrections"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "certified": {
+              "type": "boolean"
+            },
+            "columns": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "sunset",
+                  "midnight",
+                  "asr"
+                ]
+              }
+            },
+            "checks": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/check"
+              }
+            },
+            "corrections": {
+              "type": "object",
+              "description": "The extra columns' own list: data/corrections/<authority>.extra.json, its dates, size and SHA-256 as published.",
+              "required": [
+                "from",
+                "to",
+                "entries"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "$ref": "#/$defs/date"
+                },
+                "to": {
+                  "$ref": "#/$defs/date"
+                },
+                "entries": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
         }
       }
     },

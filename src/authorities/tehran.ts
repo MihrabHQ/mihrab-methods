@@ -5,6 +5,7 @@
  */
 import cities from '../data/generated/tehranCities.js';
 import corrections from '../data/generated/tehranCorrections.js';
+import extraCorrections from '../data/generated/tehranExtraCorrections.js';
 import certification from '../data/generated/tehranCertification.js';
 import { METHOD_REVISION } from '../methods/revisions.js';
 import { registerAuthority } from '../core/registry.js';
@@ -26,6 +27,7 @@ export const tehran = registerAuthority({
   revision: METHOD_REVISION.tehran,
   places: buildPlaces(),
   corrections,
+  extraCorrections,
   certification,
   description: {
     name: 'Iran — Institute of Geophysics, University of Tehran',

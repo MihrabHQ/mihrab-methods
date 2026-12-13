@@ -14,6 +14,8 @@ export type AuthorityData = {
   revision: number;
   places: readonly Place[];
   corrections: CorrectionList;
+  /** The extra columns' own list (`Certification.extra`), where the authority has one. */
+  extraCorrections?: CorrectionList;
   certification: Certification | null;
   description: MethodDescription;
 };
@@ -25,6 +27,7 @@ export function registerAuthority(entry: {
   revision: number;
   places: Place[];
   corrections: CorrectionsFile;
+  extraCorrections?: CorrectionsFile;
   certification: Certification | null;
   description: MethodDescription;
 }): AuthorityData {
@@ -34,7 +37,11 @@ export function registerAuthority(entry: {
   // (`place.lat = …`) would move the corrections it is looked up by for all.
   for (const p of entry.places) Object.freeze(p);
   Object.freeze(entry.places);
-  const data: AuthorityData = { ...entry, corrections: new CorrectionList(entry.corrections) };
+  const data: AuthorityData = {
+    ...entry,
+    corrections: new CorrectionList(entry.corrections),
+    extraCorrections: entry.extraCorrections ? new CorrectionList(entry.extraCorrections) : undefined,
+  };
   registry.set(entry.authority, data);
   return data;
 }

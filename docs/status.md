@@ -575,6 +575,11 @@ province capitals): the method gives <!--fig:tehran.alonePct-->99.002<!--/fig-->
 > sun, not another rule. The reference is read once a year, when the
 > Institute puts the new sheets up; there is no scheduled renewal.
 
+> **The sheets' other columns, 2026-12-13** (not generated). Sunset and
+> midnight, the two columns the sheets print beside the six, are certified
+> on their own: 45,260 times over the same two years, 0 off with a list of
+> 473 corrections (the program alone is on the minute for 99.0 %).
+
 ## United Kingdom: Wifaqul Ulama
 
 Certified over <!--fig:wifaq.span-->1 Jan 2026 → 31 Dec 2027<!--/fig--> (<!--fig:wifaq.check0.places-->81<!--/fig-->
@@ -596,6 +601,11 @@ towns): the method gives <!--fig:wifaq.alonePct-->98.625<!--/fig--> % alone, and
 > and is not what is certified: the method alone gives it on the printed
 > minute about nine days in ten. The reference is read once a year; there
 > is no scheduled renewal.
+
+> **The Shafi'i Asr, 2026-12-13** (not generated). The timetables' other
+> Asr is certified on its own: 58,400 times over 2026 and 2027, 0 off with a
+> list of 3,816 corrections (the method alone is on the minute for 93.5 %;
+> every miss a single minute).
 
 ## Tunisia
 

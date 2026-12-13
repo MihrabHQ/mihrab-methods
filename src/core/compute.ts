@@ -21,7 +21,7 @@ import { albaniaTimes } from '../methods/albania.js';
 import { bulgariaTimes, BULGARIA_SUN_YEAR } from '../methods/bulgaria.js';
 import { banuriTimes } from '../methods/banuri.js';
 import { uaeTimes } from '../methods/uae.js';
-import { tehranTimes } from '../methods/tehran.js';
+import { tehranTimes, tehranSunsetAndMidnight } from '../methods/tehran.js';
 import { wifaqTimes } from '../methods/wifaq.js';
 import { tunisiaTimes, tunisiaTwilightDip } from '../methods/tunisia.js';
 import { saudiTimes } from '../methods/saudi.js';
@@ -30,7 +30,7 @@ import { maldivesTimes, MALDIVES_LIST_YEAR } from '../methods/maldives.js';
 import { omanTimes } from '../methods/oman.js';
 import { authorityData } from './registry.js';
 import { placeClockAt } from './clock.js';
-import type { AsrChoice, Authority, Instants, Place, PrayerKey } from './types.js';
+import type { AsrChoice, Authority, ExtraKey, Instants, Place, PrayerKey } from './types.js';
 
 export type ComputeOptions = {
   corrections?: boolean;
@@ -82,6 +82,33 @@ export const REPEATS_BY_MONTH_DAY: ReadonlySet<Authority> = new Set<Authority>([
 /** What the correction list moves on a day at a place: minutes by prayer, or undefined. Asr is the printed one's. */
 export function correctionAt(place: Place, year: number, month: number, day: number): Partial<Record<PrayerKey, number>> | undefined {
   return authorityData(place.authority).corrections.correction(place.lat, place.lon, year, month, day, REPEATS[place.authority], REPEATS_BY_MONTH_DAY.has(place.authority)) ?? undefined;
+}
+
+/**
+ * The columns a timetable prints beside the six that its method gives too, each held to the table
+ * with a list of its own (`Certification.extra`, `data/corrections/<authority>.extra.json`): Iran's
+ * sunset and midnight (`DayTimes.extra`), and Wifaqul Ulama's Shafi'i Asr (the Asr its main table
+ * does not print, asked for by `asr: 'shafii'`).
+ */
+export const EXTRA_COLUMNS: Partial<Record<Authority, readonly string[]>> = { tehran: ['sunset', 'midnight'], wifaq: ['asr'] };
+
+/** What the extra columns' list moves on a day at a place, or undefined. */
+export function extraCorrectionAt(place: Place, year: number, month: number, day: number): Partial<Record<string, number>> | undefined {
+  return (authorityData(place.authority).extraCorrections?.correction(place.lat, place.lon, year, month, day) as Partial<Record<string, number>> | undefined) ?? undefined;
+}
+
+/**
+ * The extra printed times the method gives for a civil date (month 0-based): Iran's sunset and
+ * midnight, with their own correction list unless `corrections: false`. Null for every other
+ * authority, and where a time does not form.
+ */
+export function extraInstants(place: Place, year: number, month: number, day: number, opts: { corrections?: boolean } = {}): Partial<Record<ExtraKey, Date>> | null {
+  if (place.authority !== 'tehran') return null;
+  const r = tehranSunsetAndMidnight(place.lat, place.lon, year, month, day);
+  if (!r) return null;
+  const c = opts.corrections === false ? undefined : extraCorrectionAt(place, year, month, day);
+  const mv = (d: Date, k: ExtraKey) => new Date(d.getTime() + (c?.[k] ?? 0) * 60_000);
+  return { sunset: mv(r.sunset, 'sunset'), midnight: mv(r.midnight, 'midnight') };
 }
 
 /**
@@ -175,8 +202,10 @@ export function candidateInstants(place: Place, year: number, month: number, day
               : kemenagTimes(place.lat, place.lon, year, month, day, { highland: place.highland, twilightDip: place.twilightDip, asrShadow: shadow, afternoon: place.afternoon });
       // the correction list: the authority's few times on the other side of a minute (the standard Asr only)
       const c = !t || !fix ? undefined : fix.correction(place.lat, place.lon, year, month, day, REPEATS[place.authority], REPEATS_BY_MONTH_DAY.has(place.authority));
-      if (!t || !c) return t;
-      const mv = (d: Date, k: PrayerKey) => new Date(d.getTime() + (k === 'asr' && !printedAsr ? 0 : (c[k] ?? 0)) * 60_000);
+      // the Asr the main table does not print, where the timetable prints it beside (Wifaqul Ulama's Shafi'i Asr): its own list
+      const ce = !t || !fix || printedAsr || !EXTRA_COLUMNS[place.authority]?.includes('asr') ? undefined : extraCorrectionAt(place, year, month, day)?.asr;
+      if (!t || (!c && !ce)) return t;
+      const mv = (d: Date, k: PrayerKey) => new Date(d.getTime() + (k === 'asr' ? (printedAsr ? (c?.asr ?? 0) : (ce ?? 0)) : (c?.[k] ?? 0)) * 60_000);
       return { fajr: mv(t.fajr, 'fajr'), sunrise: mv(t.sunrise, 'sunrise'), dhuhr: mv(t.dhuhr, 'dhuhr'), asr: mv(t.asr, 'asr'), maghrib: mv(t.maghrib, 'maghrib'), isha: mv(t.isha, 'isha') };
     }
   }

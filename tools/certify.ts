@@ -27,12 +27,14 @@ import { AUTHORITIES, type Authority, type Certification, type CheckRecord } fro
 import { METHOD_REVISION } from '../src/methods/revisions.js';
 import { placesOf } from '../src/index.js';
 import { checkAuthority, report, TABLES, type CheckRun, type Result } from './verify.js';
+import { checkExtra, extraFile } from './extra.js';
+import { EXTRA_COLUMNS } from '../src/core/compute.js';
 
 const FILE = path.join(__dirname, '..', 'certification.json');
 
-/** The correction list's dates and size (`data/corrections/<authority>.json`). */
-function correctionsOf(a: Authority): Certification['corrections'] {
-  const f = path.join(__dirname, '..', 'data', 'corrections', `${a}.json`);
+/** The correction list's dates and size (`data/corrections/<authority>.json`, or a named file). */
+function correctionsOf(a: Authority, file?: string): Certification['corrections'] {
+  const f = file ?? path.join(__dirname, '..', 'data', 'corrections', `${a}.json`);
   if (!fs.existsSync(f)) return undefined;
   const text = fs.readFileSync(f, 'utf8');
   const list = JSON.parse(text) as { from: string; to: string; points: Record<string, string[]> };
@@ -93,6 +95,14 @@ for (const a of AUTHORITIES as readonly Authority[]) {
   const certified = checks.length > 0 && checks.every(c => c.times > 0 && c.off === 0);
   // `places`: how many places the library offers for the authority — what an app can show, beside what was checked.
   out[a] = { certified, checkedAt, places: placesOf(a).length, checks, corrections: correctionsOf(a), revision: METHOD_REVISION[a] };
+  // the columns printed beside the six, with their own list (tools/extra.ts), where there are tables for them
+  const columns = EXTRA_COLUMNS[a];
+  const extra = columns ? checkExtra(a, `${checks[0].tables} — ${columns.join(', ')}`) : null;
+  if (extra) {
+    const ok = extra.times > 0 && extra.off === 0;
+    out[a].extra = { certified: ok, columns: [...columns!], checks: [extra], corrections: correctionsOf(a, extraFile(a))! };
+    console.log(`${ok ? 'CERTIFIED  ' : 'uncertified'} ${a} extra (${columns!.join(', ')}) — ${extra.off} of ${extra.times} off (${extra.offWithoutCorrections} without the list)`);
+  }
   const summary = checks.map(c => `${c.tables}: ${c.off} of ${c.times} off`).join('; ');
   console.log(`${certified ? 'CERTIFIED  ' : 'uncertified'} ${a} — ${summary}`);
 }

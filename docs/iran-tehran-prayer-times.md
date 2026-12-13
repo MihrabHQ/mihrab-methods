@@ -40,9 +40,9 @@ Over HTTP: `GET https://mihrab-api.elghamri.se/v1/times?authority=tehran&lat=35.
   horizon after sunset. Every time is rounded to the nearest minute with no
   safety margins.
 - **Solar calculation.** Meeus's apparent sun iterated at each time's own
-  moment. In TypeScript, `tehranSunsetAndMidnight` also exposes sunset and
-  midnight (halfway from sunset to the next day's Fajr) without a correction
-  list.
+  moment. The sheets' sunset and midnight (halfway from sunset to the next
+  day's Fajr) are on the answer too, as `extra.sunset` and `extra.midnight`,
+  held to the sheets by a list of their own (TypeScript and the HTTP API).
 
 Full formula and details: [the methods reference](methods.md#iran-institute-of-geophysics-tehran).
 

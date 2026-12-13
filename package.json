@@ -511,6 +511,8 @@
     "verify": "tsx tools/verify.ts",
     "precorrections": "npm run embed",
     "corrections": "tsx tools/corrections.ts",
+    "preextra": "npm run embed",
+    "extra": "tsx tools/extra.ts",
     "precertify": "npm run embed",
     "certify": "tsx tools/certify.ts",
     "vectors": "npm run embed && tsx tools/vectors.ts",

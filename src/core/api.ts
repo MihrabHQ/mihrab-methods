@@ -2,7 +2,7 @@
  * The library's calls. Each works for whichever authorities are loaded —
  * `mihrab-methods` loads all five, `mihrab-methods/<authority>` one.
  */
-import { NOT_PRINTED, REPEATS, asrFor, candidateInstants, correctionAt, type ComputeOptions } from './compute.js';
+import { EXTRA_COLUMNS, NOT_PRINTED, REPEATS, asrFor, candidateInstants, correctionAt, extraCorrectionAt, extraInstants, type ComputeOptions } from './compute.js';
 import { parseCivilDate, nextDay, type Ymd } from './civilDate.js';
 import { printedAt, tableClockAt } from './clock.js';
 import { authorityData, isLoaded, loadedAuthorities } from './registry.js';
@@ -14,6 +14,7 @@ import {
   type Certification,
   type CivilDate,
   type DayTimes,
+  type ExtraKey,
   type Instants,
   type MethodInfo,
   type Place,
@@ -42,6 +43,16 @@ export function certifiedSpan(authority: Authority): { from: string; to: string 
   const checks = certificationOf(authority)!.checks;
   const tos = checks.map(c => c.to).sort();
   return { from: checks.map(c => c.from).sort()[0], to: tos[tos.length - 1] };
+}
+
+/**
+ * The span the extra columns (`Certification.extra`: Iran's sunset and midnight, Wifaqul Ulama's
+ * Shafi'i Asr) were checked over, or null where they are not certified.
+ */
+export function extraCertifiedSpan(authority: Authority): { from: string; to: string } | null {
+  const e = certificationOf(authority)?.extra;
+  if (!e || !e.certified || !e.checks.length || !e.checks.every(k => k.times > 0 && k.off === 0)) return null;
+  return { from: e.checks.map(c => c.from).sort()[0], to: e.checks.map(c => c.to).sort().reverse()[0] };
 }
 
 /** The authority's places, each at the point its method is computed at. */
@@ -107,8 +118,17 @@ function dayTimes(place: Place, d: Ymd, instants: Instants | null, status: DayTi
     // what each time stands on: the timetable (unaided, or by the list), the method alone, or nothing checked
     const moved = status === 'certified' && listed ? correctionAt(place, d.year, d.month0, d.day) : undefined;
     const basis = (k: PrayerKey): Basis =>
-      (k === 'asr' && !asr.printed) || NOT_PRINTED[place.authority]?.includes(k) ? 'unchecked' : status !== 'certified' || !listed ? 'method' : moved?.[k] ? 'corrected' : 'table';
+      k === 'asr' && !asr.printed && EXTRA_COLUMNS[place.authority]?.includes('asr')
+        ? extraBasis(place, d, status, listed, 'asr')
+        : (k === 'asr' && !asr.printed) || NOT_PRINTED[place.authority]?.includes(k) ? 'unchecked' : status !== 'certified' || !listed ? 'method' : moved?.[k] ? 'corrected' : 'table';
     for (const k of PRAYER_KEYS) times[k] = { instant: instants[k], printed: printedAt(instants[k], clock.offsetMinutes), basis: basis(k) };
+  }
+  // the timetable's other printed times, where the method gives them (Iran's sunset and midnight)
+  let extra: Partial<Record<ExtraKey, PrayerTime>> | undefined;
+  const more = listed ? extraInstants(place, d.year, d.month0, d.day) : null;
+  if (more) {
+    extra = {};
+    for (const [k, at] of Object.entries(more) as [ExtraKey, Date][]) extra[k] = { instant: at, printed: printedAt(at, clock.offsetMinutes), basis: extraBasis(place, d, status, listed, k) };
   }
   return {
     authority: place.authority,
@@ -122,7 +142,16 @@ function dayTimes(place: Place, d: Ymd, instants: Instants | null, status: DayTi
     clock,
     asrShadow: asr.shadow,
     times,
+    ...(extra ? { extra } : {}),
   };
+}
+
+/** What an extra column's time stands on: its own list's span, inside the method's certified span. */
+function extraBasis(place: Place, d: Ymd, status: DayTimes['status'], listed: boolean, k: string): Basis {
+  const span = extraCertifiedSpan(place.authority);
+  if (!span) return 'unchecked';
+  if (status !== 'certified' || !listed || d.iso < span.from || d.iso > span.to) return 'method';
+  return extraCorrectionAt(place, d.year, d.month0, d.day)?.[k] ? 'corrected' : 'table';
 }
 
 /**

@@ -64,6 +64,9 @@ const FILES = {
 for (const a of ['sweden', 'diyanet', 'morocco', 'algeria', 'indonesia', 'turkiyetakvimi', 'kazakhstan', 'egypt', 'brunei', 'qatar', 'kuwait', 'jordan', 'tatarstan', 'cdum', 'albania', 'bulgaria', 'banuri', 'uae', 'tehran', 'wifaq', 'tunisia', 'saudi', 'norway', 'maldives', 'oman']) {
   FILES[`${a}Corrections`] = [`data/corrections/${a}.json`, 'CorrectionsFile'];
 }
+// the extra columns' lists (Certification.extra)
+const EXTRA = ['tehran', 'wifaq'];
+EXTRA.forEach(a => (FILES[`${a}ExtraCorrections`] = [`data/corrections/${a}.extra.json`, 'CorrectionsFile']));
 
 fs.mkdirSync(OUT, { recursive: true });
 const written = new Set();

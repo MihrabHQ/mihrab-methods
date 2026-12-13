@@ -112,7 +112,25 @@ export type Certification = {
   corrections?: { from: string; to: string; entries: number; sha256?: string };
   /** The method's revision (`src/methods/revisions.ts`) the list is for. */
   revision?: number;
+  /**
+   * Columns the timetable prints beside the six that the method gives too, held to the same
+   * standard with a correction list of their own (`data/corrections/<authority>.extra.json`):
+   * Iran's sunset and midnight, Wifaqul Ulama's Shafi'i Asr. Certified only at 0 off.
+   */
+  extra?: ExtraCertification;
 };
+
+/** The extra columns' record in certification.json. */
+export type ExtraCertification = {
+  certified: boolean;
+  /** The columns checked: 'sunset', 'midnight' (`DayTimes.extra`), or 'asr' (the Asr the main table does not print). */
+  columns: string[];
+  checks: CheckRecord[];
+  corrections: { from: string; to: string; entries: number; sha256?: string };
+};
+
+/** A printed time beside the six: Iran's sheets' sunset and midnight. */
+export type ExtraKey = 'sunset' | 'midnight';
 
 /** A civil date: 'YYYY-MM-DD', or { year, month, day } with January = 1. */
 export type CivilDate = string | { year: number; month: number; day: number };
@@ -178,6 +196,11 @@ export type DayTimes = {
   asrShadow?: 1 | 2;
   /** Null on a day the method gives no times for the place. */
   times: Record<PrayerKey, PrayerTime> | null;
+  /**
+   * The timetable's other printed times, where the method gives them (Iran: sunset, and midnight —
+   * halfway from sunset to the next day's Fajr). Absent for every other authority.
+   */
+  extra?: Partial<Record<ExtraKey, PrayerTime>>;
 };
 
 export type TimesOptions = {

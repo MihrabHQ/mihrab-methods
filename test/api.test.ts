@@ -208,7 +208,9 @@ test('where the timetable prints the Hanafi Asr, printed and hanafi are one, and
     assert.deepEqual(timesFor(place, date, { asrShadow: 2 }), printed, a);
     const shafii = timesFor(place, date, { asr: 'shafii' });
     assert.equal(shafii.asrShadow, 1, a);
-    assert.equal(shafii.times!.asr.basis, 'unchecked', a);
+    // Wifaqul Ulama's Shafi'i Asr is held to its column by a list of its own (test/extra.test.ts); Banuri's is the method's
+    if (a === 'wifaq') assert.ok(['table', 'corrected'].includes(shafii.times!.asr.basis!), a);
+    else assert.equal(shafii.times!.asr.basis, 'unchecked', a);
     assert.ok(shafii.times!.asr.instant < printed.times!.asr.instant, a);
   }
   // Tatarstan's method has the one Asr its timetable prints: that is what comes back, and the answer says so.

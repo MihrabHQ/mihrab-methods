@@ -731,6 +731,22 @@
                 "type": "null"
               }
             ]
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "sunset": {
+                "$ref": "#/components/schemas/PrayerTime"
+              },
+              "midnight": {
+                "$ref": "#/components/schemas/PrayerTime"
+              }
+            },
+            "required": [
+              "sunset",
+              "midnight"
+            ],
+            "description": "The timetable’s other printed times, where the method gives them — Iran’s sunset and midnight (halfway from sunset to the next day’s Fajr), held to the sheets by a list of their own. Absent for every other authority."
           }
         },
         "required": [

@@ -4,6 +4,7 @@
  */
 import towns from '../data/generated/wifaqTowns.js';
 import corrections from '../data/generated/wifaqCorrections.js';
+import extraCorrections from '../data/generated/wifaqExtraCorrections.js';
 import certification from '../data/generated/wifaqCertification.js';
 import { METHOD_REVISION } from '../methods/revisions.js';
 import { registerAuthority } from '../core/registry.js';
@@ -25,6 +26,7 @@ export const wifaq = registerAuthority({
   revision: METHOD_REVISION.wifaq,
   places: buildPlaces(),
   corrections,
+  extraCorrections,
   certification,
   description: {
     name: 'United Kingdom — Wifaqul Ulama (Britain)',

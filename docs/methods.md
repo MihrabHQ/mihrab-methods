@@ -608,10 +608,13 @@ plain program with no margins.
   them as it is given everywhere — Asr at one shadow length beyond the noon
   shadow, Isha with the sun 14° below the horizon — and no table holds
   them, so the certification is of Fajr, sunrise, Dhuhr and Maghrib.
-- The sheets print two more columns, outside the six times this library
-  gives: sunset, and **midnight, halfway from sunset to the next day's
-  Fajr** (`tehranSunsetAndMidnight`, TypeScript only, without a correction
-  list).
+- The sheets print two more columns: sunset, and **midnight, halfway from
+  sunset to the next day's Fajr**. `timesFor` gives them as `extra.sunset`
+  and `extra.midnight`, held to the sheets by a list of their own
+  (`data/corrections/tehran.extra.json`, certification.json's `extra`):
+  the same program, rounded to the nearest minute, and a minute either way
+  where it sits on the other side of one. TypeScript only for now; the
+  ports give the six times.
 
 Each capital is computed at its own point (`data/places/tehranCities.json`):
 the point its sheet names to two decimals, read to three.
@@ -648,11 +651,13 @@ timetables of two years.
 - **Every time rounded to the nearest minute**; the Shafi'i Asr alone is
   rounded down.
 
-The timetables print both Asrs. This library gives one Asr a place, and
-for this authority it is the **Hanafi** one — the one the page names where
-no local scholar says otherwise, and the one the correction list is for.
-`wifaqTimes(…, 1)` gives the Shafi'i Asr by the same method, without the
-list.
+The timetables print both Asrs. The **Hanafi** one is the one asked for by
+default — the one the page names where no local scholar says otherwise, and
+the one the main correction list is for. The **Shafi'i** one (`asr:
+'shafii'`) is held to the timetables too, by a list of its own
+(`data/corrections/wifaq.extra.json`, certification.json's `extra`): its
+basis says `table` or `corrected` inside the dates checked, as the six do.
+The ports give it by the method alone.
 
 Each town is computed at its own point (`data/places/wifaqTowns.json`),
 read off its timetable; the timetables print none.

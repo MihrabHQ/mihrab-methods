@@ -37,9 +37,9 @@ Over HTTP: `GET https://mihrab-api.elghamri.se/v1/times?authority=wifaq&lat=51.5
   Fajr falls back to the midpoint between that date's sunset and the
   previous day's sunrise, and Isha uses a seventh of the night.
 - **Asr.** Default answers use the Hanafi Asr (two shadow lengths) that the
-  correction list covers; `wifaqTimes(…, 1)` computes Shafi'i Asr by the
-  same method (rounded down, while all other times round to the nearest
-  minute).
+  correction list covers. The Shafi'i Asr (`asr: 'shafii'`, rounded down
+  while all other times round to the nearest minute) is held to the
+  timetables by a list of its own, in TypeScript and the HTTP API.
 
 Full formula and details: [the methods reference](methods.md#united-kingdom-wifaqul-ulama).
 

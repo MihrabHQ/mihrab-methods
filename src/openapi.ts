@@ -108,7 +108,8 @@ const dayTimes = object({
   clock: object({ zone: nullable(str), offsetMinutes: { type: 'integer' }, label: str }),
   asrShadow: { type: 'integer', enum: [1, 2], description: 'Which Asr `times.asr` is: 1 for one shadow length (Shafi’i), 2 for two (Hanafi).' },
   times: nullable(object(Object.fromEntries(['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'].map(k => [k, ref('PrayerTime')])))),
-});
+  extra: { ...object({ sunset: ref('PrayerTime'), midnight: ref('PrayerTime') }), description: 'The timetable’s other printed times, where the method gives them — Iran’s sunset and midnight (halfway from sunset to the next day’s Fajr), held to the sheets by a list of their own. Absent for every other authority.' },
+}, ['authority', 'placeId', 'date', 'status', 'certifiedFrom', 'certifiedUntil', 'revision', 'clock', 'asrShadow', 'times']);
 
 const SCHEMAS: Record<string, unknown> = {
   Place: place,
