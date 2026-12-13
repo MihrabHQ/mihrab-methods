@@ -39,8 +39,8 @@ day.status;              // 'certified'
 <div class="wrap">
 <div class="stats">
 <div class="stat good"><b><!--fig:total.off-->0<!--/fig--></b><span>times off the printed minute</span></div>
-<div class="stat"><b><!--fig:total.times-->82,626,207<!--/fig--></b><span>published times compared, day by day</span></div>
-<div class="stat"><b><!--fig:total.methods-->24<!--/fig--></b><span>authorities, each with its own method</span></div>
+<div class="stat"><b><!--fig:total.times-->82,681,569<!--/fig--></b><span>published times compared, day by day</span></div>
+<div class="stat"><b><!--fig:total.methods-->25<!--/fig--></b><span>authorities, each with its own method</span></div>
 <div class="stat"><b>Offline</b><span>no request per reader; a free HTTP API if you want one</span></div>
 </div>
 <p class="note">Every method is compared with its authority's published timetable and is used only at zero times off. <a href="{{ '/verification/' | relative_url }}">What exactly was tested</a>.</p>
@@ -86,7 +86,7 @@ day.status;              // 'certified'
 <a class="card" href="{{ '/wifaqul-ulama-prayer-times/' | relative_url }}"><h3>United Kingdom (Wifaqul Ulama)</h3><p>UK timetables and summer twilight handling.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/egypt-prayer-times/' | relative_url }}"><h3>Egypt</h3><p>Egyptian General Authority of Survey timetables.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/pakistan-banuri-prayer-times/' | relative_url }}"><h3>Pakistan (Banuri Town)</h3><p>Jamia Banuri Town Karachi timetables and Hanafi Asr.</p><span class="go">Read →</span></a>
-<a class="card" href="{{ '/gulf-prayer-times/' | relative_url }}"><h3>UAE, Kuwait, Qatar &amp; Jordan</h3><p>Each authority's own method, span and per-authority import.</p><span class="go">Read →</span></a>
+<a class="card" href="{{ '/gulf-prayer-times/' | relative_url }}"><h3>UAE, Kuwait, Qatar, Oman &amp; Jordan</h3><p>Each authority's own method, span and per-authority import.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/norway-prayer-times/' | relative_url }}"><h3>Norway (Islamsk Råd Norge)</h3><p>Southern and northern Norway, summer light nights and Svalbard.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/algeria-prayer-times/' | relative_url }}"><h3>Algeria</h3><p>Ministry of Religious Affairs and Wakfs timetables and NOAA solar calculation.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/tunisia-prayer-times/' | relative_url }}"><h3>Tunisia</h3><p>Institut National de la Météorologie timetables and horizon allowances.</p><span class="go">Read →</span></a>

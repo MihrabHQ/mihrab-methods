@@ -185,6 +185,7 @@ const NATIONAL: Readonly<Record<string, Authority>> = {
   SA: 'saudi',
   NO: 'norway',
   MV: 'maldives',
+  OM: 'oman',
 };
 
 const near = (authority: Authority, latitude: number, longitude: number, maxKm: number) =>

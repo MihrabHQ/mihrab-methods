@@ -1795,3 +1795,47 @@ func maldivesMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _
     if r.all.contains(where: { !$0.isFinite }) { return nil }
     return r.mapped { floor($0 + 0.5) }
 }
+
+// ---------------------------------------------------------------- Oman
+
+let omanClock = 240.0  // UTC+4, minutes
+
+/// The six times in hours of UTC+4 (month 1-based), before rounding, as the Ministry's app computes them.
+func omanRawHours(_ lat: Double, _ lon: Double, _ year: Int, _ month: Int, _ day: Int, asrShadow: Double = 1) -> [Double] {
+    let r = Double.pi / 180
+    let y = Double(year), m = Double(month), d = Double(day)
+    let n = 367 * y - trunc((y + trunc((m + 9) / 12)) * 1.75) + trunc((m / 9) * 275) + d - 730531.5
+    let meanLon = fmod(0.9856474 * n + 280.461, 360)
+    let anomaly = fmod(n * 0.9856003 + 357.528, 360)
+    let lam = meanLon + sin(anomaly * r) * 1.915 + sin(anomaly * 2 * r) * 0.02
+    let obl = 23.439 - n * 4e-7
+    let a = atan(cos(obl * r) * tan(lam * r)) / r
+    let a360 = a - floor(a / 360) * 360
+    let alpha = a360 + (floor(lam / 90) - floor(a360 / 90)) * 90
+    let g = n * 0.985647352 + 100.46
+    let sidereal = g - floor(g / 360) * 360
+    let dec = asin(sin(obl * r) * sin(lam * r)) / r
+    let h = alpha - sidereal - floor((alpha - sidereal) / 360) * 360
+    let transit = (h - lon) / 15 + omanClock / 60
+    let noonAlt = asin(sin(lat * r) * sin(dec * r) + cos(lat * r) * cos(dec * r)) / r
+    let asrZenith = 90 - atan(1 / (1 / tan(noonAlt * r) + asrShadow)) / r
+    func ha(_ alt: Double) -> Double {
+        let c = (sin(alt) - sin(dec * r) * sin(lat * r)) / (cos(dec * r) * cos(lat * r))
+        return acos(c) / r / 15
+    }
+    let asr = ha((90 - asrZenith) * r), rise = ha(-0.01454441043328608), tw = ha(-0.3141592653589793)
+    let mm = 5.0 / 60
+    return [transit - tw, transit - rise, transit + mm, transit + mm + asr, transit + rise + mm, transit + tw]
+}
+
+/// On the Ministry's minute (the nearest second, then up from 30 seconds), minutes of UT. Nil where a time does not form.
+func omanMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, _ day: Int, asrShadow: Double = 1) -> DayMinutes? {
+    let h = omanRawHours(lat, lon, year, month0 + 1, day, asrShadow: asrShadow)
+    if h.contains(where: { !$0.isFinite }) { return nil }
+    func minute(_ x: Double) -> Double {
+        let s = floor(x * 3600 + 0.5)
+        let sec = s - floor(s / 60) * 60
+        return floor(s / 60) + (sec >= 30 ? 1 : 0) - omanClock
+    }
+    return DayMinutes(fajr: minute(h[0]), sunrise: minute(h[1]), dhuhr: minute(h[2]), asr: minute(h[3]), maghrib: minute(h[4]), isha: minute(h[5]))
+}

@@ -163,7 +163,7 @@ test('methodInfo describes each method', () => {
     assert.ok(typeof i.parameters.fajrAngle === 'number');
     assert.equal(i.certified, isCertified(a));
     // Kazakhstan's method needs no corrections: its list is empty, and still names its span.
-    assert.ok((a === 'kazakhstan' ? i.corrections.entries === 0 : i.corrections.entries > 0) && i.corrections.from <= i.corrections.to);
+    assert.ok(((a === 'kazakhstan' || a === 'oman') ? i.corrections.entries === 0 : i.corrections.entries > 0) && i.corrections.from <= i.corrections.to);
   }
   assert.ok(methodInfo('diyanet').countries.length > 150);
 });

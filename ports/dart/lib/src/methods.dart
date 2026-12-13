@@ -1836,3 +1836,49 @@ DayMinutes? maldivesMinutes(double lat, double lon, int year, int month0, int da
   if (!r.allFinite) return null;
   return r.mapped((v) => (v + 0.5).floorToDouble());
 }
+
+// ---------------------------------------------------------------- Oman
+
+const double omanClock = 240; // UTC+4, minutes
+
+/// The six times in hours of UTC+4 (month 1-based), before rounding, as the Ministry's app computes them.
+List<double> omanRawHours(double lat, double lon, int year, int month, int day, {double asrShadow = 1.0}) {
+  const r = pi / 180;
+  double tr(double x) => x.truncateToDouble();
+  double fl(double x) => x.floorToDouble();
+  final y = year.toDouble(), m = month.toDouble(), d = day.toDouble();
+  final n = 367 * y - tr((y + tr((m + 9) / 12)) * 1.75) + tr((m / 9) * 275) + d - 730531.5;
+  final meanLon = (0.9856474 * n + 280.461).remainder(360);
+  final anomaly = (n * 0.9856003 + 357.528).remainder(360);
+  final lam = meanLon + sin(anomaly * r) * 1.915 + sin(anomaly * 2 * r) * 0.02;
+  final obl = 23.439 - n * 4e-7;
+  final a = atan(cos(obl * r) * tan(lam * r)) / r;
+  final a360 = a - fl(a / 360) * 360;
+  final alpha = a360 + (fl(lam / 90) - fl(a360 / 90)) * 90;
+  final g = n * 0.985647352 + 100.46;
+  final sidereal = g - fl(g / 360) * 360;
+  final dec = asin(sin(obl * r) * sin(lam * r)) / r;
+  final h = alpha - sidereal - fl((alpha - sidereal) / 360) * 360;
+  final transit = (h - lon) / 15 + omanClock / 60;
+  final noonAlt = asin(sin(lat * r) * sin(dec * r) + cos(lat * r) * cos(dec * r)) / r;
+  final asrZenith = 90 - atan(1 / (1 / tan(noonAlt * r) + asrShadow)) / r;
+  double ha(double alt) {
+    final c = (sin(alt) - sin(dec * r) * sin(lat * r)) / (cos(dec * r) * cos(lat * r));
+    return acos(c) / r / 15;
+  }
+  final asr = ha((90 - asrZenith) * r), rise = ha(-0.01454441043328608), tw = ha(-0.3141592653589793);
+  const mm = 5.0 / 60;
+  return [transit - tw, transit - rise, transit + mm, transit + mm + asr, transit + rise + mm, transit + tw];
+}
+
+/// On the Ministry's minute (the nearest second, then up from 30 seconds), minutes of UT. Null where a time does not form.
+DayMinutes? omanMinutes(double lat, double lon, int year, int month0, int day, {double asrShadow = 1.0}) {
+  final h = omanRawHours(lat, lon, year, month0 + 1, day, asrShadow: asrShadow);
+  if (h.any((v) => !v.isFinite)) return null;
+  double minute(double x) {
+    final s = (x * 3600 + 0.5).floorToDouble();
+    final sec = s - (s / 60).floorToDouble() * 60;
+    return (s / 60).floorToDouble() + (sec >= 30 ? 1 : 0) - omanClock;
+  }
+  return DayMinutes(minute(h[0]), minute(h[1]), minute(h[2]), minute(h[3]), minute(h[4]), minute(h[5]));
+}

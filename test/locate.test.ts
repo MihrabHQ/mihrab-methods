@@ -44,7 +44,9 @@ test('defaultAuthorityFor: the authority whose table the community prays by', ()
   assert.equal(defaultAuthorityFor(31.55, 74.34), 'banuri'); // Lahore
   assert.equal(defaultAuthorityFor(31.63, 74.87), null); // Amritsar
   assert.equal(defaultAuthorityFor(24.2, 55.76), 'uae'); // Al Ain
-  assert.equal(defaultAuthorityFor(24.25, 55.79), null); // Buraimi, Oman, the same town's other half
+  assert.equal(defaultAuthorityFor(24.25, 55.79), 'oman'); // Buraimi, Oman, the same town's other half
+  assert.equal(defaultAuthorityFor(23.59, 58.41), 'oman'); // Muscat
+  assert.equal(defaultAuthorityFor(26.18, 56.25), 'oman'); // Khasab, Musandam
   assert.equal(defaultAuthorityFor(35.69, 51.39), 'tehran');
   assert.equal(defaultAuthorityFor(36.8, 10.18), 'tunisia'); // Tunis
   assert.equal(defaultAuthorityFor(33.92, 8.13), 'tunisia'); // Tozeur

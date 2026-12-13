@@ -1891,3 +1891,51 @@ def maldives_minutes(lat, lon, year, month0, day, minutes, asr_shadow=1):
     if not all(math.isfinite(v) for v in r.values()):
         return None
     return {k: math.floor(v + 0.5) for k, v in r.items()}
+
+
+# ---------------------------------------------------------------- Oman
+
+OMAN_CLOCK = 240  # UTC+4, minutes
+
+
+def oman_raw_hours(lat, lon, year, month, day, asr_shadow=1):
+    """The six times in hours of UTC+4 (month 1-based), before rounding, as the Ministry's app computes them."""
+    r = math.pi / 180.0
+    it = math.trunc
+    fl = math.floor
+    n = 367 * year - it((year + it((month + 9) / 12)) * 1.75) + it((month / 9) * 275) + day - 730531.5
+    mean_lon = math.fmod(0.9856474 * n + 280.461, 360.0)
+    anomaly = math.fmod(n * 0.9856003 + 357.528, 360.0)
+    lam = mean_lon + math.sin(anomaly * r) * 1.915 + math.sin(anomaly * 2 * r) * 0.02
+    obl = 23.439 - n * 4e-7
+    a = math.atan(math.cos(obl * r) * math.tan(lam * r)) / r
+    a360 = a - fl(a / 360) * 360
+    alpha = a360 + (fl(lam / 90) - fl(a360 / 90)) * 90
+    g = n * 0.985647352 + 100.46
+    sidereal = g - fl(g / 360) * 360
+    dec = math.asin(math.sin(obl * r) * math.sin(lam * r)) / r
+    h = alpha - sidereal - fl((alpha - sidereal) / 360) * 360
+    transit = (h - lon) / 15 + OMAN_CLOCK / 60
+    noon_alt = math.asin(math.sin(lat * r) * math.sin(dec * r) + math.cos(lat * r) * math.cos(dec * r)) / r
+    asr_zenith = 90 - math.atan(1 / (1 / math.tan(noon_alt * r) + asr_shadow)) / r
+
+    def ha(alt):
+        c = (math.sin(alt) - math.sin(dec * r) * math.sin(lat * r)) / (math.cos(dec * r) * math.cos(lat * r))
+        return math.acos(c) / r / 15 if -1 <= c <= 1 else float('nan')
+    asr = ha((90 - asr_zenith) * r)
+    rise = ha(-0.01454441043328608)
+    tw = ha(-0.3141592653589793)
+    m = 5 / 60
+    return [transit - tw, transit - rise, transit + m, transit + m + asr, transit + rise + m, transit + tw]
+
+
+def oman_minutes(lat, lon, year, month0, day, asr_shadow=1):
+    """On the Ministry's minute (the nearest second, then up from 30 seconds), minutes of UT. None where a time does not form."""
+    h = oman_raw_hours(lat, lon, year, month0 + 1, day, asr_shadow)
+    if not all(math.isfinite(v) for v in h):
+        return None
+
+    def minute(x):
+        s = math.floor(x * 3600 + 0.5)  # JavaScript's Math.round
+        return s // 60 + (1 if s % 60 >= 30 else 0) - OMAN_CLOCK
+    return dict(zip(('fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'), (minute(v) for v in h)))

@@ -12,8 +12,8 @@ websites.** Unlike generic prayer-time calculators, Mihrab Methods
 reproduces the calculation methods of recognised Islamic authorities — a
 ministry's, a muftiate's, a council of scholars' — and checks every result
 against the timetables they publish: <!--fig:total.off-->0<!--/fig--> of
-<!--fig:total.times-->82,626,207<!--/fig--> times off the printed minute, across
-<!--fig:total.methods-->24<!--/fig--> methods. Free for any app, site or
+<!--fig:total.times-->82,681,569<!--/fig--> times off the printed minute, across
+<!--fig:total.methods-->25<!--/fig--> methods. Free for any app, site or
 mosque to use.
 
 [Installation](#installation) · [Documentation](https://mihrabhq.github.io/mihrab-methods/) · [Supported authorities](#what-is-certified) · [API reference](docs/openapi.json) · [Verification](https://mihrabhq.github.io/mihrab-methods/verification/) · [Examples](https://mihrabhq.github.io/mihrab-methods/examples/)
@@ -137,8 +137,9 @@ Coming from Adhan JS or AlAdhan?
 | [**Saudi Arabia**](https://mihrabhq.github.io/mihrab-methods/umm-al-qura-prayer-times/) | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Norway**](https://mihrabhq.github.io/mihrab-methods/norway-prayer-times/) | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
 | **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
+| [**Oman**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 
-24 of 24 methods certified; 0 of 82,626,207 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
+25 of 25 methods certified; 0 of 82,681,569 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
 <!-- certification-table:end -->
 
 "By the method alone" is the formula without its correction list. The list

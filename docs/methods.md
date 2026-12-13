@@ -884,6 +884,34 @@ sunrises eight minutes late in September, an Isha ten minutes early on
 31 January in one group, and a Dhuhr two minutes out of its line on 5 July
 in another. The method gives the time the rows around them give.
 
+## Oman: the Ministry of Endowments and Religious Affairs' times
+
+`src/methods/oman.ts`. The prayer times of the Ministry of Endowments and
+Religious Affairs for 86 places (`data/places/omanPlaces.json`, each with its
+Arabic name and its point). The Ministry's own app computes the times on the
+phone, and the method is that arithmetic, line for line:
+
+- **One sun for the day, at 0h UT.** The day count is the integer calendar
+  formula `367·y − ⌊(y + ⌊(m + 9)/12⌋)·1.75⌋ + ⌊275·m/9⌋ + d − 730531.5`
+  (days from 2000-01-01 12:00 UT); mean longitude 280.461° + 0.9856474°·n,
+  mean anomaly 357.528° + 0.9856003°·n, ecliptic longitude
+  L + 1.915° sin g + 0.02° sin 2g, obliquity 23.439° − 4·10⁻⁷°·n and sidereal
+  time at 0h 100.46° + 0.985647352°·n. The declination and the transit are
+  taken once and used for every time of the day.
+- **Fajr and Isha** with the sun 18° below the horizon; **sunrise and
+  sunset** with it 5/6° below. No margin on Fajr, sunrise or Isha.
+- **Dhuhr, Asr and Maghrib five minutes after** the transit, the moment the
+  shadow is one length beyond the noon shadow, and sunset.
+- **At the place's own point, in whole minutes of arc** (`Place.lat`,
+  `Place.lon`, and `point` in the places file), on UTC+4.
+- **Each time to the nearest whole second, then to the minute**, up from 30
+  seconds.
+
+That is every time the Ministry published for its 86 places, to the minute:
+the method needs no correction list. The Ministry's month for February has
+28 rows in every year; the method gives 29 February as it gives any other
+day.
+
 ## Checking a port
 
 1. Take `test/vectors.json`. For each case, compute the six times at the

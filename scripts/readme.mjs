@@ -41,6 +41,7 @@ const GUIDE_PAGES = {
   tunisia: 'tunisia-prayer-times',
   saudi: 'umm-al-qura-prayer-times',
   norway: 'norway-prayer-times',
+  oman: 'gulf-prayer-times',
 };
 
 function table(base = '', site = false) {

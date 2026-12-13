@@ -27,6 +27,7 @@ import { tunisiaTimes, tunisiaTwilightDip } from '../methods/tunisia.js';
 import { saudiTimes } from '../methods/saudi.js';
 import { norwayTimes } from '../methods/norway.js';
 import { maldivesTimes, MALDIVES_LIST_YEAR } from '../methods/maldives.js';
+import { omanTimes } from '../methods/oman.js';
 import { authorityData } from './registry.js';
 import { placeClockAt } from './clock.js';
 import type { AsrChoice, Authority, Instants, Place, PrayerKey } from './types.js';
@@ -124,9 +125,12 @@ export function candidateInstants(place: Place, year: number, month: number, day
     case 'tunisia':
     case 'saudi':
     case 'norway':
-    case 'maldives': {
+    case 'maldives':
+    case 'oman': {
       const t =
-        place.authority === 'maldives'
+        place.authority === 'oman'
+          ? omanTimes(place.lat, place.lon, year, month, day, shadow)
+          : place.authority === 'maldives'
           ? maldivesTimes(place.lat, place.lon, year, month, day, place.prayerMinutes ?? [0, 0, 0, 0, 0, 0], shadow)
           : place.authority === 'norway'
           ? norwayTimes(place.lat, place.lon, year, month, day)

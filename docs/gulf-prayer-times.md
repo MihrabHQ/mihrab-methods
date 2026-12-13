@@ -1,10 +1,10 @@
 ---
-title: Gulf & Levant prayer times – UAE, Kuwait, Qatar and Jordan in code
-description: Offline prayer-time calculation methods matching the published timetables of the UAE, Kuwait, Qatar Calendar House, and Jordan to the printed minute.
+title: Gulf & Levant prayer times – UAE, Kuwait, Qatar, Oman and Jordan in code
+description: Offline prayer-time calculation methods matching the published timetables of the UAE, Kuwait, Qatar Calendar House, Oman and Jordan to the printed minute.
 permalink: /gulf-prayer-times/
 ---
 
-# UAE, Kuwait, Qatar and Jordan prayer times
+# UAE, Kuwait, Qatar, Oman and Jordan prayer times
 
 Mihrab Methods implements each authority's own calculation method separately,
 with its own per-authority import, city points and checked span.
@@ -73,6 +73,29 @@ const { place } = nearestPlace('qatar', 25.2854, 51.531)!;  // Doha
 const day = timesFor(place, '2026-10-15');
 ```
 
+## Oman (`mihrab-methods/oman`)
+
+Ministry of Endowments and Religious Affairs:
+<!--fig:oman.places-->86<!--/fig--> places,
+<!--fig:oman.times-->55,362<!--/fig--> times checked over
+<!--fig:oman.span-->1 Jan 2024 → 31 Dec 2028<!--/fig-->, <!--fig:oman.off-->0<!--/fig--> off
+(<!--fig:oman.alonePct-->100.000<!--/fig--> % by the method alone;
+<!--fig:oman.corrections-->0<!--/fig--> correction entries).
+
+- The Ministry's own arithmetic: one sun for the day at 0h UT, Fajr and
+  Isha at 18°, sunrise and sunset at 5/6°, Dhuhr, Asr and Maghrib five
+  minutes after the computed moment, at each place's point in whole
+  minutes of arc on UTC+4, each time to the nearest second and then to the
+  minute.
+- Full formula: [methods reference](methods.md#oman-the-ministry-of-endowments-and-religious-affairs-times).
+
+```ts
+import { nearestPlace, timesFor } from 'mihrab-methods/oman';
+
+const { place } = nearestPlace('oman', 23.5880, 58.3829)!;  // Muscat
+const day = timesFor(place, '2026-12-13');
+```
+
 ## Jordan (`mihrab-methods/jordan`)
 
 Ministry of Awqaf, Islamic Affairs and Holy Places:
@@ -97,7 +120,7 @@ const day = timesFor(place, '2026-10-15');
 
 ## In other languages
 
-All four methods are also available over the [HTTP API](prayer-time-api.md)
+All five methods are also available over the [HTTP API](prayer-time-api.md)
 and in Python (`pip install mihrab-methods`), Swift, Kotlin and Dart:
 [examples](examples.md).
 

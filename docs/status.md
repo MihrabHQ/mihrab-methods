@@ -60,8 +60,9 @@ each method.
 | [**Saudi Arabia**](umm-al-qura-prayer-times.md) | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Norway**](norway-prayer-times.md) | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
 | **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
+| [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 
-24 of 24 methods certified; 0 of 82,626,207 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+25 of 25 methods certified; 0 of 82,681,569 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -714,6 +715,22 @@ places): the method gives <!--fig:maldives.alonePct-->90.477<!--/fig--> % alone,
 >
 > Sixteen cells are slips (an hour too late, a few minutes out of line with
 > every neighbour) and are not reproduced; docs/methods.md lists them.
+
+## Oman
+
+Certified over <!--fig:oman.span-->1 Jan 2024 → 31 Dec 2028<!--/fig--> (<!--fig:oman.check0.places-->86<!--/fig-->
+places): the method gives <!--fig:oman.alonePct-->100.000<!--/fig--> % alone, and a list of
+<!--fig:oman.corrections-->0<!--/fig--> corrections the rest.
+
+> **Research note, 2026-12-13** (not generated). The Ministry's app computes
+> the times on the phone, and its arithmetic is the method's. The Ministry's
+> published months for its 86 places are on the minute it gives at a point in
+> whole minutes of arc for each place, with each time rounded to the nearest
+> second and then to the minute: 46,044 of 46,044. The reference is
+> Muscat's months from January 2024 to January 2027, March, June, September
+> and December at fourteen places across the country, and June and December
+> 2026 at all 86. The published February has no 29th, in 2024 as in other
+> years.
 
 ## Not here, and why
 

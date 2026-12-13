@@ -1,7 +1,7 @@
 {
   "name": "mihrab-methods",
   "version": "1.33.3",
-  "description": "Offline-first Islamic prayer times library: the calculation methods of Islamic authorities and timetables (Diyanet, Islamiska Förbundet in Sweden, Morocco’s Habous, Indonesia’s Kemenag, Egypt, the UAE, Qatar, Kuwait, Saudi Arabia’s Umm al-Qura, Norway (Islamsk Råd), the Maldives and more), each reproducing its published timetable to the minute. Fajr, Dhuhr, Asr, Maghrib, Isha. TypeScript, no dependencies; free HTTP API.",
+  "description": "Offline-first Islamic prayer times library: the calculation methods of Islamic authorities and timetables (Diyanet, Islamiska Förbundet in Sweden, Morocco’s Habous, Indonesia’s Kemenag, Egypt, the UAE, Qatar, Kuwait, Saudi Arabia’s Umm al-Qura, Norway (Islamsk Råd), the Maldives, Oman and more), each reproducing its published timetable to the minute. Fajr, Dhuhr, Asr, Maghrib, Isha. TypeScript, no dependencies; free HTTP API.",
   "license": "MPL-2.0",
   "author": "Hassan El Ghamri",
   "repository": {
@@ -72,6 +72,7 @@
     "./dist/*/saudi.js",
     "./dist/*/norway.js",
     "./dist/*/maldives.js",
+    "./dist/*/oman.js",
     "./dist/*/authorities/*.js",
     "./src/index.ts",
     "./src/sweden.ts",
@@ -98,6 +99,7 @@
     "./src/saudi.ts",
     "./src/norway.ts",
     "./src/maldives.ts",
+    "./src/oman.ts",
     "./src/authorities/*.ts"
   ],
   "engines": {
@@ -374,6 +376,16 @@
         "default": "./dist/cjs/maldives.js"
       }
     },
+    "./oman": {
+      "import": {
+        "types": "./dist/esm/oman.d.ts",
+        "default": "./dist/esm/oman.js"
+      },
+      "require": {
+        "types": "./dist/cjs/oman.d.ts",
+        "default": "./dist/cjs/oman.js"
+      }
+    },
     "./locate": {
       "import": {
         "types": "./dist/esm/locate.d.ts",
@@ -475,6 +487,9 @@
       ],
       "maldives": [
         "./dist/cjs/maldives.d.ts"
+      ],
+      "oman": [
+        "./dist/cjs/oman.d.ts"
       ],
       "locate": [
         "./dist/cjs/locate.d.ts"

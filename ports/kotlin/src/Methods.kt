@@ -1718,3 +1718,48 @@ fun maldivesMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, 
     if (!r.allFinite) return null
     return r.mapped { floor(it + 0.5) }
 }
+
+// ---------------------------------------------------------------- Oman
+
+const val OMAN_CLOCK = 240.0  // UTC+4, minutes
+
+/** The six times in hours of UTC+4 (month 1-based), before rounding, as the Ministry's app computes them. */
+fun omanRawHours(lat: Double, lon: Double, year: Int, month: Int, day: Int, asrShadow: Double = 1.0): DoubleArray {
+    val r = Math.PI / 180
+    val y = year.toDouble(); val m = month.toDouble(); val d = day.toDouble()
+    fun tr(x: Double) = if (x < 0) kotlin.math.ceil(x) else kotlin.math.floor(x)
+    val n = 367 * y - tr((y + tr((m + 9) / 12)) * 1.75) + tr((m / 9) * 275) + d - 730531.5
+    val meanLon = (0.9856474 * n + 280.461) % 360
+    val anomaly = (n * 0.9856003 + 357.528) % 360
+    val lam = meanLon + Math.sin(anomaly * r) * 1.915 + Math.sin(anomaly * 2 * r) * 0.02
+    val obl = 23.439 - n * 4e-7
+    val a = Math.atan(Math.cos(obl * r) * Math.tan(lam * r)) / r
+    val a360 = a - Math.floor(a / 360) * 360
+    val alpha = a360 + (Math.floor(lam / 90) - Math.floor(a360 / 90)) * 90
+    val g = n * 0.985647352 + 100.46
+    val sidereal = g - Math.floor(g / 360) * 360
+    val dec = Math.asin(Math.sin(obl * r) * Math.sin(lam * r)) / r
+    val h = alpha - sidereal - Math.floor((alpha - sidereal) / 360) * 360
+    val transit = (h - lon) / 15 + OMAN_CLOCK / 60
+    val noonAlt = Math.asin(Math.sin(lat * r) * Math.sin(dec * r) + Math.cos(lat * r) * Math.cos(dec * r)) / r
+    val asrZenith = 90 - Math.atan(1 / (1 / Math.tan(noonAlt * r) + asrShadow)) / r
+    fun ha(alt: Double): Double {
+        val c = (Math.sin(alt) - Math.sin(dec * r) * Math.sin(lat * r)) / (Math.cos(dec * r) * Math.cos(lat * r))
+        return Math.acos(c) / r / 15
+    }
+    val asr = ha((90 - asrZenith) * r); val rise = ha(-0.01454441043328608); val tw = ha(-0.3141592653589793)
+    val mm = 5.0 / 60
+    return doubleArrayOf(transit - tw, transit - rise, transit + mm, transit + mm + asr, transit + rise + mm, transit + tw)
+}
+
+/** On the Ministry's minute (the nearest second, then up from 30 seconds), minutes of UT. Null where a time does not form. */
+fun omanMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int, asrShadow: Double = 1.0): DayMinutes? {
+    val h = omanRawHours(lat, lon, year, month0 + 1, day, asrShadow)
+    if (h.any { !it.isFinite() }) return null
+    fun minute(x: Double): Double {
+        val s = Math.floor(x * 3600 + 0.5)
+        val sec = s - Math.floor(s / 60) * 60
+        return Math.floor(s / 60) + (if (sec >= 30) 1 else 0) - OMAN_CLOCK
+    }
+    return DayMinutes(minute(h[0]), minute(h[1]), minute(h[2]), minute(h[3]), minute(h[4]), minute(h[5]))
+}
