@@ -13,7 +13,7 @@ means, so you can decide how far to rely on it.
 **In one line:** <!--fig:total.times-->82,681,569<!--/fig--> printed times compared
 across <!--fig:total.methods-->25<!--/fig--> methods;
 <!--fig:total.off-->0<!--/fig--> differ. Last checked
-<!--fig:total.checkedAtLong-->9 December 2026<!--/fig-->.
+<!--fig:total.checkedAtLong-->13 December 2026<!--/fig-->.
 
 ## What is compared
 
@@ -64,7 +64,7 @@ off is **zero**; a method at 99.9 % is not shipped.
 | **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 
-25 of 25 methods certified; 0 of 82,681,569 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+25 of 25 methods certified; 0 of 82,681,569 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 

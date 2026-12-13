@@ -139,7 +139,7 @@ Coming from Adhan JS or AlAdhan?
 | **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Oman**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 
-25 of 25 methods certified; 0 of 82,681,569 times off the printed minute. Last checked 9 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
+25 of 25 methods certified; 0 of 82,681,569 times off the printed minute. Last checked 13 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
 <!-- certification-table:end -->
 
 "By the method alone" is the formula without its correction list. The list
