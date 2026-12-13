@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.36.0 — 2026-12-13
+
 - **Sri Lanka, revision 1** (`srilanka`): the All Ceylon Jamiyyathul Ulama's table for 13 zones, printed again every year by the month and the day — the precise sun of 1972, each zone's point and minutes; never more than a minute off, the correction list the rest.
 
 ## 1.35.0 — 2026-12-13
