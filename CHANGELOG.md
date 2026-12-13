@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.38.1 — 2026-12-13
+
+No method changed; no revision raised. The correction lists and the certification record as of 2026-12-13 (bulgaria: npm's certified span ends 2026-12-31; main's reaches 2027-01-31).
+
 ## 1.38.0 — 2026-12-13
 
 - **South Africa: the Muslim Judicial Council (`mjc`, revision 1).** Its Cape Town salaah times: the Muslim World League's convention with the PrayTimes arithmetic, certified on October and December 2026 (372 times, 0 off; 30 corrections). `defaultAuthorityFor` answers `mjc` within 60 km of Cape Town.
