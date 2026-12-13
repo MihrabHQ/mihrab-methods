@@ -1,6 +1,6 @@
 {
   "name": "mihrab-methods",
-  "version": "1.37.1",
+  "version": "1.38.0",
   "description": "Offline-first Islamic prayer times library: the calculation methods of Islamic authorities and timetables (Diyanet, Islamiska Förbundet in Sweden, Morocco’s Habous, Indonesia’s Kemenag, Egypt, the UAE, Qatar, Kuwait, Saudi Arabia’s Umm al-Qura, Norway (Islamsk Råd), the Maldives, Oman, Sri Lanka, Austria (IGGÖ), South Africa (MJC) and more), each reproducing its published timetable to the minute. Fajr, Dhuhr, Asr, Maghrib, Isha. TypeScript, no dependencies; free HTTP API.",
   "license": "MPL-2.0",
   "author": "Hassan El Ghamri",
