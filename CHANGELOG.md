@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.36.1 — 2026-12-13
+
+No method changed; no revision raised.
+
 - **Austria: IGGÖ, Diyanet's tables under the name Austria knows.** The Islamische Glaubensgemeinschaft in Österreich's unified calendar is Diyanet's tables for its nine cities, to the minute. `defaultAuthorityFor` now answers `diyanet` in Austria (its outline is new), and `publishedNameAt(authority, lat, lng)` with `PUBLISHED_AS` (`mihrab-methods/locate`) gives the name to show there — IGGÖ; `GET /v1/authority` answers it as `publishedAs`.
 
 ## 1.36.0 — 2026-12-13
