@@ -666,7 +666,7 @@ read off its timetable; the timetables print none.
 
 `src/methods/tunisia.ts`. The prayer times the Institut National de la
 Météorologie gives for a place and a day, read off a year of its answers at
-twenty-six places.
+twenty-six places, then at all 258 of the delegations it gives times for.
 
 - **Meeus's apparent sun, with the Institute's equation of time.** Its
   sun's transit stands up to three seconds from Meeus's, the same way
@@ -714,6 +714,13 @@ declination and its equation of time, and without the ripple. With it
 sun of 2025–2026 gives 97.50 %; on 2023–2026 it is the other way round
 (97.2–97.3 % against 98.9–99.0 %), so the change is a change of program
 at the turn of the year, not a better fit for every year.
+
+**Every delegation** (revision 5). The Institute gives times for each of
+the country's delegations (258 of the 259 it lists; one has no times), each at a point of its own. All of them
+follow the method above with an allowance of their own: read off 2026 and
+2027, 99.26 % of their times are on the minute and none is more than a
+minute off. The twenty-six places of the earlier revisions keep their
+numbers and allowances; the other 232 carry the delegation's own number.
 
 ## Saudi Arabia: the Umm al-Qura calendar
 

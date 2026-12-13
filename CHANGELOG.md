@@ -9,7 +9,7 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **Tunisia, revision 5** (`tunisia`): all 258 delegations the Institut National de la Météorologie gives times for, each at its own point with its own allowance — 232 places added to the 26 of the earlier revisions, which keep their numbers and values. On 2026 and 2027, 99.26 % of the times are on the minute and none is more than a minute off.
 
 ## 1.34.1 — 2026-12-13
 

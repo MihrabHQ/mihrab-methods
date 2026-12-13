@@ -10,8 +10,8 @@ Tunisia's Institut National de la Météorologie (INM) publishes prayer times
 (*أوقات الصلاة*) for places across Tunisia.
 
 Mihrab Methods matches those published timetables by calculation:
-<!--fig:tunisia.places-->26<!--/fig--> places,
-<!--fig:tunisia.times-->142,305<!--/fig--> times checked over
+<!--fig:tunisia.places-->258<!--/fig--> places,
+<!--fig:tunisia.times-->915,390<!--/fig--> times checked over
 <!--fig:tunisia.span-->1 Jan 2025 → 31 Dec 2027<!--/fig-->, <!--fig:tunisia.off-->0<!--/fig--> off
 the printed minute.
 
@@ -48,9 +48,9 @@ Full formula and details: [the methods reference](methods.md#tunisia).
 
 ## How close is close
 
-By the formula alone, <!--fig:tunisia.alonePct-->99.162<!--/fig--> % of the
+By the formula alone, <!--fig:tunisia.alonePct-->99.254<!--/fig--> % of the
 checked times land on the printed minute. With the
-<!--fig:tunisia.corrections-->1,192<!--/fig-->-entry correction list applied,
+<!--fig:tunisia.corrections-->6,820<!--/fig-->-entry correction list applied,
 the result is <!--fig:tunisia.off-->0<!--/fig--> off. Outside the checked
 span (<!--fig:tunisia.span-->1 Jan 2025 → 31 Dec 2027<!--/fig-->), answers carry
 `status: 'method-only'`.
