@@ -200,11 +200,11 @@ as fixed addresses and the details: [docs/feed.md](docs/feed.md).
 <!-- usage:start -->
 | | Last 7 days | Last 30 days | Since the first release |
 |---|---:|---:|---:|
-| npm downloads | 644 | 8,339 | 9,313 |
-| PyPI downloads | 304 | 4,230 | 4,230 (since 2026-11-11) |
-| API requests | 1,820 | 9,890 | 10,560 (since 2026-11-04) |
+| npm downloads | 4,509 | 7,431 | 14,039 |
+| PyPI downloads | 2,275 | 3,842 | 6,630 (since 2026-11-11) |
+| API requests | 1,540 | 9,210 | 12,440 (since 2026-11-04) |
 
-Counts only, to 2026-12-06, updated weekly (`scripts/stats.mjs`, history in [docs/stats.json](docs/stats.json)): npm's public download counts — every install counts, CI and mirrors included — PyPI's for the [Python port](https://pypi.org/project/mihrab-methods/) (pypistats.org, mirrors left out), and Cloudflare's request counts for the API. No addresses, queries or places are recorded anywhere.
+Counts only, to 2026-12-14, updated weekly (`scripts/stats.mjs`, history in [docs/stats.json](docs/stats.json)): npm's public download counts — every install counts, CI and mirrors included — PyPI's for the [Python port](https://pypi.org/project/mihrab-methods/) (pypistats.org, mirrors left out), and Cloudflare's request counts for the API. No addresses, queries or places are recorded anywhere.
 <!-- usage:end -->
 
 ## More
