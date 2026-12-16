@@ -225,6 +225,8 @@ Counts only, to 2026-12-14, updated weekly (`scripts/stats.mjs`, history in [doc
 The Mihrab app computes these methods on the phone; a method that improves
 here goes back as the same file in Mihrab's `src/providers/`.
 
+News of both is posted on Instagram: [@mihrabhq](https://www.instagram.com/mihrabhq).
+
 Mihrab and this library are independent: not affiliated with, endorsed by
 or speaking for any of the authorities whose published timetables they
 match.
