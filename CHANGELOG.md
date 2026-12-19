@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.39.0 — 2026-12-19
+
 - **Tatarstan, revision 2** (`tatarstan`): whether the 18° twilight forms is asked of the sun at its lowest (its altitude at the lower transit after the day's noon for Isha, before it for the dawn), as the Administration's timetable does, where revision 1 asked whether the 18° hour angle had a solution at the dusk's own moment. The two part only on a day the sun grazes 18°: in 2026 and 2027 only Bugulma on 9 May 2027, whose Isha revision 1 put at 21:47 and the timetable prints at 20:47 (Maghrib + 90); revision 2 prints 20:47. No other time of 2026 or 2027 changes, and the correction list for 2026 is the same; the list now covers 2027 too, certified at 0 off. `REVISIONS` has `tatarstan: 2` in every port.
 
 - **Method packs** ([docs/packs.md](docs/packs.md)): each authority's method and places as one file of code under `packs/`, with sample answers to test it against and an index of them all by hash, signed with Ed25519. An app that reads them can take a new revision of a method without a new version of the app; the Mihrab app does, from the version after 2.46. Built by `npm run packs`, the same bytes on every machine, and held to the library's own answers at every place. Not part of the npm package.
