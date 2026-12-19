@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.39.1 — 2026-12-19
+
+No method changed; no revision raised.
+
 - **Method packs say what is the method's to say about their lists** ([docs/packs.md](docs/packs.md)): a pack for a table printed again every year names the year whose correction entries stand for the others (`repeats`: Bulgaria's, the Maldives', Sri Lanka's), and a pack whose timetable prints columns beside the six names them (`extraColumns`: Wifaqul Ulama's and the ACJU's second Asr, Iran's sunset and midnight). With them an app can compute every authority from its pack and its lists alone; `test/packs.test.ts` does exactly that for all 28 and holds the result to the certified answer. Both are additions: no member of a pack was renamed or removed, and no time any pack gives has changed. A pack's data (its places) is now carried as text the engine parses as JSON rather than as a literal it compiles: Diyanet's pack, with 8,318 places, took 0.6 s to evaluate on a phone's engine. Every pack's file changed (the two members are in the code they share, and the data's form), so the index's serial rises.
 
 ## 1.39.0 — 2026-12-19
