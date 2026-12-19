@@ -181,13 +181,14 @@ test('the index is trusted by its signature: any change to it, the wrong key, a 
 
 test('what is published is signed, or says plainly that it is not yet', async () => {
   const { checkIndex } = await import('../scripts/packs-sign.mjs' as string);
-  const keys = JSON.parse(read('keys.json')).keys as { id: string }[];
+  const keys = JSON.parse(read('keys.json')).keys as { id: string; alg: string; publicKey: string }[];
+  const { keyId } = await import('../scripts/packs-sign.mjs' as string);
+  for (const k of keys) assert.equal(keyId(k.publicKey), k.id, 'a key in packs/keys.json is not the key its id names');
   const sigFile = path.join(ROOT, 'packs', 'index.sig.json');
-  if (!fs.existsSync(sigFile)) {
-    // Before the first key: no signature and no key. An app takes no pack.
-    assert.deepEqual(keys, [], 'packs/keys.json lists a key and the index is not signed');
-    return;
-  }
+  // Not signed yet (the first index, before the workflow has run on main): an app takes no pack.
+  if (!fs.existsSync(sigFile)) return;
+  // A signature must be by a key the file lists: two, the one that signs and the spare.
+  assert.equal(keys.length, 2);
   const sig = JSON.parse(fs.readFileSync(sigFile, 'utf8'));
   const why = checkIndex(Buffer.from(read('index.json')), sig, keys);
   // An index changed on a branch waits for main's signature: the one beside it is then an older serial's, and says so.

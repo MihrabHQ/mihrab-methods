@@ -1,4 +1,21 @@
 {
  "note": "The keys an index of method packs may be signed with (docs/packs.md). An app carries these in its own code; this file is for everything else that checks a signature. A key is added here in the commit that makes it, and marked revoked, never removed.",
- "keys": []
+ "keys": [
+  {
+   "id": "3e926ea4d6bc3bdc",
+   "alg": "ed25519",
+   "publicKey": "P+hcS9Q3NVR8gh/GsAL0KkUcJFJckphLKdCKbmq8784=",
+   "status": "active",
+   "role": "signing",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "2e4e9b9fdda14186",
+   "alg": "ed25519",
+   "publicKey": "zuQfSp7rcz0VLEBtRBBjefF1wXbvFrrJyzFdABNqW5E=",
+   "status": "active",
+   "role": "spare",
+   "added": "2026-12-19"
+  }
+ ]
 }
