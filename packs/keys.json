@@ -1,0 +1,4 @@
+{
+ "note": "The keys an index of method packs may be signed with (docs/packs.md). An app carries these in its own code; this file is for everything else that checks a signature. A key is added here in the commit that makes it, and marked revoked, never removed.",
+ "keys": []
+}

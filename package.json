@@ -561,6 +561,8 @@
     "precertify": "npm run embed",
     "certify": "tsx tools/certify.ts",
     "vectors": "npm run embed && tsx tools/vectors.ts",
+    "packs": "npm run embed && tsx tools/packs.ts",
+    "packs:sign": "node scripts/packs-sign.mjs",
     "port-sample": "npm run embed && tsx tools/port-sample.ts",
     "prefeed-check": "npm run embed",
     "feed-check": "tsx tools/feed-check.ts",
@@ -572,6 +574,7 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "ajv": "^8.20.0",
+    "esbuild": "0.28.2",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   }

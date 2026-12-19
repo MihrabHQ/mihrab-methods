@@ -1,0 +1,144 @@
+# Method packs
+
+A method pack is one authority's method as a single file of code that an
+app takes from this repository and runs, so that a new revision of a method
+reaches installed apps without a new version of the app. This page is the
+contract: what is published, how it is trusted, and what an app must do
+before it lets a pack compute anyone's prayer times.
+
+Correction lists are not part of this. They are renewed by themselves when
+an authority publishes more days, move a time by one minute at most, and are
+read from `data/corrections/` as before ([feed.md](feed.md)).
+
+## What is published
+
+Under `packs/` on `main`:
+
+| File | What it is |
+| --- | --- |
+| `index.json` | Every pack by name, revision and SHA-256, with a `serial` that only rises, and the packs that have been withdrawn (`revoked`). [Schema](../schemas/packs-index.schema.json). |
+| `index.sig.json` | An Ed25519 signature over the bytes of `index.json`, with the id of the key and the serial it signed. |
+| `keys.json` | The public keys an index may be signed with. For tools; an app carries the keys in its own code. |
+| `<authority>/r<revision>.js` | The pack: the method and its places. |
+| `<authority>/r<revision>.vectors.json` | A few hundred answers of the method alone, for an app to test the pack against on the device. |
+
+A pack holds its authority's method, the helpers that method uses, and the
+places it computes at — each at the point the authority computes it at,
+since a point that moves is a revision. It holds no correction list, no
+certification record and no other authority's method. A revision of one
+method changes one pack.
+
+## The pack
+
+The file is plain JavaScript (ES2018, not minified) that leaves one object
+under the name `index.json` gives as `global`:
+
+```js
+const pack = new Function(source + '\nreturn ' + index.global + '.default;')();
+```
+
+| Member | |
+| --- | --- |
+| `v` | `1`. An app refuses a number it does not know. |
+| `authority`, `revision` | Whose method, and which revision. |
+| `places` | The authority's places, as `placesOf` gives them; frozen. |
+| `instants(place, year, month, day, asr?)` | The method alone on a civil date (month 0-based), before any correction list: `{ times, printedAsr }` with the six as milliseconds since the epoch, or `null` where the method gives no times. `asr` is `'printed'` (the default), `'shafii'` or `'hanafi'`; `printedAsr` says whether the Asr returned is the one the timetable prints, which is the only Asr the main correction list moves. |
+| `extra(place, year, month, day)` | The times a timetable prints beyond the six (Iran's sunset and midnight), or `null`. |
+| `clock(place, year, month, day)` | Minutes east of UTC of the clock the place's table prints the date in. |
+
+A pack is a pure function of a place and a date. It uses the language's own
+objects (`Math`, `Date`, `Intl` for a zone's clock) and nothing of the
+program around it: no network, no storage, no timers, no console.
+`test/packs.test.ts` runs every pack in an empty context to hold that.
+
+The correction list for the pack's revision is applied on top by the app,
+exactly as it is on the method the app was built with: the entry for the
+place's point and the date, one minute, on the printed Asr only.
+
+## How a pack is trusted
+
+By the signature on `index.json`, and by nothing else — not by where the
+file was fetched from.
+
+- **The build is reproducible.** `npm run packs -- --check` rebuilds every
+  pack from `src/` and compares; anyone can check that what is signed is
+  what the public source gives. CI and the signing workflow both run it.
+- **The key is not a repository secret.** It is in the `method-packs`
+  environment, which gives it to one job of one workflow
+  (`.github/workflows/packs.yml`), on `main` only, and asks the maintainer
+  to approve each signing. Nothing that can push to this repository — a
+  workflow, the automation app, an agent — can put code on a phone by
+  itself.
+- **Two keys.** An app carries two public keys: the one in the environment,
+  and a spare whose private half is kept away from GitHub and used only if
+  the first is lost or leaks. Either may sign.
+- **The serial only rises**, so an older signed index cannot be served
+  again in place of a newer one.
+- **A pack can be withdrawn.** An entry in `revoked` makes every app that
+  has that pack stop using it.
+
+## What an app must do
+
+In this order, and a pack that fails any step is not used. The method the
+app was built with is never removed: it is what the app computes with
+whenever there is no pack, or a pack has been dropped.
+
+1. Read `index.json` and `index.sig.json`. Check the signature over the
+   index's bytes with a key the app carries; check the SHA-256 and the
+   serial the signature names. Refuse a serial lower than the last one
+   taken.
+2. Drop any pack it holds that `revoked` names.
+3. For an authority whose pack is a higher revision than the app computes
+   with: fetch the pack and its vectors; check both SHA-256s against the
+   index.
+4. Evaluate the pack. Check `v`, `authority` and `revision` against the
+   index.
+5. **Test it on the device.** Run every case of the vectors through
+   `instants` and take the pack only if every time is the vector's, to the
+   millisecond. This is the one check made on the phone's own JavaScript
+   engine, which is not the one the pack was certified on.
+6. Check what it gives is a day: for a place and today's date, the six in
+   order, inside the day.
+7. Take the correction list for the pack's revision (certification.json
+   names the revision its list is for). With no list for that revision yet,
+   the pack is used alone, or not at all — the app's choice, and it says
+   which.
+8. Store the pack and use it from the next start. If the app fails while a
+   pack is being loaded, the pack is marked bad and the app starts on the
+   method it was built with.
+
+An app that distributes through a channel which forbids downloaded code
+without the user's consent asks for it, or does not take packs.
+
+## Making one
+
+`npm run packs` after any change to a method, its places or its revision
+(`npm run preflight` fails while the packs are behind the source). It
+rewrites what changed and raises the serial. Push to `main`; the `packs`
+workflow checks the build and waits for the maintainer's approval to sign.
+Until it is signed, apps keep the packs they have: an index newer than its
+signature is refused, not half-taken.
+
+A pack is published only for a revision that is certified. `feed-check`
+fails when a pack's revision is not the one `certification.json` names.
+
+## Setting up (once)
+
+1. `node scripts/packs-sign.mjs --keygen --out <file>` twice: the signing
+   key and the spare. Each prints its public entry; add both to
+   `packs/keys.json`.
+2. In the repository's settings, make the environment `method-packs`:
+   required reviewer the maintainer, deployment branches `main` only. Add
+   the signing key's file contents as the environment secret
+   `METHOD_PACKS_SIGNING_KEY`, then delete the file.
+3. Keep the spare's file off GitHub and off this machine.
+4. Push. The workflow signs the index after approval.
+
+## Withdrawing a pack, and changing keys
+
+- **Withdraw:** add `{ "authority": …, "revision": … }` to `revoked` in
+  `packs/index.json`, raise `serial`, push, approve.
+- **The key leaked or was lost:** mark it `revoked` in `packs/keys.json`,
+  sign with the spare (as the environment's secret), and ship an app
+  version that carries a new pair. Apps already installed still trust the
+  spare.

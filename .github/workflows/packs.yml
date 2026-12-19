@@ -1,0 +1,102 @@
+name: packs
+
+# Signs packs/index.json, the one file an app trusts a method pack by
+# (docs/packs.md). A pack is code that installed apps run, so the signature
+# is the gate, and it is held three ways:
+#
+#   • the index is signed only if it is what the source on main builds
+#     (the `check` job rebuilds every pack and compares);
+#   • the key is in the `method-packs` environment, not among the
+#     repository's secrets: no other job, workflow or branch is given it,
+#     and the environment takes main only;
+#   • the environment asks the maintainer to approve each signing. Nothing
+#     that can push here — a workflow, the automation app, an agent — can
+#     put code on a phone by itself.
+#
+# Correction lists are not signed and do not pass through here: they move a
+# time by a minute at most, and renew by themselves.
+
+on:
+  push:
+    branches: [main]
+    paths: ['packs/**']
+  workflow_dispatch:
+
+concurrency:
+  group: packs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      sign: ${{ steps.state.outputs.sign }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit
+      - name: The packs are what the source builds
+        run: |
+          node scripts/embed.mjs
+          npx tsx tools/packs.ts --check
+      - name: Is there anything to sign?
+        id: state
+        run: |
+          if node scripts/packs-sign.mjs --verify; then
+            echo "sign=false" >> "$GITHUB_OUTPUT"
+            echo 'Already signed: nothing to do.' >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$(node -p "require('./packs/keys.json').keys.length")" = 0 ]; then
+            echo "sign=false" >> "$GITHUB_OUTPUT"
+            echo '::warning::packs/keys.json lists no key yet: the index is not signed, and apps take no pack (docs/packs.md, "Setting up").'
+          else
+            echo "sign=true" >> "$GITHUB_OUTPUT"
+            node -e "const i=require('./packs/index.json');console.log('To sign: serial '+i.serial+'\n\n'+Object.entries(i.packs).map(([a,e])=>'- '+a+' r'+e.revision+' '+e.sha256.slice(0,12)).join('\n'))" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  sign:
+    needs: [check]
+    if: github.ref == 'refs/heads/main' && needs.check.outputs.sign == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Holds the key; asks the maintainer before each run; takes main only.
+    environment: method-packs
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Sign the index
+        env:
+          METHOD_PACKS_SIGNING_KEY: ${{ secrets.METHOD_PACKS_SIGNING_KEY }}
+        run: node scripts/packs-sign.mjs
+      - name: Publish the signature
+        run: |
+          ident=$(git log --author='^Hassan <' -1 --format='%an|%ae' || true)
+          git config user.name "${ident%%|*}"
+          git config user.email "${ident##*|}"
+          cp packs/index.sig.json "$RUNNER_TEMP/index.sig.json"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git checkout -q -B main origin/main
+            cp "$RUNNER_TEMP/index.sig.json" packs/index.sig.json
+            # main may have moved on: the signature is published only beside the index it was made for.
+            node scripts/packs-sign.mjs --verify || { echo '::warning::main has a newer index: its own run signs it.'; exit 0; }
+            git add packs/index.sig.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Packs: the index signed (serial $(node -p "require('./packs/index.json').serial"))"
+            git push -q origin main && exit 0
+            sleep $((attempt * 5))
+          done
+          echo '::error::The signature could not be pushed to main.'
+          exit 1

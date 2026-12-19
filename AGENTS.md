@@ -35,6 +35,13 @@ maintainer. Short on purpose; the depth is in [README.md](README.md),
   into the Mihrab app with the same revision, and make the same change in
   every port under `ports/` (each names its revisions; `ports.yml` fails a
   port that was missed).
+- **A method pack is code installed apps run** ([docs/packs.md](docs/packs.md)).
+  After any change to a method, its places or its revision: `npm run packs`
+  (preflight fails while the packs are behind the source). Never edit a file
+  under `packs/` by hand but `packs/keys.json` and the index's list of withdrawn packs; never move the signing
+  key out of the `method-packs` environment, weaken that environment's rules,
+  or sign anywhere but `.github/workflows/packs.yml`. The index's shape is a
+  contract like the feed's.
 - **No hand-typed figures.** Write `<!--fig:<key>-->…<!--/fig-->` and run
   `npm run readme`; a figure the record lacks belongs in `tools/certify.ts`.
   Wording: "matches the published timetable of …", never "official"; no "the
@@ -72,6 +79,7 @@ Report what you did not verify, and anything the maintainer must decide.
 | Places and their points | `src/authorities/`, `data/places/` |
 | The check and the record | `tools/verify.ts`, `tools/certify.ts`, `certification.json` |
 | Correction lists | `tools/corrections.ts`, `data/corrections/` |
+| Method packs | `src/pack.ts`, `tools/packs.ts`, `scripts/packs-sign.mjs`, `packs/`, [docs/packs.md](docs/packs.md) |
 | Generated figures | `scripts/figures.mjs`, `scripts/readme.mjs` |
 | The live feed, checked daily | `tools/feed-check.ts` (`npm run feed-check`), `.github/workflows/feed.yml` |
 

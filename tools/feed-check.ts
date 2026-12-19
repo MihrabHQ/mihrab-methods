@@ -24,6 +24,7 @@ const read = (f: string) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8
 const ajv = new Ajv2020({ allErrors: true });
 const certSchema = ajv.compile(read('schemas/certification.schema.json'));
 const listSchema = ajv.compile(read('schemas/corrections.schema.json'));
+const packsSchema = ajv.compile(read('schemas/packs-index.schema.json'));
 
 async function get(url: string): Promise<string> {
   for (let attempt = 1; ; attempt++) {
@@ -36,6 +37,14 @@ async function get(url: string): Promise<string> {
       await new Promise(r => setTimeout(r, 3000 * attempt));
     }
   }
+}
+
+/** The text at a URL, or null where there is none (404). */
+async function getOrNull(url: string): Promise<string | null> {
+  const res = await fetch(url, { headers: { 'cache-control': 'no-cache' } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.text();
 }
 
 async function main(): Promise<number> {
@@ -74,6 +83,39 @@ async function main(): Promise<number> {
     problems.push(...issues.map(i => `${a}: ${i}`));
   }
 
+  // The method packs (docs/packs.md): an app takes a pack only by a signed index whose hashes hold.
+  let packsLine: string;
+  try {
+    const indexText = await getOrNull(`${BASE}/packs/index.json`);
+    if (indexText === null) packsLine = 'method packs: none published yet';
+    else {
+      const { checkIndex } = (await import('../scripts/packs-sign.mjs' as string)) as { checkIndex(b: Buffer, sig: unknown, keys: unknown[]): string | null };
+      const index = JSON.parse(indexText) as { serial: number; packs: Record<string, { revision: number; pack: string; sha256: string; vectors: string; vectorsSha256: string }> };
+      const issues: string[] = [];
+      if (!packsSchema(index)) issues.push(`packs/index.json does not fit its schema: ${ajv.errorsText(packsSchema.errors)}`);
+      for (const [a, e] of Object.entries(index.packs)) {
+        const sha = async (f: string) => createHash('sha256').update((await get(`${BASE}/packs/${f}`)), 'utf8').digest('hex');
+        if ((await sha(e.pack)) !== e.sha256) issues.push(`packs/${e.pack} is not the file the index names`);
+        if ((await sha(e.vectors)) !== e.vectorsSha256) issues.push(`packs/${e.vectors} is not the file the index names`);
+        const certified = cert[a]?.revision;
+        // A pack ahead of the certification would be taken with no list for its revision.
+        if (certified !== undefined && certified !== e.revision) issues.push(`the pack of ${a} is revision ${e.revision}, the certification revision ${certified}`);
+      }
+      const keys = (JSON.parse((await getOrNull(`${BASE}/packs/keys.json`)) ?? '{"keys":[]}') as { keys: unknown[] }).keys;
+      const sigText = await getOrNull(`${BASE}/packs/index.sig.json`);
+      const sig = sigText ? (JSON.parse(sigText) as { serial: number }) : null;
+      const why = sig ? checkIndex(Buffer.from(indexText, 'utf8'), sig, keys) : 'not signed';
+      // An index newer than its signature waits for the maintainer's approval: apps keep the packs they have.
+      const waiting = !sig || sig.serial < index.serial;
+      if (why && !waiting) issues.push(`packs/index.json: ${why}`);
+      packsLine = `method packs: serial ${index.serial}, ${Object.keys(index.packs).length} packs · ${why ? (waiting ? `waiting to be signed (${why}); apps keep what they have` : `✗ ${why}`) : 'signed'}`;
+      problems.push(...issues);
+    }
+  } catch (e) {
+    packsLine = `method packs: could not be read: ${(e as Error).message}`;
+    problems.push(packsLine);
+  }
+
   // The package: what `npm install mihrab-methods` gives, against this checkout.
   const local = read('package.json').version as string;
   let npmLine: string;
@@ -95,6 +137,8 @@ async function main(): Promise<number> {
     ...rows,
     '',
     npmLine,
+    '',
+    packsLine,
     '',
   ].join('\n');
   console.log(text);
