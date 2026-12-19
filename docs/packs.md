@@ -83,7 +83,9 @@ In this order, and a pack that fails any step is not used. The method the
 app was built with is never removed: it is what the app computes with
 whenever there is no pack, or a pack has been dropped.
 
-1. Read `index.json` and `index.sig.json`. Check the signature over the
+1. Read `index.sig.json` first: it is small and names the serial, so an
+   app that has already taken everything that serial offers need ask for
+   nothing more. Otherwise read `index.json`. Check the signature over the
    index's bytes with a key the app carries; check the SHA-256 and the
    serial the signature names. Refuse a serial lower than the last one
    taken.
@@ -97,8 +99,10 @@ whenever there is no pack, or a pack has been dropped.
    `instants` and take the pack only if every time is the vector's, to the
    millisecond. This is the one check made on the phone's own JavaScript
    engine, which is not the one the pack was certified on.
-6. Check what it gives is a day: for a place and today's date, the six in
-   order, inside the day.
+6. Check what it gives is a day, each time it computes: six finite times
+   within two days of the date. Not their order — a timetable's own
+   convention can put Fajr after sunrise (Islamsk Råd Norge's north,
+   through the light nights), and the pack gives the timetable's.
 7. Take the correction list for the pack's revision (certification.json
    names the revision its list is for). With no list for that revision yet,
    the pack is used alone, or not at all — the app's choice, and it says
