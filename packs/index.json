@@ -1,6 +1,6 @@
 {
  "v": 1,
- "serial": 2,
+ "serial": 3,
  "global": "__mihrabPack",
  "packs": {
   "sweden": {
@@ -112,12 +112,12 @@
    "cases": 495
   },
   "tatarstan": {
-   "revision": 1,
-   "pack": "tatarstan/r1.js",
-   "sha256": "c636e16a2b9ab7e064f4579253c000a5183b1a483f963acef2723dd5bcaad54a",
-   "bytes": 30990,
-   "vectors": "tatarstan/r1.vectors.json",
-   "vectorsSha256": "3c28511e9c0e053808bcded4ec2c5f7a3fef8d4a2d4568f403dce67ca73e6f5c",
+   "revision": 2,
+   "pack": "tatarstan/r2.js",
+   "sha256": "560f2fadf5eeb95694ab22be5d7356eed923172db799a5c2b64033aa5f2e8598",
+   "bytes": 31587,
+   "vectors": "tatarstan/r2.vectors.json",
+   "vectorsSha256": "9ae6b8446c8f968188b7f046ed1383c47930484306242743bb49af74a5689c84",
    "cases": 495
   },
   "cdum": {

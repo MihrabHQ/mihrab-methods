@@ -1,4 +1,4 @@
-/* mihrab-methods — method pack: tatarstan, revision 1. Built from src/ by tools/packs.ts; do not edit. MPL-2.0. */
+/* mihrab-methods — method pack: tatarstan, revision 2. Built from src/ by tools/packs.ts; do not edit. MPL-2.0. */
 var __mihrabPack = (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -61,7 +61,7 @@ var __mihrabPack = (() => {
   var certification_default = null;
 
   // left-out:revisions
-  var METHOD_REVISION = { "tatarstan": 1 };
+  var METHOD_REVISION = { "tatarstan": 2 };
 
   // src/core/correctionList.ts
   var pointKey = (lat, lon) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
@@ -241,6 +241,10 @@ var __mihrabPack = (() => {
     for (let i = 0; i < 3; i++) noon = 720 - 4 * longitude - at(noon).eot;
     const sp = Math.sin(latitude * RAD2);
     const cp = Math.cos(latitude * RAD2);
+    const reaches = (depression, sign) => {
+      const dec = at(noon + sign * 720).dec;
+      return sp * Math.sin(dec) - cp * Math.cos(dec) <= Math.sin(-depression * RAD2);
+    };
     const event = (altitude, sign) => {
       let t = noon + sign * 300;
       let forms = true;
@@ -252,6 +256,15 @@ var __mihrabPack = (() => {
       }
       return forms ? t : NaN;
     };
+    const clamped = (altitude, sign) => {
+      let t = noon + sign * 300;
+      for (let i = 0; i < ITERATIONS; i++) {
+        const s = at(t);
+        const c = (Math.sin(altitude * RAD2) - sp * Math.sin(s.dec)) / (cp * Math.cos(s.dec));
+        t = 720 - 4 * longitude - s.eot + sign * 4 * Math.acos(Math.max(-1, Math.min(1, c))) / RAD2;
+      }
+      return t;
+    };
     const noonTrue = 90 - Math.abs(latitude - at(noon).dec / RAD2);
     const noonApparent = noonTrue + refractionFromTrue(noonTrue);
     const asrApparent = Math.atan(1 / (ASR_SHADOW + 1 / Math.tan(noonApparent * RAD2))) / RAD2;
@@ -259,15 +272,16 @@ var __mihrabPack = (() => {
     const horizon = -(HORIZON + dipDeg);
     const sunrise = Math.ceil(event(horizon, -1));
     const maghrib = Math.ceil(event(horizon, 1));
-    const dawn = event(-DAWN, -1);
-    const dusk = event(-DAWN, 1);
+    const dawnForms = reaches(DAWN, -1);
+    const duskForms = reaches(DAWN, 1);
+    const dawn = dawnForms ? clamped(-DAWN, -1) : NaN;
     return {
-      fajr: Number.isFinite(dawn) ? Math.floor(dawn) : sunrise - DAWN_BEFORE_SUNRISE,
+      fajr: dawnForms ? Math.floor(dawn) : sunrise - DAWN_BEFORE_SUNRISE,
       sunrise,
       dhuhr: Math.ceil(noon),
       asr: Math.ceil(event(asrTrue, 1)),
       maghrib,
-      isha: Number.isFinite(dusk) ? Math.ceil(event(-ISHA, 1)) : maghrib + ISHA_AFTER_MAGHRIB
+      isha: duskForms ? Math.ceil(event(-ISHA, 1)) : maghrib + ISHA_AFTER_MAGHRIB
     };
   }
   function tatarstanTimes(latitude, longitude, year, month, day, dipDeg = 0) {
