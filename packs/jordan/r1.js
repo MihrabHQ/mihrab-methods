@@ -51,8 +51,7 @@ var __mihrabPack = (() => {
   });
 
   // src/data/generated/jordanZones.ts
-  var data = [{ "id": 1, "name": "Amman, Balqa, Zarqa, Madaba", "lat": 32.017, "lon": 35.832, "dipEast": 1.375, "dipWest": 1.24, "fajrMinutes": -0.65 }, { "id": 2, "name": "Irbid", "lat": 32.534, "lon": 35.81, "dipEast": 1.082, "dipWest": 1.119, "fajrMinutes": -0.85 }, { "id": 3, "name": "Karak", "lat": 31.17, "lon": 35.7, "dipEast": 1.397, "dipWest": 1.357, "fajrMinutes": -0.19 }, { "id": 4, "name": "Tafileh", "lat": 30.822, "lon": 35.606, "dipEast": 1.557, "dipWest": 1.519, "fajrMinutes": -0.19 }, { "id": 5, "name": "Ma'an", "lat": 30.21, "lon": 35.7315, "dipEast": 1.265, "dipWest": 1.257, "fajrMinutes": -0.01 }, { "id": 6, "name": "Aqaba", "lat": 29.526, "lon": 35.019, "dipEast": 0.507, "dipWest": 0.84, "fajrMinutes": 0 }, { "id": 7, "name": "Northern Valleys", "lat": 32.608, "lon": 35.604, "dipEast": 0.157, "dipWest": 0.152, "fajrMinutes": -0.01 }, { "id": 8, "name": "Jarash and Ajloun", "lat": 32.284, "lon": 35.802, "dipEast": 1.365, "dipWest": 1.297, "fajrMinutes": -0.65 }, { "id": 9, "name": "Mafraq", "lat": 32.351, "lon": 36.201, "dipEast": 1.144, "dipWest": 1.327, "fajrMinutes": -0.85 }, { "id": 10, "name": "Umm al-Qutan", "lat": 32.245, "lon": 36.552, "dipEast": 1.255, "dipWest": 1.247, "fajrMinutes": -1.06 }, { "id": 11, "name": "Dhiban", "lat": 31.496, "lon": 35.788, "dipEast": 1.252, "dipWest": 1.127, "fajrMinutes": -0.62 }, { "id": 12, "name": "Azraq", "lat": 31.837, "lon": 36.8155, "dipEast": 0.827, "dipWest": 0.824, "fajrMinutes": 0 }, { "id": 13, "name": "Central Valleys", "lat": 31.892, "lon": 35.618, "dipEast": 0.152, "dipWest": 0.155, "fajrMinutes": 0.02 }, { "id": 14, "name": "Shobak and Petra", "lat": 30.396, "lon": 35.493, "dipEast": 1.585, "dipWest": 1.589, "fajrMinutes": 0.01 }, { "id": 15, "name": "Dhleil and Hashimiyeh", "lat": 32.135, "lon": 36.141, "dipEast": 1.019, "dipWest": 0.937, "fajrMinutes": -0.41 }, { "id": 19, "name": "Ruwayshid", "lat": 32.505, "lon": 38.2005, "dipEast": 0.957, "dipWest": 0.955, "fajrMinutes": 0 }, { "id": 33, "name": "Jerusalem", "lat": 31.776, "lon": 35.1825, "dipEast": 1.182, "dipWest": 1.082, "fajrMinutes": -0.5 }];
-  var jordanZones_default = data;
+  var jordanZones_default = JSON.parse(`[{"id":1,"name":"Amman, Balqa, Zarqa, Madaba","lat":32.017,"lon":35.832,"dipEast":1.375,"dipWest":1.24,"fajrMinutes":-0.65},{"id":2,"name":"Irbid","lat":32.534,"lon":35.81,"dipEast":1.082,"dipWest":1.119,"fajrMinutes":-0.85},{"id":3,"name":"Karak","lat":31.17,"lon":35.7,"dipEast":1.397,"dipWest":1.357,"fajrMinutes":-0.19},{"id":4,"name":"Tafileh","lat":30.822,"lon":35.606,"dipEast":1.557,"dipWest":1.519,"fajrMinutes":-0.19},{"id":5,"name":"Ma'an","lat":30.21,"lon":35.7315,"dipEast":1.265,"dipWest":1.257,"fajrMinutes":-0.01},{"id":6,"name":"Aqaba","lat":29.526,"lon":35.019,"dipEast":0.507,"dipWest":0.84,"fajrMinutes":0},{"id":7,"name":"Northern Valleys","lat":32.608,"lon":35.604,"dipEast":0.157,"dipWest":0.152,"fajrMinutes":-0.01},{"id":8,"name":"Jarash and Ajloun","lat":32.284,"lon":35.802,"dipEast":1.365,"dipWest":1.297,"fajrMinutes":-0.65},{"id":9,"name":"Mafraq","lat":32.351,"lon":36.201,"dipEast":1.144,"dipWest":1.327,"fajrMinutes":-0.85},{"id":10,"name":"Umm al-Qutan","lat":32.245,"lon":36.552,"dipEast":1.255,"dipWest":1.247,"fajrMinutes":-1.06},{"id":11,"name":"Dhiban","lat":31.496,"lon":35.788,"dipEast":1.252,"dipWest":1.127,"fajrMinutes":-0.62},{"id":12,"name":"Azraq","lat":31.837,"lon":36.8155,"dipEast":0.827,"dipWest":0.824,"fajrMinutes":0},{"id":13,"name":"Central Valleys","lat":31.892,"lon":35.618,"dipEast":0.152,"dipWest":0.155,"fajrMinutes":0.02},{"id":14,"name":"Shobak and Petra","lat":30.396,"lon":35.493,"dipEast":1.585,"dipWest":1.589,"fajrMinutes":0.01},{"id":15,"name":"Dhleil and Hashimiyeh","lat":32.135,"lon":36.141,"dipEast":1.019,"dipWest":0.937,"fajrMinutes":-0.41},{"id":19,"name":"Ruwayshid","lat":32.505,"lon":38.2005,"dipEast":0.957,"dipWest":0.955,"fajrMinutes":0},{"id":33,"name":"Jerusalem","lat":31.776,"lon":35.1825,"dipEast":1.182,"dipWest":1.082,"fajrMinutes":-0.5}]`);
 
   // left-out:corrections
   var corrections_default = { from: "", to: "", points: {} };
@@ -133,22 +132,22 @@ var __mihrabPack = (() => {
     if (have) return have;
     for (const p of entry.places) Object.freeze(p);
     Object.freeze(entry.places);
-    const data2 = {
+    const data = {
       ...entry,
       corrections: new CorrectionList(entry.corrections),
       extraCorrections: entry.extraCorrections ? new CorrectionList(entry.extraCorrections) : void 0
     };
-    registry.set(entry.authority, data2);
-    return data2;
+    registry.set(entry.authority, data);
+    return data;
   }
   function authorityData(authority) {
-    const data2 = registry.get(authority);
-    if (!data2) {
+    const data = registry.get(authority);
+    if (!data) {
       throw new Error(
         `The ${authority} method is not loaded: import 'mihrab-methods/${authority}' (or 'mihrab-methods' for all of them) first.`
       );
     }
-    return data2;
+    return data;
   }
 
   // src/authorities/jordan.ts
@@ -452,7 +451,9 @@ var __mihrabPack = (() => {
         for (const k of Object.keys(e)) out[k] = e[k].getTime();
         return out;
       },
-      clock: (place, year, month, day) => placeClockAt(place, year, month, day)
+      clock: (place, year, month, day) => placeClockAt(place, year, month, day),
+      ...REPEATS[authority] !== void 0 ? { repeats: { year: REPEATS[authority], byMonthDay: REPEATS_BY_MONTH_DAY.has(authority) } } : {},
+      ...EXTRA_COLUMNS[authority] ? { extraColumns: EXTRA_COLUMNS[authority] } : {}
     };
   }
 

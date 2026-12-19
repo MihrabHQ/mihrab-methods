@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash, generateKeyPairSync } from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { AUTHORITIES, METHOD_REVISION, candidateInstants, placesOf, type Authority, type Place } from '../src/index.js';
-import { asrFor, extraInstants } from '../src/core/compute.js';
+import { EXTRA_COLUMNS, REPEATS, REPEATS_BY_MONTH_DAY, asrFor, extraInstants } from '../src/core/compute.js';
 import { placeClockAt } from '../src/core/clock.js';
 import type { MethodPack } from '../src/pack.js';
 import type { PackCase, PackIndex } from '../tools/packs.js';
@@ -72,7 +72,7 @@ test('a pack carries its own method and places, and no correction list, certific
     const js = read(index.packs[a].pack);
     assert.ok(!/certifiedFrom|certifiedUntil|offWithoutCorrections/.test(js), `${a}: a certification record is in the pack`);
     // a correction entry is "<date> <prayer> ±1"
-    assert.ok(!/"\d{4}-\d{2}-\d{2} (fajr|sunrise|dhuhr|asr|maghrib|isha) [+-]1"/.test(js), `${a}: a correction list is in the pack`);
+    assert.ok(!/\\?"\d{4}-\d{2}-\d{2} (fajr|sunrise|dhuhr|asr|maghrib|isha) [+-]1\\?"/.test(js), `${a}: a correction list is in the pack`);
     // its own revision and no other's: one method's new revision must change one pack
     assert.deepEqual(js.match(/METHOD_REVISION = \{[^}]*\}/g), [`METHOD_REVISION = { "${a}": ${METHOD_REVISION[a]} }`], `${a}: the revisions in the pack`);
   }
@@ -133,6 +133,70 @@ test('a pack is the library at every place, on days the vectors do not have', ()
   // Iran's pack has its sunset and midnight; one without extra columns says so.
   assert.ok(load('tehran').extra(load('tehran').places[0], 2026, 5, 21)?.sunset);
   assert.equal(load('morocco').extra(load('morocco').places[0], 2026, 5, 21), null);
+});
+
+test('a pack with its lists, applied as docs/packs.md says an app does, is the library’s certified answer', () => {
+  // What an app has: the pack, and the two files of data/corrections. Nothing of the library.
+  type List = { from: string; to: string; points: Record<string, string[]> };
+  const file = (name: string): List | null => {
+    const f = path.join(ROOT, 'data', 'corrections', `${name}.json`);
+    return fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, 'utf8')) as List) : null;
+  };
+  const dateKey = (y: number, m: number, d: number) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  /** The date a list holds a day under: the pack's `repeats`, outside the list's own span. */
+  const listDate = (p: MethodPack, list: List, y: number, m: number, d: number): string => {
+    const date = dateKey(y, m, d);
+    if (!p.repeats || (date >= list.from && date <= list.to)) return date;
+    if (p.repeats.byMonthDay) return `${String(p.repeats.year).padStart(4, '0')}${date.slice(4)}`;
+    const at = new Date(Date.UTC(y, m, d) + (Date.UTC(p.repeats.year, 0, 1) - Date.UTC(y, 0, 1)));
+    return dateKey(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate());
+  };
+  const step = (list: List | null, p: MethodPack, place: Place, y: number, m: number, d: number, key: string): number => {
+    if (!list) return 0;
+    const want = `${listDate(p, list, y, m, d)} ${key} `;
+    const e = list.points[`${place.lat.toFixed(3)},${place.lon.toFixed(3)}`]?.find(x => x.startsWith(want));
+    return e ? Number(e.slice(want.length)) : 0;
+  };
+  // What each says, and that only the ones with such a table or column say it.
+  for (const a of AUTHORITIES) {
+    const p = load(a);
+    assert.deepEqual(p.repeats ? { ...p.repeats } : undefined, REPEATS[a] === undefined ? undefined : { year: REPEATS[a], byMonthDay: REPEATS_BY_MONTH_DAY.has(a) }, `${a}: repeats`);
+    assert.deepEqual(p.extraColumns ? [...p.extraColumns] : undefined, EXTRA_COLUMNS[a] ? [...EXTRA_COLUMNS[a]!] : undefined, `${a}: extraColumns`);
+    assert.equal(!!p.extraColumns, file(`${a}.extra`) !== null, `${a}: a second list where the pack names extra columns, and only there`);
+  }
+  // Every 5th day of four years — inside every list's span, past it, and a leap year — at places through each list.
+  const days: [number, number, number][] = [];
+  for (let t = Date.UTC(2026, 0, 1); t <= Date.UTC(2029, 11, 31); t += 5 * 86_400_000) days.push([new Date(t).getUTCFullYear(), new Date(t).getUTCMonth(), new Date(t).getUTCDate()]);
+  days.push([2028, 1, 29], [2032, 1, 29], [2028, 2, 1]);
+  let moved = 0;
+  for (const a of AUTHORITIES) {
+    const p = load(a);
+    const main = file(a);
+    const second = file(`${a}.extra`);
+    const mine = placesOf(a);
+    const n = REPEATS[a] !== undefined || EXTRA_COLUMNS[a] ? Math.max(1, Math.floor(mine.length / 12)) : Math.max(1, Math.floor(mine.length / 3));
+    for (let i = 0; i < mine.length; i += n) {
+      const place = mine[i];
+      for (const [y, m, d] of days) {
+        for (const asr of ['printed', 'shafii', 'hanafi'] as const) {
+          const lib = candidateInstants(place, y, m, d, 1, { asr });
+          const got = p.instants(p.places[i], y, m, d, asr);
+          if (!lib || !got) {
+            assert.equal(got, null);
+            assert.equal(lib, null);
+            continue;
+          }
+          const t = got.times;
+          const s = (k: string) => step(main, p, place, y, m, d, k);
+          const asrStep = got.printedAsr ? s('asr') : p.extraColumns?.includes('asr') ? step(second, p, place, y, m, d, 'asr') : 0;
+          const mine6 = [t.fajr + s('fajr') * 60_000, t.sunrise + s('sunrise') * 60_000, t.dhuhr + s('dhuhr') * 60_000, t.asr + asrStep * 60_000, t.maghrib + s('maghrib') * 60_000, t.isha + s('isha') * 60_000];
+          if (mine6.some((x, j) => x !== Object.values(t)[j])) moved += 1;
+          assert.deepEqual(mine6, six(lib), `${a} ${place.key} ${dateKey(y, m, d)} ${asr}`);
+        }
+      }
+    }
+  }
+  assert.ok(moved > 1000, `the lists moved something (${moved})`);
 });
 
 test('a pack cannot be changed from outside, and changing what it returns does not change it', () => {

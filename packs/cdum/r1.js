@@ -51,8 +51,7 @@ var __mihrabPack = (() => {
   });
 
   // src/data/generated/cdumCities.ts
-  var data = [{ "id": 1, "name": "Moscow", "ru": "\u041C\u043E\u0441\u043A\u0432\u0430", "lat": 55.756, "lon": 37.618, "tz": "Europe/Moscow" }, { "id": 2, "name": "Saint Petersburg", "ru": "\u0421\u0430\u043D\u043A\u0442-\u041F\u0435\u0442\u0435\u0440\u0431\u0443\u0440\u0433", "lat": 59.939, "lon": 30.316, "tz": "Europe/Moscow" }, { "id": 3, "name": "Astrakhan", "ru": "\u0410\u0441\u0442\u0440\u0430\u0445\u0430\u043D\u044C", "lat": 46.348, "lon": 48.034, "tz": "Europe/Astrakhan" }, { "id": 4, "name": "Volgograd", "ru": "\u0412\u043E\u043B\u0433\u043E\u0433\u0440\u0430\u0434", "lat": 48.707, "lon": 44.517, "tz": "Europe/Volgograd" }, { "id": 5, "name": "Kirov", "ru": "\u041A\u0438\u0440\u043E\u0432", "lat": 58.603, "lon": 49.668, "tz": "Europe/Kirov" }, { "id": 6, "name": "Yekaterinburg", "ru": "\u0415\u043A\u0430\u0442\u0435\u0440\u0438\u043D\u0431\u0443\u0440\u0433", "lat": 56.839, "lon": 60.605, "tz": "Asia/Yekaterinburg" }, { "id": 7, "name": "Izhevsk", "ru": "\u0418\u0436\u0435\u0432\u0441\u043A", "lat": 56.853, "lon": 53.212, "tz": "Europe/Samara" }, { "id": 8, "name": "Yoshkar-Ola", "ru": "\u0419\u043E\u0448\u043A\u0430\u0440-\u041E\u043B\u0430", "lat": 56.634, "lon": 47.9, "tz": "Europe/Moscow" }, { "id": 9, "name": "Chelyabinsk", "ru": "\u0427\u0435\u043B\u044F\u0431\u0438\u043D\u0441\u043A", "lat": 55.16, "lon": 61.403, "tz": "Asia/Yekaterinburg" }, { "id": 10, "name": "Kurgan", "ru": "\u041A\u0443\u0440\u0433\u0430\u043D", "lat": 55.441, "lon": 65.344, "tz": "Asia/Yekaterinburg" }, { "id": 11, "name": "Orenburg", "ru": "\u041E\u0440\u0435\u043D\u0431\u0443\u0440\u0433", "lat": 51.768, "lon": 55.097, "tz": "Asia/Yekaterinburg" }, { "id": 12, "name": "Penza", "ru": "\u041F\u0435\u043D\u0437\u0430", "lat": 53.195, "lon": 45.018, "tz": "Europe/Moscow" }, { "id": 13, "name": "Perm", "ru": "\u041F\u0435\u0440\u043C\u044C", "lat": 58.01, "lon": 56.229, "tz": "Asia/Yekaterinburg" }, { "id": 14, "name": "Rostov-on-Don", "ru": "\u0420\u043E\u0441\u0442\u043E\u0432-\u043D\u0430-\u0414\u043E\u043D\u0443", "lat": 47.223, "lon": 39.719, "tz": "Europe/Moscow" }, { "id": 15, "name": "Samara", "ru": "\u0421\u0430\u043C\u0430\u0440\u0430", "lat": 53.196, "lon": 50.101, "tz": "Europe/Samara" }, { "id": 16, "name": "Ulyanovsk", "ru": "\u0423\u043B\u044C\u044F\u043D\u043E\u0432\u0441\u043A", "lat": 54.312, "lon": 48.396, "tz": "Europe/Ulyanovsk" }, { "id": 17, "name": "Khabarovsk", "ru": "\u0425\u0430\u0431\u0430\u0440\u043E\u0432\u0441\u043A", "lat": 48.481, "lon": 135.072, "tz": "Asia/Vladivostok" }, { "id": 18, "name": "Cheboksary", "ru": "\u0427\u0435\u0431\u043E\u043A\u0441\u0430\u0440\u044B", "lat": 56.139, "lon": 47.24, "tz": "Europe/Moscow" }];
-  var cdumCities_default = data;
+  var cdumCities_default = JSON.parse('[{"id":1,"name":"Moscow","ru":"\u041C\u043E\u0441\u043A\u0432\u0430","lat":55.756,"lon":37.618,"tz":"Europe/Moscow"},{"id":2,"name":"Saint Petersburg","ru":"\u0421\u0430\u043D\u043A\u0442-\u041F\u0435\u0442\u0435\u0440\u0431\u0443\u0440\u0433","lat":59.939,"lon":30.316,"tz":"Europe/Moscow"},{"id":3,"name":"Astrakhan","ru":"\u0410\u0441\u0442\u0440\u0430\u0445\u0430\u043D\u044C","lat":46.348,"lon":48.034,"tz":"Europe/Astrakhan"},{"id":4,"name":"Volgograd","ru":"\u0412\u043E\u043B\u0433\u043E\u0433\u0440\u0430\u0434","lat":48.707,"lon":44.517,"tz":"Europe/Volgograd"},{"id":5,"name":"Kirov","ru":"\u041A\u0438\u0440\u043E\u0432","lat":58.603,"lon":49.668,"tz":"Europe/Kirov"},{"id":6,"name":"Yekaterinburg","ru":"\u0415\u043A\u0430\u0442\u0435\u0440\u0438\u043D\u0431\u0443\u0440\u0433","lat":56.839,"lon":60.605,"tz":"Asia/Yekaterinburg"},{"id":7,"name":"Izhevsk","ru":"\u0418\u0436\u0435\u0432\u0441\u043A","lat":56.853,"lon":53.212,"tz":"Europe/Samara"},{"id":8,"name":"Yoshkar-Ola","ru":"\u0419\u043E\u0448\u043A\u0430\u0440-\u041E\u043B\u0430","lat":56.634,"lon":47.9,"tz":"Europe/Moscow"},{"id":9,"name":"Chelyabinsk","ru":"\u0427\u0435\u043B\u044F\u0431\u0438\u043D\u0441\u043A","lat":55.16,"lon":61.403,"tz":"Asia/Yekaterinburg"},{"id":10,"name":"Kurgan","ru":"\u041A\u0443\u0440\u0433\u0430\u043D","lat":55.441,"lon":65.344,"tz":"Asia/Yekaterinburg"},{"id":11,"name":"Orenburg","ru":"\u041E\u0440\u0435\u043D\u0431\u0443\u0440\u0433","lat":51.768,"lon":55.097,"tz":"Asia/Yekaterinburg"},{"id":12,"name":"Penza","ru":"\u041F\u0435\u043D\u0437\u0430","lat":53.195,"lon":45.018,"tz":"Europe/Moscow"},{"id":13,"name":"Perm","ru":"\u041F\u0435\u0440\u043C\u044C","lat":58.01,"lon":56.229,"tz":"Asia/Yekaterinburg"},{"id":14,"name":"Rostov-on-Don","ru":"\u0420\u043E\u0441\u0442\u043E\u0432-\u043D\u0430-\u0414\u043E\u043D\u0443","lat":47.223,"lon":39.719,"tz":"Europe/Moscow"},{"id":15,"name":"Samara","ru":"\u0421\u0430\u043C\u0430\u0440\u0430","lat":53.196,"lon":50.101,"tz":"Europe/Samara"},{"id":16,"name":"Ulyanovsk","ru":"\u0423\u043B\u044C\u044F\u043D\u043E\u0432\u0441\u043A","lat":54.312,"lon":48.396,"tz":"Europe/Ulyanovsk"},{"id":17,"name":"Khabarovsk","ru":"\u0425\u0430\u0431\u0430\u0440\u043E\u0432\u0441\u043A","lat":48.481,"lon":135.072,"tz":"Asia/Vladivostok"},{"id":18,"name":"Cheboksary","ru":"\u0427\u0435\u0431\u043E\u043A\u0441\u0430\u0440\u044B","lat":56.139,"lon":47.24,"tz":"Europe/Moscow"}]');
 
   // left-out:corrections
   var corrections_default = { from: "", to: "", points: {} };
@@ -133,22 +132,22 @@ var __mihrabPack = (() => {
     if (have) return have;
     for (const p of entry.places) Object.freeze(p);
     Object.freeze(entry.places);
-    const data2 = {
+    const data = {
       ...entry,
       corrections: new CorrectionList(entry.corrections),
       extraCorrections: entry.extraCorrections ? new CorrectionList(entry.extraCorrections) : void 0
     };
-    registry.set(entry.authority, data2);
-    return data2;
+    registry.set(entry.authority, data);
+    return data;
   }
   function authorityData(authority) {
-    const data2 = registry.get(authority);
-    if (!data2) {
+    const data = registry.get(authority);
+    if (!data) {
       throw new Error(
         `The ${authority} method is not loaded: import 'mihrab-methods/${authority}' (or 'mihrab-methods' for all of them) first.`
       );
     }
-    return data2;
+    return data;
   }
 
   // src/authorities/cdum.ts
@@ -446,7 +445,9 @@ var __mihrabPack = (() => {
         for (const k of Object.keys(e)) out[k] = e[k].getTime();
         return out;
       },
-      clock: (place, year, month, day) => placeClockAt(place, year, month, day)
+      clock: (place, year, month, day) => placeClockAt(place, year, month, day),
+      ...REPEATS[authority] !== void 0 ? { repeats: { year: REPEATS[authority], byMonthDay: REPEATS_BY_MONTH_DAY.has(authority) } } : {},
+      ...EXTRA_COLUMNS[authority] ? { extraColumns: EXTRA_COLUMNS[authority] } : {}
     };
   }
 

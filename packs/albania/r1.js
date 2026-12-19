@@ -51,8 +51,7 @@ var __mihrabPack = (() => {
   });
 
   // src/data/generated/albaniaTowns.ts
-  var data = [{ "id": 1, "name": "Tirana", "country": "AL", "tz": "Europe/Tirane", "minutes": 0, "lat": 41.3333, "lon": 19.8167 }, { "id": 2, "name": "Durr\xEBs", "country": "AL", "tz": "Europe/Tirane", "minutes": 2, "lat": 41.3333, "lon": 19.3167 }, { "id": 3, "name": "Shkod\xEBr", "country": "AL", "tz": "Europe/Tirane", "minutes": 2, "lat": 41.3343, "lon": 19.3167 }, { "id": 4, "name": "Vlor\xEB", "country": "AL", "tz": "Europe/Tirane", "minutes": 1, "lat": 41.3333, "lon": 19.5667 }, { "id": 5, "name": "Lushnj\xEB", "country": "AL", "tz": "Europe/Tirane", "minutes": 1, "lat": 41.3343, "lon": 19.5667 }, { "id": 6, "name": "Berat", "country": "AL", "tz": "Europe/Tirane", "minutes": 0, "lat": 41.3343, "lon": 19.8167 }, { "id": 7, "name": "Elbasan", "country": "AL", "tz": "Europe/Tirane", "minutes": -1, "lat": 41.3333, "lon": 20.0667 }, { "id": 8, "name": "Kuk\xEBs", "country": "AL", "tz": "Europe/Tirane", "minutes": -1, "lat": 41.3343, "lon": 20.0667 }, { "id": 9, "name": "Peshkopi", "country": "AL", "tz": "Europe/Tirane", "minutes": -2, "lat": 41.3333, "lon": 20.3167 }, { "id": 10, "name": "Librazhd", "country": "AL", "tz": "Europe/Tirane", "minutes": -2, "lat": 41.3343, "lon": 20.3167 }, { "id": 11, "name": "Kor\xE7\xEB", "country": "AL", "tz": "Europe/Tirane", "minutes": -5, "lat": 41.3333, "lon": 21.0667 }, { "id": 12, "name": "Podgorica", "country": "ME", "tz": "Europe/Podgorica", "minutes": 4, "lat": 41.3333, "lon": 18.8167 }, { "id": 13, "name": "Pej\xEB", "country": "XK", "tz": "Europe/Belgrade", "minutes": 0, "lat": 41.3353, "lon": 19.8167 }, { "id": 14, "name": "Dib\xEBr", "country": "MK", "tz": "Europe/Skopje", "minutes": -2, "lat": 41.3353, "lon": 20.3167 }, { "id": 15, "name": "Prizren", "country": "XK", "tz": "Europe/Belgrade", "minutes": -2, "lat": 41.3363, "lon": 20.3167 }, { "id": 16, "name": "Gostivar", "country": "MK", "tz": "Europe/Skopje", "minutes": -3, "lat": 41.3333, "lon": 20.5667 }, { "id": 17, "name": "Prishtin\xEB", "country": "XK", "tz": "Europe/Belgrade", "minutes": -4, "lat": 41.3333, "lon": 20.8167 }, { "id": 18, "name": "Oh\xEBr", "country": "MK", "tz": "Europe/Skopje", "minutes": -4, "lat": 41.3343, "lon": 20.8167 }, { "id": 19, "name": "Gjilan", "country": "XK", "tz": "Europe/Belgrade", "minutes": -5, "lat": 41.3343, "lon": 21.0667 }, { "id": 20, "name": "Shkup", "country": "MK", "tz": "Europe/Skopje", "minutes": -6, "lat": 41.3333, "lon": 21.3167 }, { "id": 21, "name": "Kumanov\xEB", "country": "MK", "tz": "Europe/Skopje", "minutes": -6, "lat": 41.3343, "lon": 21.3167 }, { "id": 22, "name": "Preshev\xEB", "country": "RS", "tz": "Europe/Belgrade", "minutes": -6, "lat": 41.3353, "lon": 21.3167 }];
-  var albaniaTowns_default = data;
+  var albaniaTowns_default = JSON.parse('[{"id":1,"name":"Tirana","country":"AL","tz":"Europe/Tirane","minutes":0,"lat":41.3333,"lon":19.8167},{"id":2,"name":"Durr\xEBs","country":"AL","tz":"Europe/Tirane","minutes":2,"lat":41.3333,"lon":19.3167},{"id":3,"name":"Shkod\xEBr","country":"AL","tz":"Europe/Tirane","minutes":2,"lat":41.3343,"lon":19.3167},{"id":4,"name":"Vlor\xEB","country":"AL","tz":"Europe/Tirane","minutes":1,"lat":41.3333,"lon":19.5667},{"id":5,"name":"Lushnj\xEB","country":"AL","tz":"Europe/Tirane","minutes":1,"lat":41.3343,"lon":19.5667},{"id":6,"name":"Berat","country":"AL","tz":"Europe/Tirane","minutes":0,"lat":41.3343,"lon":19.8167},{"id":7,"name":"Elbasan","country":"AL","tz":"Europe/Tirane","minutes":-1,"lat":41.3333,"lon":20.0667},{"id":8,"name":"Kuk\xEBs","country":"AL","tz":"Europe/Tirane","minutes":-1,"lat":41.3343,"lon":20.0667},{"id":9,"name":"Peshkopi","country":"AL","tz":"Europe/Tirane","minutes":-2,"lat":41.3333,"lon":20.3167},{"id":10,"name":"Librazhd","country":"AL","tz":"Europe/Tirane","minutes":-2,"lat":41.3343,"lon":20.3167},{"id":11,"name":"Kor\xE7\xEB","country":"AL","tz":"Europe/Tirane","minutes":-5,"lat":41.3333,"lon":21.0667},{"id":12,"name":"Podgorica","country":"ME","tz":"Europe/Podgorica","minutes":4,"lat":41.3333,"lon":18.8167},{"id":13,"name":"Pej\xEB","country":"XK","tz":"Europe/Belgrade","minutes":0,"lat":41.3353,"lon":19.8167},{"id":14,"name":"Dib\xEBr","country":"MK","tz":"Europe/Skopje","minutes":-2,"lat":41.3353,"lon":20.3167},{"id":15,"name":"Prizren","country":"XK","tz":"Europe/Belgrade","minutes":-2,"lat":41.3363,"lon":20.3167},{"id":16,"name":"Gostivar","country":"MK","tz":"Europe/Skopje","minutes":-3,"lat":41.3333,"lon":20.5667},{"id":17,"name":"Prishtin\xEB","country":"XK","tz":"Europe/Belgrade","minutes":-4,"lat":41.3333,"lon":20.8167},{"id":18,"name":"Oh\xEBr","country":"MK","tz":"Europe/Skopje","minutes":-4,"lat":41.3343,"lon":20.8167},{"id":19,"name":"Gjilan","country":"XK","tz":"Europe/Belgrade","minutes":-5,"lat":41.3343,"lon":21.0667},{"id":20,"name":"Shkup","country":"MK","tz":"Europe/Skopje","minutes":-6,"lat":41.3333,"lon":21.3167},{"id":21,"name":"Kumanov\xEB","country":"MK","tz":"Europe/Skopje","minutes":-6,"lat":41.3343,"lon":21.3167},{"id":22,"name":"Preshev\xEB","country":"RS","tz":"Europe/Belgrade","minutes":-6,"lat":41.3353,"lon":21.3167}]');
 
   // left-out:corrections
   var corrections_default = { from: "", to: "", points: {} };
@@ -133,22 +132,22 @@ var __mihrabPack = (() => {
     if (have) return have;
     for (const p of entry.places) Object.freeze(p);
     Object.freeze(entry.places);
-    const data2 = {
+    const data = {
       ...entry,
       corrections: new CorrectionList(entry.corrections),
       extraCorrections: entry.extraCorrections ? new CorrectionList(entry.extraCorrections) : void 0
     };
-    registry.set(entry.authority, data2);
-    return data2;
+    registry.set(entry.authority, data);
+    return data;
   }
   function authorityData(authority) {
-    const data2 = registry.get(authority);
-    if (!data2) {
+    const data = registry.get(authority);
+    if (!data) {
       throw new Error(
         `The ${authority} method is not loaded: import 'mihrab-methods/${authority}' (or 'mihrab-methods' for all of them) first.`
       );
     }
-    return data2;
+    return data;
   }
 
   // src/authorities/albania.ts
@@ -438,7 +437,9 @@ var __mihrabPack = (() => {
         for (const k of Object.keys(e)) out[k] = e[k].getTime();
         return out;
       },
-      clock: (place, year, month, day) => placeClockAt(place, year, month, day)
+      clock: (place, year, month, day) => placeClockAt(place, year, month, day),
+      ...REPEATS[authority] !== void 0 ? { repeats: { year: REPEATS[authority], byMonthDay: REPEATS_BY_MONTH_DAY.has(authority) } } : {},
+      ...EXTRA_COLUMNS[authority] ? { extraColumns: EXTRA_COLUMNS[authority] } : {}
     };
   }
 

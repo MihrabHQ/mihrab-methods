@@ -45,15 +45,39 @@ const pack = new Function(source + '\nreturn ' + index.global + '.default;')();
 | `instants(place, year, month, day, asr?)` | The method alone on a civil date (month 0-based), before any correction list: `{ times, printedAsr }` with the six as milliseconds since the epoch, or `null` where the method gives no times. `asr` is `'printed'` (the default), `'shafii'` or `'hanafi'`; `printedAsr` says whether the Asr returned is the one the timetable prints, which is the only Asr the main correction list moves. |
 | `extra(place, year, month, day)` | The times a timetable prints beyond the six (Iran's sunset and midnight), or `null`. |
 | `clock(place, year, month, day)` | Minutes east of UTC of the clock the place's table prints the date in. |
+| `repeats` | Only for a table printed again every year (Bulgaria's, the Maldives', Sri Lanka's): `{ year, byMonthDay }`. For a date outside the correction list's own span, the entries that stand for it are those of the same day of the year in `year` — or, with `byMonthDay`, of the same month and day. Absent where a list covers only its own dates. |
+| `extraColumns` | Only where the timetable prints columns beside the six, held to it by a second list (`data/corrections/<authority>.extra.json`): `'asr'` is the Asr the main table does not print (Wifaqul Ulama's Shafi'i, the ACJU's Hanafi), the rest are `extra`'s keys (Iran's `sunset` and `midnight`). Absent where there is none. |
 
 A pack is a pure function of a place and a date. It uses the language's own
 objects (`Math`, `Date`, `Intl` for a zone's clock) and nothing of the
 program around it: no network, no storage, no timers, no console.
 `test/packs.test.ts` runs every pack in an empty context to hold that.
+Its places are carried as text the pack parses as JSON when it is
+evaluated: an engine parses JSON many times faster than it compiles the
+same data written as a literal, and Diyanet's pack lists 8,318 places.
 
 The correction list for the pack's revision is applied on top by the app,
 exactly as it is on the method the app was built with: the entry for the
-place's point and the date, one minute, on the printed Asr only.
+place's point and the date, one minute, on the printed Asr only. Two things
+about a list are the method's to say, and the pack says them, because a
+list is written for one revision:
+
+- **which date a day's entries are under** (`repeats`): the day's own
+  inside the list's span, and outside it — for a table printed again every
+  year — the same day of the named year. The second list repeats the same
+  way.
+- **that there is a second list** (`extraColumns`): where it names `'asr'`,
+  the Asr with `printedAsr` false is moved by the second list's `asr`
+  entry, and an app that gives a reader that Asr uses the pack only with
+  the second list of the same revision in hand.
+
+`test/packs.test.ts` applies every pack and its lists by these rules, with
+nothing of the library, and holds the result to the library's certified
+answer through four years.
+
+Both members were added after the first packs were published. An app made
+before them does not know them and takes no pack for the authorities that
+have them; nothing else about a pack changed.
 
 ## How a pack is trusted
 
@@ -104,9 +128,10 @@ whenever there is no pack, or a pack has been dropped.
    convention can put Fajr after sunrise (Islamsk Råd Norge's north,
    through the light nights), and the pack gives the timetable's.
 7. Take the correction list for the pack's revision (certification.json
-   names the revision its list is for). With no list for that revision yet,
-   the pack is used alone, or not at all — the app's choice, and it says
-   which.
+   names the revision its list is for), and the second list where the pack
+   names `extraColumns` the app shows. Look a day's entries up under the
+   date `repeats` gives. With no list for that revision yet, the pack is
+   used alone, or not at all — the app's choice, and it says which.
 8. Store the pack and use it from the next start. If the app fails while a
    pack is being loaded, the pack is marked bad and the app starts on the
    method it was built with.

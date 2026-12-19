@@ -51,8 +51,7 @@ var __mihrabPack = (() => {
   });
 
   // src/data/generated/tehranCities.ts
-  var data = [{ "id": 1, "name": "Ahvaz", "lat": 31.332, "lon": 48.691 }, { "id": 2, "name": "Arak", "lat": 34.09, "lon": 49.692 }, { "id": 3, "name": "Ardabil", "lat": 38.25, "lon": 48.303 }, { "id": 4, "name": "Bandar Abbas", "lat": 27.177, "lon": 56.281 }, { "id": 5, "name": "Birjand", "lat": 32.867, "lon": 59.221 }, { "id": 6, "name": "Bojnord", "lat": 37.47, "lon": 57.331 }, { "id": 7, "name": "Bushehr", "lat": 28.96, "lon": 50.841 }, { "id": 8, "name": "Gorgan", "lat": 36.838, "lon": 54.442 }, { "id": 9, "name": "Hamedan", "lat": 34.799, "lon": 48.511 }, { "id": 10, "name": "Ilam", "lat": 33.631, "lon": 46.421 }, { "id": 11, "name": "Isfahan", "lat": 32.649, "lon": 51.672 }, { "id": 12, "name": "Karaj", "lat": 35.827, "lon": 50.971 }, { "id": 13, "name": "Kerman", "lat": 30.292, "lon": 57.073 }, { "id": 14, "name": "Kermanshah", "lat": 34.308, "lon": 47.061 }, { "id": 15, "name": "Khorramabad", "lat": 33.491, "lon": 48.363 }, { "id": 16, "name": "Mashhad", "lat": 36.29, "lon": 59.621 }, { "id": 17, "name": "Qazvin", "lat": 36.271, "lon": 50.002 }, { "id": 18, "name": "Qom", "lat": 34.64, "lon": 50.881 }, { "id": 19, "name": "Rasht", "lat": 37.28, "lon": 49.582 }, { "id": 20, "name": "Sanandaj", "lat": 35.308, "lon": 47.031 }, { "id": 21, "name": "Sari", "lat": 36.57, "lon": 53.062 }, { "id": 22, "name": "Semnan", "lat": 35.58, "lon": 53.391 }, { "id": 23, "name": "Shahrekord", "lat": 32.331, "lon": 50.863 }, { "id": 24, "name": "Shiraz", "lat": 29.612, "lon": 52.532 }, { "id": 25, "name": "Tabriz", "lat": 38.069, "lon": 46.291 }, { "id": 26, "name": "Tehran", "lat": 35.699, "lon": 51.421 }, { "id": 27, "name": "Urmia", "lat": 37.549, "lon": 45.08 }, { "id": 28, "name": "Yasuj", "lat": 30.67, "lon": 51.601 }, { "id": 29, "name": "Yazd", "lat": 31.893, "lon": 54.362 }, { "id": 30, "name": "Zahedan", "lat": 29.501, "lon": 60.862 }, { "id": 31, "name": "Zanjan", "lat": 36.67, "lon": 48.481 }];
-  var tehranCities_default = data;
+  var tehranCities_default = JSON.parse('[{"id":1,"name":"Ahvaz","lat":31.332,"lon":48.691},{"id":2,"name":"Arak","lat":34.09,"lon":49.692},{"id":3,"name":"Ardabil","lat":38.25,"lon":48.303},{"id":4,"name":"Bandar Abbas","lat":27.177,"lon":56.281},{"id":5,"name":"Birjand","lat":32.867,"lon":59.221},{"id":6,"name":"Bojnord","lat":37.47,"lon":57.331},{"id":7,"name":"Bushehr","lat":28.96,"lon":50.841},{"id":8,"name":"Gorgan","lat":36.838,"lon":54.442},{"id":9,"name":"Hamedan","lat":34.799,"lon":48.511},{"id":10,"name":"Ilam","lat":33.631,"lon":46.421},{"id":11,"name":"Isfahan","lat":32.649,"lon":51.672},{"id":12,"name":"Karaj","lat":35.827,"lon":50.971},{"id":13,"name":"Kerman","lat":30.292,"lon":57.073},{"id":14,"name":"Kermanshah","lat":34.308,"lon":47.061},{"id":15,"name":"Khorramabad","lat":33.491,"lon":48.363},{"id":16,"name":"Mashhad","lat":36.29,"lon":59.621},{"id":17,"name":"Qazvin","lat":36.271,"lon":50.002},{"id":18,"name":"Qom","lat":34.64,"lon":50.881},{"id":19,"name":"Rasht","lat":37.28,"lon":49.582},{"id":20,"name":"Sanandaj","lat":35.308,"lon":47.031},{"id":21,"name":"Sari","lat":36.57,"lon":53.062},{"id":22,"name":"Semnan","lat":35.58,"lon":53.391},{"id":23,"name":"Shahrekord","lat":32.331,"lon":50.863},{"id":24,"name":"Shiraz","lat":29.612,"lon":52.532},{"id":25,"name":"Tabriz","lat":38.069,"lon":46.291},{"id":26,"name":"Tehran","lat":35.699,"lon":51.421},{"id":27,"name":"Urmia","lat":37.549,"lon":45.08},{"id":28,"name":"Yasuj","lat":30.67,"lon":51.601},{"id":29,"name":"Yazd","lat":31.893,"lon":54.362},{"id":30,"name":"Zahedan","lat":29.501,"lon":60.862},{"id":31,"name":"Zanjan","lat":36.67,"lon":48.481}]');
 
   // left-out:corrections
   var corrections_default = { from: "", to: "", points: {} };
@@ -133,22 +132,22 @@ var __mihrabPack = (() => {
     if (have) return have;
     for (const p of entry.places) Object.freeze(p);
     Object.freeze(entry.places);
-    const data2 = {
+    const data = {
       ...entry,
       corrections: new CorrectionList(entry.corrections),
       extraCorrections: entry.extraCorrections ? new CorrectionList(entry.extraCorrections) : void 0
     };
-    registry.set(entry.authority, data2);
-    return data2;
+    registry.set(entry.authority, data);
+    return data;
   }
   function authorityData(authority) {
-    const data2 = registry.get(authority);
-    if (!data2) {
+    const data = registry.get(authority);
+    if (!data) {
       throw new Error(
         `The ${authority} method is not loaded: import 'mihrab-methods/${authority}' (or 'mihrab-methods' for all of them) first.`
       );
     }
-    return data2;
+    return data;
   }
 
   // src/authorities/tehran.ts
@@ -452,7 +451,9 @@ var __mihrabPack = (() => {
         for (const k of Object.keys(e)) out[k] = e[k].getTime();
         return out;
       },
-      clock: (place, year, month, day) => placeClockAt(place, year, month, day)
+      clock: (place, year, month, day) => placeClockAt(place, year, month, day),
+      ...REPEATS[authority] !== void 0 ? { repeats: { year: REPEATS[authority], byMonthDay: REPEATS_BY_MONTH_DAY.has(authority) } } : {},
+      ...EXTRA_COLUMNS[authority] ? { extraColumns: EXTRA_COLUMNS[authority] } : {}
     };
   }
 

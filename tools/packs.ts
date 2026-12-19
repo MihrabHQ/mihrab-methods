@@ -66,6 +66,26 @@ function only(a: Authority): Plugin {
         const name = /methods\/([A-Za-z]+)\.js$/.exec(args.path)![1];
         return keep.has(name) ? null : { path: 'method', namespace: 'left-out' };
       });
+      // The data a pack does carry (its places) as text the engine parses as JSON, not as a
+      // literal it compiles: Diyanet's 8,318 places took 0.6 s to evaluate on a phone's engine
+      // (Hermes) as a literal, at every start of an app that holds the pack.
+      b.onLoad({ filter: /src\/data\/generated\/[A-Za-z]+\.ts$/ }, args => {
+        const text = fs.readFileSync(args.path, 'utf8');
+        const from = text.indexOf('const data = ');
+        if (from < 0 || !/\nexport default data;\s*$/.test(text)) throw new Error(`${args.path}: not a module scripts/embed.mjs writes`);
+        const body = text.slice(from + 'const data = '.length);
+        // `<json> as <type>;` — the JSON ends at the last " as " before which what stands parses
+        for (let end = body.lastIndexOf(' as '); end > 0; end = body.lastIndexOf(' as ', end - 1)) {
+          let value: unknown;
+          try {
+            value = JSON.parse(body.slice(0, end));
+          } catch {
+            continue;
+          }
+          return { contents: `export default JSON.parse(${JSON.stringify(JSON.stringify(value))});`, loader: 'js' };
+        }
+        throw new Error(`${args.path}: its data could not be read`);
+      });
       b.onLoad({ filter: /.*/, namespace: 'left-out' }, args => ({
         contents:
           args.path === 'corrections'

@@ -51,8 +51,7 @@ var __mihrabPack = (() => {
   });
 
   // src/data/generated/mjcPlaces.ts
-  var data = [{ "id": "cape-town", "name": "Cape Town", "lat": -33.9249, "lon": 18.4241 }];
-  var mjcPlaces_default = data;
+  var mjcPlaces_default = JSON.parse('[{"id":"cape-town","name":"Cape Town","lat":-33.9249,"lon":18.4241}]');
 
   // left-out:corrections
   var corrections_default = { from: "", to: "", points: {} };
@@ -133,22 +132,22 @@ var __mihrabPack = (() => {
     if (have) return have;
     for (const p of entry.places) Object.freeze(p);
     Object.freeze(entry.places);
-    const data2 = {
+    const data = {
       ...entry,
       corrections: new CorrectionList(entry.corrections),
       extraCorrections: entry.extraCorrections ? new CorrectionList(entry.extraCorrections) : void 0
     };
-    registry.set(entry.authority, data2);
-    return data2;
+    registry.set(entry.authority, data);
+    return data;
   }
   function authorityData(authority) {
-    const data2 = registry.get(authority);
-    if (!data2) {
+    const data = registry.get(authority);
+    if (!data) {
       throw new Error(
         `The ${authority} method is not loaded: import 'mihrab-methods/${authority}' (or 'mihrab-methods' for all of them) first.`
       );
     }
-    return data2;
+    return data;
   }
 
   // src/authorities/mjc.ts
@@ -444,7 +443,9 @@ var __mihrabPack = (() => {
         for (const k of Object.keys(e)) out[k] = e[k].getTime();
         return out;
       },
-      clock: (place, year, month, day) => placeClockAt(place, year, month, day)
+      clock: (place, year, month, day) => placeClockAt(place, year, month, day),
+      ...REPEATS[authority] !== void 0 ? { repeats: { year: REPEATS[authority], byMonthDay: REPEATS_BY_MONTH_DAY.has(authority) } } : {},
+      ...EXTRA_COLUMNS[authority] ? { extraColumns: EXTRA_COLUMNS[authority] } : {}
     };
   }
 

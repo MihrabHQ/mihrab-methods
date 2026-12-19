@@ -17,7 +17,7 @@
  * `tools/packs.ts` builds one for each authority from this file and the
  * authority's own module.
  */
-import { asrFor, candidateInstants, extraInstants } from './core/compute.js';
+import { EXTRA_COLUMNS, REPEATS, REPEATS_BY_MONTH_DAY, asrFor, candidateInstants, extraInstants } from './core/compute.js';
 import { placeClockAt } from './core/clock.js';
 import { METHOD_REVISION } from './methods/revisions.js';
 import type { AsrChoice, Authority, ExtraKey, Place, PrayerKey } from './core/types.js';
@@ -46,6 +46,21 @@ export type MethodPack = {
   extra(place: Place, year: number, month: number, day: number): Partial<Record<ExtraKey, number>> | null;
   /** Minutes east of UTC of the clock the place's table prints the date in. */
   clock(place: Place, year: number, month: number, day: number): number;
+  /**
+   * A table printed again every year: the year whose correction entries
+   * stand for every date outside the list's own span, by the same day of
+   * the year or (`byMonthDay`) the same month and day. Absent where a list
+   * covers only its own dates. The extra columns' list repeats the same way.
+   */
+  repeats?: { year: number; byMonthDay: boolean };
+  /**
+   * The columns the timetable prints beside the six, each held to it by the
+   * list `data/corrections/<authority>.extra.json`: 'asr' is the Asr the
+   * main table does not print (what `instants` gives with `printedAsr`
+   * false), moved by that list's `asr`; the rest are `extra`'s keys.
+   * Absent where there is none.
+   */
+  extraColumns?: readonly string[];
 };
 
 export function makePack(authority: Authority, places: readonly Place[]): MethodPack {
@@ -70,5 +85,7 @@ export function makePack(authority: Authority, places: readonly Place[]): Method
       return out;
     },
     clock: (place, year, month, day) => placeClockAt(place, year, month, day),
+    ...(REPEATS[authority] !== undefined ? { repeats: { year: REPEATS[authority]!, byMonthDay: REPEATS_BY_MONTH_DAY.has(authority) } } : {}),
+    ...(EXTRA_COLUMNS[authority] ? { extraColumns: EXTRA_COLUMNS[authority] } : {}),
   };
 }
