@@ -48,7 +48,7 @@ each method.
 | [**Qatar**](gulf-prayer-times.md) | the Calendar House’s times | 1 | 1,194 | **0** | 98.241 % | 21 | 16 Jun 2026 → 31 Dec 2026 |
 | [**Kuwait**](gulf-prayer-times.md) | the Ministry’s table | 46 | 201,480 | **0** | 95.205 % | 9,660 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Jordan**](gulf-prayer-times.md) | the Ministry’s times | 17 | 37,230 | **0** | 98.380 % | 603 | 1 Jan 2026 → 31 Dec 2026 |
-| [**Tatarstan**](kazakhstan-russia-prayer-times.md) | the Administration’s timetable | 44 | 96,360 | **0** | 98.071 % | 1,858 | 1 Jan 2026 → 31 Dec 2026 |
+| [**Tatarstan**](kazakhstan-russia-prayer-times.md) | the Administration’s timetable | 44 | 192,720 | **0** | 98.041 % | 3,775 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Russia (Central Muftiate)**](kazakhstan-russia-prayer-times.md) | the Central Muftiate’s timetables | 18 | 39,342 | **0** | 99.877 % | 48 | 1 Jan 2026 → 31 Dec 2026 |
 | **Albania** | the Community’s calendar | 22 | 48,180 | **0** | 98.082 % | 924 | 1 Jan 2026 → 31 Dec 2026 |
 | **Bulgaria** | the Grand Mufti’s Office’s timetable | 48 | 114,048 | **0** | 97.727 % | 2,448 | 1 Jan 2026 → 31 Jan 2027 |
@@ -65,7 +65,7 @@ each method.
 | **Austria (IGGÖ)** | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 | **South Africa (MJC)** | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 91.935 % | 30 | 1 Oct 2026 → 31 Dec 2026 |
 
-28 of 28 methods certified; 0 of 83,639,565 times off the printed minute. Last checked 15 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 83,735,925 times off the printed minute. Last checked 15 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -443,9 +443,9 @@ zones): the method gives <!--fig:jordan.alonePct-->98.380<!--/fig--> % alone, an
 
 ## Tatarstan
 
-Certified over <!--fig:tatarstan.span-->1 Jan 2026 → 31 Dec 2026<!--/fig--> (<!--fig:tatarstan.check0.places-->44<!--/fig-->
-places): the method gives <!--fig:tatarstan.alonePct-->98.071<!--/fig--> % alone, and a list of
-<!--fig:tatarstan.corrections-->1,858<!--/fig--> corrections the rest.
+Certified over <!--fig:tatarstan.span-->1 Jan 2026 → 31 Dec 2027<!--/fig--> (<!--fig:tatarstan.check0.places-->44<!--/fig-->
+places): the method gives <!--fig:tatarstan.alonePct-->98.041<!--/fig--> % alone, and a list of
+<!--fig:tatarstan.corrections-->3,775<!--/fig--> corrections the rest.
 
 > **Research note, 2026-11-12** (not generated). The check is of six
 > columns of the timetable's eight: the end of sahur as Fajr, sunrise, the
@@ -461,6 +461,18 @@ places): the method gives <!--fig:tatarstan.alonePct-->98.071<!--/fig--> % alone
 > not. Asr decided the family of the program, as in Jordan: at two shadows
 > on the apparent sun it is off about one day in thirty, on the true sun
 > one day in four.
+>
+> **Research note, 2026-12-19** (not generated). The 2027 timetable had one
+> day revision 1 could not reach: Bugulma on 9 May 2027, Isha printed
+> 20:47 (Maghrib + 90), the method 21:47. That evening the sun grazes 18°:
+> revision 1 found the 18° hour angle had a solution at the dusk's moment
+> (by 0.0000005), while at its lowest, the lower transit, the sun stays
+> above −18° (by 0.0001°). Across every place and day of 2026 and 2027 the
+> timetable switches exactly where the sun's lowest altitude crosses −18°,
+> the morning's dawn by the lower transit before noon and Isha by the one
+> after; the nearest days either side of the line are 0.0029° and 0.0001°
+> from it. Revision 2 asks it that way. 2026's correction list is the same
+> at every place; 2027's needs only one-minute corrections.
 
 ## Russia: the Central Muftiate
 

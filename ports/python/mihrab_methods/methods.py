@@ -664,7 +664,7 @@ def jordan_minutes(lat, lon, year, month0, day, dip_deg=0, asr_shadow=1, dip_mag
 
 
 def tatarstan_minutes(lat, lon, year, month0, day, dip_deg=0):
-    """As printed, whole minutes: the dawn at 18° rounded down, the rest rounded up, Asr at two shadows on the apparent sun, Isha at 15°; where the 18° twilight does not form, the dawn 121 minutes before sunrise and Isha 90 after Maghrib. None where a time does not form."""
+    """As printed, whole minutes: the dawn at 18° rounded down, the rest rounded up, Asr at two shadows on the apparent sun, Isha at 15°; where the 18° twilight does not form — the sun's altitude at the lower transit after (Isha) or before (the dawn) this noon, with that moment's declination (revision 2) — the dawn 121 minutes before sunrise and Isha 90 after Maghrib. None where a time does not form."""
     d0 = _d0(year, month0, day)
 
     def at(t):
@@ -685,6 +685,18 @@ def tatarstan_minutes(lat, lon, year, month0, day, dip_deg=0):
             t = 720 - 4 * lon - eot + (sign * 4 * math.acos(max(-1.0, min(1.0, c)))) / RAD
         return t if forms else NAN
 
+    def clamped(alt, sign):
+        t = noon + sign * 300
+        for _ in range(6):
+            dec, eot = at(t)
+            c = (math.sin(alt * RAD) - sp * math.sin(dec)) / (cp * math.cos(dec))
+            t = 720 - 4 * lon - eot + (sign * 4 * math.acos(max(-1.0, min(1.0, c)))) / RAD
+        return t
+
+    def reaches(depression, sign):
+        dec = at(noon + sign * 720)[0]
+        return sp * math.sin(dec) - cp * math.cos(dec) <= math.sin(-depression * RAD)
+
     noon_true = 90 - abs(lat - at(noon)[0] / RAD)
     noon_apparent = noon_true + _refraction_from_true(noon_true)
     asr_apparent = math.atan(1 / (2 + 1 / math.tan(noon_apparent * RAD))) / RAD
@@ -693,14 +705,14 @@ def tatarstan_minutes(lat, lon, year, month0, day, dip_deg=0):
     if not (math.isfinite(rise) and math.isfinite(sset) and math.isfinite(asr)):
         return None
     sunrise, maghrib = math.ceil(rise), math.ceil(sset)
-    dawn, dusk = event(-18, -1), event(-18, 1)
+    dawn_forms, dusk_forms = reaches(18, -1), reaches(18, 1)
     return {
-        'fajr': math.floor(dawn) if math.isfinite(dawn) else sunrise - 121,
+        'fajr': math.floor(clamped(-18, -1)) if dawn_forms else sunrise - 121,
         'sunrise': sunrise,
         'dhuhr': math.ceil(noon),
         'asr': math.ceil(asr),
         'maghrib': maghrib,
-        'isha': math.ceil(event(-15, 1)) if math.isfinite(dusk) else maghrib + 90,
+        'isha': math.ceil(event(-15, 1)) if dusk_forms else maghrib + 90,
     }
 
 

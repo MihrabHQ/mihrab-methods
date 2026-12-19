@@ -12,7 +12,7 @@ websites.** Unlike generic prayer-time calculators, Mihrab Methods
 reproduces the calculation methods of recognised Islamic authorities — a
 ministry's, a muftiate's, a council of scholars' — and checks every result
 against the timetables they publish: <!--fig:total.off-->0<!--/fig--> of
-<!--fig:total.times-->83,639,565<!--/fig--> times off the printed minute, across
+<!--fig:total.times-->83,735,925<!--/fig--> times off the printed minute, across
 <!--fig:total.methods-->28<!--/fig--> methods. Free for any app, site or
 mosque to use.
 
@@ -125,7 +125,7 @@ Coming from Adhan JS or AlAdhan?
 | [**Qatar**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Calendar House’s times | 1 | 1,194 | **0** | 98.241 % | 21 | 16 Jun 2026 → 31 Dec 2026 |
 | [**Kuwait**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry’s table | 46 | 201,480 | **0** | 95.205 % | 9,660 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Jordan**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry’s times | 17 | 37,230 | **0** | 98.380 % | 603 | 1 Jan 2026 → 31 Dec 2026 |
-| [**Tatarstan**](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/) | the Administration’s timetable | 44 | 96,360 | **0** | 98.071 % | 1,858 | 1 Jan 2026 → 31 Dec 2026 |
+| [**Tatarstan**](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/) | the Administration’s timetable | 44 | 192,720 | **0** | 98.041 % | 3,775 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Russia (Central Muftiate)**](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/) | the Central Muftiate’s timetables | 18 | 39,342 | **0** | 99.877 % | 48 | 1 Jan 2026 → 31 Dec 2026 |
 | **Albania** | the Community’s calendar | 22 | 48,180 | **0** | 98.082 % | 924 | 1 Jan 2026 → 31 Dec 2026 |
 | **Bulgaria** | the Grand Mufti’s Office’s timetable | 48 | 114,048 | **0** | 97.727 % | 2,448 | 1 Jan 2026 → 31 Jan 2027 |
@@ -142,7 +142,7 @@ Coming from Adhan JS or AlAdhan?
 | **Austria (IGGÖ)** | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 | **South Africa (MJC)** | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 91.935 % | 30 | 1 Oct 2026 → 31 Dec 2026 |
 
-28 of 28 methods certified; 0 of 83,639,565 times off the printed minute. Last checked 15 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 83,735,925 times off the printed minute. Last checked 15 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
 <!-- certification-table:end -->
 
 "By the method alone" is the formula without its correction list. The list

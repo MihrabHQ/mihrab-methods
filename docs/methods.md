@@ -434,7 +434,13 @@ places.
   latitudes): the dawn is 121 minutes before the printed sunrise, and Isha
   90 minutes after the printed Maghrib. Each follows its own twilight — the
   dawn the morning's, Isha the evening's — so the two rules begin and end a
-  day apart at most.
+  day apart at most. Whether the twilight forms is asked of the sun at its
+  lowest: its altitude at the lower transit after the day's noon (for Isha)
+  or before it (for the dawn), with the declination of that moment. On a day
+  the sun only grazes 18° there, the hour angle is taken at its limit
+  (revision 2; revision 1 asked whether the hour angle had a solution at the
+  dusk's own moment, and the two part only on such a day — Bugulma on 9 May
+  2027, which the timetable prints with Maghrib + 90).
 - **Not computed here:** the timetable's two times of the mosques. The
   morning prayer as it is read in the mosques is 91 minutes before the
   printed sunrise on every day of the year, and the mosques' Dhuhr is a

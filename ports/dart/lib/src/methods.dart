@@ -628,6 +628,24 @@ DayMinutes? tatarstanMinutes(double lat, double lon, int year, int month0, int d
     return forms ? t : double.nan;
   }
 
+  // The hour angle held at its limit where the sun only grazes the altitude.
+  double clamped(double alt, double sign) {
+    var t = noon + sign * 300;
+    for (var i = 0; i < 6; i++) {
+      final s = at(t);
+      final c = (sin(alt * rad) - sp * sin(s.dec)) / (cp * cos(s.dec));
+      t = 720 - 4 * lon - s.eot + (sign * 4 * acos(c.clamp(-1.0, 1.0))) / rad;
+    }
+    return t;
+  }
+
+  // Revision 2: the 18° twilight forms if the sun gets that low at the lower
+  // transit after (Isha) or before (the dawn) this noon, that moment's declination.
+  bool reaches(double depression, double sign) {
+    final dec = at(noon + sign * 720).dec;
+    return sp * sin(dec) - cp * cos(dec) <= sin(-depression * rad);
+  }
+
   final noonTrue = 90 - (lat - at(noon).dec / rad).abs();
   final noonApparent = noonTrue + _refractionFromTrue(noonTrue);
   final asrApparent = atan(1 / (2 + 1 / tan(noonApparent * rad))) / rad;
@@ -635,14 +653,14 @@ DayMinutes? tatarstanMinutes(double lat, double lon, int year, int month0, int d
   final rise = event(-(0.8333 + dipDeg), -1.0), sset = event(-(0.8333 + dipDeg), 1.0);
   if (!(rise.isFinite && sset.isFinite && asr.isFinite)) return null;
   final sunrise = rise.ceilToDouble(), maghrib = sset.ceilToDouble();
-  final dawn = event(-18.0, -1.0), dusk = event(-18.0, 1.0);
+  final dawnForms = reaches(18.0, -1.0), duskForms = reaches(18.0, 1.0);
   return DayMinutes(
-    dawn.isFinite ? dawn.floorToDouble() : sunrise - 121,
+    dawnForms ? clamped(-18.0, -1.0).floorToDouble() : sunrise - 121,
     sunrise,
     noon.ceilToDouble(),
     asr.ceilToDouble(),
     maghrib,
-    dusk.isFinite ? event(-15.0, 1.0).ceilToDouble() : maghrib + 90,
+    duskForms ? event(-15.0, 1.0).ceilToDouble() : maghrib + 90,
   );
 }
 

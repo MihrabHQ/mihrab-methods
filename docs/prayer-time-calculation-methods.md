@@ -76,7 +76,7 @@ formulas in [the methods reference](methods.md).
 | [**Qatar**](gulf-prayer-times.md) | the Calendar House’s times | 1 | 1,194 | **0** | 98.241 % | 21 | 16 Jun 2026 → 31 Dec 2026 |
 | [**Kuwait**](gulf-prayer-times.md) | the Ministry’s table | 46 | 201,480 | **0** | 95.205 % | 9,660 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Jordan**](gulf-prayer-times.md) | the Ministry’s times | 17 | 37,230 | **0** | 98.380 % | 603 | 1 Jan 2026 → 31 Dec 2026 |
-| [**Tatarstan**](kazakhstan-russia-prayer-times.md) | the Administration’s timetable | 44 | 96,360 | **0** | 98.071 % | 1,858 | 1 Jan 2026 → 31 Dec 2026 |
+| [**Tatarstan**](kazakhstan-russia-prayer-times.md) | the Administration’s timetable | 44 | 192,720 | **0** | 98.041 % | 3,775 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Russia (Central Muftiate)**](kazakhstan-russia-prayer-times.md) | the Central Muftiate’s timetables | 18 | 39,342 | **0** | 99.877 % | 48 | 1 Jan 2026 → 31 Dec 2026 |
 | **Albania** | the Community’s calendar | 22 | 48,180 | **0** | 98.082 % | 924 | 1 Jan 2026 → 31 Dec 2026 |
 | **Bulgaria** | the Grand Mufti’s Office’s timetable | 48 | 114,048 | **0** | 97.727 % | 2,448 | 1 Jan 2026 → 31 Jan 2027 |
@@ -93,7 +93,7 @@ formulas in [the methods reference](methods.md).
 | **Austria (IGGÖ)** | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 | **South Africa (MJC)** | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 91.935 % | 30 | 1 Oct 2026 → 31 Dec 2026 |
 
-28 of 28 methods certified; 0 of 83,639,565 times off the printed minute. Last checked 15 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 83,735,925 times off the printed minute. Last checked 15 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 

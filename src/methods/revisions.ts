@@ -19,7 +19,7 @@ export const METHOD_REVISION = {
   qatar: 3,
   kuwait: 1,
   jordan: 1,
-  tatarstan: 1,
+  tatarstan: 2,
   cdum: 1,
   albania: 1,
   bulgaria: 2,

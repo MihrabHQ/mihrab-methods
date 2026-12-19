@@ -598,6 +598,22 @@ fun tatarstanMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int,
         }
         return if (forms) t else Double.NaN
     }
+    // The hour angle held at its limit where the sun only grazes the altitude.
+    fun clamped(alt: Double, sign: Double): Double {
+        var t = noon + sign * 300
+        repeat(6) {
+            val s = at(t)
+            val c = (sin(alt * RAD) - sp * sin(s.dec)) / (cp * cos(s.dec))
+            t = 720 - 4 * lon - s.eot + (sign * 4 * acos(maxOf(-1.0, minOf(1.0, c)))) / RAD
+        }
+        return t
+    }
+    // Revision 2: the 18° twilight forms if the sun gets that low at the lower
+    // transit after (Isha) or before (the dawn) this noon, that moment's declination.
+    fun reaches(depression: Double, sign: Double): Boolean {
+        val dec = at(noon + sign * 720).dec
+        return sp * sin(dec) - cp * cos(dec) <= sin(-depression * RAD)
+    }
     val noonTrue = 90 - abs(lat - at(noon).dec / RAD)
     val noonApparent = noonTrue + refractionFromTrue(noonTrue)
     val asrApparent = atan(1 / (2 + 1 / tan(noonApparent * RAD))) / RAD
@@ -607,15 +623,15 @@ fun tatarstanMinutes(lat: Double, lon: Double, year: Int, month0: Int, day: Int,
     if (!(rise.isFinite() && sset.isFinite() && asr.isFinite())) return null
     val sunrise = ceil(rise)
     val maghrib = ceil(sset)
-    val dawn = event(-18.0, -1.0)
-    val dusk = event(-18.0, 1.0)
+    val dawnForms = reaches(18.0, -1.0)
+    val duskForms = reaches(18.0, 1.0)
     return DayMinutes(
-        fajr = if (dawn.isFinite()) floor(dawn) else sunrise - 121,
+        fajr = if (dawnForms) floor(clamped(-18.0, -1.0)) else sunrise - 121,
         sunrise = sunrise,
         dhuhr = ceil(noon),
         asr = ceil(asr),
         maghrib = maghrib,
-        isha = if (dusk.isFinite()) ceil(event(-15.0, 1.0)) else maghrib + 90,
+        isha = if (duskForms) ceil(event(-15.0, 1.0)) else maghrib + 90,
     )
 }
 

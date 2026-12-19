@@ -39,10 +39,10 @@ const day = timesFor(place, '2026-10-15');
 
 Spiritual Administration of Muslims of the Republic of Tatarstan:
 <!--fig:tatarstan.places-->44<!--/fig--> places,
-<!--fig:tatarstan.times-->96,360<!--/fig--> times checked over
-<!--fig:tatarstan.span-->1 Jan 2026 → 31 Dec 2026<!--/fig-->, <!--fig:tatarstan.off-->0<!--/fig--> off
-(<!--fig:tatarstan.alonePct-->98.071<!--/fig--> % by the method alone;
-<!--fig:tatarstan.corrections-->1,858<!--/fig--> correction entries).
+<!--fig:tatarstan.times-->192,720<!--/fig--> times checked over
+<!--fig:tatarstan.span-->1 Jan 2026 → 31 Dec 2027<!--/fig-->, <!--fig:tatarstan.off-->0<!--/fig--> off
+(<!--fig:tatarstan.alonePct-->98.041<!--/fig--> % by the method alone;
+<!--fig:tatarstan.corrections-->3,775<!--/fig--> correction entries).
 
 - Meeus's apparent sun iterated at each time's own moment.
 - Fajr (end of sahur) at 18° rounded down; sunrise and Maghrib at 0.8333°

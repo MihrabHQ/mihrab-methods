@@ -617,6 +617,22 @@ func tatarstanMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, 
         }
         return forms ? t : Double.nan
     }
+    // The hour angle held at its limit where the sun only grazes the altitude.
+    func clamped(_ alt: Double, _ sign: Double) -> Double {
+        var t = noon + sign * 300
+        for _ in 0..<6 {
+            let s = at(t)
+            let c = (sin(alt * RAD) - sp * sin(s.dec)) / (cp * cos(s.dec))
+            t = 720 - 4 * lon - s.eot + (sign * 4 * acos(max(-1, min(1, c)))) / RAD
+        }
+        return t
+    }
+    // Revision 2: the 18° twilight forms if the sun gets that low at the lower
+    // transit after (Isha) or before (the dawn) this noon, that moment's declination.
+    func reaches(_ depression: Double, _ sign: Double) -> Bool {
+        let dec = at(noon + sign * 720).dec
+        return sp * sin(dec) - cp * cos(dec) <= sin(-depression * RAD)
+    }
     let noonTrue = 90 - abs(lat - at(noon).dec / RAD)
     let noonApparent = noonTrue + refractionFromTrue(noonTrue)
     let asrApparent = atan(1 / (2 + 1 / tan(noonApparent * RAD))) / RAD
@@ -624,14 +640,14 @@ func tatarstanMinutes(_ lat: Double, _ lon: Double, _ year: Int, _ month0: Int, 
     let rise = event(-(0.8333 + dipDeg), -1), sset = event(-(0.8333 + dipDeg), 1)
     if !(rise.isFinite && sset.isFinite && asr.isFinite) { return nil }
     let sunrise = ceil(rise), maghrib = ceil(sset)
-    let dawn = event(-18, -1), dusk = event(-18, 1)
+    let dawnForms = reaches(18, -1), duskForms = reaches(18, 1)
     return DayMinutes(
-        fajr: dawn.isFinite ? floor(dawn) : sunrise - 121,
+        fajr: dawnForms ? floor(clamped(-18, -1)) : sunrise - 121,
         sunrise: sunrise,
         dhuhr: ceil(noon),
         asr: ceil(asr),
         maghrib: maghrib,
-        isha: dusk.isFinite ? ceil(event(-15, 1)) : maghrib + 90)
+        isha: duskForms ? ceil(event(-15, 1)) : maghrib + 90)
 }
 
 // ---------------------------------------------------------------- Russia: the Central Muftiate

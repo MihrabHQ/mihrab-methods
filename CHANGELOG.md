@@ -9,7 +9,7 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **Tatarstan, revision 2** (`tatarstan`): whether the 18° twilight forms is asked of the sun at its lowest (its altitude at the lower transit after the day's noon for Isha, before it for the dawn), as the Administration's timetable does, where revision 1 asked whether the 18° hour angle had a solution at the dusk's own moment. The two part only on a day the sun grazes 18°: in 2026 and 2027 only Bugulma on 9 May 2027, whose Isha revision 1 put at 21:47 and the timetable prints at 20:47 (Maghrib + 90); revision 2 prints 20:47. No other time of 2026 or 2027 changes, and the correction list for 2026 is the same; the list now covers 2027 too, certified at 0 off. `REVISIONS` has `tatarstan: 2` in every port.
 
 ## 1.38.2 — 2026-12-13
 

@@ -13,7 +13,7 @@
   "qatar": 3,
   "kuwait": 1,
   "jordan": 1,
-  "tatarstan": 1,
+  "tatarstan": 2,
   "cdum": 1,
   "albania": 1,
   "bulgaria": 2,
@@ -5147,38 +5147,6 @@
     "tz": "Europe/Moscow",
     "dipDeg": 0.0167
    },
-   "date": "2026-05-02",
-   "clock": {
-    "zone": "Europe/Moscow",
-    "offsetMinutes": 180,
-    "label": "Europe/Moscow"
-   },
-   "printed": {
-    "fajr": "00:35",
-    "sunrise": "03:59",
-    "dhuhr": "11:41",
-    "asr": "16:54",
-    "maghrib": "19:24",
-    "isha": "21:51"
-   },
-   "instants": {
-    "fajr": "2026-05-01T21:35:00.000Z",
-    "sunrise": "2026-05-02T00:59:00.000Z",
-    "dhuhr": "2026-05-02T08:41:00.000Z",
-    "asr": "2026-05-02T13:54:00.000Z",
-    "maghrib": "2026-05-02T16:24:00.000Z",
-    "isha": "2026-05-02T18:51:00.000Z"
-   }
-  },
-  {
-   "place": {
-    "id": "tatarstan:1",
-    "name": "Kazan",
-    "lat": 55.78,
-    "lon": 49.1255,
-    "tz": "Europe/Moscow",
-    "dipDeg": 0.0167
-   },
    "date": "2026-09-01",
    "clock": {
     "zone": "Europe/Moscow",
@@ -5211,7 +5179,39 @@
     "tz": "Europe/Moscow",
     "dipDeg": 0.0167
    },
-   "date": "2026-12-31",
+   "date": "2027-05-02",
+   "clock": {
+    "zone": "Europe/Moscow",
+    "offsetMinutes": 180,
+    "label": "Europe/Moscow"
+   },
+   "printed": {
+    "fajr": "00:37",
+    "sunrise": "04:00",
+    "dhuhr": "11:41",
+    "asr": "16:54",
+    "maghrib": "19:24",
+    "isha": "21:50"
+   },
+   "instants": {
+    "fajr": "2027-05-01T21:37:00.000Z",
+    "sunrise": "2027-05-02T01:00:00.000Z",
+    "dhuhr": "2027-05-02T08:41:00.000Z",
+    "asr": "2027-05-02T13:54:00.000Z",
+    "maghrib": "2027-05-02T16:24:00.000Z",
+    "isha": "2027-05-02T18:50:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "tatarstan:1",
+    "name": "Kazan",
+    "lat": 55.78,
+    "lon": 49.1255,
+    "tz": "Europe/Moscow",
+    "dipDeg": 0.0167
+   },
+   "date": "2027-12-31",
    "clock": {
     "zone": "Europe/Moscow",
     "offsetMinutes": 180,
@@ -5226,12 +5226,12 @@
     "isha": "17:18"
    },
    "instants": {
-    "fajr": "2026-12-31T02:53:00.000Z",
-    "sunrise": "2026-12-31T05:14:00.000Z",
-    "dhuhr": "2026-12-31T08:47:00.000Z",
-    "asr": "2026-12-31T10:33:00.000Z",
-    "maghrib": "2026-12-31T12:20:00.000Z",
-    "isha": "2026-12-31T14:18:00.000Z"
+    "fajr": "2027-12-31T02:53:00.000Z",
+    "sunrise": "2027-12-31T05:14:00.000Z",
+    "dhuhr": "2027-12-31T08:47:00.000Z",
+    "asr": "2027-12-31T10:33:00.000Z",
+    "maghrib": "2027-12-31T12:20:00.000Z",
+    "isha": "2027-12-31T14:18:00.000Z"
    }
   },
   {
@@ -5275,38 +5275,6 @@
     "tz": "Europe/Moscow",
     "dipDeg": 0.0167
    },
-   "date": "2026-05-02",
-   "clock": {
-    "zone": "Europe/Moscow",
-    "offsetMinutes": 180,
-    "label": "Europe/Moscow"
-   },
-   "printed": {
-    "fajr": "23:50",
-    "sunrise": "03:41",
-    "dhuhr": "11:25",
-    "asr": "16:40",
-    "maghrib": "19:12",
-    "isha": "20:42"
-   },
-   "instants": {
-    "fajr": "2026-05-01T20:50:00.000Z",
-    "sunrise": "2026-05-02T00:41:00.000Z",
-    "dhuhr": "2026-05-02T08:25:00.000Z",
-    "asr": "2026-05-02T13:40:00.000Z",
-    "maghrib": "2026-05-02T16:12:00.000Z",
-    "isha": "2026-05-02T17:42:00.000Z"
-   }
-  },
-  {
-   "place": {
-    "id": "tatarstan:2",
-    "name": "Agryz",
-    "lat": 56.52,
-    "lon": 53.001,
-    "tz": "Europe/Moscow",
-    "dipDeg": 0.0167
-   },
    "date": "2026-09-01",
    "clock": {
     "zone": "Europe/Moscow",
@@ -5339,7 +5307,39 @@
     "tz": "Europe/Moscow",
     "dipDeg": 0.0167
    },
-   "date": "2026-12-31",
+   "date": "2027-05-02",
+   "clock": {
+    "zone": "Europe/Moscow",
+    "offsetMinutes": 180,
+    "label": "Europe/Moscow"
+   },
+   "printed": {
+    "fajr": "23:54",
+    "sunrise": "03:41",
+    "dhuhr": "11:26",
+    "asr": "16:39",
+    "maghrib": "19:11",
+    "isha": "20:41"
+   },
+   "instants": {
+    "fajr": "2027-05-01T20:54:00.000Z",
+    "sunrise": "2027-05-02T00:41:00.000Z",
+    "dhuhr": "2027-05-02T08:26:00.000Z",
+    "asr": "2027-05-02T13:39:00.000Z",
+    "maghrib": "2027-05-02T16:11:00.000Z",
+    "isha": "2027-05-02T17:41:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "tatarstan:2",
+    "name": "Agryz",
+    "lat": 56.52,
+    "lon": 53.001,
+    "tz": "Europe/Moscow",
+    "dipDeg": 0.0167
+   },
+   "date": "2027-12-31",
    "clock": {
     "zone": "Europe/Moscow",
     "offsetMinutes": 180,
@@ -5349,17 +5349,17 @@
     "fajr": "05:39",
     "sunrise": "08:03",
     "dhuhr": "11:31",
-    "asr": "13:13",
-    "maghrib": "15:00",
-    "isha": "17:01"
+    "asr": "13:12",
+    "maghrib": "14:59",
+    "isha": "17:00"
    },
    "instants": {
-    "fajr": "2026-12-31T02:39:00.000Z",
-    "sunrise": "2026-12-31T05:03:00.000Z",
-    "dhuhr": "2026-12-31T08:31:00.000Z",
-    "asr": "2026-12-31T10:13:00.000Z",
-    "maghrib": "2026-12-31T12:00:00.000Z",
-    "isha": "2026-12-31T14:01:00.000Z"
+    "fajr": "2027-12-31T02:39:00.000Z",
+    "sunrise": "2027-12-31T05:03:00.000Z",
+    "dhuhr": "2027-12-31T08:31:00.000Z",
+    "asr": "2027-12-31T10:12:00.000Z",
+    "maghrib": "2027-12-31T11:59:00.000Z",
+    "isha": "2027-12-31T14:00:00.000Z"
    }
   },
   {
@@ -5403,38 +5403,6 @@
     "tz": "Europe/Moscow",
     "dipDeg": 0.0017
    },
-   "date": "2026-05-02",
-   "clock": {
-    "zone": "Europe/Moscow",
-    "offsetMinutes": 180,
-    "label": "Europe/Moscow"
-   },
-   "printed": {
-    "fajr": "00:48",
-    "sunrise": "03:49",
-    "dhuhr": "11:26",
-    "asr": "16:38",
-    "maghrib": "19:05",
-    "isha": "21:21"
-   },
-   "instants": {
-    "fajr": "2026-05-01T21:48:00.000Z",
-    "sunrise": "2026-05-02T00:49:00.000Z",
-    "dhuhr": "2026-05-02T08:26:00.000Z",
-    "asr": "2026-05-02T13:38:00.000Z",
-    "maghrib": "2026-05-02T16:05:00.000Z",
-    "isha": "2026-05-02T18:21:00.000Z"
-   }
-  },
-  {
-   "place": {
-    "id": "tatarstan:14",
-    "name": "Bugulma",
-    "lat": 54.533,
-    "lon": 52.8005,
-    "tz": "Europe/Moscow",
-    "dipDeg": 0.0017
-   },
    "date": "2026-09-01",
    "clock": {
     "zone": "Europe/Moscow",
@@ -5467,7 +5435,39 @@
     "tz": "Europe/Moscow",
     "dipDeg": 0.0017
    },
-   "date": "2026-12-31",
+   "date": "2027-05-02",
+   "clock": {
+    "zone": "Europe/Moscow",
+    "offsetMinutes": 180,
+    "label": "Europe/Moscow"
+   },
+   "printed": {
+    "fajr": "00:49",
+    "sunrise": "03:50",
+    "dhuhr": "11:26",
+    "asr": "16:38",
+    "maghrib": "19:04",
+    "isha": "21:20"
+   },
+   "instants": {
+    "fajr": "2027-05-01T21:49:00.000Z",
+    "sunrise": "2027-05-02T00:50:00.000Z",
+    "dhuhr": "2027-05-02T08:26:00.000Z",
+    "asr": "2027-05-02T13:38:00.000Z",
+    "maghrib": "2027-05-02T16:04:00.000Z",
+    "isha": "2027-05-02T18:20:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "tatarstan:14",
+    "name": "Bugulma",
+    "lat": 54.533,
+    "lon": 52.8005,
+    "tz": "Europe/Moscow",
+    "dipDeg": 0.0017
+   },
+   "date": "2027-12-31",
    "clock": {
     "zone": "Europe/Moscow",
     "offsetMinutes": 180,
@@ -5475,19 +5475,147 @@
    },
    "printed": {
     "fajr": "05:36",
-    "sunrise": "07:51",
+    "sunrise": "07:52",
     "dhuhr": "11:32",
     "asr": "13:26",
     "maghrib": "15:13",
     "isha": "17:06"
    },
    "instants": {
-    "fajr": "2026-12-31T02:36:00.000Z",
-    "sunrise": "2026-12-31T04:51:00.000Z",
-    "dhuhr": "2026-12-31T08:32:00.000Z",
-    "asr": "2026-12-31T10:26:00.000Z",
-    "maghrib": "2026-12-31T12:13:00.000Z",
-    "isha": "2026-12-31T14:06:00.000Z"
+    "fajr": "2027-12-31T02:36:00.000Z",
+    "sunrise": "2027-12-31T04:52:00.000Z",
+    "dhuhr": "2027-12-31T08:32:00.000Z",
+    "asr": "2027-12-31T10:26:00.000Z",
+    "maghrib": "2027-12-31T12:13:00.000Z",
+    "isha": "2027-12-31T14:06:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "tatarstan:14",
+    "name": "Bugulma",
+    "lat": 54.533,
+    "lon": 52.8005,
+    "tz": "Europe/Moscow",
+    "dipDeg": 0.0017
+   },
+   "date": "2027-05-08",
+   "clock": {
+    "zone": "Europe/Moscow",
+    "offsetMinutes": 180,
+    "label": "Europe/Moscow"
+   },
+   "printed": {
+    "fajr": "00:06",
+    "sunrise": "03:38",
+    "dhuhr": "11:26",
+    "asr": "16:44",
+    "maghrib": "19:15",
+    "isha": "21:43"
+   },
+   "instants": {
+    "fajr": "2027-05-07T21:06:00.000Z",
+    "sunrise": "2027-05-08T00:38:00.000Z",
+    "dhuhr": "2027-05-08T08:26:00.000Z",
+    "asr": "2027-05-08T13:44:00.000Z",
+    "maghrib": "2027-05-08T16:15:00.000Z",
+    "isha": "2027-05-08T18:43:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "tatarstan:14",
+    "name": "Bugulma",
+    "lat": 54.533,
+    "lon": 52.8005,
+    "tz": "Europe/Moscow",
+    "dipDeg": 0.0017
+   },
+   "date": "2027-05-09",
+   "clock": {
+    "zone": "Europe/Moscow",
+    "offsetMinutes": 180,
+    "label": "Europe/Moscow"
+   },
+   "printed": {
+    "fajr": "23:53",
+    "sunrise": "03:36",
+    "dhuhr": "11:26",
+    "asr": "16:46",
+    "maghrib": "19:17",
+    "isha": "20:47"
+   },
+   "instants": {
+    "fajr": "2027-05-08T20:53:00.000Z",
+    "sunrise": "2027-05-09T00:36:00.000Z",
+    "dhuhr": "2027-05-09T08:26:00.000Z",
+    "asr": "2027-05-09T13:46:00.000Z",
+    "maghrib": "2027-05-09T16:17:00.000Z",
+    "isha": "2027-05-09T17:47:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "tatarstan:14",
+    "name": "Bugulma",
+    "lat": 54.533,
+    "lon": 52.8005,
+    "tz": "Europe/Moscow",
+    "dipDeg": 0.0017
+   },
+   "date": "2027-05-10",
+   "clock": {
+    "zone": "Europe/Moscow",
+    "offsetMinutes": 180,
+    "label": "Europe/Moscow"
+   },
+   "printed": {
+    "fajr": "01:33",
+    "sunrise": "03:34",
+    "dhuhr": "11:26",
+    "asr": "16:47",
+    "maghrib": "19:19",
+    "isha": "20:49"
+   },
+   "instants": {
+    "fajr": "2027-05-09T22:33:00.000Z",
+    "sunrise": "2027-05-10T00:34:00.000Z",
+    "dhuhr": "2027-05-10T08:26:00.000Z",
+    "asr": "2027-05-10T13:47:00.000Z",
+    "maghrib": "2027-05-10T16:19:00.000Z",
+    "isha": "2027-05-10T17:49:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "tatarstan:14",
+    "name": "Bugulma",
+    "lat": 54.533,
+    "lon": 52.8005,
+    "tz": "Europe/Moscow",
+    "dipDeg": 0.0017
+   },
+   "date": "2027-08-04",
+   "clock": {
+    "zone": "Europe/Moscow",
+    "offsetMinutes": 180,
+    "label": "Europe/Moscow"
+   },
+   "printed": {
+    "fajr": "23:50",
+    "sunrise": "03:45",
+    "dhuhr": "11:35",
+    "asr": "16:54",
+    "maghrib": "19:25",
+    "isha": "21:52"
+   },
+   "instants": {
+    "fajr": "2027-08-03T20:50:00.000Z",
+    "sunrise": "2027-08-04T00:45:00.000Z",
+    "dhuhr": "2027-08-04T08:35:00.000Z",
+    "asr": "2027-08-04T13:54:00.000Z",
+    "maghrib": "2027-08-04T16:25:00.000Z",
+    "isha": "2027-08-04T18:52:00.000Z"
    }
   },
   {
@@ -6521,27 +6649,27 @@
     "lon": 23.3219,
     "tz": "Europe/Sofia"
    },
-   "date": "2026-05-02",
+   "date": "2026-05-13",
    "clock": {
     "zone": "Europe/Sofia",
     "offsetMinutes": 180,
     "label": "Europe/Sofia"
    },
    "printed": {
-    "fajr": "04:30",
-    "sunrise": "06:14",
-    "dhuhr": "13:29",
-    "asr": "17:21",
-    "maghrib": "20:34",
-    "isha": "22:10"
+    "fajr": "04:09",
+    "sunrise": "06:00",
+    "dhuhr": "13:28",
+    "asr": "17:25",
+    "maghrib": "20:46",
+    "isha": "22:28"
    },
    "instants": {
-    "fajr": "2026-05-02T01:30:00.000Z",
-    "sunrise": "2026-05-02T03:14:00.000Z",
-    "dhuhr": "2026-05-02T10:29:00.000Z",
-    "asr": "2026-05-02T14:21:00.000Z",
-    "maghrib": "2026-05-02T17:34:00.000Z",
-    "isha": "2026-05-02T19:10:00.000Z"
+    "fajr": "2026-05-13T01:09:00.000Z",
+    "sunrise": "2026-05-13T03:00:00.000Z",
+    "dhuhr": "2026-05-13T10:28:00.000Z",
+    "asr": "2026-05-13T14:25:00.000Z",
+    "maghrib": "2026-05-13T17:46:00.000Z",
+    "isha": "2026-05-13T19:28:00.000Z"
    }
   },
   {
@@ -6552,27 +6680,27 @@
     "lon": 23.3219,
     "tz": "Europe/Sofia"
    },
-   "date": "2026-09-01",
+   "date": "2026-09-21",
    "clock": {
     "zone": "Europe/Sofia",
     "offsetMinutes": 180,
     "label": "Europe/Sofia"
    },
    "printed": {
-    "fajr": "05:09",
-    "sunrise": "06:43",
-    "dhuhr": "13:32",
-    "asr": "17:13",
-    "maghrib": "20:11",
-    "isha": "21:38"
+    "fajr": "05:36",
+    "sunrise": "07:05",
+    "dhuhr": "13:25",
+    "asr": "16:51",
+    "maghrib": "19:35",
+    "isha": "20:58"
    },
    "instants": {
-    "fajr": "2026-09-01T02:09:00.000Z",
-    "sunrise": "2026-09-01T03:43:00.000Z",
-    "dhuhr": "2026-09-01T10:32:00.000Z",
-    "asr": "2026-09-01T14:13:00.000Z",
-    "maghrib": "2026-09-01T17:11:00.000Z",
-    "isha": "2026-09-01T18:38:00.000Z"
+    "fajr": "2026-09-21T02:36:00.000Z",
+    "sunrise": "2026-09-21T04:05:00.000Z",
+    "dhuhr": "2026-09-21T10:25:00.000Z",
+    "asr": "2026-09-21T13:51:00.000Z",
+    "maghrib": "2026-09-21T16:35:00.000Z",
+    "isha": "2026-09-21T17:58:00.000Z"
    }
   },
   {
@@ -6583,27 +6711,27 @@
     "lon": 23.3219,
     "tz": "Europe/Sofia"
    },
-   "date": "2026-12-31",
+   "date": "2027-01-31",
    "clock": {
     "zone": "Europe/Sofia",
     "offsetMinutes": 120,
     "label": "Europe/Sofia"
    },
    "printed": {
-    "fajr": "06:14",
-    "sunrise": "07:50",
-    "dhuhr": "12:34",
-    "asr": "14:48",
-    "maghrib": "17:09",
-    "isha": "18:38"
+    "fajr": "06:05",
+    "sunrise": "07:36",
+    "dhuhr": "12:45",
+    "asr": "15:19",
+    "maghrib": "17:44",
+    "isha": "19:09"
    },
    "instants": {
-    "fajr": "2026-12-31T04:14:00.000Z",
-    "sunrise": "2026-12-31T05:50:00.000Z",
-    "dhuhr": "2026-12-31T10:34:00.000Z",
-    "asr": "2026-12-31T12:48:00.000Z",
-    "maghrib": "2026-12-31T15:09:00.000Z",
-    "isha": "2026-12-31T16:38:00.000Z"
+    "fajr": "2027-01-31T04:05:00.000Z",
+    "sunrise": "2027-01-31T05:36:00.000Z",
+    "dhuhr": "2027-01-31T10:45:00.000Z",
+    "asr": "2027-01-31T13:19:00.000Z",
+    "maghrib": "2027-01-31T15:44:00.000Z",
+    "isha": "2027-01-31T17:09:00.000Z"
    }
   },
   {
@@ -6645,27 +6773,27 @@
     "lon": 27.0719,
     "tz": "Europe/Sofia"
    },
-   "date": "2026-05-02",
+   "date": "2026-05-13",
    "clock": {
     "zone": "Europe/Sofia",
     "offsetMinutes": 180,
     "label": "Europe/Sofia"
    },
    "printed": {
-    "fajr": "04:15",
-    "sunrise": "05:59",
-    "dhuhr": "13:14",
-    "asr": "17:06",
-    "maghrib": "20:19",
-    "isha": "21:55"
+    "fajr": "03:54",
+    "sunrise": "05:45",
+    "dhuhr": "13:13",
+    "asr": "17:10",
+    "maghrib": "20:31",
+    "isha": "22:13"
    },
    "instants": {
-    "fajr": "2026-05-02T01:15:00.000Z",
-    "sunrise": "2026-05-02T02:59:00.000Z",
-    "dhuhr": "2026-05-02T10:14:00.000Z",
-    "asr": "2026-05-02T14:06:00.000Z",
-    "maghrib": "2026-05-02T17:19:00.000Z",
-    "isha": "2026-05-02T18:55:00.000Z"
+    "fajr": "2026-05-13T00:54:00.000Z",
+    "sunrise": "2026-05-13T02:45:00.000Z",
+    "dhuhr": "2026-05-13T10:13:00.000Z",
+    "asr": "2026-05-13T14:10:00.000Z",
+    "maghrib": "2026-05-13T17:31:00.000Z",
+    "isha": "2026-05-13T19:13:00.000Z"
    }
   },
   {
@@ -6676,27 +6804,27 @@
     "lon": 27.0719,
     "tz": "Europe/Sofia"
    },
-   "date": "2026-09-01",
+   "date": "2026-09-21",
    "clock": {
     "zone": "Europe/Sofia",
     "offsetMinutes": 180,
     "label": "Europe/Sofia"
    },
    "printed": {
-    "fajr": "04:54",
-    "sunrise": "06:28",
-    "dhuhr": "13:17",
-    "asr": "16:58",
-    "maghrib": "19:56",
-    "isha": "21:23"
+    "fajr": "05:21",
+    "sunrise": "06:50",
+    "dhuhr": "13:10",
+    "asr": "16:36",
+    "maghrib": "19:20",
+    "isha": "20:43"
    },
    "instants": {
-    "fajr": "2026-09-01T01:54:00.000Z",
-    "sunrise": "2026-09-01T03:28:00.000Z",
-    "dhuhr": "2026-09-01T10:17:00.000Z",
-    "asr": "2026-09-01T13:58:00.000Z",
-    "maghrib": "2026-09-01T16:56:00.000Z",
-    "isha": "2026-09-01T18:23:00.000Z"
+    "fajr": "2026-09-21T02:21:00.000Z",
+    "sunrise": "2026-09-21T03:50:00.000Z",
+    "dhuhr": "2026-09-21T10:10:00.000Z",
+    "asr": "2026-09-21T13:36:00.000Z",
+    "maghrib": "2026-09-21T16:20:00.000Z",
+    "isha": "2026-09-21T17:43:00.000Z"
    }
   },
   {
@@ -6707,27 +6835,27 @@
     "lon": 27.0719,
     "tz": "Europe/Sofia"
    },
-   "date": "2026-12-31",
+   "date": "2027-01-31",
    "clock": {
     "zone": "Europe/Sofia",
     "offsetMinutes": 120,
     "label": "Europe/Sofia"
    },
    "printed": {
-    "fajr": "05:59",
-    "sunrise": "07:35",
-    "dhuhr": "12:19",
-    "asr": "14:33",
-    "maghrib": "16:54",
-    "isha": "18:23"
+    "fajr": "05:50",
+    "sunrise": "07:21",
+    "dhuhr": "12:30",
+    "asr": "15:04",
+    "maghrib": "17:29",
+    "isha": "18:54"
    },
    "instants": {
-    "fajr": "2026-12-31T03:59:00.000Z",
-    "sunrise": "2026-12-31T05:35:00.000Z",
-    "dhuhr": "2026-12-31T10:19:00.000Z",
-    "asr": "2026-12-31T12:33:00.000Z",
-    "maghrib": "2026-12-31T14:54:00.000Z",
-    "isha": "2026-12-31T16:23:00.000Z"
+    "fajr": "2027-01-31T03:50:00.000Z",
+    "sunrise": "2027-01-31T05:21:00.000Z",
+    "dhuhr": "2027-01-31T10:30:00.000Z",
+    "asr": "2027-01-31T13:04:00.000Z",
+    "maghrib": "2027-01-31T15:29:00.000Z",
+    "isha": "2027-01-31T16:54:00.000Z"
    }
   },
   {
@@ -6924,27 +7052,27 @@
     "lon": 27.8219,
     "tz": "Europe/Sofia"
    },
-   "date": "2026-05-02",
+   "date": "2026-05-13",
    "clock": {
     "zone": "Europe/Sofia",
     "offsetMinutes": 180,
     "label": "Europe/Sofia"
    },
    "printed": {
-    "fajr": "04:12",
-    "sunrise": "05:56",
-    "dhuhr": "13:11",
-    "asr": "17:03",
-    "maghrib": "20:16",
-    "isha": "21:52"
+    "fajr": "03:51",
+    "sunrise": "05:42",
+    "dhuhr": "13:10",
+    "asr": "17:07",
+    "maghrib": "20:28",
+    "isha": "22:10"
    },
    "instants": {
-    "fajr": "2026-05-02T01:12:00.000Z",
-    "sunrise": "2026-05-02T02:56:00.000Z",
-    "dhuhr": "2026-05-02T10:11:00.000Z",
-    "asr": "2026-05-02T14:03:00.000Z",
-    "maghrib": "2026-05-02T17:16:00.000Z",
-    "isha": "2026-05-02T18:52:00.000Z"
+    "fajr": "2026-05-13T00:51:00.000Z",
+    "sunrise": "2026-05-13T02:42:00.000Z",
+    "dhuhr": "2026-05-13T10:10:00.000Z",
+    "asr": "2026-05-13T14:07:00.000Z",
+    "maghrib": "2026-05-13T17:28:00.000Z",
+    "isha": "2026-05-13T19:10:00.000Z"
    }
   },
   {
@@ -6955,27 +7083,27 @@
     "lon": 27.8219,
     "tz": "Europe/Sofia"
    },
-   "date": "2026-09-01",
+   "date": "2026-09-21",
    "clock": {
     "zone": "Europe/Sofia",
     "offsetMinutes": 180,
     "label": "Europe/Sofia"
    },
    "printed": {
-    "fajr": "04:51",
-    "sunrise": "06:25",
-    "dhuhr": "13:14",
-    "asr": "16:55",
-    "maghrib": "19:53",
-    "isha": "21:20"
+    "fajr": "05:18",
+    "sunrise": "06:47",
+    "dhuhr": "13:07",
+    "asr": "16:33",
+    "maghrib": "19:17",
+    "isha": "20:40"
    },
    "instants": {
-    "fajr": "2026-09-01T01:51:00.000Z",
-    "sunrise": "2026-09-01T03:25:00.000Z",
-    "dhuhr": "2026-09-01T10:14:00.000Z",
-    "asr": "2026-09-01T13:55:00.000Z",
-    "maghrib": "2026-09-01T16:53:00.000Z",
-    "isha": "2026-09-01T18:20:00.000Z"
+    "fajr": "2026-09-21T02:18:00.000Z",
+    "sunrise": "2026-09-21T03:47:00.000Z",
+    "dhuhr": "2026-09-21T10:07:00.000Z",
+    "asr": "2026-09-21T13:33:00.000Z",
+    "maghrib": "2026-09-21T16:17:00.000Z",
+    "isha": "2026-09-21T17:40:00.000Z"
    }
   },
   {
@@ -6986,27 +7114,27 @@
     "lon": 27.8219,
     "tz": "Europe/Sofia"
    },
-   "date": "2026-12-31",
+   "date": "2027-01-31",
    "clock": {
     "zone": "Europe/Sofia",
     "offsetMinutes": 120,
     "label": "Europe/Sofia"
    },
    "printed": {
-    "fajr": "05:56",
-    "sunrise": "07:32",
-    "dhuhr": "12:16",
-    "asr": "14:30",
-    "maghrib": "16:51",
-    "isha": "18:20"
+    "fajr": "05:47",
+    "sunrise": "07:18",
+    "dhuhr": "12:27",
+    "asr": "15:01",
+    "maghrib": "17:26",
+    "isha": "18:51"
    },
    "instants": {
-    "fajr": "2026-12-31T03:56:00.000Z",
-    "sunrise": "2026-12-31T05:32:00.000Z",
-    "dhuhr": "2026-12-31T10:16:00.000Z",
-    "asr": "2026-12-31T12:30:00.000Z",
-    "maghrib": "2026-12-31T14:51:00.000Z",
-    "isha": "2026-12-31T16:20:00.000Z"
+    "fajr": "2027-01-31T03:47:00.000Z",
+    "sunrise": "2027-01-31T05:18:00.000Z",
+    "dhuhr": "2027-01-31T10:27:00.000Z",
+    "asr": "2027-01-31T13:01:00.000Z",
+    "maghrib": "2027-01-31T15:26:00.000Z",
+    "isha": "2027-01-31T16:51:00.000Z"
    }
   },
   {
