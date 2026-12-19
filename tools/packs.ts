@@ -48,7 +48,7 @@ function authorityModule(a: Authority): string {
 }
 
 function only(a: Authority): Plugin {
-  const keep = new Set([...(METHOD_FILES[a] ?? [a]), 'revisions']);
+  const keep = new Set(METHOD_FILES[a] ?? [a]);
   return {
     name: 'one-authority',
     setup(b) {
@@ -57,6 +57,9 @@ function only(a: Authority): Plugin {
         path: /Certification\.js$/.test(args.path) ? 'certification' : 'corrections',
         namespace: 'left-out',
       }));
+      // Its own revision, and no other's: with the whole table in every pack, one method's new
+      // revision changed all of them.
+      b.onResolve({ filter: /methods\/revisions\.js$/ }, () => ({ path: 'revisions', namespace: 'left-out' }));
       // The other authorities' methods, which the shared dispatch imports and this pack never calls.
       b.onResolve({ filter: /^\.\.\/methods\/[A-Za-z]+\.js$/ }, args => {
         if (!args.importer.endsWith(path.join('core', 'compute.ts'))) return null;
@@ -64,7 +67,14 @@ function only(a: Authority): Plugin {
         return keep.has(name) ? null : { path: 'method', namespace: 'left-out' };
       });
       b.onLoad({ filter: /.*/, namespace: 'left-out' }, args => ({
-        contents: args.path === 'corrections' ? 'export default { from: "", to: "", points: {} };' : args.path === 'certification' ? 'export default null;' : 'module.exports = {};',
+        contents:
+          args.path === 'corrections'
+            ? 'export default { from: "", to: "", points: {} };'
+            : args.path === 'certification'
+              ? 'export default null;'
+              : args.path === 'revisions'
+                ? `export const METHOD_REVISION = { ${JSON.stringify(a)}: ${METHOD_REVISION[a]} };`
+                : 'module.exports = {};',
         loader: 'js',
       }));
     },

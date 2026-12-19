@@ -1,13 +1,13 @@
 {
  "v": 1,
- "serial": 1,
+ "serial": 2,
  "global": "__mihrabPack",
  "packs": {
   "sweden": {
    "revision": 1,
    "pack": "sweden/r1.js",
-   "sha256": "b98d06f3db565466e96c760c48f6e4504df5963b246a12f563ae7542bb0c0928",
-   "bytes": 41903,
+   "sha256": "fbf7cdaca3270a9961b157bf34cacad512d7fa7712828d2dabdcc55ef6577b97",
+   "bytes": 41475,
    "vectors": "sweden/r1.vectors.json",
    "vectorsSha256": "7bcdec64750f375cadd21cb792832b5085f962f18b1df7640f09cb82a802e8be",
    "cases": 495
@@ -15,8 +15,8 @@
   "diyanet": {
    "revision": 2,
    "pack": "diyanet/r2.js",
-   "sha256": "104c4140b1b4fe5551b838654c31da2ba8a5d98f02b72fa1630a7b0c3cc6e535",
-   "bytes": 1367898,
+   "sha256": "b4e9e098d1558d5ea1a30741925f934d7aac11948958c142387c41b4adf6147b",
+   "bytes": 1367471,
    "vectors": "diyanet/r2.vectors.json",
    "vectorsSha256": "ce53c34a8a1641ad9266f208f4c3943ad7a3685b635148af002d4690ecacbdc8",
    "cases": 495
@@ -24,8 +24,8 @@
   "morocco": {
    "revision": 3,
    "pack": "morocco/r3.js",
-   "sha256": "e5eba9146eceabdecfeb8ea0c470b11d50ed63033db228d683216e8a569c1449",
-   "bytes": 60225,
+   "sha256": "411f72b32ac35d733520bb7a7582de200b84ed1d62acdd1a70b239eec5bd4a43",
+   "bytes": 59798,
    "vectors": "morocco/r3.vectors.json",
    "vectorsSha256": "375738e09e8ee3b11c3906a198cc42433e3b67e75b077c8829b7842b96f99474",
    "cases": 495
@@ -33,8 +33,8 @@
   "algeria": {
    "revision": 1,
    "pack": "algeria/r1.js",
-   "sha256": "fabaf92ffdcdd5fbfc6b48630e66661190c04516c5d9f0a9901daad56acc1d38",
-   "bytes": 33552,
+   "sha256": "47e5e883fa9a0539c7d7859f2343f123471c69edec9b6bf346e183c3497f3982",
+   "bytes": 33125,
    "vectors": "algeria/r1.vectors.json",
    "vectorsSha256": "c306b49ae08deb8dd8742d9490d48269fcf306397f139138b426122affea6d03",
    "cases": 495
@@ -42,8 +42,8 @@
   "indonesia": {
    "revision": 2,
    "pack": "indonesia/r2.js",
-   "sha256": "01aea894726f8038c415219d4f2bbb53c23b0dadb99cc8f9ed2d88f4576c8d10",
-   "bytes": 120919,
+   "sha256": "5a3d78ab53937e771ff1f9d59471d5ef20ef0ddd60e8355b2393d0912b33c096",
+   "bytes": 120494,
    "vectors": "indonesia/r2.vectors.json",
    "vectorsSha256": "f50008650f127b36e5fb8f61774c790a8d4e806bef644e7f1fc659100584e977",
    "cases": 495
@@ -51,8 +51,8 @@
   "turkiyetakvimi": {
    "revision": 2,
    "pack": "turkiyetakvimi/r2.js",
-   "sha256": "d2ee2317b0e0cbc967d6fbb455cdbed576de0d33520b6bc5578b513d759f5e5c",
-   "bytes": 109280,
+   "sha256": "e5eb4056cbfc5b7d5ae959f1aa9a1fd38498e83ed5b075f21747a39b4014449f",
+   "bytes": 108860,
    "vectors": "turkiyetakvimi/r2.vectors.json",
    "vectorsSha256": "2c4f47d077a693c9905e882ca4e96928e91eb9ea6c43af33d3704e2ee6a0dd21",
    "cases": 495
@@ -60,8 +60,8 @@
   "kazakhstan": {
    "revision": 1,
    "pack": "kazakhstan/r1.js",
-   "sha256": "6f856a570be0dad2f7564806db962510293dbaae4ab2e64b75fb88f7bcccee6b",
-   "bytes": 32409,
+   "sha256": "8e1e006f34aa0d9334023fe6a83d4fe3aa01ffe1b11789d2a252d868a86f45b7",
+   "bytes": 31985,
    "vectors": "kazakhstan/r1.vectors.json",
    "vectorsSha256": "6362900d519792c7f626d41481a578f32ef87f0cc077705befa4b2b0b3c39006",
    "cases": 495
@@ -69,8 +69,8 @@
   "egypt": {
    "revision": 1,
    "pack": "egypt/r1.js",
-   "sha256": "ca3b6b63cf03f210af4055906095e27f045680e32af6d3633c531b1c228b96db",
-   "bytes": 31556,
+   "sha256": "a58b81121a73524a1b967127dd88bd98b44613a5d86c47cacebb59b4ae700a5d",
+   "bytes": 31127,
    "vectors": "egypt/r1.vectors.json",
    "vectorsSha256": "7b344cf3d510896afd7bf3d31954c071e52f6eeda494c5b51d0aa8a659411130",
    "cases": 495
@@ -78,8 +78,8 @@
   "brunei": {
    "revision": 1,
    "pack": "brunei/r1.js",
-   "sha256": "03619c00a6998c67380eb6eaf74eda54c21f1aeed0147899d6d9c4b08edfb2c1",
-   "bytes": 23630,
+   "sha256": "bd64464147b200ae6caff100af2fafc20bee5e3ebd70b28ff25e281d35253dbe",
+   "bytes": 23202,
    "vectors": "brunei/r1.vectors.json",
    "vectorsSha256": "6d120b640ce3754f332cd3b8d439311cc99cfc3df8cb7617a3e93862f9924980",
    "cases": 396
@@ -87,8 +87,8 @@
   "qatar": {
    "revision": 3,
    "pack": "qatar/r3.js",
-   "sha256": "0bafd55f95ef22343bdf7feb491ee86c79f453df3002f7e4c5b22ac77f0aa3e1",
-   "bytes": 24712,
+   "sha256": "ca28434c29d022be984a9c653f0fda4fcfa9001962a3db7c78bebc552fe717ce",
+   "bytes": 24283,
    "vectors": "qatar/r3.vectors.json",
    "vectorsSha256": "5e334cb6cceb9cd0580134ecabc9bad787428f9224c01449616b9de91f563039",
    "cases": 99
@@ -96,8 +96,8 @@
   "kuwait": {
    "revision": 1,
    "pack": "kuwait/r1.js",
-   "sha256": "f629732abfd55953d35561fb1a470ee127f41375ee4544f982690d0d2b9caa40",
-   "bytes": 27098,
+   "sha256": "31eb2877b9804e45ce343413ba1b61bd53b8bf58d857827aeb80c01f31ee5374",
+   "bytes": 26670,
    "vectors": "kuwait/r1.vectors.json",
    "vectorsSha256": "7f3e6b65e002b112b3ea51d3ce02c6d57c49903dbf5b4e6c1eeec568e256057e",
    "cases": 495
@@ -105,8 +105,8 @@
   "jordan": {
    "revision": 1,
    "pack": "jordan/r1.js",
-   "sha256": "46a123dd56382c35d2dfa7826bb85a2257994dda004db2d40b29c5393aac7b02",
-   "bytes": 26971,
+   "sha256": "52f24488e9743c4a0ad19623db86652e51438083d80741617680e4cc03c78f38",
+   "bytes": 26543,
    "vectors": "jordan/r1.vectors.json",
    "vectorsSha256": "9f66e19e39829dda481d83a03a57c99c0edab9e70c52f906f8023249faa57bf0",
    "cases": 495
@@ -114,8 +114,8 @@
   "tatarstan": {
    "revision": 1,
    "pack": "tatarstan/r1.js",
-   "sha256": "d3cb284df1dfb87bf7b7206195777a949b3a329e40564cd521cfafb99c9777da",
-   "bytes": 31415,
+   "sha256": "c636e16a2b9ab7e064f4579253c000a5183b1a483f963acef2723dd5bcaad54a",
+   "bytes": 30990,
    "vectors": "tatarstan/r1.vectors.json",
    "vectorsSha256": "3c28511e9c0e053808bcded4ec2c5f7a3fef8d4a2d4568f403dce67ca73e6f5c",
    "cases": 495
@@ -123,8 +123,8 @@
   "cdum": {
    "revision": 1,
    "pack": "cdum/r1.js",
-   "sha256": "587385c74f38e1a1f579132cb032fb03805d75efbfa80bc29e80320483b051e6",
-   "bytes": 27265,
+   "sha256": "7138de96ac8c2385d012d723178103e375659ddad23bf0b4492d46239d781b4f",
+   "bytes": 26835,
    "vectors": "cdum/r1.vectors.json",
    "vectorsSha256": "885fa44f494f540a0798c766d68fba709936b3fd2c0b832c6f96fffc78e0e8bb",
    "cases": 495
@@ -132,8 +132,8 @@
   "albania": {
    "revision": 1,
    "pack": "albania/r1.js",
-   "sha256": "e69cf338c765f0e871d9a693369401cd1a5cd9e198c9bcc4e58496484892e1cd",
-   "bytes": 26564,
+   "sha256": "654c4efa1c13303d03a0537c47d538e2812b7f351e32b15387b321a9a96c8d03",
+   "bytes": 26137,
    "vectors": "albania/r1.vectors.json",
    "vectorsSha256": "fbaaf856523f683fda4dbeaf9c81b297307b8655fedbb7032372ca8421ec3f7f",
    "cases": 495
@@ -141,8 +141,8 @@
   "bulgaria": {
    "revision": 2,
    "pack": "bulgaria/r2.js",
-   "sha256": "8a427adae83fa43fac588f9aa241f81654681565bc265f4879cf5c7531aaa941",
-   "bytes": 31693,
+   "sha256": "5f43c84a26d8fa2d2df9e0e281f94184d0a72fb79b34f536f444a16649541106",
+   "bytes": 31267,
    "vectors": "bulgaria/r2.vectors.json",
    "vectorsSha256": "c9bfda96b663d0b54bce39542e905dc38394527ff7e071754cc78e482cad4dc2",
    "cases": 495
@@ -150,8 +150,8 @@
   "banuri": {
    "revision": 1,
    "pack": "banuri/r1.js",
-   "sha256": "ad9df45fa5ad0767b10048c618db3b1c9fb53ee03fbc1480dff51d5b33401292",
-   "bytes": 29992,
+   "sha256": "e7c130c19107afd3b0bb251cde2228f9577be6e7d1d5d7de60f2f242183f09d7",
+   "bytes": 29564,
    "vectors": "banuri/r1.vectors.json",
    "vectorsSha256": "49730283a17558bc5781e204b8eca0cfc6c3092b60aa5a2b7bfb780957a1960d",
    "cases": 495
@@ -159,8 +159,8 @@
   "uae": {
    "revision": 1,
    "pack": "uae/r1.js",
-   "sha256": "8b89128aadc94f9014e90abc7bf938a45b1971579f13930c355a01575c8e504d",
-   "bytes": 30553,
+   "sha256": "be06b2f520c23f6f07b56e107940c11eb3eb5286c7481589d97ee0150e3b16e9",
+   "bytes": 30122,
    "vectors": "uae/r1.vectors.json",
    "vectorsSha256": "6548c5b5f197fd31a8e3ab6975984a1214dc36b0b589aca18fff0e7e7541e4ba",
    "cases": 495
@@ -168,8 +168,8 @@
   "tehran": {
    "revision": 1,
    "pack": "tehran/r1.js",
-   "sha256": "1bca3ce5018c9b2f024af89b91c76188bc0794f22ac2621f6877a1b0ccf3996b",
-   "bytes": 26815,
+   "sha256": "dd5d54baf71c25db260d392a99fe5d97ae0e803db12c836cf9bf547f09d02bf3",
+   "bytes": 26387,
    "vectors": "tehran/r1.vectors.json",
    "vectorsSha256": "a16bbb6f14475e0bcd4edf1fbea95dbb142ba959be5a1d7803d14b4384004568",
    "cases": 495
@@ -177,8 +177,8 @@
   "wifaq": {
    "revision": 2,
    "pack": "wifaq/r2.js",
-   "sha256": "ab40d3122fb338a8bdb744dc9a73e24a8ec33d5c38afb1c368fad779f25afd1b",
-   "bytes": 32037,
+   "sha256": "e3ca0728e7692551ef8235441eb3d1215e5c4bb1bf6fe86ec1cd2adb697b4b5a",
+   "bytes": 31608,
    "vectors": "wifaq/r2.vectors.json",
    "vectorsSha256": "36213e3291e7e4270940d5f6576fc3b249f969965b22f5855a74461f03fa0340",
    "cases": 495
@@ -186,8 +186,8 @@
   "tunisia": {
    "revision": 5,
    "pack": "tunisia/r5.js",
-   "sha256": "1d0a8feebb70e2582fb02e54b50630b7e3522e462b5328d6ac5c519d60aad5a3",
-   "bytes": 61374,
+   "sha256": "a58fb477be14a685deee387c1516b85e29da5357f4568d48fa1bc65dc6654060",
+   "bytes": 60947,
    "vectors": "tunisia/r5.vectors.json",
    "vectorsSha256": "0970044bbd13189a6dd5dfbc054d1f39786aa548046aa135108a5bb8739fd4f1",
    "cases": 495
@@ -195,8 +195,8 @@
   "saudi": {
    "revision": 1,
    "pack": "saudi/r1.js",
-   "sha256": "69b3ec9ee8dc1eb0114b22343a129093d13b1502a02119a7810f724f790ede16",
-   "bytes": 52907,
+   "sha256": "98e732a977ccfb93ec881a217866a680c51424b199c9df6bbe36cceed793c7a7",
+   "bytes": 52478,
    "vectors": "saudi/r1.vectors.json",
    "vectorsSha256": "9ede0ef48f21993e3b4cbff1ee4e5757e7b8213bde5f80d77a6251f1ac864e27",
    "cases": 495
@@ -204,8 +204,8 @@
   "norway": {
    "revision": 1,
    "pack": "norway/r1.js",
-   "sha256": "0b2460b91748ed4381c34495140f9988e73d13445accf4157cd8cad35eabe934",
-   "bytes": 64515,
+   "sha256": "77c285943ec0db39d84cce20714b63a8c9caf42278fda21c2c07eff22b1d3120",
+   "bytes": 64087,
    "vectors": "norway/r1.vectors.json",
    "vectorsSha256": "2b9467ddee486a7a05575afd6e290f856c10d96df9b96139eda69e6adcd91c68",
    "cases": 495
@@ -213,8 +213,8 @@
   "maldives": {
    "revision": 1,
    "pack": "maldives/r1.js",
-   "sha256": "3e0290c6c86f87d35618781a228f73d7bf9ffde164a032c903824fd558a5021b",
-   "bytes": 38882,
+   "sha256": "15dd05e711d05af724889f46868524f92691265eb98a934a224b45c83dcab2cd",
+   "bytes": 38456,
    "vectors": "maldives/r1.vectors.json",
    "vectorsSha256": "e1e029f6d40123fdb95a65a9c85bd74aacc5a4d7264c5e9242e6b137b5800cbf",
    "cases": 495
@@ -222,8 +222,8 @@
   "oman": {
    "revision": 1,
    "pack": "oman/r1.js",
-   "sha256": "7b54bda2f39667e4f0095ca7bfda96b7f6759cd5a280ecfea2add57f3ab6da8d",
-   "bytes": 38063,
+   "sha256": "0dd8d276ff3144df3f6c5f084d8b420f60ec440b2bb283a1ed260499e030822f",
+   "bytes": 37633,
    "vectors": "oman/r1.vectors.json",
    "vectorsSha256": "5007ce97156ba8d15af0ca3263d751b4d46b461d9d88b40afadf45e42f1b201b",
    "cases": 495
@@ -231,8 +231,8 @@
   "srilanka": {
    "revision": 1,
    "pack": "srilanka/r1.js",
-   "sha256": "c271c7220838248fd62a465eb2bddd08168ec062e8b08b8f9ef54c42700db3bf",
-   "bytes": 33358,
+   "sha256": "ccb2c3647eff7ef1c3ea15096e2352442eb15847a0cee85c7de37c0b3465bde0",
+   "bytes": 32932,
    "vectors": "srilanka/r1.vectors.json",
    "vectorsSha256": "248d690be1ca8b12210874d177babd3c763d91194cc3f544cf4343fed9f33a66",
    "cases": 495
@@ -240,8 +240,8 @@
   "iggo": {
    "revision": 1,
    "pack": "iggo/r1.js",
-   "sha256": "ffc1d0f75a989de7aeb3364cef93a50809aaf945c175a530cbe480231491af63",
-   "bytes": 37055,
+   "sha256": "a3b47d3d77eaa6a851d7e4eaed59e645d1bef0fd359bcb927b95ce8bac734ce5",
+   "bytes": 36625,
    "vectors": "iggo/r1.vectors.json",
    "vectorsSha256": "e43ce3148bb9c30381ee8ac3cc788a109e35e07a2d010cb9e7c3fabf9fd01e01",
    "cases": 495
@@ -249,8 +249,8 @@
   "mjc": {
    "revision": 1,
    "pack": "mjc/r1.js",
-   "sha256": "5fc2fc9c78cea47de4437f4f7578b2db35b7790c0d7c89188b1955c1e50af374",
-   "bytes": 23124,
+   "sha256": "af7df34e9fff4a2ffad55f99c6e391b94d807b27c2a7d2dd3349a992cd752755",
+   "bytes": 22693,
    "vectors": "mjc/r1.vectors.json",
    "vectorsSha256": "3c9547aa09f6957037265587015d6f345f185679872cd315948876456c1c97c9",
    "cases": 99

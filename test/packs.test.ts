@@ -73,6 +73,8 @@ test('a pack carries its own method and places, and no correction list, certific
     assert.ok(!/certifiedFrom|certifiedUntil|offWithoutCorrections/.test(js), `${a}: a certification record is in the pack`);
     // a correction entry is "<date> <prayer> ±1"
     assert.ok(!/"\d{4}-\d{2}-\d{2} (fajr|sunrise|dhuhr|asr|maghrib|isha) [+-]1"/.test(js), `${a}: a correction list is in the pack`);
+    // its own revision and no other's: one method's new revision must change one pack
+    assert.deepEqual(js.match(/METHOD_REVISION = \{[^}]*\}/g), [`METHOD_REVISION = { "${a}": ${METHOD_REVISION[a]} }`], `${a}: the revisions in the pack`);
   }
   // Tatarstan's pack has none of Norway's or Diyanet's code, and is a fraction of the whole library.
   const tatarstan = read(index.packs.tatarstan.pack);
