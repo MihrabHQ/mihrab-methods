@@ -70,25 +70,23 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      # The one job that is given the key: GitHub's own checkout, pinned to a commit, and the
+      # runner's own Node. No dependency is installed here, so none runs beside the key.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.sha }}
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
       - name: Sign the index
         env:
           METHOD_PACKS_SIGNING_KEY: ${{ secrets.METHOD_PACKS_SIGNING_KEY }}
         run: node scripts/packs-sign.mjs
       - name: Publish the signature
         run: |
-          ident=$(git log --author='^Hassan <' -1 --format='%an|%ae' || true)
-          git config user.name "${ident%%|*}"
-          git config user.email "${ident##*|}"
+          git config user.name 'mihrab-packs-bot'
+          git config user.email 'actions@users.noreply.github.com'
           cp packs/index.sig.json "$RUNNER_TEMP/index.sig.json"
           for attempt in 1 2 3; do
             git fetch -q origin main
-            git checkout -q -B main origin/main
+            git checkout -q -f -B main origin/main
             cp "$RUNNER_TEMP/index.sig.json" packs/index.sig.json
             # main may have moved on: the signature is published only beside the index it was made for.
             node scripts/packs-sign.mjs --verify || { echo '::warning::main has a newer index: its own run signs it.'; exit 0; }
