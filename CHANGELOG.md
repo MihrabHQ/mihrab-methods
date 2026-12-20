@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.39.2 — 2026-12-20
+
+No method changed; no revision raised.
+
 - **Sweden's two timetables are two authorities** ([docs/status.md](docs/status.md#sweden)): `sweden` is Islamiska Förbundet's timetable and only that — its 108 towns, held to its own tables — and the 159 places Diyanet itself lists in Sweden are now among `diyanet`'s (`placesOf('diyanet')`, by Diyanet's own record numbers, Isha at 16°), held to Diyanet's tables as a check of their own (`diyanet`'s second). No time changes: it is the same method at the same points, and Diyanet's correction list gains their entries. Sweden's list keeps a copy of those entries, since apps made before the two were parted read Diyanet's Swedish places from it; `test/corrections.test.ts` holds the copy to Diyanet's list. An app can now offer a reader in Sweden either, and Diyanet's method pack computes Diyanet's Swedish places.
 
 ## 1.39.1 — 2026-12-19
