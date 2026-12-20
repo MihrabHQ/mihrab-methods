@@ -47,9 +47,9 @@ Full formula and details: [the methods reference](methods.md#türkiye-takvimi).
 
 ## How close is close
 
-By the formula alone, <!--fig:turkiyetakvimi.alonePct-->99.953<!--/fig--> % of the
+By the formula alone, <!--fig:turkiyetakvimi.alonePct-->99.952<!--/fig--> % of the
 checked times land on the printed minute. With the
-<!--fig:turkiyetakvimi.corrections-->1,685<!--/fig-->-entry correction list applied,
+<!--fig:turkiyetakvimi.corrections-->1,718<!--/fig-->-entry correction list applied,
 the result is <!--fig:turkiyetakvimi.off-->0<!--/fig--> off. Outside the checked
 span (<!--fig:turkiyetakvimi.span-->31 Dec 2025 → 2 Jan 2028<!--/fig-->), answers carry
 `status: 'method-only'`.
