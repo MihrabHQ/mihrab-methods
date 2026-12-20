@@ -4,8 +4,8 @@
  *   npm run verify                 # all
  *   npm run verify -- morocco      # some
  *   npm run verify -- --alone      # the methods without their correction lists
- *   npm run verify -- sweden-diyanet  # Sweden against Diyanet's own Swedish timetables
- *   npm run verify -- diyanet         # Diyanet worldwide
+ *   npm run verify -- diyanet         # Diyanet worldwide, but for Sweden
+ *   npm run verify -- diyanet-sweden  # Diyanet's own places in Sweden
  *
  * The reference timetables are not part of this repository: MIHRAB_TABLES
  * names their folder (default .tables), laid out <authority>/v1/cities/<key>.json,
@@ -204,8 +204,8 @@ function diyanetDaysFor(slug: string): Record<string, string[]> | null {
   return f && fs.existsSync(f) ? ((JSON.parse(fs.readFileSync(f, 'utf8')) as { days: Record<string, string[]> }).days ?? null) : null;
 }
 
-/** A check run: an authority's own tables, or (sweden-diyanet) Sweden against Diyanet's Swedish tables. */
-export type CheckRun = Authority | 'sweden-diyanet';
+/** A check run: an authority's own tables — Diyanet's in two, its places in Sweden apart from the rest (diyanet-sweden). */
+export type CheckRun = Authority | 'diyanet-sweden';
 
 export function checkAuthority(a: CheckRun): Result | null {
   if (a === 'sweden') {
@@ -215,13 +215,11 @@ export function checkAuthority(a: CheckRun): Result | null {
     });
   }
   if (a === 'diyanet') {
-    return check('Diyanet — its tables worldwide', placesOf('diyanet'), path.join(DIYANET_ROOT, 'v1/cities'));
+    return check('Diyanet — its tables worldwide', placesOf('diyanet').filter(p => p.country !== 'SE'), path.join(DIYANET_ROOT, 'v1/cities'));
   }
-  if (a === 'sweden-diyanet') {
-    const root = DIYANET_ROOT;
-    const pts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/places/diyanet-sweden-points.json'), 'utf8')) as Record<string, { name: string; lat: number; lon: number }>;
-    const places: Place[] = Object.entries(pts).map(([iid, v]) => ({ authority: 'sweden', id: `sweden:${iid}`, key: iid, name: v.name, country: 'SE', lat: v.lat, lon: v.lon, tz: 'Europe/Stockholm' }));
-    return check('Sweden — Diyanet’s own tables', places, path.join(root, 'v1/cities'));
+  if (a === 'diyanet-sweden') {
+    // The places Diyanet itself lists in Sweden. Islamiska Förbundet's timetable is `sweden`'s, and is not this.
+    return check('Diyanet — its tables for Sweden', placesOf('diyanet').filter(p => p.country === 'SE'), path.join(DIYANET_ROOT, 'v1/cities'));
   }
   const names: Record<Authority, string> = {
     sweden: 'Sweden — Islamiska Förbundet’s tables',
@@ -272,7 +270,7 @@ export function report(r: Result): string[] {
 
 if (require.main === module) {
   const asked = process.argv.slice(2).filter(a => !a.startsWith('--'));
-  const list = (asked.length ? asked : [...AUTHORITIES, 'sweden-diyanet']) as CheckRun[];
+  const list = (asked.length ? asked : [...AUTHORITIES, 'diyanet-sweden']) as CheckRun[];
   for (const a of list) {
     const r = checkAuthority(a);
     if (!r) {

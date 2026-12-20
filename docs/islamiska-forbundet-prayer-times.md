@@ -46,12 +46,13 @@ Dhuhr, Asr, Maghrib and Isha.
 Islamiska Förbundet's Swedish timetable follows the method of the 2021
 Istanbul prayer times congress — the one Diyanet computes by — and its
 rows are the rows of Diyanet's tables for the same Swedish towns. So the
-library checks the Swedish method twice: against Islamiska Förbundet's
-timetable, and against Diyanet's own tables for
-<!--fig:sweden.check1.places-->159<!--/fig--> Swedish places over
-<!--fig:sweden.check1.span-->1 Jan 2024 → 31 Dec 2027<!--/fig-->
-(<!--fig:sweden.check1.times-->1,393,794<!--/fig--> times,
-<!--fig:sweden.check1.off-->0<!--/fig--> off).
+library checks the method in Sweden twice, as two timetables: Islamiska
+Förbundet's, for its own towns, and Diyanet's own tables for the
+<!--fig:diyanet.check1.places-->159<!--/fig--> Swedish places it lists, over
+<!--fig:diyanet.check1.span-->1 Jan 2024 → 31 Dec 2027<!--/fig-->
+(<!--fig:diyanet.check1.times-->1,393,794<!--/fig--> times,
+<!--fig:diyanet.check1.off-->0<!--/fig--> off). A reader in Sweden may be
+given either.
 
 What the method does — the 18° Fajr, the 16° Isha, the precautionary
 minutes, and the rule for summer nights without darkness — is on the

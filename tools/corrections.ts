@@ -6,12 +6,18 @@
  * Islamiska Förbundet's (a year it serves copied is compared as the year it
  * was copied from). Then `npm run certify`.
  *
+ * Diyanet's places in Sweden are Diyanet's (`placesOf('diyanet')`), and their
+ * entries are in Diyanet's list. Sweden's list keeps a copy of them all the
+ * same — the points that are no town of Islamiska Förbundet's included —
+ * because apps made before the two were parted read Diyanet's Swedish places
+ * from Sweden's list. `test/corrections.test.ts` holds the two to each other.
+ *
  *   npm run corrections
  *
  *
  * `npm run corrections -- morocco` writes Morocco's (data/corrections/morocco.json)
  * from the ministry's tables; `-- algeria` and `-- indonesia` likewise. `npm run corrections -- diyanet` writes Diyanet's worldwide list
- * (data/corrections/diyanet.json) the same way, at its points beyond Sweden.
+ * (data/corrections/diyanet.json) the same way, at all its points, Sweden's among them.
  *
  * Needs the reference timetables (MIHRAB_TABLES); refuses to write without them.
  */
@@ -109,7 +115,7 @@ for (const place of NATIONAL ? placesOf(NATIONAL) : []) {
     if (date > to) to = date;
   }
 }
-// Diyanet's own tables, at Diyanet's points (worldwide: the places beyond Sweden)
+// Diyanet's own tables, at Diyanet's points (worldwide, Sweden's among them)
 for (const place of WORLD && !MOROCCO ? placesOf('diyanet') : []) {
   const days = read(path.join(DIYANET_ROOT, 'v1/cities', `${place.key}.json`));
   if (!days) continue;

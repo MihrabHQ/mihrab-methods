@@ -57,8 +57,8 @@ function record(r: Result): CheckRecord {
   };
 }
 
-// The runs named on the command line, as authorities ('sweden-diyanet' is part of Sweden's entry).
-const asked = process.argv.slice(2).filter(a => !a.startsWith('--')).map(a => (a === 'sweden-diyanet' ? 'sweden' : a));
+// The runs named on the command line, as authorities ('diyanet-sweden' is part of Diyanet's entry).
+const asked = process.argv.slice(2).filter(a => !a.startsWith('--')).map(a => (a === 'diyanet-sweden' ? 'diyanet' : a));
 for (const a of asked) {
   if (!(AUTHORITIES as readonly string[]).includes(a)) {
     console.error(`Unknown authority: ${a}. Nothing written.`);
@@ -80,12 +80,11 @@ for (const a of AUTHORITIES as readonly Authority[]) {
     out[a] = previous[a];
     continue;
   }
-  const runs: CheckRun[] = a === 'sweden' ? ['sweden', 'sweden-diyanet'] : [a];
+  const runs: CheckRun[] = a === 'diyanet' ? ['diyanet', 'diyanet-sweden'] : [a];
   const checks: CheckRecord[] = [];
   for (const run of runs) {
     const r = checkAuthority(run);
     if (!r || !r.times) {
-      if (run === 'sweden-diyanet') continue; // optional: Diyanet's own Swedish timetables, when present
       console.error(`No tables for ${run} under ${TABLES} — set MIHRAB_TABLES. Nothing written.`);
       process.exit(1);
     }

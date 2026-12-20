@@ -8,16 +8,16 @@ description: Technical notes on Diyanet's worldwide prayer-time tables - country
 
 The method reproduces Diyanet's computation; what it cannot reproduce is the
 arithmetic of Diyanet's program, which puts a few times
-(<!--fig:sweden.correctionsPct-->0.014<!--/fig--> % in Sweden) on the other side of a minute's rounding point — a fraction of a second
+(<!--fig:sweden.correctionsPct-->0.057<!--/fig--> % in Sweden) on the other side of a minute's rounding point — a fraction of a second
 away, independently from place to place and day to day.
 `data/corrections/sweden.json` lists those times (point, date, prayer, a
 minute either way: <!--fig:sweden.corrections-->271<!--/fig--> over
-<!--fig:sweden.span-->1 Jan 2024 → 31 Dec 2027<!--/fig-->) and `timesFor` applies them. The list covers the
+<!--fig:sweden.span-->1 Jan 2026 → 31 Dec 2027<!--/fig-->) and `timesFor` applies them. The list covers the
 dates the timetables do, and certification holds over those dates only:
 outside them `timesFor` answers with `status: 'method-only'` (or refuses,
 with `strict`). Diyanet's worldwide list (`data/corrections/diyanet.json`)
-is the same kind: <!--fig:diyanet.corrections-->9,101<!--/fig--> entries against
-<!--fig:diyanet.timesCompact-->71.6 million<!--/fig--> times. Each year, once the next year's timetables are
+is the same kind: <!--fig:diyanet.corrections-->9,360<!--/fig--> entries against
+<!--fig:diyanet.timesCompact-->73 million<!--/fig--> times. Each year, once the next year's timetables are
 out:
 
 ```sh

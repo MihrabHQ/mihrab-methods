@@ -2,10 +2,16 @@
  * Diyanet — Türkiye's districts (a point per prayer per year) and its
  * places worldwide, each at the point Diyanet computes it, in the zone its
  * table is printed in, with Isha's angle for its country.
+ *
+ * Sweden's are here too: the 159 places Diyanet itself lists there, held to
+ * Diyanet's own tables. Islamiska Förbundet's timetable — its own towns,
+ * held to its own tables — is the `sweden` authority, and a reader in Sweden
+ * may be given either.
  */
 import world from '../data/generated/diyanetWorldPoints.js';
 import turkey from '../data/generated/diyanetTurkeyPoints.js';
 import countries from '../data/generated/diyanetCountries.js';
+import sweden from '../data/generated/diyanetSwedenPoints.js';
 import corrections from '../data/generated/diyanetCorrections.js';
 import certification from '../data/generated/diyanetCertification.js';
 import { METHOD_REVISION } from '../methods/revisions.js';
@@ -32,6 +38,10 @@ function buildPlaces(): Place[] {
     ishaDeg: v.ishaDeg,
     ...(v.clock ? { clock: v.clock } : {}),
   }));
+  // Sweden, by Diyanet's own record numbers: Isha at the Congress's 16°, on Sweden's clock
+  for (const [iid, v] of Object.entries(sweden)) {
+    out.push({ authority: AUTHORITY, id: `${AUTHORITY}:${iid}`, key: iid, name: v.name, country: 'SE', lat: v.lat, lon: v.lon, tz: 'Europe/Stockholm', ishaDeg: 16 });
+  }
   // Türkiye's districts (and Northern Cyprus's), with a point per prayer per year
   for (const [iid, v] of Object.entries(turkey)) {
     const base = v.years['2026'] ?? Object.values(v.years)[0];

@@ -12,8 +12,8 @@ and for thousands of towns abroad. Mosques across Türkiye, and the Turkish
 diaspora in Europe, pray by them.
 
 Mihrab Methods reproduces those timetables by calculation:
-<!--fig:diyanet.places-->8,318<!--/fig--> places,
-<!--fig:diyanet.times-->71,630,078<!--/fig--> times compared over
+<!--fig:diyanet.places-->8,477<!--/fig--> places,
+<!--fig:diyanet.times-->73,023,872<!--/fig--> times compared over
 <!--fig:diyanet.span-->1 Jan 2024 → 31 Dec 2027<!--/fig-->, <!--fig:diyanet.off-->0<!--/fig--> off
 the printed minute.
 
@@ -64,7 +64,7 @@ By the formula alone, <!--fig:diyanet.alonePct-->99.987<!--/fig--> % of the
 compared times land on Diyanet's printed minute. The rest — the method
 is never more than a minute from them — are times where Diyanet's own
 arithmetic falls a fraction of a second on the other side of a rounding
-point. Those <!--fig:diyanet.corrections-->9,101<!--/fig--> times are listed in
+point. Those <!--fig:diyanet.corrections-->9,360<!--/fig--> times are listed in
 a correction list the library applies, and with it the result is
 <!--fig:diyanet.off-->0<!--/fig--> off.
 

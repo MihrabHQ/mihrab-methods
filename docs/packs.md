@@ -54,7 +54,8 @@ program around it: no network, no storage, no timers, no console.
 `test/packs.test.ts` runs every pack in an empty context to hold that.
 Its places are carried as text the pack parses as JSON when it is
 evaluated: an engine parses JSON many times faster than it compiles the
-same data written as a literal, and Diyanet's pack lists 8,318 places.
+same data written as a literal, and Diyanet's pack lists more than eight
+thousand places.
 
 The correction list for the pack's revision is applied on top by the app,
 exactly as it is on the method the app was built with: the entry for the

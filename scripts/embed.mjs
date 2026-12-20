@@ -30,6 +30,7 @@ const FILES = {
     'Record<string, { name: string; country: string; region?: string; years: Record<string, [number, number][]> }>',
   ],
   diyanetCountries: ['data/places/diyanetCountries.json', 'Record<string, { name: string; iso: string }>'],
+  diyanetSwedenPoints: ['data/places/diyanet-sweden-points.json', 'Record<string, { name: string; slug: string | null; lat: number; lon: number; note?: string }>'],
   moroccoCities: [
     'data/places/moroccoCities.json',
     '{ id: number; name: string; lat: number | null; lng: number | null; heightM?: number }[]',

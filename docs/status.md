@@ -36,8 +36,8 @@ each method.
 | Authority | Tables matched | Places | Times checked | Off the printed minute | By the method alone | Correction entries | Checked over |
 |---|---|---:|---:|---:|---:|---:|---|
 | [**Sweden**](sweden-prayer-times.md) | Islamiska Förbundet’s tables | 108 | 467,916 | **0** | 99.982 % | 271 | 1 Jan 2026 → 31 Dec 2027 |
-|  | Diyanet’s own tables | 159 | 1,393,794 | **0** | 99.981 % |  | 1 Jan 2024 → 31 Dec 2027 |
-| [**Diyanet**](diyanet-prayer-time-calculation.md) | its tables worldwide | 8,318 | 71,630,078 | **0** | 99.987 % | 9,101 | 1 Jan 2024 → 31 Dec 2027 |
+| [**Diyanet**](diyanet-prayer-time-calculation.md) | its tables worldwide | 8,318 | 71,630,078 | **0** | 99.987 % | 9,360 | 1 Jan 2024 → 31 Dec 2027 |
+|  | its tables for Sweden | 159 | 1,393,794 | **0** | 99.981 % |  | 1 Jan 2024 → 31 Dec 2027 |
 | [**Morocco**](morocco-habous-prayer-times.md) | Habous | 164 | 124,668 | **0** | 99.701 % | 372 | 27 Aug 2026 → 31 Dec 2026 |
 | [**Algeria**](algeria-prayer-times.md) | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
 | [**Indonesia**](kemenag-prayer-times.md) | Kemenag | 517 | 449,790 | **0** | 99.936 % | 284 | 7 Oct 2026 → 28 Feb 2027 |
@@ -71,10 +71,11 @@ each method.
 
 ## Sweden
 
-Certified over <!--fig:sweden.check1.span-->1 Jan 2024 → 31 Dec 2027<!--/fig--> against Diyanet's own
-tables for Sweden (<!--fig:sweden.check1.places-->159<!--/fig--> places), and over
-<!--fig:sweden.check0.span-->1 Jan 2026 → 31 Dec 2027<!--/fig--> against Islamiska Förbundet's published tables
-(<!--fig:sweden.check0.places-->108<!--/fig--> of its towns). Set aside from Islamiska
+Islamiska Förbundet's timetable, and only that: certified over
+<!--fig:sweden.check0.span-->1 Jan 2026 → 31 Dec 2027<!--/fig--> against its published tables
+(<!--fig:sweden.check0.places-->108<!--/fig--> of its towns). The places Diyanet itself lists in
+Sweden are Diyanet's, below. Sweden's correction list still carries a copy
+of their entries, for apps made before the two were parted. Set aside from Islamiska
 Förbundet's: <!--fig:sweden.check0.sourceFaults-->854<!--/fig--> times that differ from Diyanet's own
 table for the day (its next year's rows repeat this year's figures), and
 <!--fig:sweden.check0.copiedRows-->0<!--/fig--> rows copied from another day. On each, the method
@@ -86,7 +87,8 @@ gives Diyanet's own table.
 ## Diyanet
 
 Certified over <!--fig:diyanet.span-->1 Jan 2024 → 31 Dec 2027<!--/fig--> for <!--fig:diyanet.check0.places-->8,318<!--/fig-->
-places in Türkiye, Northern Cyprus and abroad (Sweden's are under Sweden).
+places in Türkiye, Northern Cyprus and abroad, and over <!--fig:diyanet.check1.span-->1 Jan 2024 → 31 Dec 2027<!--/fig--> for the
+<!--fig:diyanet.check1.places-->159<!--/fig--> places it lists in Sweden.
 Each place is computed at a point of its own, checked to lie in the place's
 country.
 

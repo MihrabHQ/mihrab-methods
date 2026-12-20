@@ -1,6 +1,6 @@
 {
  "v": 1,
- "serial": 4,
+ "serial": 5,
  "global": "__mihrabPack",
  "packs": {
   "sweden": {
@@ -15,10 +15,10 @@
   "diyanet": {
    "revision": 2,
    "pack": "diyanet/r2.js",
-   "sha256": "d32c0af85498a6e91b5f6076769870210f01e79ba228a45f9ed400dee6c93d3e",
-   "bytes": 1203313,
+   "sha256": "9d7eb0b138ff400057c86c00e1b597f056a16d1e25d4cf4d1083fb8303a318c9",
+   "bytes": 1214833,
    "vectors": "diyanet/r2.vectors.json",
-   "vectorsSha256": "ce53c34a8a1641ad9266f208f4c3943ad7a3685b635148af002d4690ecacbdc8",
+   "vectorsSha256": "18e2bfb20471241bbb6684c49d895ad138fb35b5a2425c06a35c516272795314",
    "cases": 495
   },
   "morocco": {
