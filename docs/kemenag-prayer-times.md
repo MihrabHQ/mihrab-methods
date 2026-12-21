@@ -46,9 +46,9 @@ Full formula and details: [the methods reference](methods.md#indonesia).
 
 ## How close is close
 
-By the formula alone, <!--fig:indonesia.alonePct-->99.936<!--/fig--> % of the
+By the formula alone, <!--fig:indonesia.alonePct-->99.938<!--/fig--> % of the
 checked times land on Kemenag's printed minute. With the
-<!--fig:indonesia.corrections-->284<!--/fig-->-entry correction list applied,
+<!--fig:indonesia.corrections-->276<!--/fig-->-entry correction list applied,
 the result is <!--fig:indonesia.off-->0<!--/fig--> off. Outside the
 checked span (<!--fig:indonesia.span-->7 Oct 2026 → 28 Feb 2027<!--/fig-->), answers carry
 `status: 'method-only'`.
