@@ -1,0 +1,49 @@
+name: App sync
+
+# The Mihrab app carries copies of the methods, the correction lists and
+# the places (its scripts/sync-methods.js), brought in by its daily
+# "Methods sync" — which GitHub starts hours late, and which a list merged
+# here by hand waited for (Indonesia, 21 December 2026). When main changes
+# what is copied, this asks the app's repository to sync now: a
+# repository_dispatch, sent as the Mihrab Automation App. Without the App
+# set up this does nothing, and the daily sync still runs.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/methods/**'
+      - 'data/corrections/**'
+      - 'data/places/**'
+      - 'certification.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    # Never in a copy of this repository: it acts under this project's name.
+    if: github.repository == 'MihrabHQ/mihrab-methods'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HAS_APP: ${{ secrets.MIHRAB_APP_PRIVATE_KEY != '' && vars.MIHRAB_APP_CLIENT_ID != '' }}
+    steps:
+      - name: The App's token
+        id: apptoken
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.MIHRAB_APP_CLIENT_ID }}
+          private-key: ${{ secrets.MIHRAB_APP_PRIVATE_KEY }}
+          owner: MihrabHQ
+          repositories: Mihrab
+      - name: Ask the app to sync
+        if: steps.apptoken.outputs.token != ''
+        env:
+          GH_TOKEN: ${{ steps.apptoken.outputs.token }}
+        run: |
+          gh api -X POST repos/MihrabHQ/Mihrab/dispatches -f event_type=methods-changed \
+            -f "client_payload[sha]=$GITHUB_SHA" >/dev/null
+          echo "Asked MihrabHQ/Mihrab to sync from ${GITHUB_SHA::7}." | tee -a "$GITHUB_STEP_SUMMARY"
