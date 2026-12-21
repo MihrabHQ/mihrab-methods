@@ -56,6 +56,9 @@ maintainer. Short on purpose; the depth is in [README.md](README.md),
   commit and tag. Don't bump `version` or tag by hand; write the CHANGELOG
   line under "Unreleased" and push. A major version (an entry point
   removed) is never automatic: the job holds it and says so.
+- **Scheduled workflows run only here**: every job of one begins
+  `if: github.repository == 'MihrabHQ/mihrab-methods'`, as a copy of this
+  repository runs its schedules too (`test/workflows.test.ts`).
 - **The public API** is `src/server.ts` at the edge (`api/worker.ts`,
   Cloudflare Workers), deployed by the same workflow from main after every
   green push; `tools/serve.ts` serves the same handler on Node.
