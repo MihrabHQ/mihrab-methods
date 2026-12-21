@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.39.4 — 2026-12-21
+
+No method changed; no revision raised. The correction lists and the certification record as of 2026-12-21 (correction lists changed (1 file: data/corrections/indonesia.json); the library changed (2 files: dist/cjs/data/generated/indonesiaCorrections.js, dist/esm/data/generated/indonesiaCorrections.js)).
+
 ## 1.39.3 — 2026-12-20
 
 No method changed; no revision raised. The correction lists and the certification record as of 2026-12-20 (correction lists changed (1 file: data/corrections/turkiyetakvimi.json); the library changed (2 files: dist/cjs/data/generated/turkiyetakvimiCorrections.js, dist/esm/data/generated/turkiyetakvimiCorrections.js)).
