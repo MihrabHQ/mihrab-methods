@@ -15,7 +15,7 @@ No method changed; no revision raised.
 
 No method changed; no revision raised.
 
-- **`hijri.json`: the Hijri month starts eight authorities print** — Morocco's Ministry of Habous, Umm al-Qura, Diyanet, JAKIM, Brunei's Ministry of Religious Affairs, Cape Town's Muslim Judicial Council, Jamia Banuri Town and the Muslim Community of Albania — each with the rule its unprinted months are predicted by, its name in thirteen languages, and the Mihrab sources that follow it. Kept current by a job; in the package and on `main` beside the certification record, for apps to read without an update (`schemas/hijri.schema.json`).
+- **`hijri.json`: the Hijri month starts eight authorities print** — Morocco's Ministry of Habous, Umm al-Qura, Diyanet, JAKIM, Brunei's Ministry of Religious Affairs, Cape Town's Muslim Judicial Council, Jamia Banuri Town and the Muslim Community of Albania — each with the rule its unprinted months are predicted by, its name in thirteen languages, and the Mihrab sources that follow it. Kept current by a job; in the package and on `main` beside the certification record, for apps to read without an update (`schemas/hijri.schema.json`). Each calendar says how it begins a month (`basis`: by sighting, so its months are announcements, or calculated ahead) and how many of its months each prediction rule gives alone (`fit`). No month is served that the moon rules out, or that a calendar by sighting names before its evening (`tools/hijri-check.ts`, in the tests and the daily feed check).
 
 ## 1.39.4 — 2026-12-21
 

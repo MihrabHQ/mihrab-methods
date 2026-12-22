@@ -18,7 +18,16 @@
         "properties": {
           "authority": { "type": ["string", "null"] },
           "sources": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" } },
+          "basis": { "enum": ["sighting", "calculated"] },
           "before": { "enum": ["mabims", "khgt", "tabular"] },
+          "fit": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["agree", "of"],
+              "properties": { "agree": { "type": "integer", "minimum": 0 }, "of": { "type": "integer", "minimum": 0 } }
+            }
+          },
           "names": {
             "type": "object",
             "required": ["en"],

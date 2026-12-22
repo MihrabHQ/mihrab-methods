@@ -12,7 +12,7 @@ on:
     - cron: '13 5 * * *' # daily
   push:
     branches: [main]
-    paths: ['certification.json', 'data/corrections/**', 'schemas/**', 'packs/**']
+    paths: ['certification.json', 'hijri.json', 'data/corrections/**', 'schemas/**', 'packs/**']
   workflow_dispatch:
 
 permissions:

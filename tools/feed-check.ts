@@ -7,7 +7,8 @@
  * (FEED_URL, default the raw files on main) and checks that each:
  * fits its schema, is the list the certification names (dates, entries,
  * SHA-256), and is taken by `fetchLatestCorrections` the way an app built
- * from this checkout would take it. Then compares the version on npm with
+ * from this checkout would take it; and hijri.json, its shape and its sense
+ * (tools/hijri-check.ts). Then compares the version on npm with
  * this checkout's. Exit 1 when the feed is wrong: an app would refuse a
  * list, or fall back to the method alone.
  */
@@ -17,6 +18,7 @@ import { createHash } from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { AUTHORITIES, fetchLatestCorrections } from '../src/index.js';
 import { DEFAULT_FEED_URL } from '../src/core/fetchLatest.js';
+import { hijriLines, hijriProblems, type HijriFile } from './hijri-check.js';
 
 const ROOT = path.join(__dirname, '..');
 const BASE = (process.env.FEED_URL ?? DEFAULT_FEED_URL).replace(/\/+$/, '');
@@ -25,6 +27,7 @@ const ajv = new Ajv2020({ allErrors: true });
 const certSchema = ajv.compile(read('schemas/certification.schema.json'));
 const listSchema = ajv.compile(read('schemas/corrections.schema.json'));
 const packsSchema = ajv.compile(read('schemas/packs-index.schema.json'));
+const hijriSchema = ajv.compile(read('schemas/hijri.schema.json'));
 
 async function get(url: string): Promise<string> {
   for (let attempt = 1; ; attempt++) {
@@ -116,6 +119,20 @@ async function main(): Promise<number> {
     problems.push(packsLine);
   }
 
+  // The authorities' Hijri calendars (hijri.json): its shape, and its sense
+  // (tools/hijri-check.ts) — a month the moon rules out, or a sighting named
+  // before its evening, must not stay on main, whoever wrote it.
+  let hijriText: string[];
+  try {
+    const hijri = JSON.parse(await get(`${BASE}/hijri.json`)) as HijriFile;
+    const issues = hijriSchema(hijri) ? hijriProblems(hijri, Date.now()) : [`does not fit its schema: ${ajv.errorsText(hijriSchema.errors)}`];
+    problems.push(...issues.map(i => `hijri.json: ${i}`));
+    hijriText = [`Hijri calendars (updated ${hijri.updated})${issues.length ? ' · ✗' : ''}`, '', ...(hijriSchema(hijri) ? hijriLines(hijri).map(l => `- ${l}`) : [])];
+  } catch (e) {
+    hijriText = [`Hijri calendars: could not be read: ${(e as Error).message}`];
+    problems.push(hijriText[0]);
+  }
+
   // The package: what `npm install mihrab-methods` gives, against this checkout.
   const local = read('package.json').version as string;
   let npmLine: string;
@@ -139,6 +156,8 @@ async function main(): Promise<number> {
     npmLine,
     '',
     packsLine,
+    '',
+    ...hijriText,
     '',
   ].join('\n');
   console.log(text);
