@@ -116,6 +116,7 @@
     "schemas",
     "docs/methods.md",
     "certification.json",
+    "hijri.json",
     "data/corrections"
   ],
   "main": "./dist/cjs/index.js",

@@ -24,9 +24,10 @@ maintainer. Short on purpose; the depth is in [README.md](README.md),
 - **Commits are authored by the maintainer alone** — no `Co-Authored-By`,
   session links or "Generated with …" lines, in commits or PR bodies.
 - **No timetable is ever committed**, and nothing here says how the reference
-  tables are obtained. They stay outside (`MIHRAB_TABLES`, default `.tables`).
-- **The feed's shape is a contract**: add fields to `certification.json` or
-  a correction list, never rename or remove one; `schemas/` and
+  tables are obtained. `hijri.json` names each calendar's authority, never the
+  page its months are read from. They stay outside (`MIHRAB_TABLES`, default `.tables`).
+- **The feed's shape is a contract**: add fields to `certification.json`,
+  a correction list or `hijri.json`, never rename or remove one; `schemas/` and
   `test/schemas.test.ts` hold it.
 - **A change that changes what a method prints** — the formula, a point, a
   rounding — raises its revision (`src/methods/revisions.ts`), needs a new

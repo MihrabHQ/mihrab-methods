@@ -11,6 +11,8 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+- **`hijri.json`: the Hijri month starts eight authorities print** — Morocco's Ministry of Habous, Umm al-Qura, Diyanet, JAKIM, Brunei's Ministry of Religious Affairs, Cape Town's Muslim Judicial Council, Jamia Banuri Town and the Muslim Community of Albania — each with the rule its unprinted months are predicted by, its name in thirteen languages, and the Mihrab sources that follow it. Kept current by a job; in the package and on `main` beside the certification record, for apps to read without an update (`schemas/hijri.schema.json`).
+
 ## 1.39.4 — 2026-12-21
 
 No method changed; no revision raised. The correction lists and the certification record as of 2026-12-21 (correction lists changed (1 file: data/corrections/indonesia.json); the library changed (2 files: dist/cjs/data/generated/indonesiaCorrections.js, dist/esm/data/generated/indonesiaCorrections.js)).
