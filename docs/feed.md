@@ -75,3 +75,20 @@ a calendar of its kind can be, and no month of a calendar by sighting named
 more than three days ahead. An app takes a file only when its `updated` is
 newer than the one it has, and drops a calendar that does not hold without
 dropping the others.
+
+### Reading it, now and later
+
+`parseHijriFeed`, `hijriCalendarFor`, `hijriAnnouncementsOf`,
+`settleHijriStarts` and `isNewerHijriFeed` (`src/hijri.ts`, exported by the
+package) are the reader the Mihrab app carries. It is written to outlive
+the file: it ignores a field it does not know, drops only a calendar it
+cannot honour, and refuses the file only for another `schema` number,
+which never changes. So the file only grows:
+
+- a new calendar, with `sources` or `countries` saying whose readers follow
+  it by default, reaches installed apps as it is;
+- `announces` names the authority whose Ramadan and Shawwal a calendar by
+  sighting gives;
+- `predicted` carries months not printed yet as the feed predicts them. A
+  reader lays them in where nothing is printed, so a better prediction
+  rule is a change to this file, not to any app.

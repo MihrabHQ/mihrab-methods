@@ -120,8 +120,9 @@ async function main(): Promise<number> {
   }
 
   // The authorities' Hijri calendars (hijri.json): its shape, and its sense
-  // (tools/hijri-check.ts) — a month the moon rules out, or a sighting named
-  // before its evening, must not stay on main, whoever wrote it.
+  // (tools/hijri-check.ts) — a month the moon rules out, a sighting named
+  // before its evening, or a calendar the reader apps carry (src/hijri.ts)
+  // would drop must not stay on main, whoever wrote it.
   let hijriText: string[];
   try {
     const hijri = JSON.parse(await get(`${BASE}/hijri.json`)) as HijriFile;

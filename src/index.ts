@@ -41,3 +41,4 @@ import './authorities/mjc.js';
 
 export * from './core/index.js';
 export { diyanetCountry } from './authorities/diyanet.js';
+export * from './hijri.js';

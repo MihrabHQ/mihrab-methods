@@ -33,7 +33,16 @@ maintainer. Short on purpose; the depth is in [README.md](README.md),
   such a calendar's Ramadan as announced. `tools/hijri-check.ts` is what
   must hold of it (the moon, the month lengths, no sighting ahead of its
   evening); the tests run it on the checkout and the feed check on main.
-  After a change by hand, move `updated` on: apps take only a newer file. They stay outside (`MIHRAB_TABLES`, default `.tables`).
+  After a change by hand, move `updated` on: apps take only a newer file.
+- **`src/hijri.ts` is the reader installed apps carry** (the app copies it),
+  and it reads `main` for years after a release. So `hijri.json` only
+  grows: new calendars, new optional fields; never another meaning for a
+  field, never another `schema` number (a reader refuses it and stays on
+  what it has) — what would break the reader goes in a new file. And the
+  reader only learns: it may come to use a new optional field, never to
+  need one. `test/hijri.test.ts` reads a file that has grown every allowed
+  way; a better prediction for a month not printed yet goes in `predicted`,
+  which every reader already lays in, and needs no app update. They stay outside (`MIHRAB_TABLES`, default `.tables`).
 - **The feed's shape is a contract**: add fields to `certification.json`,
   a correction list or `hijri.json`, never rename or remove one; `schemas/` and
   `test/schemas.test.ts` hold it.
@@ -94,7 +103,7 @@ Report what you did not verify, and anything the maintainer must decide.
 | Method packs | `src/pack.ts`, `tools/packs.ts`, `scripts/packs-sign.mjs`, `packs/`, [docs/packs.md](docs/packs.md) |
 | Generated figures | `scripts/figures.mjs`, `scripts/readme.mjs` |
 | The live feed, checked daily | `tools/feed-check.ts` (`npm run feed-check`), `.github/workflows/feed.yml` |
-| Hijri calendars | `hijri.json`, `schemas/hijri.schema.json`, `tools/hijri-check.ts`, `tools/new-moon.ts` |
+| Hijri calendars | `hijri.json`, `src/hijri.ts` (the reader), `schemas/hijri.schema.json`, `tools/hijri-check.ts`, `tools/new-moon.ts` |
 
 ## 5. When something goes wrong after a merge
 
