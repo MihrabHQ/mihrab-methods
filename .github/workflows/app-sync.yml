@@ -17,6 +17,7 @@ on:
       - 'data/places/**'
       - 'certification.json'
       - 'hijri.json'
+      - 'src/hijri.ts'
   workflow_dispatch:
 
 permissions:
