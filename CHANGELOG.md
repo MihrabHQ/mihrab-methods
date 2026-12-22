@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.39.8 — 2026-12-22
+
+No method changed; no revision raised. The correction lists and the certification record as of 2026-12-22 (correction lists changed (1 file: data/corrections/mjc.json); the library changed (2 files: dist/cjs/data/generated/mjcCorrections.js, dist/esm/data/generated/mjcCorrections.js)).
+
 ## 1.39.7 — 2026-12-22
 
 No method changed; no revision raised. The correction lists and the certification record as of 2026-12-22 (the library changed (8 files: dist/cjs/hijri.d.ts, dist/cjs/hijri.js, dist/cjs/index.d.ts, dist/cjs/index.js, …); other changed (1 file: hijri.json); schemas changed (1 file: schemas/hijri.schema.json)).
