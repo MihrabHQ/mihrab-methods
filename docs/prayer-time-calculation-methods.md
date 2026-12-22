@@ -91,7 +91,7 @@ formulas in [the methods reference](methods.md).
 | [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 | **Sri Lanka** | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 | **Austria (IGGÖ)** | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
-| **South Africa (MJC)** | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 91.935 % | 30 | 1 Oct 2026 → 31 Dec 2026 |
+| **South Africa (MJC)** | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 93.010 % | 26 | 1 Oct 2026 → 31 Dec 2026 |
 
 28 of 28 methods certified; 0 of 83,735,925 times off the printed minute. Last checked 21 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 

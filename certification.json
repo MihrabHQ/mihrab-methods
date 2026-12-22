@@ -706,7 +706,7 @@
   },
   "mjc": {
     "certified": true,
-    "checkedAt": "2026-12-21",
+    "checkedAt": "2026-12-22",
     "places": 1,
     "checks": [
       {
@@ -714,7 +714,7 @@
         "places": 1,
         "times": 372,
         "off": 0,
-        "offWithoutCorrections": 30,
+        "offWithoutCorrections": 26,
         "from": "2026-10-01",
         "to": "2026-12-31"
       }
@@ -722,8 +722,8 @@
     "corrections": {
       "from": "2026-10-01",
       "to": "2026-12-31",
-      "entries": 30,
-      "sha256": "af5006afcc17e8fef26a37b55c9a1bc717ecf9d73ae75240b346a077bd109cc2"
+      "entries": 26,
+      "sha256": "4687ce4fa93e3f92f07b1e94a22a24faa902c8526faa633cacdd92d005ceb7c7"
     },
     "revision": 1
   }
