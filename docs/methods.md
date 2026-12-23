@@ -1000,10 +1000,12 @@ calculator many sites copy:
   Maghrib and Isha 18:00 local mean time), not iterated;
 - Cape Town at −33.9249°, 18.4241°; UTC+2; each time to the nearest minute.
 
-The method alone gives 342 of the 372 times read to the minute; the other 30,
-all Asr but three, a minute either side, are the correction list's. Held to
-the MJC's own published times for October and December 2026 (the page shows
-only the current month). It is an entry of its own because the MJC is the
+The method alone gives <!--fig:mjc.alonePct-->93.010<!--/fig--> % of the
+<!--fig:mjc.times-->372<!--/fig--> times read to the minute; the rest, a
+minute either side, are the correction list's
+(<!--fig:mjc.corrections-->26<!--/fig--> entries). Held to the MJC's own
+published times for October and December 2026 (the page shows only the
+current month). It is an entry of its own because the MJC is the
 body Cape Town's mosques follow; `defaultAuthorityFor` answers `mjc` within
 60 km of Cape Town and nowhere else in South Africa.
 

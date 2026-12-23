@@ -61,11 +61,11 @@ off is **zero**; a method at 99.9 % is not shipped.
 | [**Tunisia**](tunisia-prayer-times.md) | the Institute’s times | 258 | 984,165 | **0** | 99.278 % | 7,097 | 1 Jan 2025 → 31 Dec 2027 |
 | [**Saudi Arabia**](umm-al-qura-prayer-times.md) | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Norway**](norway-prayer-times.md) | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
-| **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
+| [**Maldives**](maldives-prayer-times.md) | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
-| **Sri Lanka** | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
-| **Austria (IGGÖ)** | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
-| **South Africa (MJC)** | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 93.010 % | 26 | 1 Oct 2026 → 31 Dec 2026 |
+| [**Sri Lanka**](sri-lanka-prayer-times.md) | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
+| [**Austria (IGGÖ)**](austria-iggo-prayer-times.md) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
+| [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 93.010 % | 26 | 1 Oct 2026 → 31 Dec 2026 |
 
 28 of 28 methods certified; 0 of 83,735,925 times off the printed minute. Last checked 22 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 

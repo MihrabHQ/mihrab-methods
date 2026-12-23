@@ -42,6 +42,10 @@ const GUIDE_PAGES = {
   saudi: 'umm-al-qura-prayer-times',
   norway: 'norway-prayer-times',
   oman: 'gulf-prayer-times',
+  maldives: 'maldives-prayer-times',
+  srilanka: 'sri-lanka-prayer-times',
+  iggo: 'austria-iggo-prayer-times',
+  mjc: 'cape-town-mjc-prayer-times',
 };
 
 function table(base = '', site = false) {

@@ -43,7 +43,7 @@ users are asking.
 | Asr | Shafi or Hanafi | `school` parameter | The timetable's own by default; Shafi'i or Hanafi on request |
 | Per-prayer offsets | Yes (`adjustments`) | Yes (`tune`) | No |
 | High-latitude rule | Your choice of several | Your choice (`latitudeAdjustmentMethod`) | The authority's own rule, where it has one; none for the standard conventions |
-| Other features | Qibla, sunnah times (midnight, last third of the night) | Qibla and Hijri calendar, as separate APIs | None of these |
+| Other features | Qibla, sunnah times (midnight, last third of the night) | Qibla and Hijri calendar, as separate APIs | None of these; the Hijri month starts some authorities print, as a feed |
 | Languages | JavaScript/TypeScript; sibling implementations in other languages | Any, over HTTP | TypeScript/JavaScript, Python, Swift, Kotlin, Dart; any over HTTP |
 | Licence | MIT | Free to call | MPL-2.0 |
 
@@ -92,7 +92,13 @@ for the same town.
   not the world.** Elsewhere it offers five standard conventions (MWL,
   ISNA, Egypt, Karachi, Umm al-Qura) without margins or a high-latitude
   rule; Adhan JS and AlAdhan offer more conventions and more control.
-- **No qibla, no Hijri calendar, no midnight or night-thirds.**
+- **No qibla, no Hijri calendar, no midnight or night-thirds.** Two
+  things come close and are not those: the Hijri month starts some
+  authorities print or announce are published as a feed
+  ([hijri.json](feed.md#hijrijson-the-hijri-month-starts-the-authorities-print)),
+  with no date conversion and no prediction of its own; and a time a
+  timetable itself prints beyond the six is on the answer (Iran's sunset
+  and midnight), for that authority only.
 - **Verified dates end.** Beyond the dates compared, an answer is marked
   `method-only`.
 

@@ -68,6 +68,63 @@ table's own clock where it keeps one no zone does (Morocco's GMT+1 until
 September 2026; some of Diyanet's). An app shows `printed` and schedules
 on `instant`; nothing needs rounding or converting.
 
+### Columns beyond the six
+
+Where a timetable prints more than the six times, the answer carries them
+as `extra`, each a time like the others (`instant`, `printed`, `basis`) and
+each held to its own printed column:
+
+```ts
+import { nearestPlace, timesFor } from 'mihrab-methods/tehran';
+
+const day = timesFor(nearestPlace('tehran', 35.69, 51.39)!.place, '2026-10-15');
+day.extra?.sunset.printed;     // Iran's timetable prints sunset apart from Maghrib,
+day.extra?.midnight.printed;   // and the night's midpoint
+```
+
+`extra` is absent where the timetable prints only the six. A second Asr a
+timetable prints (Wifaqul Ulama's Shafi'i, the All Ceylon Jamiyyathul
+Ulama's Hanafi) is not an extra: ask for it with `asr`, and its `basis`
+says it is the table's.
+
+### What is loaded, and what is certified
+
+```ts
+import { AUTHORITIES, PRAYER_KEYS, METHOD_REVISION, loadedAuthorityIds, isCertified, certifiedSpan, certificationOf } from 'mihrab-methods';
+
+AUTHORITIES;                 // every authority's id, in the order of the tables
+loadedAuthorityIds();        // those this bundle carries: all of them, or the entry points imported
+PRAYER_KEYS;                 // ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']
+METHOD_REVISION.tatarstan;   // the revision this build computes (a correction list belongs to one)
+isCertified('mjc');          // true only at 0 times off on every check
+certifiedSpan('mjc');        // { from, to }: the dates answered 'certified'; null if not certified
+certificationOf('mjc');      // the method's entry in certification.json: checks, places, corrections, revision
+```
+
+`methodInfo(authority)` gives the same record together with the method's
+description; these are the pieces, for an app that shows where its times
+stand or decides whether to take a newer list.
+
+### Hijri month starts
+
+The package also exports the reader of [`hijri.json`](feed.md#hijrijson-the-hijri-month-starts-the-authorities-print),
+the feed of the Hijri month starts some authorities print or announce. It
+fetches nothing: the app gets the file and hands it over.
+
+```ts
+import { parseHijriFeed, isNewerHijriFeed, hijriCalendarFor, hijriAnnouncementsOf, hijriCalendarName } from 'mihrab-methods';
+
+const feed = parseHijriFeed(json);                         // null if it cannot be honoured
+if (feed && isNewerHijriFeed(feed, have)) have = feed;     // keep a file only when it is newer
+const id = hijriCalendarFor(feed, { source, country });    // the calendar a reader follows by default, or null
+hijriAnnouncementsOf(feed, id);                            // [{ year, month, start: 'YYYY-MM-DD' }, …] as printed
+hijriCalendarName(feed, id, 'en');
+```
+
+`settleHijriStarts` lays printed months over an app's own predicted ones.
+This is a feed of what authorities printed, not a Hijri calendar: the
+library converts no dates and predicts no month of its own.
+
 ### Where no authority answers: `mihrab-methods/standard`
 
 For a point none of these authorities publishes for, an app that must
@@ -85,7 +142,9 @@ standardTimes({ lat: 48.86, lon: 2.35, date: '2026-10-15', tz: 'Europe/Paris' })
 `tz` is required: the library has no map of the world's zones, so the
 IANA zone the times are printed in is the caller's to give. `convention`
 is `mwl` (the default), `isna`, `egypt`, `karachi` or `ummalqura`
-(`STANDARD_CONVENTIONS` has their angles); `asr: 'hanafi'` gives two
+(`STANDARD_CONVENTIONS` has their angles, `STANDARD_CONVENTION_IDS` their
+names, and `standardConventionFor(country)` the one commonly used in a
+country, the Muslim World League's where none is known); `asr: 'hanafi'` gives two
 shadow lengths. The answer's `status` is always `calculated`, so it cannot
 be mistaken for a certified day. There are no margins and no high-latitude
 rule: where a twilight does not form the day's `times` is `null`.
@@ -150,6 +209,9 @@ expect — enough to prove a port matches, too small to be a timetable.
 [`ports/`](https://github.com/MihrabHQ/mihrab-methods/blob/main/ports/README.md) has the methods in Python, Swift, Kotlin and
 Dart, each with no dependencies and each held to that sample on every push.
 
+An app in JavaScript can also take a new revision of a method without a
+release, as a signed [method pack](packs.md).
+
 ## This repository
 
 ```sh
@@ -182,6 +244,8 @@ nothing.
 | `src/index.ts`, `src/<authority>.ts`, `src/locate.ts`, `src/standard.ts`, `src/core.ts` | The package's entry points |
 | `data/places/`, `data/corrections/`, `data/locate/` | The place lists and fitted points, the correction lists, the country outlines — embedded into the code by `scripts/embed.mjs` at build time |
 | `certification.json`, `schemas/` | The 100 % gate's record, and the schemas of the files apps read |
+| `hijri.json`, `src/hijri.ts`, `tools/hijri-check.ts` | The Hijri month starts authorities print, the reader apps carry, and the check a month passes before it is served ([feed.md](feed.md)) |
+| `packs/`, `src/pack.ts`, `tools/packs.ts` | Each method as signed code an app can take without a release ([packs.md](packs.md)) |
 | `tools/verify.ts`, `tools/certify.ts`, `tools/corrections.ts` | The day-by-day check against the timetables; the certification; the correction lists |
 | `tools/vectors.ts`, `test/vectors.json`, `docs/methods.md` | For ports: the sample and the written method |
 | `ports/` | The methods in Python, Swift, Kotlin and Dart, and each one's check against the sample |

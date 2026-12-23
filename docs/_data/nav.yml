@@ -55,6 +55,14 @@
       url: /iran-tehran-prayer-times/
     - title: Kazakhstan, Tatarstan & Russia
       url: /kazakhstan-russia-prayer-times/
+    - title: Maldives
+      url: /maldives-prayer-times/
+    - title: Sri Lanka (ACJU)
+      url: /sri-lanka-prayer-times/
+    - title: Austria (IGGÖ)
+      url: /austria-iggo-prayer-times/
+    - title: Cape Town (MJC)
+      url: /cape-town-mjc-prayer-times/
     - title: Diyanet worldwide in depth
       url: /diyanet.html
 - title: Reference
@@ -65,8 +73,10 @@
       url: /methods.html
     - title: Where each method stands
       url: /status.html
-    - title: Correction feed
+    - title: Correction and Hijri feed
       url: /feed.html
+    - title: Method packs
+      url: /packs.html
     - title: OpenAPI description
       url: /openapi.json
       external: true

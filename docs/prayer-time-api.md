@@ -61,6 +61,13 @@ further away than that; `asr=hanafi` or `asr=shafii` asks for an Asr by
 name (the default is the one the timetable prints); `strict=1` refuses a
 date outside the certified span instead of answering `method-only`.
 
+Where a timetable prints more than the six times, the answer has them
+under `extra`, in the same shape as `times`: Iran's `sunset` and
+`midnight`. `/v1/authority` also answers `publishedAs`: the body that
+republishes the authority's tables under its own name at that point, or
+`null` (Austria's IGGÖ has an entry of its own, `iggo`, so it is `null`
+there too).
+
 ## Places no authority here covers
 
 Where none of the <!--fig:total.methods-->28<!--/fig--> authorities publishes

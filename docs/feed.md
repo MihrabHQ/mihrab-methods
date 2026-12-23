@@ -47,6 +47,9 @@ points changes what it prints; `npm test` fails until certification.json
 names the current revision and list. `CHANGELOG.md` says what each
 revision changed in the output.
 
+A new *revision* of a method does not travel as a list: it is code, and
+reaches an installed app as a signed [method pack](packs.md).
+
 ## hijri.json: the Hijri month starts the authorities print
 
 Beside the certification record, `hijri.json` carries the Hijri calendars

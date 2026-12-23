@@ -98,7 +98,7 @@ is held to the same test vectors as the library on every push. For Swift
 Package Manager, add this repository directly (root [`Package.swift`](Package.swift)):
 
 ```swift
-.package(url: "https://github.com/MihrabHQ/mihrab-methods", from: "1.33.1")
+.package(url: "https://github.com/MihrabHQ/mihrab-methods", from: "1.39.0")
 ```
 
 Examples for TypeScript, React Native, Flutter, Android and iOS:
@@ -136,11 +136,11 @@ Coming from Adhan JS or AlAdhan?
 | [**Tunisia**](https://mihrabhq.github.io/mihrab-methods/tunisia-prayer-times/) | the Institute’s times | 258 | 984,165 | **0** | 99.278 % | 7,097 | 1 Jan 2025 → 31 Dec 2027 |
 | [**Saudi Arabia**](https://mihrabhq.github.io/mihrab-methods/umm-al-qura-prayer-times/) | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Norway**](https://mihrabhq.github.io/mihrab-methods/norway-prayer-times/) | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
-| **Maldives** | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
+| [**Maldives**](https://mihrabhq.github.io/mihrab-methods/maldives-prayer-times/) | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Oman**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
-| **Sri Lanka** | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
-| **Austria (IGGÖ)** | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
-| **South Africa (MJC)** | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 93.010 % | 26 | 1 Oct 2026 → 31 Dec 2026 |
+| [**Sri Lanka**](https://mihrabhq.github.io/mihrab-methods/sri-lanka-prayer-times/) | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
+| [**Austria (IGGÖ)**](https://mihrabhq.github.io/mihrab-methods/austria-iggo-prayer-times/) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
+| [**South Africa (MJC)**](https://mihrabhq.github.io/mihrab-methods/cape-town-mjc-prayer-times/) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 93.010 % | 26 | 1 Oct 2026 → 31 Dec 2026 |
 
 28 of 28 methods certified; 0 of 83,735,925 times off the printed minute. Last checked 22 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
 <!-- certification-table:end -->
@@ -195,6 +195,13 @@ It takes a list only for the revision the build computes, only when it is
 the list the record names, and only when its SHA-256 matches. Schemas, tags
 as fixed addresses and the details: [docs/feed.md](docs/feed.md).
 
+Two more things reach an installed app without a release. A new revision of
+a method is published as a signed **method pack**, code an app verifies and
+tests on the device before computing with it ([docs/packs.md](docs/packs.md)).
+And **`hijri.json`** carries the Hijri month starts some authorities print
+or announce, never a prediction, with its reader exported by the package
+([docs/feed.md](docs/feed.md#hijrijson-the-hijri-month-starts-the-authorities-print)).
+
 ## Usage
 
 <!-- usage:start -->
@@ -217,7 +224,8 @@ Counts only, to 2026-12-20, updated weekly (`scripts/stats.mjs`, history in [doc
 | [ports/](ports/README.md) | The methods in Python ([on PyPI](https://pypi.org/project/mihrab-methods/)), Swift, Kotlin and Dart, each held to `test/vectors.json` |
 | [docs/status.md](docs/status.md) | Per method: what is certified, what was set aside, what is not yet covered |
 | [docs/diyanet.md](docs/diyanet.md) | What Diyanet's worldwide tables add: Isha by country, midsummer, Türkiye's points, tables on their own clocks |
-| [docs/feed.md](docs/feed.md) | `certification.json` and the lists as a feed: schemas, hashes, revisions, tags |
+| [docs/feed.md](docs/feed.md) | `certification.json` and the lists as a feed: schemas, hashes, revisions, tags; `hijri.json`, the Hijri month starts authorities print |
+| [docs/packs.md](docs/packs.md) | Method packs: each method as signed code an app can take without a release, and what an app must check first |
 | [docs/legal.md](docs/legal.md) | Formulas and correction lists: why this can be used freely |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Adding an authority: 100 % or nothing |
 | [CHANGELOG.md](CHANGELOG.md) | Each version, and what each method revision changed in the output |

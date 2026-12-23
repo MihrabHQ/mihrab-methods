@@ -93,6 +93,10 @@ day.status;              // 'certified'
 <a class="card" href="{{ '/turkiye-takvimi-prayer-times/' | relative_url }}"><h3>Türkiye Takvimi</h3><p>namazvakti.com per-city temkin, Sabâh and 2027 year-before sun.</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/iran-tehran-prayer-times/' | relative_url }}"><h3>Iran (Tehran)</h3><p>Institute of Geophysics, University of Tehran sheets (Fajr, sunrise, Dhuhr, Maghrib).</p><span class="go">Read →</span></a>
 <a class="card" href="{{ '/kazakhstan-russia-prayer-times/' | relative_url }}"><h3>Kazakhstan, Tatarstan &amp; Russia</h3><p>DUMK, DUM RT and Central Muftiate timetables, Hanafi Asr and summer twilight.</p><span class="go">Read →</span></a>
+<a class="card" href="{{ '/maldives-prayer-times/' | relative_url }}"><h3>Maldives</h3><p>The Ministry of Islamic Affairs' table for every atoll, the same every year.</p><span class="go">Read →</span></a>
+<a class="card" href="{{ '/sri-lanka-prayer-times/' | relative_url }}"><h3>Sri Lanka (ACJU)</h3><p>All Ceylon Jamiyyathul Ulama zones, with the Shafi'i and the Hanafi Asr.</p><span class="go">Read →</span></a>
+<a class="card" href="{{ '/austria-iggo-prayer-times/' | relative_url }}"><h3>Austria (IGGÖ)</h3><p>IGGÖ's unified prayer times for nine cities, which are Diyanet's tables.</p><span class="go">Read →</span></a>
+<a class="card" href="{{ '/cape-town-mjc-prayer-times/' | relative_url }}"><h3>Cape Town (MJC)</h3><p>The Muslim Judicial Council's salaah times for Cape Town.</p><span class="go">Read →</span></a>
 </div>
 </div>
 </section>
@@ -107,6 +111,8 @@ day.status;              // 'certified'
 <li><a href="{{ '/methods.html' | relative_url }}"><b>Each method in words and formulas</b></a>, for ports to other languages</li>
 <li><a href="{{ '/status.html' | relative_url }}"><b>Where each method stands</b></a> — what is certified, what was set aside</li>
 <li><a href="{{ '/feed.html' | relative_url }}"><b>The correction lists as a feed</b></a> — keeping an installed app current</li>
+<li><a href="{{ '/feed.html' | relative_url }}#hijrijson-the-hijri-month-starts-the-authorities-print"><b>Hijri month starts</b></a> — the months authorities print or announce, as a feed</li>
+<li><a href="{{ '/packs.html' | relative_url }}"><b>Method packs</b></a> — a new revision of a method, taken by an app without a release</li>
 <li><a href="{{ '/legal.html' | relative_url }}"><b>Why this can be used freely</b></a></li>
 </ul>
 </div>

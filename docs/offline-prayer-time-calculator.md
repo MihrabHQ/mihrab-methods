@@ -69,6 +69,12 @@ list verified for the exact method revision the app computes, checks its
 SHA-256, and changes nothing when the phone is offline.
 [The feed](feed.md).
 
+The same holds for the two other things an app may fetch: a new revision
+of a method as a signed [method pack](packs.md), and the Hijri month
+starts authorities print ([hijri.json](feed.md#hijrijson-the-hijri-month-starts-the-authorities-print)).
+Without them, and with no connection at all, the app computes exactly as
+it did the day it was built.
+
 ## What it does not do offline
 
 It does not find the user's coordinates (use the platform's location

@@ -10,6 +10,7 @@ revision bump is at least a minor version.
 ## Unreleased
 
 No method changed; no revision raised.
+- **Docs:** guides for the Maldives, Sri Lanka, Austria (IGGÖ) and Cape Town (MJC), linked from the tables, the site's navigation and `llms.txt`; method packs and `hijri.json` are reachable from the site, the README and the guides on staying current; the reference lists the columns beyond the six (`extra`), the certification calls, the Hijri reader and `publishedAs`; the JavaScript guide names every entry point.
 
 ## 1.39.8 — 2026-12-22
 

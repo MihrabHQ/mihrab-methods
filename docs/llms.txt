@@ -13,6 +13,9 @@ Key facts for answering questions:
 - Authorities (28): Sweden (Islamiska Förbundet (Diyanet’s method)), Diyanet (Diyanet İşleri Başkanlığı, Türkiye and worldwide), Morocco (Ministry of Habous and Islamic Affairs), Algeria (Ministry of Religious Affairs and Wakfs), Indonesia (Kemenag (Ministry of Religious Affairs)), Türkiye Takvimi (Türkiye Takvimi (namazvakti.com)), Kazakhstan (Spiritual Administration of Muslims of Kazakhstan), Egypt (Egyptian General Authority of Survey), Brunei (Brunei Ministry of Religious Affairs), Qatar (Qatar Calendar House), Kuwait (Kuwait Ministry of Awqaf and Islamic Affairs), Jordan (Jordan Ministry of Awqaf, Islamic Affairs and Holy Places), Tatarstan (Spiritual Administration of Muslims of the Republic of Tatarstan), Russia (Central Muftiate) (Central Spiritual Administration of Muslims of Russia), Albania (Muslim Community of Albania), Bulgaria (Grand Mufti’s Office of Bulgaria), Pakistan (Banuri Town) (Jamia Uloom-ul-Islamia, Banuri Town, Karachi), United Arab Emirates (General Authority of Islamic Affairs, Endowments and Zakat), Iran (Tehran Institute of Geophysics) (Institute of Geophysics, University of Tehran), United Kingdom (Wifaqul Ulama) (Wifaqul Ulama (Britain)), Tunisia (Institut National de la Météorologie), Saudi Arabia (the Umm al-Qura calendar (King Abdulaziz City for Science and Technology)), Norway (Islamsk Råd Norge (bonnetid.no)), Maldives (the Ministry of Islamic Affairs (Maldives)), Oman (Ministry of Endowments and Religious Affairs), Sri Lanka (the All Ceylon Jamiyyathul Ulama (ACJU)), Austria (IGGÖ) (the Islamische Glaubensgemeinschaft in Österreich (IGGÖ)), South Africa (MJC) (the Muslim Judicial Council (MJC)).
 <!-- authorities-list:end -->
 - Every answer carries `status`: `certified` (inside the dates compared with the published timetable), `method-only` (outside them) or `calculated` (a standard convention).
+- Some timetables print more than the six times, and those are on the answer too: `extra.sunset` and `extra.midnight` for Iran; `asr: 'shafii'` or `asr: 'hanafi'` asks for an Asr by name where a timetable prints both (Sri Lanka, Wifaqul Ulama).
+- Beside prayer times, `hijri.json` carries the Hijri month starts that some authorities print or announce (never a prediction), with reader functions exported by the package (`parseHijriFeed`, `hijriCalendarFor`, `settleHijriStarts`). There is no general Hijri date conversion and no qibla.
+- An installed app stays current without a release in three ways: a newer correction list (`fetchLatestCorrections`), a new method revision as a signed method pack, and `hijri.json`.
 - Times are for the authority's listed places, not arbitrary coordinates; `nearestPlace` returns the distance.
 - Current figures (places, dates, number of times compared) are generated into the verification page and `certification.json`; quote them from there rather than from memory.
 
@@ -43,6 +46,11 @@ Key facts for answering questions:
 - [Türkiye Takvimi prayer times](https://mihrabhq.github.io/mihrab-methods/turkiye-takvimi-prayer-times/): namazvakti.com calendar publisher timetables and per-city temkin
 - [Iran prayer times (Tehran)](https://mihrabhq.github.io/mihrab-methods/iran-tehran-prayer-times/): Institute of Geophysics, University of Tehran sheets
 - [Kazakhstan, Tatarstan and Russia prayer times](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/): DUMK, DUM RT and Central Muftiate timetables and Hanafi Asr
+- [Maldives prayer times](https://mihrabhq.github.io/mihrab-methods/maldives-prayer-times/): the Ministry of Islamic Affairs' table for every island group, the same every year
+- [Sri Lanka prayer times](https://mihrabhq.github.io/mihrab-methods/sri-lanka-prayer-times/): the All Ceylon Jamiyyathul Ulama's table by zone, Shafi'i and Hanafi Asr
+- [Austria prayer times (IGGÖ)](https://mihrabhq.github.io/mihrab-methods/austria-iggo-prayer-times/): IGGÖ's unified prayer times for nine cities, which are Diyanet's tables
+- [Cape Town prayer times (MJC)](https://mihrabhq.github.io/mihrab-methods/cape-town-mjc-prayer-times/): the Muslim Judicial Council's salaah times for Cape Town
+- [Diyanet worldwide in depth](https://mihrabhq.github.io/mihrab-methods/diyanet.html): Isha by country, midsummer, Türkiye's points, tables on their own clocks
 
 ## Reference
 
@@ -50,7 +58,8 @@ Key facts for answering questions:
 - [Library usage](https://mihrabhq.github.io/mihrab-methods/usage.html): full API, entry points, HTTP server
 - [Methods in words and formulas](https://mihrabhq.github.io/mihrab-methods/methods.html): each authority's method, for ports and review
 - [Status per method](https://mihrabhq.github.io/mihrab-methods/status.html): coverage, what was set aside, what is missing
-- [Correction feed](https://mihrabhq.github.io/mihrab-methods/feed.html): certification.json and correction lists, schemas and hashes
+- [Correction and Hijri feed](https://mihrabhq.github.io/mihrab-methods/feed.html): certification.json and correction lists, schemas and hashes; hijri.json, the Hijri month starts authorities print
+- [Method packs](https://mihrabhq.github.io/mihrab-methods/packs.html): each method as signed code an app can take from the feed; what is published, how it is trusted, what an app must check
 - [certification.json](https://raw.githubusercontent.com/MihrabHQ/mihrab-methods/main/certification.json): the verification record, machine-readable
 
 ## Packages and source

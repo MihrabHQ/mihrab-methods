@@ -56,7 +56,8 @@ import { nearestPlace, timesFor } from 'mihrab-methods/indonesia';
 `mihrab-methods/sweden`, `/diyanet`, `/morocco`, `/algeria`, `/indonesia`,
 `/turkiyetakvimi`, `/kazakhstan`, `/egypt`, `/brunei`, `/qatar`, `/kuwait`,
 `/jordan`, `/tatarstan`, `/cdum`, `/albania`, `/bulgaria`, `/banuri`,
-`/uae`, `/tehran`, `/wifaq` and `/tunisia`; plain `mihrab-methods` loads
+`/uae`, `/tehran`, `/wifaq`, `/tunisia`, `/saudi`, `/norway`, `/maldives`,
+`/oman`, `/srilanka`, `/iggo` and `/mjc`; plain `mihrab-methods` loads
 all of them. [The full list of calls and entry points](usage.md).
 
 ## A month, an Asr by name, a method's details
@@ -126,6 +127,15 @@ const r = await fetchLatestCorrections({ authority: 'morocco' });
 
 This is the one call that touches the network, and only when you call it.
 [How the feed works](feed.md).
+
+Two more things reach an installed app the same way, each optional. A new
+**revision of a method** is published as a signed [method pack](packs.md):
+code the app fetches, verifies, tests on the device and then computes
+with, so a method that changed does not wait for a release. And
+[`hijri.json`](feed.md#hijrijson-the-hijri-month-starts-the-authorities-print)
+carries the Hijri month starts some authorities print or announce; the
+package exports its reader (`parseHijriFeed` and the rest:
+[reference](usage.md#hijri-month-starts)).
 
 More: [offline use](offline-prayer-time-calculator.md) ·
 [examples in other languages](examples.md) ·

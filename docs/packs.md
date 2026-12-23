@@ -1,3 +1,7 @@
+---
+description: Method packs - each authority's prayer-time method as one signed file of code that an installed app can take from the feed, test on the device and use without an app update.
+---
+
 # Method packs
 
 A method pack is one authority's method as a single file of code that an

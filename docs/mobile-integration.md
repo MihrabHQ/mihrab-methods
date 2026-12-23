@@ -93,6 +93,13 @@ Notes:
   ([the feed](feed.md)) fetches a newer correction list for the method
   revision your build computes, checks its hash, and applies it. It is
   optional; without it nothing is fetched at all.
+- **A new revision of a method without an app release:** a list cannot
+  carry that, a [method pack](packs.md) can — the method as signed
+  JavaScript the app fetches, verifies and tests on the device before
+  using it. The page is the contract; read all of it before running one.
+- **Hijri month starts:** the months some authorities print or announce
+  are a feed of their own, with a reader in the package
+  ([hijri.json](feed.md#hijrijson-the-hijri-month-starts-the-authorities-print)).
 - iOS limits an app to 64 pending local notifications, so schedule a
   rolling window and top it up when the app runs.
 
