@@ -63,7 +63,7 @@ each method.
 | [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 | [**Sri Lanka**](sri-lanka-prayer-times.md) | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Austria (IGGÖ)**](austria-iggo-prayer-times.md) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
-| [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 93.010 % | 26 | 1 Oct 2026 → 31 Dec 2026 |
+| [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 92.741 % | 27 | 1 Oct 2026 → 31 Dec 2026 |
 
 28 of 28 methods certified; 0 of 83,740,865 times off the printed minute. Last checked 22 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
@@ -793,8 +793,8 @@ places): the method gives <!--fig:iggo.alonePct-->99.981<!--/fig--> % alone, and
 ## South Africa (MJC)
 
 Certified over <!--fig:mjc.span-->1 Oct 2026 → 31 Dec 2026<!--/fig--> (<!--fig:mjc.check0.places-->1<!--/fig-->
-places): the method gives <!--fig:mjc.alonePct-->93.010<!--/fig--> % alone, and a list of
-<!--fig:mjc.corrections-->26<!--/fig--> corrections the rest.
+places): the method gives <!--fig:mjc.alonePct-->92.741<!--/fig--> % alone, and a list of
+<!--fig:mjc.corrections-->27<!--/fig--> corrections the rest.
 
 > **Research note, 2026-12-13** (not generated). The MJC's page shows the
 > current month only: December 2026 was read there, October 2026 from the
