@@ -4,7 +4,7 @@ then its correction list — what `timesFor` does in the TypeScript library.
 A place is a dict shaped like the library's `Place` (see docs/api.md):
 `authority`, `lat`, `lon`, `tz`, and where the list has them `ishaDeg`,
 `clock`, `prayerPoints`, `dipDeg`, `dipMaghribDeg`, `fajrMinutes`, `highland`,
-`twilightDip`, `afternoon`, `temkin`, `dipDegEarlier`, `dipDegUntil`.
+`twilightDip`, `afternoon`, `temkin`, `dipDegEarlier`, `dipDegFrom`, `dipDegUntil`.
 """
 import datetime
 import json
@@ -17,7 +17,7 @@ from . import methods
 
 PRAYERS = ('fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha')
 #: The method revisions this port reproduces. A correction list belongs to one revision.
-REVISIONS = {'sweden': 1, 'diyanet': 2, 'morocco': 3, 'algeria': 1, 'indonesia': 2, 'turkiyetakvimi': 2, 'kazakhstan': 1, 'egypt': 1, 'brunei': 1, 'qatar': 3, 'kuwait': 1, 'jordan': 1, 'tatarstan': 2, 'cdum': 1, 'albania': 1, 'bulgaria': 2, 'banuri': 1, 'uae': 1, 'tehran': 1, 'wifaq': 2, 'tunisia': 5, 'saudi': 1, 'norway': 1, 'maldives': 1, 'oman': 1, 'srilanka': 1, 'iggo': 1, 'mjc': 1}
+REVISIONS = {'sweden': 1, 'diyanet': 2, 'morocco': 3, 'algeria': 1, 'indonesia': 2, 'turkiyetakvimi': 2, 'kazakhstan': 1, 'egypt': 1, 'brunei': 1, 'qatar': 3, 'kuwait': 1, 'jordan': 1, 'tatarstan': 2, 'cdum': 1, 'albania': 1, 'bulgaria': 2, 'banuri': 1, 'uae': 1, 'tehran': 1, 'wifaq': 2, 'tunisia': 6, 'saudi': 1, 'norway': 1, 'maldives': 1, 'oman': 1, 'srilanka': 1, 'iggo': 1, 'mjc': 1}
 
 _UTC = datetime.timezone.utc
 
@@ -29,8 +29,8 @@ def _to_fixed(x):
 
 
 def _tunisia_twilight_dip(place, year):
-    """Tunisia's allowance at Fajr and Isha in a year: the earlier one up to its last year."""
-    if place.get('dipDegEarlier') is not None and place.get('dipDegUntil') is not None and year <= place['dipDegUntil']:
+    """Tunisia's allowance at Fajr and Isha in a year: the earlier one from its first year to its last."""
+    if place.get('dipDegEarlier') is not None and place.get('dipDegUntil') is not None and year <= place['dipDegUntil'] and year >= place.get('dipDegFrom', year):
         return place['dipDegEarlier']
     return place.get('dipDeg') or 0
 

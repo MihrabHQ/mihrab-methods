@@ -45,6 +45,7 @@ for c in cases {
     place.temkin = (p["temkin"] as? NSNumber)?.doubleValue
     place.dipDegEarlier = (p["dipDegEarlier"] as? NSNumber)?.doubleValue
     place.dipDegUntil = (p["dipDegUntil"] as? NSNumber)?.intValue
+    place.dipDegFrom = (p["dipDegFrom"] as? NSNumber)?.intValue
     place.dipDeg = (p["dipDeg"] as? NSNumber)?.doubleValue
     place.dipMaghribDeg = (p["dipMaghribDeg"] as? NSNumber)?.doubleValue
     place.fajrMinutes = (p["fajrMinutes"] as? NSNumber)?.doubleValue

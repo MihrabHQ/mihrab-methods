@@ -55,7 +55,7 @@ const FILES = {
   uaeZones: ['data/places/uaeZones.json', '{ id: number; name: string; lat: number; lon: number; dipEast: number; dipWest: number; morningMinutes: number }[]'],
   tehranCities: ['data/places/tehranCities.json', '{ id: number; name: string; lat: number; lon: number }[]'],
   wifaqTowns: ['data/places/wifaqTowns.json', '{ id: number; name: string; lat: number; lon: number; country: string }[]'],
-  tunisiaPlaces: ['data/places/tunisiaPlaces.json', '{ id: number; name: string; lat: number; lon: number; dip: number; dipSunset: number; dipEarlier?: number; dipEarlierUntil?: number }[]'],
+  tunisiaPlaces: ['data/places/tunisiaPlaces.json', '{ id: number; name: string; lat: number; lon: number; dip: number; dipSunset: number; dipEarlier?: number; dipEarlierFrom?: number; dipEarlierUntil?: number }[]'],
   saudiCities: ['data/places/saudiCities.json', '{ id: number; name: string; nameAr: string; lat: number; lon: number }[]'],
   norwayPlaces: ['data/places/norwayPlaces.json', '{ id: string; name: string; lat: number; lon: number }[]'],
   maldivesGroups: ['data/places/maldivesGroups.json', '{ id: number; name: string; atoll: string; lat: number; lon: number; minutes: number[] }[]'],

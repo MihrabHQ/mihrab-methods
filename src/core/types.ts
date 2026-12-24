@@ -31,8 +31,10 @@ export type Place = {
   dipDeg?: number;
   /** Morocco: the horizon's dip westward, at Maghrib (fitted per city). */
   dipMaghribDeg?: number;
-  /** Tunisia: the allowance at Fajr and Isha the authority used up to and including `dipDegUntil` (a year), where it later changed. */
+  /** Tunisia: the allowance at Fajr and Isha the authority used up to and including `dipDegUntil` (a year), where it was another one. */
   dipDegEarlier?: number;
+  /** The first year `dipDegEarlier` applies to, where it did not from the start. */
+  dipDegFrom?: number;
   /** The last year `dipDegEarlier` applies to. */
   dipDegUntil?: number;
   /**

@@ -688,10 +688,10 @@ twenty-six places, then at all 258 of the delegations it gives times for.
   shadow, in plain geometry (no refraction).
 - **Fajr** and **Isha** at 18°, the sun taken at each time's own moment
   (iterated) — **the moment on the place's mean-time clock, read as UT**:
-  the sun of `t + 4 × longitude` minutes, 36 minutes on at Tunis — and,
-  through 2026, **the horizon lowered by the place's allowance**: the dip
-  of its height, 0.06° on the coast, 0.5° at Béja and Tataouine, 0.88° at
-  Le Kef. **From 2027 Fajr and Isha are at a plain 18° everywhere.**
+  the sun of `t + 4 × longitude` minutes, 36 minutes on at Tunis — and
+  **the horizon lowered by the place's allowance**: the dip of its
+  height, 0.06° on the coast, 0.5° at Béja and Tataouine, 0.88° at
+  Le Kef.
 - **Maghrib** two minutes after sunset; sunset with the sun's centre
   0.8333° below the horizon, lowered by the place's allowance at sunset
   (every year), the sun at its own moment as above.
@@ -701,17 +701,20 @@ twenty-six places, then at all 258 of the delegations it gives times for.
   against anything.
 
 Each place is computed at its own point with its own allowance
-(`data/places/tunisiaPlaces.json`). The allowance at Fajr and Isha has an
-end: Kairouan and Sidi Bouzid lost theirs in 2026, and every other place
-in 2027 — the first days the Institute gave for 2027 are a plain 18°
-everywhere, up to five minutes from what the allowance gives at the high
-places. So each place carries the earlier allowance and the last year it
-applies to (`Place.dipDegEarlier`, `Place.dipDegUntil`: 2025 for those
-two, 2026 for the rest), its present one being none (`dipDeg` 0), and the
-allowance at sunset apart (`dipMaghribDeg`), which did not change
-(revision 3). The method alone is on the Institute's minute for 98.97 % of
-its times and never more than a minute from it; the correction list has
-the rest.
+(`data/places/tunisiaPlaces.json`): `dipDeg` at Fajr and Isha,
+`dipMaghribDeg` at sunset.
+
+**The allowance at Fajr and Isha** (revision 6). It holds in every year at
+every place but twenty in one year: Kairouan, Sidi Bouzid and eighteen
+delegations around them were given a plain 18° through 2026, their sunset
+unchanged (`Place.dipDegEarlier` 0, from `Place.dipDegFrom` to
+`Place.dipDegUntil`, both 2026; the two towns had the allowance in 2025,
+the only ones of the twenty read for it). The first
+answers the Institute gave for 2027, in November and December 2026, were a
+plain 18° everywhere, up to eight minutes from the allowance at the high
+places in June, and revisions 3 to 5 followed them. By 24 December 2026 it
+had changed them: its 2027 has the allowance at every place, those twenty
+included.
 
 **The sun changes in 2027** (revision 4, `TUNISIA_SUN_FROM`). The
 Institute's 2027 times stand up to four seconds later than the sun above
@@ -1000,10 +1003,10 @@ calculator many sites copy:
   Maghrib and Isha 18:00 local mean time), not iterated;
 - Cape Town at −33.9249°, 18.4241°; UTC+2; each time to the nearest minute.
 
-The method alone gives <!--fig:mjc.alonePct-->93.010<!--/fig--> % of the
+The method alone gives <!--fig:mjc.alonePct-->92.741<!--/fig--> % of the
 <!--fig:mjc.times-->372<!--/fig--> times read to the minute; the rest, a
 minute either side, are the correction list's
-(<!--fig:mjc.corrections-->26<!--/fig--> entries). Held to the MJC's own
+(<!--fig:mjc.corrections-->27<!--/fig--> entries). Held to the MJC's own
 published times for October and December 2026 (the page shows only the
 current month). It is an entry of its own because the MJC is the
 body Cape Town's mosques follow; `defaultAuthorityFor` answers `mjc` within

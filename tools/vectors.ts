@@ -48,9 +48,10 @@ const PICK: Record<string, string[]> = {
  * 2026 sun on 2027's dates, and a leap year's dates on either side of 29 February — and 2026's correction
  * for the same day of the year, before the list's span and after it); and Qatar's
  * kept table (before 1448, Ramadan's Maghrib, the September minutes, 29 February); and Tunisia's change of
- * sun on 1 January 2027 (the last day of the old sun, the first and a midsummer day of the new).
+ * sun on 1 January 2027 (the last day of the old sun, the first and a midsummer day of the new), and at Kairouan the
+ * one year without the allowance at Fajr and Isha, 2026, with the days on either side of it.
  */
-const EDGES: Record<string, string[]> = { 'wifaq:25': ['2026-08-02'], 'bulgaria:2': ['2025-02-24', '2027-02-04', '2027-03-15', '2028-02-29', '2028-12-31'], 'qatar:3': ['2026-03-01', '2026-06-15', '2026-09-13', '2026-09-17', '2027-02-08', '2027-03-08', '2027-03-09', '2027-09-27', '2028-02-29'], 'tunisia:1': ['2026-12-31', '2027-01-01', '2027-06-21'], 'norway:NO5501': ['2026-03-29', '2026-04-20', '2026-04-27', '2026-08-20', '2026-08-27', '2026-11-10', '2027-01-25'], 'norway:NO5634': ['2026-03-28', '2026-09-06', '2026-09-07'], 'norway:NO1804': ['2026-05-10', '2027-01-16', '2027-01-17'], 'norway:NO2100': ['2026-06-21'], 'norway:NO0301': ['2026-05-20', '2026-06-21', '2026-07-25'], 'norway:NO4623': ['2026-04-11', '2026-04-12', '2026-05-01'], 'maldives:57': ['2026-11-24', '2027-02-28', '2027-03-01', '2028-02-29', '2028-03-01'], 'maldives:82': ['2026-09-26', '2027-03-20'], 'oman:0': ['2026-12-31', '2027-01-01', '2028-02-29'], 'oman:73': ['2026-06-21'], 'tatarstan:14': ['2027-05-08', '2027-05-09', '2027-05-10', '2027-08-04'] };
+const EDGES: Record<string, string[]> = { 'wifaq:25': ['2026-08-02'], 'bulgaria:2': ['2025-02-24', '2027-02-04', '2027-03-15', '2028-02-29', '2028-12-31'], 'qatar:3': ['2026-03-01', '2026-06-15', '2026-09-13', '2026-09-17', '2027-02-08', '2027-03-08', '2027-03-09', '2027-09-27', '2028-02-29'], 'tunisia:1': ['2026-12-31', '2027-01-01', '2027-06-21'], 'tunisia:13': ['2025-12-31', '2026-01-01', '2026-12-31', '2027-01-01', '2027-06-21'], 'norway:NO5501': ['2026-03-29', '2026-04-20', '2026-04-27', '2026-08-20', '2026-08-27', '2026-11-10', '2027-01-25'], 'norway:NO5634': ['2026-03-28', '2026-09-06', '2026-09-07'], 'norway:NO1804': ['2026-05-10', '2027-01-16', '2027-01-17'], 'norway:NO2100': ['2026-06-21'], 'norway:NO0301': ['2026-05-20', '2026-06-21', '2026-07-25'], 'norway:NO4623': ['2026-04-11', '2026-04-12', '2026-05-01'], 'maldives:57': ['2026-11-24', '2027-02-28', '2027-03-01', '2028-02-29', '2028-03-01'], 'maldives:82': ['2026-09-26', '2027-03-20'], 'oman:0': ['2026-12-31', '2027-01-01', '2028-02-29'], 'oman:73': ['2026-06-21'], 'tatarstan:14': ['2027-05-08', '2027-05-09', '2027-05-10', '2027-08-04'] };
 
 function dates(from: string, to: string): string[] {
   const a = Date.parse(from), b = Date.parse(to);
@@ -72,7 +73,7 @@ for (const a of AUTHORITIES) {
     for (const date of [...dates(span.from, span.to), ...(EDGES[place.id] ?? [])]) {
       const t = timesFor(place, date);
       const p: Partial<Place> = { id: place.id, name: place.name, lat: place.lat, lon: place.lon, tz: place.tz };
-      for (const k of ['dipDeg', 'dipMaghribDeg', 'fajrMinutes', 'highland', 'twilightDip', 'afternoon', 'ishaDeg', 'clock', 'temkin', 'dipDegEarlier', 'dipDegUntil', 'prayerMinutes'] as const) if (place[k] !== undefined) (p as Record<string, unknown>)[k] = place[k];
+      for (const k of ['dipDeg', 'dipMaghribDeg', 'fajrMinutes', 'highland', 'twilightDip', 'afternoon', 'ishaDeg', 'clock', 'temkin', 'dipDegEarlier', 'dipDegFrom', 'dipDegUntil', 'prayerMinutes'] as const) if (place[k] !== undefined) (p as Record<string, unknown>)[k] = place[k];
       if (place.prayerPoints) (p as Record<string, unknown>).prayerPoints = { [date.slice(0, 4)]: place.prayerPoints[date.slice(0, 4)] ?? Object.values(place.prayerPoints)[0] };
       out.cases.push({
         place: p,

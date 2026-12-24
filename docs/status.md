@@ -56,16 +56,16 @@ each method.
 | [**United Arab Emirates**](gulf-prayer-times.md) | the Authority’s times | 41 | 179,580 | **0** | 98.221 % | 3,036 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Iran (Tehran Institute of Geophysics)**](iran-tehran-prayer-times.md) | the Institute of Geophysics’ sheets | 31 | 90,520 | **0** | 99.002 % | 903 | 21 Mar 2025 → 20 Mar 2027 |
 | [**United Kingdom (Wifaqul Ulama)**](wifaqul-ulama-prayer-times.md) | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
-| [**Tunisia**](tunisia-prayer-times.md) | the Institute’s times | 258 | 984,165 | **0** | 99.278 % | 7,097 | 1 Jan 2025 → 31 Dec 2027 |
+| [**Tunisia**](tunisia-prayer-times.md) | the Institute’s times | 258 | 989,105 | **0** | 99.083 % | 9,064 | 1 Jan 2025 → 31 Dec 2027 |
 | [**Saudi Arabia**](umm-al-qura-prayer-times.md) | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Norway**](norway-prayer-times.md) | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Maldives**](maldives-prayer-times.md) | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 | [**Sri Lanka**](sri-lanka-prayer-times.md) | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Austria (IGGÖ)**](austria-iggo-prayer-times.md) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
-| [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 93.010 % | 26 | 1 Oct 2026 → 31 Dec 2026 |
+| [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 92.741 % | 27 | 1 Oct 2026 → 31 Dec 2026 |
 
-28 of 28 methods certified; 0 of 83,735,925 times off the printed minute. Last checked 22 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 83,740,865 times off the printed minute. Last checked 22 December 2026. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -627,8 +627,8 @@ towns): the method gives <!--fig:wifaq.alonePct-->98.625<!--/fig--> % alone, and
 ## Tunisia
 
 Certified over <!--fig:tunisia.span-->1 Jan 2025 → 31 Dec 2027<!--/fig--> (<!--fig:tunisia.check0.places-->258<!--/fig-->
-places): the method gives <!--fig:tunisia.alonePct-->99.278<!--/fig--> % alone, and a list of
-<!--fig:tunisia.corrections-->7,097<!--/fig--> corrections the rest.
+places): the method gives <!--fig:tunisia.alonePct-->99.083<!--/fig--> % alone, and a list of
+<!--fig:tunisia.corrections-->9,064<!--/fig--> corrections the rest.
 
 > **Research note, 2026-11-12** (not generated). The Institute answers for
 > a governorate and a delegation, a day at a time; the reference here is a
@@ -655,6 +655,14 @@ places): the method gives <!--fig:tunisia.alonePct-->99.278<!--/fig--> % alone, 
 > is 97.2–97.3 %; NOAA's is 99.0–99.1 % there and 97.5 % in 2027. Revision
 > 4 takes it from 2027. Truncating the equation of time, or reading it
 > from a table every 1–20 days, were tried and come nowhere near.
+>
+> **Research note, 2026-12-24** (not generated). The Institute changed its
+> 2027 after it was first read: Fajr and Isha, a plain 18° everywhere in
+> its answers of November and early December, have each place's allowance
+> again, the one Kairouan, Sidi Bouzid and the delegations around them had
+> lost in 2026 included. Dhuhr, Asr, Maghrib and the days before 2027 are
+> as they were. The whole of 2027 was read again at every place, and
+> revision 6 is held to that reading.
 
 ## Saudi Arabia
 
@@ -785,8 +793,8 @@ places): the method gives <!--fig:iggo.alonePct-->99.981<!--/fig--> % alone, and
 ## South Africa (MJC)
 
 Certified over <!--fig:mjc.span-->1 Oct 2026 → 31 Dec 2026<!--/fig--> (<!--fig:mjc.check0.places-->1<!--/fig-->
-places): the method gives <!--fig:mjc.alonePct-->93.010<!--/fig--> % alone, and a list of
-<!--fig:mjc.corrections-->26<!--/fig--> corrections the rest.
+places): the method gives <!--fig:mjc.alonePct-->92.741<!--/fig--> % alone, and a list of
+<!--fig:mjc.corrections-->27<!--/fig--> corrections the rest.
 
 > **Research note, 2026-12-13** (not generated). The MJC's page shows the
 > current month only: December 2026 was read there, October 2026 from the

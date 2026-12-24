@@ -27,7 +27,7 @@ function buildPlaces(): Place[] {
       dipDeg: p.dip,
       dipMaghribDeg: p.dipSunset,
       ...(p.dipEarlier !== undefined && p.dipEarlierUntil !== undefined
-        ? { dipDegEarlier: p.dipEarlier, dipDegUntil: p.dipEarlierUntil }
+        ? { dipDegEarlier: p.dipEarlier, dipDegUntil: p.dipEarlierUntil, ...(p.dipEarlierFrom !== undefined ? { dipDegFrom: p.dipEarlierFrom } : {}) }
         : {}),
     };
   });
