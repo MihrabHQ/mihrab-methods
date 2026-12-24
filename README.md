@@ -231,7 +231,12 @@ Counts only, to 2026-12-20, updated weekly (`scripts/stats.mjs`, history in [doc
 | [CHANGELOG.md](CHANGELOG.md) | Each version, and what each method revision changed in the output |
 
 The Mihrab app computes these methods on the phone; a method that improves
-here goes back as the same file in Mihrab's `src/providers/`.
+here goes back as the same file in Mihrab's `src/providers/`. For the
+terminal and homelab, [mihrab-cli](https://github.com/MihrabHQ/mihrab-cli)
+wraps this library as an offline-first CLI, status-bar widget (Waybar,
+Polybar, tmux, Starship), and self-hosted Docker / Home Assistant /
+Nextcloud / OpenSubsonic server (paired with
+[mihrab-nextcloud](https://github.com/MihrabHQ/mihrab-nextcloud)).
 
 News of both is posted on Instagram: [@mihrabhq](https://www.instagram.com/mihrabhq).
 
