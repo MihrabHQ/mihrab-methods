@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.40.0 — 2026-12-24
+
 - **Tunisia, revision 6** (`tunisia`): Fajr and Isha keep each place's horizon allowance in 2027. The Institut National de la Météorologie's first answers for 2027 were a plain 18° everywhere, and revisions 3 to 5 followed them; by 24 December 2026 it had changed them, and its 2027 has the allowance again at every place. From 1 January 2027 Fajr is earlier and Isha later than revision 5 gave: about a minute on the coast, four to five in the highlands, up to eight there in June. No time before 2027 changes, nor any Dhuhr, Asr or Maghrib. `Place` gains `dipDegFrom`, the first year `dipDegEarlier` applies to (twenty places around Kairouan and Sidi Bouzid, a plain 18° in 2026 alone). `REVISIONS` has `tunisia: 6` in every port.
 
 ## 1.39.9 — 2026-12-23
