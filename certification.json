@@ -522,15 +522,15 @@
   },
   "tunisia": {
     "certified": true,
-    "checkedAt": "2026-12-22",
+    "checkedAt": "2026-12-24",
     "places": 258,
     "checks": [
       {
         "tables": "Tunisia — the Institute’s times",
         "places": 258,
-        "times": 984165,
+        "times": 989105,
         "off": 0,
-        "offWithoutCorrections": 7097,
+        "offWithoutCorrections": 9064,
         "from": "2025-01-01",
         "to": "2027-12-31"
       }
@@ -538,10 +538,10 @@
     "corrections": {
       "from": "2025-01-01",
       "to": "2027-12-31",
-      "entries": 7097,
-      "sha256": "557468b036ff5de0420e499fa5831e8608b556cf66f91d5914ab070761f293a5"
+      "entries": 9064,
+      "sha256": "bc7bd90ddf569df04ff9c91e29645f08985c46440179382ce36d729cdba727d1"
     },
-    "revision": 5
+    "revision": 6
   },
   "saudi": {
     "certified": true,

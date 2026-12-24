@@ -12,7 +12,7 @@ websites.** Unlike generic prayer-time calculators, Mihrab Methods
 reproduces the calculation methods of recognised Islamic authorities — a
 ministry's, a muftiate's, a council of scholars' — and checks every result
 against the timetables they publish: <!--fig:total.off-->0<!--/fig--> of
-<!--fig:total.times-->83,735,925<!--/fig--> times off the printed minute, across
+<!--fig:total.times-->83,740,865<!--/fig--> times off the printed minute, across
 <!--fig:total.methods-->28<!--/fig--> methods. Free for any app, site or
 mosque to use.
 
@@ -133,7 +133,7 @@ Coming from Adhan JS or AlAdhan?
 | [**United Arab Emirates**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Authority’s times | 41 | 179,580 | **0** | 98.221 % | 3,036 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Iran (Tehran Institute of Geophysics)**](https://mihrabhq.github.io/mihrab-methods/iran-tehran-prayer-times/) | the Institute of Geophysics’ sheets | 31 | 90,520 | **0** | 99.002 % | 903 | 21 Mar 2025 → 20 Mar 2027 |
 | [**United Kingdom (Wifaqul Ulama)**](https://mihrabhq.github.io/mihrab-methods/wifaqul-ulama-prayer-times/) | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
-| [**Tunisia**](https://mihrabhq.github.io/mihrab-methods/tunisia-prayer-times/) | the Institute’s times | 258 | 984,165 | **0** | 99.278 % | 7,097 | 1 Jan 2025 → 31 Dec 2027 |
+| [**Tunisia**](https://mihrabhq.github.io/mihrab-methods/tunisia-prayer-times/) | the Institute’s times | 258 | 989,105 | **0** | 99.083 % | 9,064 | 1 Jan 2025 → 31 Dec 2027 |
 | [**Saudi Arabia**](https://mihrabhq.github.io/mihrab-methods/umm-al-qura-prayer-times/) | the Umm al-Qura calendar’s times | 173 | 757,740 | **0** | 99.663 % | 2,552 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Norway**](https://mihrabhq.github.io/mihrab-methods/norway-prayer-times/) | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Maldives**](https://mihrabhq.github.io/mihrab-methods/maldives-prayer-times/) | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
@@ -142,7 +142,7 @@ Coming from Adhan JS or AlAdhan?
 | [**Austria (IGGÖ)**](https://mihrabhq.github.io/mihrab-methods/austria-iggo-prayer-times/) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 | [**South Africa (MJC)**](https://mihrabhq.github.io/mihrab-methods/cape-town-mjc-prayer-times/) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 93.010 % | 26 | 1 Oct 2026 → 31 Dec 2026 |
 
-28 of 28 methods certified; 0 of 83,735,925 times off the printed minute. Last checked 22 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 83,740,865 times off the printed minute. Last checked 22 December 2026. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
 <!-- certification-table:end -->
 
 "By the method alone" is the formula without its correction list. The list

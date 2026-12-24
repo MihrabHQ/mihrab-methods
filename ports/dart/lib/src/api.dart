@@ -14,7 +14,7 @@ enum Authority { sweden, diyanet, morocco, algeria, indonesia, turkiyetakvimi, k
 enum Prayer { fajr, sunrise, dhuhr, asr, maghrib, isha }
 
 /// The method revisions this port reproduces. A correction list belongs to one revision.
-const Map<String, int> revisions = {'sweden': 1, 'diyanet': 2, 'morocco': 3, 'algeria': 1, 'indonesia': 2, 'turkiyetakvimi': 2, 'kazakhstan': 1, 'egypt': 1, 'brunei': 1, 'qatar': 3, 'kuwait': 1, 'jordan': 1, 'tatarstan': 2, 'cdum': 1, 'albania': 1, 'bulgaria': 2, 'banuri': 1, 'uae': 1, 'tehran': 1, 'wifaq': 2, 'tunisia': 5, 'saudi': 1, 'norway': 1, 'maldives': 1, 'oman': 1, 'srilanka': 1, 'iggo': 1, 'mjc': 1};
+const Map<String, int> revisions = {'sweden': 1, 'diyanet': 2, 'morocco': 3, 'algeria': 1, 'indonesia': 2, 'turkiyetakvimi': 2, 'kazakhstan': 1, 'egypt': 1, 'brunei': 1, 'qatar': 3, 'kuwait': 1, 'jordan': 1, 'tatarstan': 2, 'cdum': 1, 'albania': 1, 'bulgaria': 2, 'banuri': 1, 'uae': 1, 'tehran': 1, 'wifaq': 2, 'tunisia': 6, 'saudi': 1, 'norway': 1, 'maldives': 1, 'oman': 1, 'srilanka': 1, 'iggo': 1, 'mjc': 1};
 
 /// One change of a table's own clock: from a date on, minutes east of UTC.
 class ClockChange {
@@ -55,9 +55,9 @@ class Place {
   /// Türkiye Takvimi: the city's temkin, minutes.
   final double? temkin;
 
-  /// Tunisia: the allowance at Fajr and Isha up to and including the year [dipDegUntil].
+  /// Tunisia: the allowance at Fajr and Isha up to and including the year [dipDegUntil], from [dipDegFrom] where that is given.
   final double? dipDegEarlier;
-  final int? dipDegUntil;
+  final int? dipDegUntil, dipDegFrom;
 
   const Place({
     required this.authority,
@@ -77,6 +77,7 @@ class Place {
     this.temkin,
     this.dipDegEarlier,
     this.dipDegUntil,
+    this.dipDegFrom,
   });
 }
 
@@ -263,7 +264,7 @@ Day? timesFor(Place place, String date, {int? zoneOffsetMinutes, CorrectionList?
     case Authority.tunisia:
       final earlier = place.dipDegEarlier;
       final until = place.dipDegUntil;
-      final twilight = (earlier != null && until != null && year <= until) ? earlier : (place.dipDeg ?? 0.0);
+      final twilight = (earlier != null && until != null && year <= until && year >= (place.dipDegFrom ?? year)) ? earlier : (place.dipDeg ?? 0.0);
       t = tunisiaMinutes(place.lat, place.lon, year, month0, day, asrShadow: asrShadow, dipDeg: twilight, dipSunsetDeg: place.dipMaghribDeg);
       break;
     case Authority.wifaq:

@@ -146,6 +146,7 @@ fun main(args: Array<String>) {
             temkin = p["temkin"] as Double?,
             dipDegEarlier = p["dipDegEarlier"] as Double?,
             dipDegUntil = (p["dipDegUntil"] as Double?)?.toInt(),
+            dipDegFrom = (p["dipDegFrom"] as Double?)?.toInt(),
         )
         val date = c["date"] as String
         val want = c["printed"]?.let(::obj)

@@ -11,7 +11,7 @@ public enum Prayer: String, CaseIterable {
 }
 
 /// The method revisions this port reproduces. A correction list belongs to one revision.
-public let REVISIONS: [String: Int] = ["sweden": 1, "diyanet": 2, "morocco": 3, "algeria": 1, "indonesia": 2, "turkiyetakvimi": 2, "kazakhstan": 1, "egypt": 1, "brunei": 1, "qatar": 3, "kuwait": 1, "jordan": 1, "tatarstan": 2, "cdum": 1, "albania": 1, "bulgaria": 2, "banuri": 1, "uae": 1, "tehran": 1, "wifaq": 2, "tunisia": 5, "saudi": 1, "norway": 1, "maldives": 1, "oman": 1, "srilanka": 1, "iggo": 1, "mjc": 1]
+public let REVISIONS: [String: Int] = ["sweden": 1, "diyanet": 2, "morocco": 3, "algeria": 1, "indonesia": 2, "turkiyetakvimi": 2, "kazakhstan": 1, "egypt": 1, "brunei": 1, "qatar": 3, "kuwait": 1, "jordan": 1, "tatarstan": 2, "cdum": 1, "albania": 1, "bulgaria": 2, "banuri": 1, "uae": 1, "tehran": 1, "wifaq": 2, "tunisia": 6, "saudi": 1, "norway": 1, "maldives": 1, "oman": 1, "srilanka": 1, "iggo": 1, "mjc": 1]
 
 /// A place as the library's lists have it (data/places). Use the coordinates
 /// exactly as the list gives them: the correction lists are looked up by them.
@@ -40,9 +40,10 @@ public struct Place {
     public var afternoon: (Double, Double)?
     /// Türkiye Takvimi: the city's temkin, minutes.
     public var temkin: Double?
-    /// Tunisia: the allowance at Fajr and Isha up to and including the year `dipDegUntil`.
+    /// Tunisia: the allowance at Fajr and Isha up to and including the year `dipDegUntil`, from `dipDegFrom` where that is given.
     public var dipDegEarlier: Double?
     public var dipDegUntil: Int?
+    public var dipDegFrom: Int?
 
     public init(authority: Authority, lat: Double, lon: Double, tz: String) {
         self.authority = authority
@@ -239,7 +240,7 @@ public func timesFor(_ place: Place, _ date: String, corrections: CorrectionList
         t = saudiMinutes(place.lat, place.lon, year, month0, day, asrShadow: asrShadow)
     case .tunisia:
         let twilight: Double
-        if let earlier = place.dipDegEarlier, let until = place.dipDegUntil, year <= until {
+        if let earlier = place.dipDegEarlier, let until = place.dipDegUntil, year <= until, year >= (place.dipDegFrom ?? year) {
             twilight = earlier
         } else {
             twilight = place.dipDeg ?? 0

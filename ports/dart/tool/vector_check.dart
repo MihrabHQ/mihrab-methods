@@ -50,6 +50,7 @@ void main(List<String> args) {
       temkin: (p['temkin'] as num?)?.toDouble(),
       dipDegEarlier: (p['dipDegEarlier'] as num?)?.toDouble(),
       dipDegUntil: (p['dipDegUntil'] as num?)?.toInt(),
+      dipDegFrom: (p['dipDegFrom'] as num?)?.toInt(),
     );
     final date = c['date'] as String;
     final want = c['printed'] as Map<String, dynamic>?;
