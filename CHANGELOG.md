@@ -10,6 +10,7 @@ revision bump is at least a minor version.
 ## Unreleased
 
 No method changed; no revision raised.
+- **The ports (Python, Swift, Kotlin, Dart):** Diyanet's method printed one time a minute late on 47 of 12.4 million place-days, where a time before midnight UTC lay within a millisecond of the half minute. Found by comparing every listed place on every certified day; two of those places are in the sample every port is held to now. The TypeScript library was right.
 
 ## 1.40.0 — 2026-12-24
 

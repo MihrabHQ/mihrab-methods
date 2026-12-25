@@ -137,7 +137,7 @@ private fun congress(place: Place, year: Int, month0: Int, day: Int, asrShadow: 
         raw = congressMinutes(place.lat, place.lon, year, month0, day, asrShadow, ishaDeg, clock)
     }
     // the library carries an instant in whole milliseconds, then rounds it to the minute
-    return raw.mapped { floor((it * 60000).toLong() / 60000.0 + 0.5) }
+    return raw.mapped { floor(floor(it * 60000) / 60000.0 + 0.5) }
 }
 
 /**

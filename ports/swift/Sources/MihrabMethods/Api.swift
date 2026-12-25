@@ -180,7 +180,7 @@ private func congress(_ place: Place, _ year: Int, _ month0: Int, _ day: Int, _ 
         raw = congressMinutes(place.lat, place.lon, year, month0, day, asrShadow: asrShadow, ishaDeg: ishaDeg, clockOffset: clock)
     }
     // the library carries an instant in whole milliseconds, then rounds it to the minute
-    return raw.mapped { floor(($0 * 60000).rounded(.towardZero) / 60000 + 0.5) }
+    return raw.mapped { floor(($0 * 60000).rounded(.down) / 60000 + 0.5) }
 }
 
 /// The day as a table prints it for `date` ('YYYY-MM-DD'), or nil where the

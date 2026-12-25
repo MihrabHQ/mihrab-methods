@@ -174,7 +174,7 @@ DayMinutes _congress(Place place, int year, int month0, int day, double asrShado
     raw = congressMinutes(place.lat, place.lon, year, month0, day, asrShadow: asrShadow, ishaDeg: ishaDeg, clockOffset: clock);
   }
   // the library carries an instant in whole milliseconds, then rounds it to the minute
-  return raw.mapped((v) => ((v * 60000).truncateToDouble() / 60000 + 0.5).floorToDouble());
+  return raw.mapped((v) => ((v * 60000).floorToDouble() / 60000 + 0.5).floorToDouble());
 }
 
 /// The day as a table prints it for [date] ('YYYY-MM-DD'), or null where the

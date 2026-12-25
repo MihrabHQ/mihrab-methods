@@ -1141,6 +1141,498 @@
   },
   {
    "place": {
+    "id": "diyanet:12463",
+    "name": "ERENHOT",
+    "lat": 43.654,
+    "lon": 111.959,
+    "tz": "Asia/Shanghai",
+    "ishaDeg": 16
+   },
+   "date": "2024-01-01",
+   "clock": {
+    "zone": "Asia/Shanghai",
+    "offsetMinutes": 480,
+    "label": "Asia/Shanghai"
+   },
+   "printed": {
+    "fajr": "06:22",
+    "sunrise": "07:59",
+    "dhuhr": "12:40",
+    "asr": "14:51",
+    "maghrib": "17:12",
+    "isha": "18:37"
+   },
+   "instants": {
+    "fajr": "2023-12-31T22:22:00.000Z",
+    "sunrise": "2023-12-31T23:59:00.000Z",
+    "dhuhr": "2024-01-01T04:40:00.000Z",
+    "asr": "2024-01-01T06:51:00.000Z",
+    "maghrib": "2024-01-01T09:12:00.000Z",
+    "isha": "2024-01-01T10:37:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "diyanet:12463",
+    "name": "ERENHOT",
+    "lat": 43.654,
+    "lon": 111.959,
+    "tz": "Asia/Shanghai",
+    "ishaDeg": 16
+   },
+   "date": "2025-05-02",
+   "clock": {
+    "zone": "Asia/Shanghai",
+    "offsetMinutes": 480,
+    "label": "Asia/Shanghai"
+   },
+   "printed": {
+    "fajr": "03:30",
+    "sunrise": "05:16",
+    "dhuhr": "12:34",
+    "asr": "16:28",
+    "maghrib": "19:42",
+    "isha": "21:14"
+   },
+   "instants": {
+    "fajr": "2025-05-01T19:30:00.000Z",
+    "sunrise": "2025-05-01T21:16:00.000Z",
+    "dhuhr": "2025-05-02T04:34:00.000Z",
+    "asr": "2025-05-02T08:28:00.000Z",
+    "maghrib": "2025-05-02T11:42:00.000Z",
+    "isha": "2025-05-02T13:14:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "diyanet:12463",
+    "name": "ERENHOT",
+    "lat": 43.654,
+    "lon": 111.959,
+    "tz": "Asia/Shanghai",
+    "ishaDeg": 16
+   },
+   "date": "2026-08-31",
+   "clock": {
+    "zone": "Asia/Shanghai",
+    "offsetMinutes": 480,
+    "label": "Asia/Shanghai"
+   },
+   "printed": {
+    "fajr": "04:11",
+    "sunrise": "05:47",
+    "dhuhr": "12:38",
+    "asr": "16:20",
+    "maghrib": "19:18",
+    "isha": "20:41"
+   },
+   "instants": {
+    "fajr": "2026-08-30T20:11:00.000Z",
+    "sunrise": "2026-08-30T21:47:00.000Z",
+    "dhuhr": "2026-08-31T04:38:00.000Z",
+    "asr": "2026-08-31T08:20:00.000Z",
+    "maghrib": "2026-08-31T11:18:00.000Z",
+    "isha": "2026-08-31T12:41:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "diyanet:12463",
+    "name": "ERENHOT",
+    "lat": 43.654,
+    "lon": 111.959,
+    "tz": "Asia/Shanghai",
+    "ishaDeg": 16
+   },
+   "date": "2027-12-31",
+   "clock": {
+    "zone": "Asia/Shanghai",
+    "offsetMinutes": 480,
+    "label": "Asia/Shanghai"
+   },
+   "printed": {
+    "fajr": "06:22",
+    "sunrise": "07:59",
+    "dhuhr": "12:40",
+    "asr": "14:50",
+    "maghrib": "17:11",
+    "isha": "18:36"
+   },
+   "instants": {
+    "fajr": "2027-12-30T22:22:00.000Z",
+    "sunrise": "2027-12-30T23:59:00.000Z",
+    "dhuhr": "2027-12-31T04:40:00.000Z",
+    "asr": "2027-12-31T06:50:00.000Z",
+    "maghrib": "2027-12-31T09:11:00.000Z",
+    "isha": "2027-12-31T10:36:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "diyanet:12463",
+    "name": "ERENHOT",
+    "lat": 43.654,
+    "lon": 111.959,
+    "tz": "Asia/Shanghai",
+    "ishaDeg": 16
+   },
+   "date": "2024-07-10",
+   "clock": {
+    "zone": "Asia/Shanghai",
+    "offsetMinutes": 480,
+    "label": "Asia/Shanghai"
+   },
+   "printed": {
+    "fajr": "02:44",
+    "sunrise": "04:54",
+    "dhuhr": "12:43",
+    "asr": "16:47",
+    "maghrib": "20:22",
+    "isha": "22:10"
+   },
+   "instants": {
+    "fajr": "2024-07-09T18:44:00.000Z",
+    "sunrise": "2024-07-09T20:54:00.000Z",
+    "dhuhr": "2024-07-10T04:43:00.000Z",
+    "asr": "2024-07-10T08:47:00.000Z",
+    "maghrib": "2024-07-10T12:22:00.000Z",
+    "isha": "2024-07-10T14:10:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "diyanet:12463",
+    "name": "ERENHOT",
+    "lat": 43.654,
+    "lon": 111.959,
+    "tz": "Asia/Shanghai",
+    "ishaDeg": 16
+   },
+   "date": "2024-09-22",
+   "clock": {
+    "zone": "Asia/Shanghai",
+    "offsetMinutes": 480,
+    "label": "Asia/Shanghai"
+   },
+   "printed": {
+    "fajr": "04:43",
+    "sunrise": "06:12",
+    "dhuhr": "12:30",
+    "asr": "15:53",
+    "maghrib": "18:37",
+    "isha": "19:55"
+   },
+   "instants": {
+    "fajr": "2024-09-21T20:43:00.000Z",
+    "sunrise": "2024-09-21T22:12:00.000Z",
+    "dhuhr": "2024-09-22T04:30:00.000Z",
+    "asr": "2024-09-22T07:53:00.000Z",
+    "maghrib": "2024-09-22T10:37:00.000Z",
+    "isha": "2024-09-22T11:55:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "diyanet:9305",
+    "name": "KIGI",
+    "lat": 39.309,
+    "lon": 40.339,
+    "tz": "Europe/Istanbul",
+    "ishaDeg": 17,
+    "prayerPoints": {
+     "2024": [
+      [
+       39.309,
+       40.339
+      ],
+      [
+       39.309,
+       40.344
+      ],
+      [
+       39.3,
+       40.344
+      ],
+      [
+       39.307,
+       40.334
+      ],
+      [
+       39.307,
+       40.335
+      ],
+      [
+       39.309,
+       40.339
+      ]
+     ]
+    }
+   },
+   "date": "2024-01-01",
+   "clock": {
+    "zone": "Europe/Istanbul",
+    "offsetMinutes": 180,
+    "label": "Europe/Istanbul"
+   },
+   "printed": {
+    "fajr": "06:02",
+    "sunrise": "07:31",
+    "dhuhr": "12:27",
+    "asr": "14:51",
+    "maghrib": "17:12",
+    "isha": "18:36"
+   },
+   "instants": {
+    "fajr": "2024-01-01T03:02:00.000Z",
+    "sunrise": "2024-01-01T04:31:00.000Z",
+    "dhuhr": "2024-01-01T09:27:00.000Z",
+    "asr": "2024-01-01T11:51:00.000Z",
+    "maghrib": "2024-01-01T14:12:00.000Z",
+    "isha": "2024-01-01T15:36:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "diyanet:9305",
+    "name": "KIGI",
+    "lat": 39.309,
+    "lon": 40.339,
+    "tz": "Europe/Istanbul",
+    "ishaDeg": 17,
+    "prayerPoints": {
+     "2025": [
+      [
+       39.309,
+       40.339
+      ],
+      [
+       39.309,
+       40.339
+      ],
+      [
+       39.3,
+       40.344
+      ],
+      [
+       39.308,
+       40.335
+      ],
+      [
+       39.309,
+       40.338
+      ],
+      [
+       39.312,
+       40.341
+      ]
+     ]
+    }
+   },
+   "date": "2025-05-02",
+   "clock": {
+    "zone": "Europe/Istanbul",
+    "offsetMinutes": 180,
+    "label": "Europe/Istanbul"
+   },
+   "printed": {
+    "fajr": "03:37",
+    "sunrise": "05:12",
+    "dhuhr": "12:21",
+    "asr": "16:09",
+    "maghrib": "19:19",
+    "isha": "20:48"
+   },
+   "instants": {
+    "fajr": "2025-05-02T00:37:00.000Z",
+    "sunrise": "2025-05-02T02:12:00.000Z",
+    "dhuhr": "2025-05-02T09:21:00.000Z",
+    "asr": "2025-05-02T13:09:00.000Z",
+    "maghrib": "2025-05-02T16:19:00.000Z",
+    "isha": "2025-05-02T17:48:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "diyanet:9305",
+    "name": "KIGI",
+    "lat": 39.309,
+    "lon": 40.339,
+    "tz": "Europe/Istanbul",
+    "ishaDeg": 17,
+    "prayerPoints": {
+     "2026": [
+      [
+       39.31,
+       40.339
+      ],
+      [
+       39.309,
+       40.339
+      ],
+      [
+       39.3,
+       40.344
+      ],
+      [
+       39.307,
+       40.334
+      ],
+      [
+       39.308,
+       40.338
+      ],
+      [
+       39.309,
+       40.339
+      ]
+     ]
+    }
+   },
+   "date": "2026-08-31",
+   "clock": {
+    "zone": "Europe/Istanbul",
+    "offsetMinutes": 180,
+    "label": "Europe/Istanbul"
+   },
+   "printed": {
+    "fajr": "04:11",
+    "sunrise": "05:39",
+    "dhuhr": "12:24",
+    "asr": "16:04",
+    "maghrib": "18:59",
+    "isha": "20:21"
+   },
+   "instants": {
+    "fajr": "2026-08-31T01:11:00.000Z",
+    "sunrise": "2026-08-31T02:39:00.000Z",
+    "dhuhr": "2026-08-31T09:24:00.000Z",
+    "asr": "2026-08-31T13:04:00.000Z",
+    "maghrib": "2026-08-31T15:59:00.000Z",
+    "isha": "2026-08-31T17:21:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "diyanet:9305",
+    "name": "KIGI",
+    "lat": 39.309,
+    "lon": 40.339,
+    "tz": "Europe/Istanbul",
+    "ishaDeg": 17,
+    "prayerPoints": {
+     "2027": [
+      [
+       39.309,
+       40.339
+      ],
+      [
+       39.309,
+       40.339
+      ],
+      [
+       39.3,
+       40.344
+      ],
+      [
+       39.307,
+       40.334
+      ],
+      [
+       39.308,
+       40.339
+      ],
+      [
+       39.31,
+       40.339
+      ]
+     ]
+    }
+   },
+   "date": "2027-12-31",
+   "clock": {
+    "zone": "Europe/Istanbul",
+    "offsetMinutes": 180,
+    "label": "Europe/Istanbul"
+   },
+   "printed": {
+    "fajr": "06:02",
+    "sunrise": "07:31",
+    "dhuhr": "12:26",
+    "asr": "14:51",
+    "maghrib": "17:11",
+    "isha": "18:35"
+   },
+   "instants": {
+    "fajr": "2027-12-31T03:02:00.000Z",
+    "sunrise": "2027-12-31T04:31:00.000Z",
+    "dhuhr": "2027-12-31T09:26:00.000Z",
+    "asr": "2027-12-31T11:51:00.000Z",
+    "maghrib": "2027-12-31T14:11:00.000Z",
+    "isha": "2027-12-31T15:35:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "diyanet:9305",
+    "name": "KIGI",
+    "lat": 39.309,
+    "lon": 40.339,
+    "tz": "Europe/Istanbul",
+    "ishaDeg": 17,
+    "prayerPoints": {
+     "2024": [
+      [
+       39.309,
+       40.339
+      ],
+      [
+       39.309,
+       40.344
+      ],
+      [
+       39.3,
+       40.344
+      ],
+      [
+       39.307,
+       40.334
+      ],
+      [
+       39.307,
+       40.335
+      ],
+      [
+       39.309,
+       40.339
+      ]
+     ]
+    }
+   },
+   "date": "2024-06-13",
+   "clock": {
+    "zone": "Europe/Istanbul",
+    "offsetMinutes": 180,
+    "label": "Europe/Istanbul"
+   },
+   "printed": {
+    "fajr": "02:52",
+    "sunrise": "04:44",
+    "dhuhr": "12:24",
+    "asr": "16:20",
+    "maghrib": "19:53",
+    "isha": "21:37"
+   },
+   "instants": {
+    "fajr": "2024-06-12T23:52:00.000Z",
+    "sunrise": "2024-06-13T01:44:00.000Z",
+    "dhuhr": "2024-06-13T09:24:00.000Z",
+    "asr": "2024-06-13T13:20:00.000Z",
+    "maghrib": "2024-06-13T16:53:00.000Z",
+    "isha": "2024-06-13T18:37:00.000Z"
+   }
+  },
+  {
+   "place": {
     "id": "morocco:1",
     "name": "الرباط",
     "lat": 34.0151,

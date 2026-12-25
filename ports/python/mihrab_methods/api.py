@@ -104,7 +104,7 @@ def _congress(place, year, month0, day, asr_shadow):
     else:
         raw = methods.congress_minutes(place['lat'], place['lon'], year, month0, day, asr_shadow, isha_deg, clock)
     # the library carries an instant in whole milliseconds, then rounds it to the minute
-    return {k: math.floor(math.trunc(v * 60000) / 60000 + 0.5) for k, v in raw.items()}
+    return {k: math.floor(math.floor(v * 60000) / 60000 + 0.5) for k, v in raw.items()}
 
 
 def minutes_for(place, date, corrections=None, asr_shadow=1):
