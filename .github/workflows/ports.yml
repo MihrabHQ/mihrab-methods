@@ -26,7 +26,8 @@ jobs:
       - run: python3 ports/python/test_vectors.py
 
   swift:
-    runs-on: macos-latest
+    # by name: when GitHub is short of Macs, the queue for macos-latest is the long one
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
       - run: swift run -c release --package-path ports/swift mihrab-vectors .
