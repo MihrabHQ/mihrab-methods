@@ -26,8 +26,9 @@ jobs:
       - run: python3 ports/python/test_vectors.py
 
   swift:
-    # by name: when GitHub is short of Macs, the queue for macos-latest is the long one
-    runs-on: macos-26
+    # on Linux: GitHub is short of Macs for hours at a time, and the port needs
+    # Foundation alone (the Mihrab app runs its copies on a Mac)
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - run: swift run -c release --package-path ports/swift mihrab-vectors .
