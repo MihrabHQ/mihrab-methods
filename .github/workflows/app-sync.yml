@@ -1,7 +1,7 @@
 name: App sync
 
 # The Mihrab app carries copies of the methods, the correction lists and
-# the places (its scripts/sync-methods.js), brought in by its daily
+# the places (its scripts/sync-methods.ts), brought in by its daily
 # "Methods sync" — which GitHub starts hours late, and which a list merged
 # here by hand waited for (Indonesia, 21 December 2026). When main changes
 # what is copied, this asks the app's repository to sync now: a

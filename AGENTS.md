@@ -71,7 +71,7 @@ maintainer. Short on purpose; the depth is in [README.md](README.md),
   Wording: "matches the published timetable of …", never "official"; no "the
   only" or "the first"; independent of every authority.
 - `scripts/figures.mjs` is also the Mihrab app's (synced as
-  `scripts/copy/figures.js` there): after changing it, sync the app.
+  `scripts/copy/figures.mjs` there): after changing it, sync the app.
 - **Publishing to npm is automatic** (`.github/workflows/release.yml`):
   on every push to main and daily, `scripts/release-check.mjs` compares the
   package with npm's and releases when the content changed or npm's
