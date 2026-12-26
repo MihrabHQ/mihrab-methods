@@ -268,7 +268,20 @@ test('the workflow signs on main only, in the environment that holds the key, af
   assert.match(wf, /needs: \[?check\]?/);
   assert.match(wf, /tools\/packs\.ts --check/);
   // the key is named in the signing job's one step and nowhere else
-  assert.equal(wf.match(/secrets\./g)?.length, 1);
+  assert.equal(wf.match(/METHOD_PACKS_SIGNING_KEY/g)?.length, 2); // the step's name for it, and its value
+  assert.equal(wf.match(/secrets\.METHOD_PACKS_SIGNING_KEY/g)?.length, 1);
   assert.match(wf, /METHOD_PACKS_SIGNING_KEY: \$\{\{ secrets\.METHOD_PACKS_SIGNING_KEY \}\}/);
+  // the job that holds the key names no other secret, cannot write, and runs nothing but GitHub's own pinned actions
+  const sign = wf.slice(wf.indexOf('\n  sign:\n'), wf.indexOf('\n  publish:\n'));
+  assert.equal(sign.match(/secrets\./g)?.length, 1);
+  assert.match(sign, /permissions:\n      contents: read\n/);
+  assert.ok(!/contents: write/.test(sign));
+  for (const [, action] of sign.matchAll(/uses: (\S+)/g)) assert.match(action, /^actions\/[a-z-]+@[0-9a-f]{40}$/, action);
+  // the job that pushes the signature is given the app's key and never the pack key
+  const publish = wf.slice(wf.indexOf('\n  publish:\n'));
+  assert.ok(!/environment:/.test(publish) && !/METHOD_PACKS_SIGNING_KEY/.test(publish));
+  assert.deepEqual([...new Set(publish.match(/secrets\.[A-Z_]+/g))], ['secrets.MIHRAB_APP_PRIVATE_KEY']);
+  // and those two are every secret the workflow names
+  assert.deepEqual([...new Set(wf.match(/secrets\.[A-Z_]+/g))].sort(), ['secrets.METHOD_PACKS_SIGNING_KEY', 'secrets.MIHRAB_APP_PRIVATE_KEY']);
   assert.ok(!/pull_request/.test(wf), 'a pull request must not reach the signing job');
 });

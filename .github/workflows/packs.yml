@@ -13,6 +13,10 @@ name: packs
 #     that can push here — a workflow, the automation app, an agent — can
 #     put code on a phone by itself.
 #
+# The job that signs cannot write to the repository: it hands the signature
+# to a second job, which pushes it as the automation app and is never given
+# the key.
+#
 # Correction lists are not signed and do not pass through here: they move a
 # time by a minute at most, and renew by themselves.
 
@@ -63,18 +67,16 @@ jobs:
   sign:
     needs: [check]
     if: github.ref == 'refs/heads/main' && needs.check.outputs.sign == 'true'
-    env:
-      HAS_APP: ${{ secrets.MIHRAB_APP_PRIVATE_KEY != '' && vars.MIHRAB_APP_CLIENT_ID != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Holds the key; asks the maintainer before each run; takes main only.
     environment: method-packs
+    # It signs and hands the signature on: it cannot write to the repository.
     permissions:
-      contents: write
+      contents: read
     steps:
       # The one job that is given the key: GitHub's own checkout, pinned to a commit, and the
-      # runner's own Node. No dependency is installed here, so none runs beside the key. (The
-      # app's token, for the push, is minted by GitHub's own action after the signing step.)
+      # runner's own Node. No dependency is installed here, so none runs beside the key.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.sha }}
@@ -82,8 +84,28 @@ jobs:
         env:
           METHOD_PACKS_SIGNING_KEY: ${{ secrets.METHOD_PACKS_SIGNING_KEY }}
         run: node scripts/packs-sign.mjs
-      # main takes a push only from the maintainer and the automation app
-      # (the "Main branch" ruleset), so the commit below is pushed as the app.
+      # The key was in that step's environment only. The signature is public.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: index-signature
+          path: packs/index.sig.json
+          if-no-files-found: error
+          retention-days: 1
+
+  # The signature onto main. A job of its own, so that the job with the key
+  # holds no token that can write, and this one, which can, never sees the key.
+  # main takes a push only from the maintainer and the automation app (the
+  # "Main branch" ruleset), so the commit is pushed as the app.
+  publish:
+    needs: [check, sign]
+    if: github.ref == 'refs/heads/main' && needs.check.outputs.sign == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      HAS_APP: ${{ secrets.MIHRAB_APP_PRIVATE_KEY != '' && vars.MIHRAB_APP_CLIENT_ID != '' }}
+    steps:
       - name: The App's token
         id: apptoken
         if: env.HAS_APP == 'true'
@@ -91,27 +113,33 @@ jobs:
         with:
           client-id: ${{ vars.MIHRAB_APP_CLIENT_ID }}
           private-key: ${{ secrets.MIHRAB_APP_PRIVATE_KEY }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: index-signature
+          path: ${{ runner.temp }}/signature
       - name: Publish the signature
         env:
           APP_TOKEN: ${{ steps.apptoken.outputs.token }}
         run: |
           git config user.name 'mihrab-packs-bot'
           git config user.email 'actions@users.noreply.github.com'
-          cp packs/index.sig.json "$RUNNER_TEMP/index.sig.json"
+          # As the app where there is one. Nothing a push by the default token
+          # starts was started before, so the commit asks for none to start now.
+          if [ -n "${APP_TOKEN:-}" ]; then
+            git remote set-url origin "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            git() { command git -c http.https://github.com/.extraheader= "$@"; }
+          fi
           for attempt in 1 2 3; do
             git fetch -q origin main
             git checkout -q -f -B main origin/main
-            cp "$RUNNER_TEMP/index.sig.json" packs/index.sig.json
+            cp "$RUNNER_TEMP/signature/index.sig.json" packs/index.sig.json
             # main may have moved on: the signature is published only beside the index it was made for.
             node scripts/packs-sign.mjs --verify || { echo '::warning::main has a newer index: its own run signs it.'; exit 0; }
             git add packs/index.sig.json
             git diff --cached --quiet && exit 0
-            # As the app where there is one. Nothing a push by the default token
-            # starts was started before, so the commit asks for none to start now.
-            if [ -n "${APP_TOKEN:-}" ]; then
-              git remote set-url origin "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-              git() { command git -c http.https://github.com/.extraheader= "$@"; }
-            fi
             git commit -q -m "Packs: the index signed (serial $(node -p "require('./packs/index.json').serial"))" -m "[skip ci]"
             git push -q origin main && exit 0
             sleep $((attempt * 5))
