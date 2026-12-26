@@ -63,6 +63,8 @@ jobs:
   sign:
     needs: [check]
     if: github.ref == 'refs/heads/main' && needs.check.outputs.sign == 'true'
+    env:
+      HAS_APP: ${{ secrets.MIHRAB_APP_PRIVATE_KEY != '' && vars.MIHRAB_APP_CLIENT_ID != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Holds the key; asks the maintainer before each run; takes main only.
@@ -71,7 +73,8 @@ jobs:
       contents: write
     steps:
       # The one job that is given the key: GitHub's own checkout, pinned to a commit, and the
-      # runner's own Node. No dependency is installed here, so none runs beside the key.
+      # runner's own Node. No dependency is installed here, so none runs beside the key. (The
+      # app's token, for the push, is minted by GitHub's own action after the signing step.)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.sha }}
@@ -79,7 +82,18 @@ jobs:
         env:
           METHOD_PACKS_SIGNING_KEY: ${{ secrets.METHOD_PACKS_SIGNING_KEY }}
         run: node scripts/packs-sign.mjs
+      # main takes a push only from the maintainer and the automation app
+      # (the "Main branch" ruleset), so the commit below is pushed as the app.
+      - name: The App's token
+        id: apptoken
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ vars.MIHRAB_APP_CLIENT_ID }}
+          private-key: ${{ secrets.MIHRAB_APP_PRIVATE_KEY }}
       - name: Publish the signature
+        env:
+          APP_TOKEN: ${{ steps.apptoken.outputs.token }}
         run: |
           git config user.name 'mihrab-packs-bot'
           git config user.email 'actions@users.noreply.github.com'
@@ -92,7 +106,13 @@ jobs:
             node scripts/packs-sign.mjs --verify || { echo '::warning::main has a newer index: its own run signs it.'; exit 0; }
             git add packs/index.sig.json
             git diff --cached --quiet && exit 0
-            git commit -q -m "Packs: the index signed (serial $(node -p "require('./packs/index.json').serial"))"
+            # As the app where there is one. Nothing a push by the default token
+            # starts was started before, so the commit asks for none to start now.
+            if [ -n "${APP_TOKEN:-}" ]; then
+              git remote set-url origin "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+              git() { command git -c http.https://github.com/.extraheader= "$@"; }
+            fi
+            git commit -q -m "Packs: the index signed (serial $(node -p "require('./packs/index.json').serial"))" -m "[skip ci]"
             git push -q origin main && exit 0
             sleep $((attempt * 5))
           done

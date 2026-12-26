@@ -25,6 +25,8 @@ jobs:
   stats:
     # Never in a copy of this repository: these jobs act under this project's name.
     if: github.repository == 'MihrabHQ/mihrab-methods'
+    env:
+      HAS_APP: ${{ secrets.MIHRAB_APP_PRIVATE_KEY != '' && vars.MIHRAB_APP_CLIENT_ID != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -37,13 +39,30 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: node scripts/stats.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      # main takes a push only from the maintainer and the automation app
+      # (the "Main branch" ruleset), so the commit below is pushed as the app.
+      - name: The App's token
+        id: apptoken
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ vars.MIHRAB_APP_CLIENT_ID }}
+          private-key: ${{ secrets.MIHRAB_APP_PRIVATE_KEY }}
       - name: Commit
+        env:
+          APP_TOKEN: ${{ steps.apptoken.outputs.token }}
         run: |
           git add docs/stats.json docs/stats.svg README.md
           git diff --cached --quiet && { echo 'No new counts.'; exit 0; }
           git config user.name 'mihrab-stats-bot'
           git config user.email 'actions@users.noreply.github.com'
-          git commit -q -m "Usage: the counts to $(node -p "require('./docs/stats.json').updated")"
+          # As the app where there is one. Nothing a push by the default token
+          # starts was started before, so the commit asks for none to start now.
+          if [ -n "${APP_TOKEN:-}" ]; then
+            git remote set-url origin "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            git() { command git -c http.https://github.com/.extraheader= "$@"; }
+          fi
+          git commit -q -m "Usage: the counts to $(node -p "require('./docs/stats.json').updated")" -m "[skip ci]"
           for i in 1 2 3 4 5; do
             git push -q origin HEAD:main && exit 0
             sleep $((10 * i))

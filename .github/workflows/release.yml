@@ -46,6 +46,8 @@ jobs:
   release:
     # Never in a copy of this repository: these jobs act under this project's name.
     if: github.repository == 'MihrabHQ/mihrab-methods'
+    env:
+      HAS_APP: ${{ secrets.MIHRAB_APP_PRIVATE_KEY != '' && vars.MIHRAB_APP_CLIENT_ID != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
@@ -133,16 +135,32 @@ jobs:
             exit 1
           fi
 
+      # main takes a push only from the maintainer and the automation app
+      # (the "Main branch" ruleset), so the commit below is pushed as the app.
+      - name: The App's token
+        id: apptoken
+        if: env.HAS_APP == 'true' && steps.publish.outputs.version != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ vars.MIHRAB_APP_CLIENT_ID }}
+          private-key: ${{ secrets.MIHRAB_APP_PRIVATE_KEY }}
       - name: Commit and tag the release
         if: steps.publish.outputs.version != ''
         env:
+          APP_TOKEN: ${{ steps.apptoken.outputs.token }}
           VERSION: ${{ steps.publish.outputs.version }}
           REASONS: ${{ steps.check.outputs.reasons }}
         run: |
           git config user.name 'mihrab-release-bot'
           git config user.email 'actions@users.noreply.github.com'
           git add package.json package-lock.json CHANGELOG.md
-          git commit -q -m "Release $VERSION" -m "$REASONS" -m "Published by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          # As the app where there is one. Nothing a push by the default token
+          # starts was started before, so the commit asks for none to start now.
+          if [ -n "${APP_TOKEN:-}" ]; then
+            git remote set-url origin "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            git() { command git -c http.https://github.com/.extraheader= "$@"; }
+          fi
+          git commit -q -m "Release $VERSION" -m "$REASONS" -m "Published by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -m "[skip ci]"
           git tag "v$VERSION"
           for i in 1 2 3 4 5; do
             git push -q origin HEAD:main && git push -q origin "v$VERSION" && exit 0
