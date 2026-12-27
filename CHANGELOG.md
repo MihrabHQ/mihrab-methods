@@ -10,6 +10,10 @@ revision bump is at least a minor version.
 ## Unreleased
 
 No method changed; no revision raised.
+
+## 1.40.1 — 2026-12-27
+
+No method changed; no revision raised.
 - **The API answers a range of a year and a day at most.** `/v1/times` with a place took any `from` and `to`, worked out every day between them and held the whole answer before sending it; only the standard calculation's range had a limit. 1900 to 2200 was 84 MB for one request, from anyone. Both are now held to 367 days, and a date that is not `YYYY-MM-DD` is refused. The library's own `timesForRange` is unchanged.
 - **The ports (Python, Swift, Kotlin, Dart):** Diyanet's method printed one time a minute late on 47 of 12.4 million place-days, where a time before midnight UTC lay within a millisecond of the half minute. Found by comparing every listed place on every certified day; two of those places are in the sample every port is held to now. The TypeScript library was right.
 
