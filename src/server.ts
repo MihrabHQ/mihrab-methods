@@ -70,6 +70,21 @@ const brief = (p: Place) => ({ id: p.id, name: p.name, country: p.country, lat: 
 const said = (f: Found) => ({ place: brief(f.place), ...(f.distanceKm === undefined ? {} : { distanceKm: f.distanceKm }), authorityFrom: f.authorityFrom });
 
 /** The standard calculation for a request's point (`fallback=standard`): a day, or a range of them. The zone is the caller's. */
+/** The most days one request is answered with: a year and a day, in a leap year too. */
+export const MAX_RANGE_DAYS = 367;
+/**
+ * A range's two ends as instants, or the refusal. Anyone can ask, without a
+ * key, and the answer is worked out and held whole before it is sent: an
+ * unbounded range was every day of ten thousand years for one request.
+ */
+const span = (from: string, to: string): [number, number] => {
+  const iso = /^\d{4}-\d{2}-\d{2}$/;
+  const a = iso.test(from) ? Date.parse(`${from}T00:00:00Z`) : NaN,
+    b = iso.test(to) ? Date.parse(`${to}T00:00:00Z`) : NaN;
+  if (!Number.isFinite(a) || !Number.isFinite(b) || b < a) throw new HttpError(400, 'from, to: two dates, the first not after the second');
+  if ((b - a) / 86_400_000 > MAX_RANGE_DAYS - 1) throw new HttpError(400, `from, to: at most ${MAX_RANGE_DAYS} days`);
+  return [a, b];
+};
 const calculated = (q: URLSearchParams, asr: 'shafii' | 'hanafi') => {
   const lat = num(q, 'lat'),
     lon = num(q, 'lng');
@@ -84,10 +99,7 @@ const calculated = (q: URLSearchParams, asr: 'shafii' | 'hanafi') => {
   const from = q.get('from'),
     to = q.get('to');
   if (from && to) {
-    const a = Date.parse(`${from}T00:00:00Z`),
-      b = Date.parse(`${to}T00:00:00Z`);
-    if (!Number.isFinite(a) || !Number.isFinite(b) || b < a) throw new HttpError(400, 'from, to: two dates, the first not after the second');
-    if ((b - a) / 86_400_000 > 366) throw new HttpError(400, 'from, to: at most 367 days');
+    const [a, b] = span(from, to);
     const days = [];
     for (let t = a; t <= b; t += 86_400_000) days.push(one(new Date(t).toISOString().slice(0, 10)));
     return { ...head, days };
@@ -140,7 +152,10 @@ const HANDLERS: Record<RoutePath, (q: URLSearchParams) => unknown> = {
     const opts = { asr: asked === '2' ? ('hanafi' as const) : asked === null || asked === '1' ? ('printed' as const) : (asked as AsrChoice), strict: q.get('strict') === '1' };
     const from = q.get('from'),
       to = q.get('to');
-    if (from && to) return { ...said(f), days: timesForRange(f.place, from, to, opts) };
+    if (from && to) {
+      span(from, to);
+      return { ...said(f), days: timesForRange(f.place, from, to, opts) };
+    }
     return { ...said(f), ...timesFor(f.place, q.get('date') ?? new Date().toISOString().slice(0, 10), opts) };
   },
 };

@@ -62,7 +62,7 @@ export const ROUTE_SPECS = [
       lng,
       { name: 'maxKm', description: 'With a point: answer 404 when the nearest place is farther than this.', schema: { type: 'number', exclusiveMinimum: 0 } },
       { name: 'date', description: 'The civil date at the place. Left out: today (UTC).', schema: day },
-      { name: 'from', description: 'First date of a range (with `to`).', schema: day },
+      { name: 'from', description: 'First date of a range (with `to`). A range is 367 days at most.', schema: day },
       { name: 'to', description: 'Last date of the range, inclusive.', schema: day },
       { name: 'asr', description: 'Which Asr: `printed` (the default) is the one the authority’s timetable prints; `shafii` (one shadow length) or `hanafi` (two) ask by name. `1` and `2` are the older spellings of `printed` and `hanafi`. The answer’s `asrShadow` says which came back.', schema: { type: 'string', enum: ['printed', 'shafii', 'hanafi', '1', '2'] } },
       { name: 'strict', description: '1 to refuse a date outside the certified span (422) instead of answering `method-only`.', schema: { type: 'string', enum: ['1'] } },

@@ -116,3 +116,23 @@ test('the Worker keeps the authorities: their files are marked as having side ef
     .map(f => `./src/authorities/${f}`);
   for (const f of [...entries, ...authorities]) assert.ok(covered(f), `${f} is not in sideEffects`);
 });
+
+test('a range is a year and a day at most, by a place as by the standard calculation', () => {
+  // One request used to be answered with every day it named: 1900 to 2200 was 84 MB.
+  const year = get('/v1/times?authority=morocco&lat=34.02&lng=-6.84&from=2028-01-01&to=2029-01-01');
+  assert.equal(year.status, 200);
+  assert.equal(year.json.days.length, 367);
+  for (const path of [
+    '/v1/times?authority=morocco&lat=34.02&lng=-6.84&from=2028-01-01&to=2029-01-02',
+    '/v1/times?place=morocco:1&from=0001-01-01&to=9999-12-31',
+    '/v1/times?lat=48.85&lng=2.35&tz=Europe/Paris&fallback=standard&from=2028-01-01&to=2029-01-02',
+  ]) {
+    const r = get(path);
+    assert.equal(r.status, 400, path);
+    assert.match(r.json.error, /at most 367 days/);
+    assert.ok(r.body.length < 200);
+  }
+  for (const path of ['/v1/times?place=morocco:1&from=2028-02-01&to=2028-01-01', '/v1/times?place=morocco:1&from=yesterday&to=2028-01-01', '/v1/times?place=morocco:1&from=2028-1-1&to=2028-01-02']) {
+    assert.equal(get(path).status, 400, path);
+  }
+});

@@ -402,7 +402,7 @@
             "name": "from",
             "in": "query",
             "required": false,
-            "description": "First date of a range (with `to`).",
+            "description": "First date of a range (with `to`). A range is 367 days at most.",
             "schema": {
               "type": "string",
               "format": "date"
