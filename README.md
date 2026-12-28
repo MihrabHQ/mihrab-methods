@@ -207,11 +207,11 @@ or announce, never a prediction, with its reader exported by the package
 <!-- usage:start -->
 | | Last 7 days | Last 30 days | Since the first release |
 |---|---:|---:|---:|
-| npm downloads | 3,043 | 9,787 | 18,072 |
-| PyPI downloads | 1,419 | 4,466 | 8,293 (since 2026-11-11) |
-| API requests | 12,090 | 19,270 | 27,530 (since 2026-11-04) |
+| npm downloads | 2,783 | 10,163 | 18,709 |
+| PyPI downloads | 981 | 4,609 | 8,455 (since 2026-11-11) |
+| API requests | 11,700 | 20,300 | 28,600 (since 2026-11-04) |
 
-Counts only, to 2026-12-25, updated weekly (`scripts/stats.mjs`, history in [docs/stats.json](docs/stats.json)): npm's public download counts — every install counts, CI and mirrors included — PyPI's for the [Python port](https://pypi.org/project/mihrab-methods/) (pypistats.org, mirrors left out), and Cloudflare's request counts for the API. No addresses, queries or places are recorded anywhere.
+Counts only, to 2026-12-27, updated weekly (`scripts/stats.mjs`, history in [docs/stats.json](docs/stats.json)): npm's public download counts — every install counts, CI and mirrors included — PyPI's for the [Python port](https://pypi.org/project/mihrab-methods/) (pypistats.org, mirrors left out), and Cloudflare's request counts for the API. No addresses, queries or places are recorded anywhere.
 <!-- usage:end -->
 
 ## More
