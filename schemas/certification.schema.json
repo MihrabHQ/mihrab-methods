@@ -223,6 +223,48 @@
             "copiedRows": {
               "type": "integer",
               "minimum": 0
+            },
+            "apart": {
+              "type": "object",
+              "description": "Rows computed for another point than the place's, by a person's reading: not compared, and answered with the method's own times and status method-only.",
+              "required": [
+                "rows",
+                "places"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "rows": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "places": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "from",
+                      "to",
+                      "why"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "from": {
+                        "$ref": "#/$defs/date"
+                      },
+                      "to": {
+                        "$ref": "#/$defs/date"
+                      },
+                      "why": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         },

@@ -11,6 +11,9 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+- **Egypt is certified through 2027**, but for Taba and for Beni Suef's 31 December. The Authority computes Taba half a degree further east from 2027, 2 to 3 minutes earlier than this revision does, and prints Fayoum's row for Beni Suef on that one day. There the answer is the method's own, `status: 'method-only'`, with the reason in the new optional `DayTimes.apart`; `apartOn` and `APART` give the same, and `certification.json` counts the rows under `setAside.apart`.
+- **Morocco is certified to 9 January 2027**, the days the Ministry has published.
+
 ## 1.40.2 — 2026-12-31
 
 No method changed; no revision raised.

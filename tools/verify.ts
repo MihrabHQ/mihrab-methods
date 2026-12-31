@@ -13,7 +13,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { AUTHORITIES, placesOf, candidateInstants, type Authority, type Instants, type Place } from '../src/index.js';
+import { AUTHORITIES, apartOn, placesOf, candidateInstants, type Authority, type Instants, type Place } from '../src/index.js';
 import { authorityData } from '../src/core/registry.js';
 import { correctionAt } from '../src/core/compute.js';
 
@@ -39,6 +39,8 @@ export type Result = {
   sourceFaults: number;
   /** Rows that are the previous year's figures served for the date, compared as that year. */
   copiedRows: number;
+  /** Rows for another point than the place's (src/core/apart.ts): not compared. */
+  apart: number;
   /** Places whose table is mostly off — another town's table — reported, not counted. */
   misplaced: string[];
   /** First and last date compared. */
@@ -108,18 +110,22 @@ export function withCorrections(place: Place, alone: Instants, year: number, mon
 
 export function check(name: string, places: readonly Place[], dir: string, opts: CheckOptions = {}): Result | null {
   if (!fs.existsSync(dir)) return null;
-  const r: Result = { name, places: 0, days: 0, times: 0, exact: 0, exactAlone: 0, within1: 0, worst: 0, misses: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 }, worstPlaces: [], sourceFaults: 0, copiedRows: 0, misplaced: [], from: '', to: '' };
+  const r: Result = { name, places: 0, days: 0, times: 0, exact: 0, exactAlone: 0, within1: 0, worst: 0, misses: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 }, worstPlaces: [], sourceFaults: 0, copiedRows: 0, apart: 0, misplaced: [], from: '', to: '' };
   const perPlace = new Map<string, number>();
   for (const place of places) {
     // Per place first: a table that is mostly off is another town's, printed for this one — the
     // source's fault, reported apart, not counted. Every day is checked, the days the clock changes too.
-    const pr: Result = { ...r, times: 0, exact: 0, exactAlone: 0, within1: 0, worst: 0, days: 0, misses: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 }, sourceFaults: 0, copiedRows: 0, from: '', to: '' };
+    const pr: Result = { ...r, times: 0, exact: 0, exactAlone: 0, within1: 0, worst: 0, days: 0, misses: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 }, sourceFaults: 0, copiedRows: 0, apart: 0, from: '', to: '' };
     const f = path.join(dir, `${place.key}.json`);
     if (!fs.existsSync(f)) continue;
     const days = (JSON.parse(fs.readFileSync(f, 'utf8')) as { days: Record<string, string[]> }).days;
     const original = opts.original?.(place) ?? null;
     const copied = opts.copiedYears ? copiedYearsOf(place, days, original) : new Set<number>();
     for (const [date, row] of Object.entries(days)) {
+      if (apartOn(place, date)) {
+        pr.apart++;
+        continue;
+      }
       let [y, m, d] = date.split('-').map(Number);
       const confirmed = !!original?.[date];
       if (confirmed && original![date].slice(1, 7).some((t, i) => t !== row[i + 1])) {
@@ -156,9 +162,10 @@ export function check(name: string, places: readonly Place[], dir: string, opts:
       r.misplaced.push(`${place.name} (${pr.times - pr.exact} of ${pr.times} off)`);
       continue;
     }
-    r.places++;
+    // a place whose printed rows are for another point for a good part of the span is not one the method matches
+    if (pr.apart * 10 < pr.days) r.places++;
     r.days += pr.days; r.times += pr.times; r.exact += pr.exact; r.exactAlone += pr.exactAlone; r.within1 += pr.within1;
-    r.worst = Math.max(r.worst, pr.worst); r.sourceFaults += pr.sourceFaults; r.copiedRows += pr.copiedRows;
+    r.worst = Math.max(r.worst, pr.worst); r.sourceFaults += pr.sourceFaults; r.copiedRows += pr.copiedRows; r.apart += pr.apart;
     for (const k of KEYS) r.misses[k] += pr.misses[k];
     if (pr.from && (!r.from || pr.from < r.from)) r.from = pr.from;
     if (pr.to && (!r.to || pr.to > r.to)) r.to = pr.to;
@@ -264,6 +271,7 @@ export function report(r: Result): string[] {
   ];
   if (r.misplaced.length) lines.push(`  not counted, another town's table: ${r.misplaced.join(', ')}`);
   if (r.sourceFaults || r.copiedRows) lines.push(`  set aside: ${r.sourceFaults} rows that differ from the authority's own; ${r.copiedRows} rows of last year's figures compared as last year`);
+  if (r.apart) lines.push(`  not counted, for another point by src/core/apart.ts: ${r.apart} rows`);
   if (r.worstPlaces.length) lines.push(`  most off: ${r.worstPlaces.map(([n, c]) => `${n} ${c}`).join(', ')}`);
   return lines;
 }

@@ -643,7 +643,7 @@
               "certified",
               "method-only"
             ],
-            "description": "`certified`: inside the dates the method was checked against the authority’s timetable — or, where the authority prints the same table every year (Bulgaria, the Maldives), on any date from the first one checked. `method-only`: outside them, the method alone."
+            "description": "`certified`: inside the dates the method was checked against the authority’s timetable — or, where the authority prints the same table every year (Bulgaria, the Maldives), on any date from the first one checked. `method-only`: outside them, the method alone; or, where `apart` is given, a day whose printed row is for another point than the place’s."
           },
           "certifiedFrom": {
             "anyOf": [
@@ -667,6 +667,10 @@
               }
             ],
             "description": "The last date checked; null for an uncertified method, and for a table printed again every year, which is certified for every year from `certifiedFrom` on."
+          },
+          "apart": {
+            "type": "string",
+            "description": "Present where the authority’s row for this place on this day is computed for another point: how it differs. The times given are the method’s own."
           },
           "revision": {
             "type": "integer",

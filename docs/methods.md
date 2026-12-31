@@ -299,6 +299,13 @@ read off its places from 22.2° to 31.5° N.
 - Every time rounded to the **nearest** minute.
 - The whole country is on one clock, summer time included.
 - Each place is at the point its published year shows.
+- **Taba in 2027, and Beni Suef on 31 December 2027, are not on the printed
+  minute.** The Authority moved the point it computes Taba at from 34.39° E
+  to 34.89° E, where the town is, so its 2027 times are 2 to 3 minutes
+  earlier than the method's, which stands at 2026's point until its next
+  revision. Beni Suef's row of that one day is Fayoum's. Both answer
+  `status: 'method-only'`, and `apart` says why (`src/core/apart.ts`); the
+  rows are set aside in the check and counted in `certification.json`.
 
 ## Brunei
 

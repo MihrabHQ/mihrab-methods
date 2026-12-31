@@ -20,6 +20,7 @@ export {
   type NearestPlace,
 } from './api.js';
 export { candidateInstants, type ComputeOptions } from './compute.js';
+export { APART, apartOn, type Apart } from './apart.js';
 export { parseCivilDate, isoOf } from './civilDate.js';
 export { placeClockAt, clockOffsetAt, tableClockAt, printedAt } from './clock.js';
 export { fetchLatestCorrections, applyCorrections, type FetchOptions, type FetchResult } from './fetchLatest.js';

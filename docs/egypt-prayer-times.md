@@ -10,9 +10,9 @@ The Egyptian General Authority of Survey publishes prayer times
 (*مواقيت الصلاة*) for cities across Egypt.
 
 Mihrab Methods matches those published timetables by calculation:
-<!--fig:egypt.places-->77<!--/fig--> places,
-<!--fig:egypt.times-->168,630<!--/fig--> times checked over
-<!--fig:egypt.span-->1 Jan 2026 → 31 Dec 2026<!--/fig-->, <!--fig:egypt.off-->0<!--/fig--> off
+<!--fig:egypt.check0.places-->76<!--/fig--> places (Taba besides in 2026, [see below](#where-2027-is-not-on-the-printed-minute)),
+<!--fig:egypt.times-->335,064<!--/fig--> times checked over
+<!--fig:egypt.span-->1 Jan 2026 → 31 Dec 2027<!--/fig-->, <!--fig:egypt.off-->0<!--/fig--> off
 the printed minute.
 
 ```ts
@@ -43,12 +43,21 @@ Full formula and details: [the methods reference](methods.md#egypt).
 
 ## How close is close
 
-By the formula alone, <!--fig:egypt.alonePct-->99.373<!--/fig--> % of the
+By the formula alone, <!--fig:egypt.alonePct-->98.246<!--/fig--> % of the
 checked times land on the printed minute. With the
-<!--fig:egypt.corrections-->1,056<!--/fig-->-entry correction list applied,
+<!--fig:egypt.corrections-->5,877<!--/fig-->-entry correction list applied,
 the result is <!--fig:egypt.off-->0<!--/fig--> off. Outside the checked
-span (<!--fig:egypt.span-->1 Jan 2026 → 31 Dec 2026<!--/fig-->), answers carry
+span (<!--fig:egypt.span-->1 Jan 2026 → 31 Dec 2027<!--/fig-->), answers carry
 `status: 'method-only'`.
+
+## Where 2027 is not on the printed minute
+
+The Authority computes Taba half a degree further east in 2027 than it did in
+2026, where the town really is: its printed times are 2 to 3 minutes earlier
+than the library's, which follows with the method's next revision. Beni Suef's
+printed row for 31 December 2027 is Fayoum's. There the answer is
+`status: 'method-only'`, with the reason in `apart`; every other place is on
+the printed minute.
 
 ## In other languages
 

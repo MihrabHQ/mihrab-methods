@@ -96,7 +96,13 @@ export type CheckRecord = {
   from: string;
   to: string;
   /** What the check set aside as the source's fault, not the method's: listed so it can be judged. */
-  setAside?: { misplaced: string[]; sourceFaults: number; copiedRows: number };
+  setAside?: {
+    misplaced: string[];
+    sourceFaults: number;
+    copiedRows: number;
+    /** Rows for another point than the place's, by a person's reading (src/core/apart.ts), and where. */
+    apart?: { rows: number; places: { name: string; from: string; to: string; why: string }[] };
+  };
 };
 
 /** One authority's entry in certification.json. See schemas/certification.schema.json. */
@@ -173,7 +179,10 @@ export type TableClock = {
 export type DayStatus =
   /** The date lies within the span the method was certified over: the authority's printed minute. */
   | 'certified'
-  /** Outside that span: the method alone, on the printed minute all but rarely, never a minute further. */
+  /**
+   * Outside that span: the method alone, on the printed minute all but rarely, never a minute further.
+   * Inside it, only where `DayTimes.apart` says why the timetable's row is not followed.
+   */
   | 'method-only'
   /** The method does not yet reproduce every time of its authority's tables (`candidateTimes` only). */
   | 'uncertified';
@@ -191,6 +200,11 @@ export type DayTimes = {
    */
   certifiedFrom: string | null;
   certifiedUntil: string | null;
+  /**
+   * Present where the authority's row for this place on this day is computed for another point
+   * (src/core/apart.ts): how it differs, in a sentence. The times here are the method's own.
+   */
+  apart?: string;
   /** The method's revision that computed this. */
   revision: number;
   clock: TableClock;

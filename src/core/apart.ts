@@ -1,0 +1,45 @@
+/**
+ * PLACES AND DAYS WHERE A TIMETABLE'S ROW IS NOT FOLLOWED.
+ *
+ * A certified method gives the printed minute. Not here: at these places, on
+ * these days, the timetable's row is for another point than the one the
+ * method computes the place at — another town's row, or a point the
+ * authority has moved. The difference is more than the minute a correction
+ * may carry. The method's own times are given, `status: 'method-only'`, and
+ * `apart` says why; the check sets the rows aside, counts them in the record
+ * and writes no correction for them. The rest of the authority stays certified.
+ *
+ * A place is entered here by a person who has read its rows, never by a
+ * tool: a method that no longer fits must fail the check, not land here.
+ * When the rows fit again, or the place's point has followed (a new
+ * revision), end the entry (`to`) or take it out, and run the corrections
+ * and `certify` again.
+ */
+import type { Authority } from './types.js';
+
+export type Apart = {
+  /** The place's key in its authority's list (`Place.key`). */
+  key: string;
+  from: string;
+  to: string;
+  /** How the timetable's row differs, for whoever is shown the times. */
+  why: string;
+};
+
+export const APART: Partial<Record<Authority, readonly Apart[]>> = {
+  egypt: [
+    // The point the Authority computes Taba at moved from 34.39° E to 34.89° E, where Taba is. The
+    // method's is still 2026's: a new one is a new revision.
+    { key: '26', from: '2027-01-01', to: '2027-12-31', why: 'The 2027 timetable computes Taba half a degree further east than 2026’s did: its times are 2 to 3 minutes earlier than these.' },
+    // One row, Fayoum's.
+    { key: '8', from: '2027-12-31', to: '2027-12-31', why: 'The 2027 timetable prints Fayoum’s times for Beni Suef on this day.' },
+  ],
+};
+
+/** Why the timetable's row for the place and the day ('YYYY-MM-DD') is not followed, or null. */
+export function apartOn(place: { authority: Authority; key: string }, iso: string): string | null {
+  const list = APART[place.authority];
+  if (!list) return null;
+  for (const a of list) if (a.key === place.key && iso >= a.from && iso <= a.to) return a.why;
+  return null;
+}

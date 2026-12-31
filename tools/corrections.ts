@@ -23,7 +23,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { candidateInstants, placesOf, pointKey, type CorrectionsFile, type Place } from '../src/index.js';
+import { apartOn, candidateInstants, placesOf, pointKey, type CorrectionsFile, type Place } from '../src/index.js';
 import { clockIn, copiedYearsOf, DIYANET_ROOT, KEYS, minutes, tableClock, TABLES } from './verify.js';
 import { REPEATS, REPEATS_BY_MONTH_DAY } from '../src/core/compute.js';
 
@@ -80,6 +80,8 @@ const ownRow = new Set<string>();
 
 /** Compare one table row with the method (no corrections) on the date it is for; record the minutes. */
 function compare(place: Place, date: string, row: string[], asOf: string): void {
+  // for another point than the place's: no correction is right there, the odd one a minute off included
+  if (apartOn(place, date)) return;
   const [y, m, d] = asOf.split('-').map(Number);
   const t = candidateInstants(place, y, m - 1, d, 1, { corrections: false });
   if (!t) return;

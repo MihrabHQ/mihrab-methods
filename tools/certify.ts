@@ -25,7 +25,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { AUTHORITIES, type Authority, type Certification, type CheckRecord } from '../src/core/types.js';
 import { METHOD_REVISION } from '../src/methods/revisions.js';
-import { placesOf } from '../src/index.js';
+import { APART, placesOf } from '../src/index.js';
 import { checkAuthority, report, TABLES, type CheckRun, type Result } from './verify.js';
 import { checkExtra, extraFile } from './extra.js';
 import { EXTRA_COLUMNS } from '../src/core/compute.js';
@@ -42,7 +42,13 @@ function correctionsOf(a: Authority, file?: string): Certification['corrections'
   return { from: list.from, to: list.to, entries: Object.values(list.points).reduce((n, e) => n + e.length, 0), sha256: createHash('sha256').update(text).digest('hex') };
 }
 
-function record(r: Result): CheckRecord {
+/** The places and days set aside in the span checked, by name. */
+function apartIn(a: Authority, r: Result) {
+  const name = new Map(placesOf(a).map(p => [p.key, p.name]));
+  return (APART[a] ?? []).filter(x => x.from <= r.to && x.to >= r.from).map(x => ({ name: name.get(x.key)!, from: x.from, to: x.to, why: x.why }));
+}
+
+function record(a: Authority, r: Result): CheckRecord {
   return {
     tables: r.name,
     places: r.places,
@@ -51,8 +57,8 @@ function record(r: Result): CheckRecord {
     offWithoutCorrections: r.times - r.exactAlone,
     from: r.from,
     to: r.to,
-    ...(r.misplaced.length || r.sourceFaults || r.copiedRows
-      ? { setAside: { misplaced: r.misplaced, sourceFaults: r.sourceFaults, copiedRows: r.copiedRows } }
+    ...(r.misplaced.length || r.sourceFaults || r.copiedRows || r.apart
+      ? { setAside: { misplaced: r.misplaced, sourceFaults: r.sourceFaults, copiedRows: r.copiedRows, ...(r.apart ? { apart: { rows: r.apart, places: apartIn(a, r) } } : {}) } }
       : {}),
   };
 }
@@ -89,7 +95,7 @@ for (const a of AUTHORITIES as readonly Authority[]) {
       process.exit(1);
     }
     console.log(report(r).join('\n'));
-    checks.push(record(r));
+    checks.push(record(a, r));
   }
   const certified = checks.length > 0 && checks.every(c => c.times > 0 && c.off === 0);
   // `places`: how many places the library offers for the authority — what an app can show, beside what was checked.

@@ -3,6 +3,7 @@
  * `mihrab-methods` loads all five, `mihrab-methods/<authority>` one.
  */
 import { EXTRA_COLUMNS, NOT_PRINTED, REPEATS, asrFor, candidateInstants, correctionAt, extraCorrectionAt, extraInstants, type ComputeOptions } from './compute.js';
+import { apartOn } from './apart.js';
 import { parseCivilDate, nextDay, type Ymd } from './civilDate.js';
 import { printedAt, tableClockAt } from './clock.js';
 import { authorityData, isLoaded, loadedAuthorities } from './registry.js';
@@ -112,6 +113,7 @@ function dayTimes(place: Place, d: Ymd, instants: Instants | null, status: DayTi
   const data = authorityData(place.authority);
   const span = certifiedSpan(place.authority);
   const clock = tableClockAt(place, d.year, d.month0, d.day);
+  const apart = apartOn(place, d.iso);
   let times: Record<PrayerKey, PrayerTime> | null = null;
   if (instants) {
     times = {} as Record<PrayerKey, PrayerTime>;
@@ -143,6 +145,7 @@ function dayTimes(place: Place, d: Ymd, instants: Instants | null, status: DayTi
     asrShadow: asr.shadow,
     times,
     ...(extra ? { extra } : {}),
+    ...(apart ? { apart } : {}),
   };
 }
 
@@ -161,9 +164,12 @@ function extraBasis(place: Place, d: Ymd, status: DayTimes['status'], listed: bo
  */
 const reprinted = (authority: Authority): boolean => REPEATS[authority] !== undefined;
 
-function statusFor(authority: Authority, iso: string): DayTimes['status'] {
+function statusFor(place: Place, iso: string): DayTimes['status'] {
+  const authority = place.authority;
   const span = certifiedSpan(authority);
   if (!span) return 'uncertified';
+  // the timetable's row is for another point than the place's here: ours are the method's
+  if (apartOn(place, iso)) return 'method-only';
   if (iso < span.from) return 'method-only';
   return iso > span.to && !reprinted(authority) ? 'method-only' : 'certified';
 }
@@ -176,14 +182,16 @@ function statusFor(authority: Authority, iso: string): DayTimes['status'] {
  * the authority's own printed minute. Outside them it is 'method-only': the
  * method alone, which is on the printed minute all but rarely and never a
  * minute further — the honest answer for a date the authority has not
- * published yet. `{ strict: true }` throws `UncertifiedMethodError` there
+ * published yet. The same where the timetable's row for a place is not
+ * followed (`DayTimes.apart` says why): there the method's differ from the
+ * printed ones by more than a minute. `{ strict: true }` throws `UncertifiedMethodError` there
  * instead. A method not certified at all throws either way: it is not for
  * showing anyone their prayer times (`candidateTimes` runs it regardless).
  */
 export function timesFor(place: Place, date: CivilDate, opts: TimesOptions = {}): DayTimes {
   if (!isCertified(place.authority)) throw new UncertifiedMethodError(place.authority);
   const d = parseCivilDate(date);
-  const status = statusFor(place.authority, d.iso);
+  const status = statusFor(place, d.iso);
   if (status === 'method-only' && opts.strict) throw new UncertifiedMethodError(place.authority, d.iso);
   return dayTimes(place, d, candidateInstants(place, d.year, d.month0, d.day, opts.asrShadow ?? 1, { asr: opts.asr }), status, asrFor(place.authority, opts.asrShadow, opts.asr));
 }
@@ -209,7 +217,7 @@ export function candidateTimes(place: Place, date: CivilDate, opts: TimesOptions
     place,
     d,
     candidateInstants(place, d.year, d.month0, d.day, opts.asrShadow ?? 1, { corrections: opts.corrections, asr: opts.asr }),
-    statusFor(place.authority, d.iso),
+    statusFor(place, d.iso),
     asrFor(place.authority, opts.asrShadow, opts.asr),
     opts.corrections !== false,
   );

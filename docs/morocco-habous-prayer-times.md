@@ -11,8 +11,8 @@ Morocco's Ministry of Habous and Islamic Affairs publishes prayer times
 
 Mihrab Methods matches those published timetables by calculation:
 <!--fig:morocco.places-->164<!--/fig--> cities,
-<!--fig:morocco.times-->124,668<!--/fig--> times checked over
-<!--fig:morocco.span-->27 Aug 2026 → 31 Dec 2026<!--/fig-->, <!--fig:morocco.off-->0<!--/fig--> off
+<!--fig:morocco.times-->133,470<!--/fig--> times checked over
+<!--fig:morocco.span-->27 Aug 2026 → 9 Jan 2027<!--/fig-->, <!--fig:morocco.off-->0<!--/fig--> off
 the printed minute.
 
 ```ts
@@ -44,11 +44,11 @@ Full formula and details: [the methods reference](methods.md#morocco).
 
 ## How close is close
 
-By the formula alone, <!--fig:morocco.alonePct-->99.701<!--/fig--> % of the
+By the formula alone, <!--fig:morocco.alonePct-->99.678<!--/fig--> % of the
 checked times land on the printed minute. With the
-<!--fig:morocco.corrections-->372<!--/fig-->-entry correction list applied,
+<!--fig:morocco.corrections-->429<!--/fig-->-entry correction list applied,
 the result is <!--fig:morocco.off-->0<!--/fig--> off. Outside the checked
-span (<!--fig:morocco.span-->27 Aug 2026 → 31 Dec 2026<!--/fig-->), answers carry
+span (<!--fig:morocco.span-->27 Aug 2026 → 9 Jan 2027<!--/fig-->), answers carry
 `status: 'method-only'`.
 
 ## In other languages
