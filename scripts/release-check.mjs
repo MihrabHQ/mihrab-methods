@@ -29,6 +29,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { dataChanges } from './data-changes.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SPAN_DAYS = Number(process.env.SPAN_DAYS ?? 30);
@@ -82,9 +83,13 @@ function main() {
     if (mine.get(f) !== theirs.get(f)) changed.push(f);
   }
   if (changed.length) {
+    // The data, in words; the copies of it the library carries are the same change.
+    reasons.push(...dataChanges(p => theirs.get(p), p => mine.get(p), mine.keys()).filter(s => !/: (a new method|revision )/.test(s)));
+    const DATA = /^(hijri\.json|data\/corrections\/|dist\/(cjs|esm)\/data\/generated\/\w+Corrections\.)/;
     const groups = {};
     for (const f of changed) {
-      const g = f.startsWith('data/corrections/') ? 'correction lists' : f.startsWith('dist/') ? 'the library' : f.startsWith('schemas/') ? 'schemas' : f.startsWith('docs/') ? 'docs' : 'other';
+      if (DATA.test(f) && reasons.length) continue;
+      const g = f.startsWith('dist/') ? 'the library' : f.startsWith('schemas/') ? 'schemas' : f.startsWith('docs/') ? 'docs' : 'other';
       (groups[g] ??= []).push(f);
     }
     for (const [g, fs_] of Object.entries(groups)) reasons.push(`${g} changed (${fs_.length} file${fs_.length > 1 ? 's' : ''}: ${fs_.slice(0, 4).join(', ')}${fs_.length > 4 ? ', …' : ''})`);
@@ -102,7 +107,7 @@ function main() {
     if (m.revision !== t.revision) { reasons.push(`${a}: revision ${t.revision} → ${m.revision}`); minor = true; }
     const um = until(m), ut = until(t);
     if (m.certified && um && ut && um > ut && ut < addDays(today, SPAN_DAYS)) {
-      reasons.push(`${a}: npm's certified span ends ${ut}${ut < today ? ' (past)' : ''}; main's reaches ${um}`);
+      reasons.push(`${a}: npm's certified span ends ${ut}${ut < today ? ' (past)' : ''}, main's reaches ${um}`);
     }
   }
 

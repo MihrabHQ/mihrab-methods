@@ -13,7 +13,9 @@ No method changed; no revision raised.
 
 ## 1.40.2 — 2026-12-31
 
-No method changed; no revision raised. The correction lists and the certification record as of 2026-12-31 (other changed (1 file: hijri.json)).
+No method changed; no revision raised.
+
+- Hijri months, Malaysia — JAKIM: 13 months added, 8/1448 (from 10 Jan 2027) to 8/1449.
 
 ## 1.40.1 — 2026-12-27
 
@@ -32,15 +34,22 @@ No method changed; no revision raised.
 
 ## 1.39.8 — 2026-12-22
 
-No method changed; no revision raised. The correction lists and the certification record as of 2026-12-22 (correction lists changed (1 file: data/corrections/mjc.json); the library changed (2 files: dist/cjs/data/generated/mjcCorrections.js, dist/esm/data/generated/mjcCorrections.js)).
+No method changed; no revision raised.
+
+- Cape Town (MJC): 4 corrections taken out.
 
 ## 1.39.7 — 2026-12-22
 
-No method changed; no revision raised. The correction lists and the certification record as of 2026-12-22 (the library changed (8 files: dist/cjs/hijri.d.ts, dist/cjs/hijri.js, dist/cjs/index.d.ts, dist/cjs/index.js, …); other changed (1 file: hijri.json); schemas changed (1 file: schemas/hijri.schema.json)).
+No method changed; no revision raised.
+
+- The reader of `hijri.json` that apps carry is part of the library.
 
 ## 1.39.6 — 2026-12-22
 
-No method changed; no revision raised. The correction lists and the certification record as of 2026-12-22 (other changed (1 file: hijri.json); schemas changed (1 file: schemas/hijri.schema.json)).
+No method changed; no revision raised.
+
+- Hijri months, Albania — Muslim Community of Albania: 1 month taken out.
+- `hijri.json`'s schema: each calendar says how it begins a month.
 
 ## 1.39.5 — 2026-12-22
 
@@ -50,11 +59,15 @@ No method changed; no revision raised.
 
 ## 1.39.4 — 2026-12-21
 
-No method changed; no revision raised. The correction lists and the certification record as of 2026-12-21 (correction lists changed (1 file: data/corrections/indonesia.json); the library changed (2 files: dist/cjs/data/generated/indonesiaCorrections.js, dist/esm/data/generated/indonesiaCorrections.js)).
+No method changed; no revision raised.
+
+- Indonesia: 162 corrections added, 170 taken out.
 
 ## 1.39.3 — 2026-12-20
 
-No method changed; no revision raised. The correction lists and the certification record as of 2026-12-20 (correction lists changed (1 file: data/corrections/turkiyetakvimi.json); the library changed (2 files: dist/cjs/data/generated/turkiyetakvimiCorrections.js, dist/esm/data/generated/turkiyetakvimiCorrections.js)).
+No method changed; no revision raised.
+
+- Türkiye Takvimi: 36 corrections added, 3 taken out.
 
 ## 1.39.2 — 2026-12-20
 
@@ -221,7 +234,9 @@ No method changed; no revision raised.
 
 ## 1.29.3 — 2026-12-09
 
-No method changed; no revision raised. The correction lists and the certification record as of 2026-12-09 (correction lists changed (1 file: data/corrections/tunisia.json); the library changed (2 files: dist/cjs/data/generated/tunisiaCorrections.js, dist/esm/data/generated/tunisiaCorrections.js)).
+No method changed; no revision raised.
+
+- Tunisia: 882 corrections added.
 
 ## 1.29.2 — 2026-12-09
 
@@ -241,7 +256,9 @@ No method changed; no revision raised.
 
 ## 1.29.1 — 2026-12-09
 
-No method changed; no revision raised. The correction lists and the certification record as of 2026-12-09 (correction lists changed (1 file: data/corrections/tunisia.json); the library changed (2 files: dist/cjs/data/generated/tunisiaCorrections.js, dist/esm/data/generated/tunisiaCorrections.js); tunisia: npm's certified span ends 2027-01-07; main's reaches 2027-12-31).
+No method changed; no revision raised.
+
+- Tunisia: 274 corrections added, the list now covers 1 Jan 2025 to 31 Dec 2027.
 
 ## 1.29.0 — 2026-12-08
 
@@ -308,11 +325,15 @@ No method changed; no revision raised.
 
 ## 1.25.2 — 2026-12-07
 
-No method changed; no revision raised. The correction lists and the certification record as of 2026-12-07 (correction lists changed (1 file: data/corrections/indonesia.json); the library changed (2 files: dist/cjs/data/generated/indonesiaCorrections.js, dist/esm/data/generated/indonesiaCorrections.js)).
+No method changed; no revision raised.
+
+- Indonesia: 50 corrections added, the list now covers 7 Oct 2026 to 28 Feb 2027.
 
 ## 1.25.1 — 2026-12-03
 
-No method changed; no revision raised. The correction lists and the certification record as of 2026-12-03 (correction lists changed (1 file: data/corrections/morocco.json); the library changed (2 files: dist/cjs/data/generated/moroccoCorrections.js, dist/esm/data/generated/moroccoCorrections.js); morocco: npm's certified span ends 2026-11-30 (past); main's reaches 2026-12-31).
+No method changed; no revision raised.
+
+- Morocco: 264 corrections added, the list now covers 27 Aug 2026 to 31 Dec 2026.
 
 ## 1.25.0 — 2026-11-23
 
@@ -377,7 +398,9 @@ No method changed; no revision raised.
 
 ## 1.24.4 — 2026-11-17
 
-No method changed; no revision raised. The correction lists and the certification record as of 2026-11-17 (correction lists changed (1 file: data/corrections/qatar.json); the library changed (2 files: dist/cjs/data/generated/qatarCorrections.js, dist/esm/data/generated/qatarCorrections.js); qatar: npm's certified span ends 2026-11-16 (past); main's reaches 2026-11-17).
+No method changed; no revision raised.
+
+- Qatar: the list now covers 16 Jun 2026 to 17 Nov 2026.
 
 ## 1.24.3 — 2026-11-16
 
@@ -389,7 +412,9 @@ No method changed; no revision raised. The correction lists and the certificatio
 
 ## 1.24.1 — 2026-11-14
 
-No method changed; no revision raised. The correction lists and the certification record as of 2026-11-14 (correction lists changed (1 file: data/corrections/qatar.json); the library changed (2 files: dist/cjs/data/generated/qatarCorrections.js, dist/esm/data/generated/qatarCorrections.js); qatar: npm's certified span ends 2026-11-12 (past); main's reaches 2026-11-14).
+No method changed; no revision raised.
+
+- Qatar: 1 correction added, the list now covers 16 Jun 2026 to 14 Nov 2026.
 
 ## 1.24.0 — 2026-11-13
 

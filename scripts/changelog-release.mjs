@@ -2,7 +2,8 @@
 /**
  * Turns CHANGELOG.md's "Unreleased" section into the release's, and opens a
  * new, empty one. With nothing written under "Unreleased" (a release made
- * only because the lists or the certified span moved on), it says that.
+ * only because the lists, the Hijri months or the certified span moved on),
+ * the reasons are the section: they name the authority and what changed.
  *
  *   node scripts/changelog-release.mjs 1.1.0 2026-11-04 "reason; reason"
  */
@@ -24,7 +25,7 @@ const after = text.indexOf('\n## ', start + 1);
 const body = text.slice(start + '## Unreleased'.length, after < 0 ? undefined : after).trim();
 const empty = !body || body === PLACEHOLDER;
 const released = empty
-  ? `${PLACEHOLDER} The correction lists and the certification record as of ${date}${reasons ? ` (${reasons})` : ''}.`
+  ? `${PLACEHOLDER}${reasons ? `\n\n${reasons.split('; ').map(r => `- ${r}.`).join('\n')}` : ` The correction lists and the certification record as of ${date}.`}`
   : body;
 const out =
   text.slice(0, start) +
