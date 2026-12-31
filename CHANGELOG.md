@@ -11,6 +11,10 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.40.2 — 2026-12-31
+
+No method changed; no revision raised. The correction lists and the certification record as of 2026-12-31 (other changed (1 file: hijri.json)).
+
 ## 1.40.1 — 2026-12-27
 
 No method changed; no revision raised.
