@@ -11,6 +11,12 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.40.4 — 2027-01-01
+
+No method changed; no revision raised.
+
+- Hijri months, Albania — Muslim Community of Albania: 4 months added, 9/1448 (from 8 Feb 2027) to 1/1449.
+
 ## 1.40.3 — 2026-12-31
 
 No method changed; no revision raised.
