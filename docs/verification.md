@@ -10,7 +10,7 @@ Every method in Mihrab Methods is compared, time by time, with the
 timetable its authority publishes. This page says precisely what that
 means, so you can decide how far to rely on it.
 
-**In one line:** <!--fig:total.times-->84,094,727<!--/fig--> printed times compared
+**In one line:** <!--fig:total.times-->84,096,917<!--/fig--> printed times compared
 across <!--fig:total.methods-->28<!--/fig--> methods;
 <!--fig:total.off-->0<!--/fig--> differ. Last checked
 <!--fig:total.checkedAtLong-->1 January 2027<!--/fig-->.
@@ -43,7 +43,7 @@ off is **zero**; a method at 99.9 % is not shipped.
 | [**Morocco**](morocco-habous-prayer-times.md) | Habous | 164 | 133,470 | **0** | 99.678 % | 429 | 27 Aug 2026 → 9 Jan 2027 |
 | [**Algeria**](algeria-prayer-times.md) | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
 | [**Indonesia**](kemenag-prayer-times.md) | Kemenag | 517 | 544,650 | **0** | 99.576 % | 2,305 | 7 Oct 2026 → 31 Mar 2027 |
-| [**Türkiye Takvimi**](turkiye-takvimi-prayer-times.md) | its cities’ years | 821 | 3,608,568 | **0** | 99.952 % | 1,718 | 31 Dec 2025 → 2 Jan 2028 |
+| [**Türkiye Takvimi**](turkiye-takvimi-prayer-times.md) | its cities’ years | 821 | 3,610,758 | **0** | 99.940 % | 2,158 | 31 Dec 2025 → 2 Jan 2028 |
 | [**Kazakhstan**](kazakhstan-russia-prayer-times.md) | the Spiritual Administration’s times | 84 | 551,880 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2027 |
 | [**Egypt**](egypt-prayer-times.md) | the Survey Authority’s times | 76 | 335,064 | **0** | 98.305 % | 5,679 | 1 Jan 2026 → 31 Dec 2027 |
 | **Brunei** | the Ministry’s times | 4 | 17,064 | **0** | 99.671 % | 56 | 9 Jan 2025 → 31 Dec 2026 |
@@ -67,7 +67,7 @@ off is **zero**; a method at 99.9 % is not shipped.
 | [**Austria (IGGÖ)**](austria-iggo-prayer-times.md) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 | [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 90.501 % | 53 | 1 Oct 2026 → 31 Jan 2027 |
 
-28 of 28 methods certified; 0 of 84,094,727 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 84,096,917 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 

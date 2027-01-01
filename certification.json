@@ -136,9 +136,9 @@
       {
         "tables": "Türkiye Takvimi — its cities’ years",
         "places": 821,
-        "times": 3608568,
+        "times": 3610758,
         "off": 0,
-        "offWithoutCorrections": 1718,
+        "offWithoutCorrections": 2158,
         "from": "2025-12-31",
         "to": "2028-01-02"
       }
@@ -146,8 +146,8 @@
     "corrections": {
       "from": "2025-12-31",
       "to": "2028-01-02",
-      "entries": 1718,
-      "sha256": "ba0e80eea2251fcf5f051785f3bed90497c89c4f1e88ad01b4d30607c214e109"
+      "entries": 2158,
+      "sha256": "3837808d2ec78cdb8dc075318e13b255d108d8f74184ca525f254667aaac65fc"
     },
     "revision": 2
   },
