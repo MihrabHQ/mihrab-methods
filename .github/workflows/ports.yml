@@ -9,6 +9,7 @@ on:
   pull_request:
     paths: ['ports/**', 'Package.swift', 'test/vectors.json', 'data/corrections/**', '.github/workflows/ports.yml']
   workflow_dispatch:
+  workflow_call: # by next.yml, before a new revision is signed
 
 permissions:
   contents: read

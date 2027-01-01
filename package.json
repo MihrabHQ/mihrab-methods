@@ -564,6 +564,7 @@
     "vectors": "npm run embed && tsx tools/vectors.ts",
     "packs": "npm run embed && tsx tools/packs.ts",
     "packs:sign": "node scripts/packs-sign.mjs",
+    "revise": "node scripts/revise.mjs",
     "port-sample": "npm run embed && tsx tools/port-sample.ts",
     "prefeed-check": "npm run embed",
     "feed-check": "tsx tools/feed-check.ts",

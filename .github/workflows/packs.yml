@@ -1,4 +1,5 @@
 name: packs
+run-name: ${{ inputs.next && format('Sign and put live — {0}', inputs.what || inputs.next) || '' }}
 
 # Signs packs/index.json, the one file an app trusts a method pack by
 # (docs/packs.md). A pack is code that installed apps run, so the signature
@@ -19,12 +20,26 @@ name: packs
 #
 # Correction lists are not signed and do not pass through here: they move a
 # time by a minute at most, and renew by themselves.
+#
+# A NEW REVISION comes from the branch `next` (next.yml starts this with its
+# commit). The workflow, the key's job and every script that touches the
+# signature are main's all the same: next gives the packs to build and the
+# index to sign, as data. Once it is signed, `publish` brings next onto main
+# with the signature, in one push, so that no phone is told of a revision
+# before its pack can be had.
 
 on:
   push:
     branches: [main]
     paths: ['packs/**']
   workflow_dispatch:
+    inputs:
+      next:
+        description: "The commit of `next` to sign and put live (next.yml fills this in)"
+        default: ''
+      what:
+        description: 'What it is, in a line'
+        default: ''
 
 concurrency:
   group: packs
@@ -41,6 +56,16 @@ jobs:
       sign: ${{ steps.state.outputs.sign }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.next || github.sha }}
+          fetch-depth: 0
+      - name: Is it still what next has?
+        if: inputs.next != ''
+        env:
+          NEXT: ${{ inputs.next }}
+        run: |
+          [ "$(git rev-parse -q --verify origin/next)" = "$NEXT" ] || { echo "::error::next has moved on from ${NEXT::7}: its own run asks for the signature."; exit 1; }
+          git merge-base --is-ancestor "$(git merge-base origin/main "$NEXT")" origin/main
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -80,6 +105,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.sha }}
+      # Of next, only the index: bytes to sign, which the check above built from its source.
+      - name: The index of next
+        if: inputs.next != ''
+        env:
+          NEXT: ${{ inputs.next }}
+        run: |
+          [[ "$NEXT" =~ ^[0-9a-f]{40}$ ]]
+          git fetch -q --depth=1 origin "$NEXT"
+          git show "$NEXT:packs/index.json" > packs/index.json
       - name: Sign the index
         env:
           METHOD_PACKS_SIGNING_KEY: ${{ secrets.METHOD_PACKS_SIGNING_KEY }}
@@ -121,6 +155,7 @@ jobs:
           name: index-signature
           path: ${{ runner.temp }}/signature
       - name: Publish the signature
+        if: inputs.next == ''
         env:
           APP_TOKEN: ${{ steps.apptoken.outputs.token }}
         run: |
@@ -145,4 +180,54 @@ jobs:
             sleep $((attempt * 5))
           done
           echo '::error::The signature could not be pushed to main.'
+          exit 1
+
+      # next onto main, with the signature, in one push. Main may have taken in
+      # renewed lists and releases meanwhile (scripts/next-merge.mjs), so what is
+      # generated is made again and the whole is tested before it goes.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        if: inputs.next != ''
+        with:
+          node-version: 22
+      - name: Put it live
+        if: inputs.next != ''
+        env:
+          APP_TOKEN: ${{ steps.apptoken.outputs.token }}
+          NEXT: ${{ inputs.next }}
+          WHAT: ${{ inputs.what }}
+        run: |
+          [[ "$NEXT" =~ ^[0-9a-f]{40}$ ]]
+          git config user.name 'mihrab-packs-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git fetch -q --unshallow origin || git fetch -q origin
+          git fetch -q origin main next
+          [ "$(git rev-parse origin/next)" = "$NEXT" ] || { echo '::error::next has moved on since it was signed: its own run asks again.'; exit 1; }
+          if [ -n "${APP_TOKEN:-}" ]; then
+            git remote set-url origin "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            git() { command git -c http.https://github.com/.extraheader= "$@"; }
+          fi
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard && git checkout -q -f -B main origin/main
+            node scripts/next-merge.mjs "$NEXT"
+            npm ci --no-audit --ignore-scripts --silent
+            npm run --silent embed
+            npm run --silent vectors
+            npm run --silent openapi
+            npm run --silent readme
+            npx tsx tools/packs.ts --check
+            cp "$RUNNER_TEMP/signature/index.sig.json" packs/index.sig.json
+            node scripts/packs-sign.mjs --verify
+            npm run --silent preflight
+            git add -A
+            git commit -q -m "Live: ${WHAT:-the revision on next}" -m "The method, its correction list, its pack and the signature, together (.github/workflows/packs.yml)."
+            # Without [skip ci]: the release, the feed check and the app's sync start from this push.
+            if git push -q origin main; then
+              git push -q origin :next || echo '::notice::next is left; the next revision starts from main all the same.'
+              echo "Live on main as $(git rev-parse --short HEAD): $WHAT" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo '::error::It is signed but could not be pushed to main: run this workflow again with the same commit.'
           exit 1

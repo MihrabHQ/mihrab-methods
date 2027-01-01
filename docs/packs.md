@@ -156,6 +156,16 @@ signature is refused, not half-taken.
 A pack is published only for a revision that is certified. `feed-check`
 fails when a pack's revision is not the one `certification.json` names.
 
+## From a change to a phone
+
+A revision waits on the branch `next` until its pack is signed
+(`.github/workflows/next.yml`, then `packs.yml`): checked there, signed after the
+maintainer's approval by the job and the scripts of `main`, and put on `main`
+with its signature in one push. So `certification.json`, which phones read, names a
+revision only when its pack can be had. `scripts/next-merge.mjs` says how it
+meets what `main` took in meanwhile: lists renewed for the revision in use, and
+releases.
+
 ## Setting up (once)
 
 1. `node scripts/packs-sign.mjs --keygen --out <file>` twice: the signing

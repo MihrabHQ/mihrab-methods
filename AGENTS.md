@@ -16,7 +16,7 @@ maintainer. Short on purpose; the depth is in [README.md](README.md),
 
 ## 2. Hard rules
 
-- **Straight to `main`.** Commit and push to `main`; no pull request unless
+- **Straight to `main`**, but for a new revision (below). Commit and push to `main`; no pull request unless
   there is a reason to hold the change back (it waits on the maintainer's
   decision, a release is being published, it comes from outside). The
   checks pass locally before the push; CI on `main` is watched after it, and
@@ -53,12 +53,22 @@ maintainer. Short on purpose; the depth is in [README.md](README.md),
   a correction list or `hijri.json`, never rename or remove one; `schemas/` and
   `test/schemas.test.ts` hold it.
 - **A change that changes what a method prints** — the formula, a point, a
-  rounding — raises its revision (`src/methods/revisions.ts`), needs a new
-  correction list and `npm run certify` at 0 off, `npm run vectors`, and a
-  `CHANGELOG.md` line saying what changed in the output. Then copy the method
-  into the Mihrab app with the same revision, and make the same change in
-  every port under `ports/` (each names its revisions; `ports.yml` fails a
-  port that was missed).
+  rounding — is a new **revision**, and goes by `next`, not straight to `main`:
+  1. Change the method (`src/methods/`), its places, and the same in every port
+     under `ports/`; say what changed in the output in `CHANGELOG.md`,
+     "Unreleased", with the authority's name as (`name`).
+  2. `npm run revise -- <authority>` (several at once: one signature). It raises
+     the revision in the five places it is written, writes the list and the
+     certification (0 off, or it stops), makes the packs, sample times and
+     figures again, and runs every port and check. Run it until it is happy.
+  3. `npm run revise -- <authority> --push "what changed"`: the branch `next` is
+     checked, the maintainer is asked for the packs' signature once, and the
+     method, its list, its pack and the signature go onto `main` together.
+     Until then no phone is told of the revision. Nothing else is to be done
+     for the package, the API or the feed.
+  4. When it is live: `npm run methods:bring-in` in the Mihrab app.
+  Never raise a revision on `main` by hand: the feed would name it before its
+  pack is signed, and phones would be told to update to what they cannot have.
 - **A method pack is code installed apps run** ([docs/packs.md](docs/packs.md)).
   After any change to a method, its places or its revision: `npm run packs`
   (preflight fails while the packs are behind the source). Never edit a file
