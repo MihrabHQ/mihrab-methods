@@ -77,8 +77,8 @@ const day = timesFor(place, '2026-10-15');
 
 Ministry of Endowments and Religious Affairs:
 <!--fig:oman.places-->86<!--/fig--> places,
-<!--fig:oman.times-->55,362<!--/fig--> times checked over
-<!--fig:oman.span-->1 Jan 2024 → 31 Dec 2028<!--/fig-->, <!--fig:oman.off-->0<!--/fig--> off
+<!--fig:oman.times-->88,662<!--/fig--> times checked over
+<!--fig:oman.span-->1 Jan 2024 → 31 Dec 2029<!--/fig-->, <!--fig:oman.off-->0<!--/fig--> off
 (<!--fig:oman.alonePct-->100.000<!--/fig--> % by the method alone;
 <!--fig:oman.corrections-->0<!--/fig--> correction entries).
 

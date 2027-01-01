@@ -10,7 +10,7 @@ Every method in Mihrab Methods is compared, time by time, with the
 timetable its authority publishes. This page says precisely what that
 means, so you can decide how far to rely on it.
 
-**In one line:** <!--fig:total.times-->84,634,775<!--/fig--> printed times compared
+**In one line:** <!--fig:total.times-->84,668,075<!--/fig--> printed times compared
 across <!--fig:total.methods-->28<!--/fig--> methods;
 <!--fig:total.off-->0<!--/fig--> differ. Last checked
 <!--fig:total.checkedAtLong-->1 January 2027<!--/fig-->.
@@ -62,12 +62,12 @@ off is **zero**; a method at 99.9 % is not shipped.
 | [**Saudi Arabia**](umm-al-qura-prayer-times.md) | the Umm al-Qura calendar’s times | 173 | 1,137,648 | **0** | 99.690 % | 3,524 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Norway**](norway-prayer-times.md) | Islamsk Råd Norge’s times | 358 | 1,568,040 | **0** | 99.995 % | 67 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Maldives**](maldives-prayer-times.md) | the Ministry of Islamic Affairs’ table | 42 | 276,144 | **0** | 90.477 % | 8,787 | 1 Jan 2026 → 31 Dec 2028 |
-| [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
+| [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 88,662 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2029 |
 | [**Sri Lanka**](sri-lanka-prayer-times.md) | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Austria (IGGÖ)**](austria-iggo-prayer-times.md) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 | [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 99.641 % | 2 | 1 Oct 2026 → 31 Jan 2027 |
 
-28 of 28 methods certified; 0 of 84,634,775 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 84,668,075 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
