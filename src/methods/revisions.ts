@@ -14,7 +14,7 @@ export const METHOD_REVISION = {
   indonesia: 2,
   turkiyetakvimi: 2,
   kazakhstan: 1,
-  egypt: 1,
+  egypt: 2,
   brunei: 1,
   qatar: 3,
   kuwait: 1,

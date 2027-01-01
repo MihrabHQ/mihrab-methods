@@ -9,7 +9,7 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **Egypt, revision 2** (`egypt`): the points the Survey Authority computes at since 1 January 2027. It changed them for 37 of its 77 places, and the method follows; nothing else of it changed. Taba, which it now puts half a degree further east, where the town is, is 2 to 3 minutes earlier and certified for 2027 (its 2026 days are the method's own from now on, 2 to 3 minutes before 2026's table). Elsewhere a certified time is what it was: the correction list, written again for this revision, gave those minutes before and the points give them now. Past the list's last day, and in an app without the list, the 37 places are up to a minute nearer the Authority's.
 
 ## 1.40.6 — 2027-01-01
 

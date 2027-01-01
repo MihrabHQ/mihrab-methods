@@ -1,6 +1,6 @@
 {
  "v": 1,
- "serial": 6,
+ "serial": 7,
  "global": "__mihrabPack",
  "packs": {
   "sweden": {
@@ -67,12 +67,12 @@
    "cases": 495
   },
   "egypt": {
-   "revision": 1,
-   "pack": "egypt/r1.js",
-   "sha256": "ac0a8dd840f9299263dc193c1da5dde96838d72ea8a75a6094c247314342dec4",
-   "bytes": 30570,
-   "vectors": "egypt/r1.vectors.json",
-   "vectorsSha256": "7b344cf3d510896afd7bf3d31954c071e52f6eeda494c5b51d0aa8a659411130",
+   "revision": 2,
+   "pack": "egypt/r2.js",
+   "sha256": "3da71051b22ee252380b2cfe759649d324240fb3c433ee87831844125c1214fe",
+   "bytes": 30596,
+   "vectors": "egypt/r2.vectors.json",
+   "vectorsSha256": "c4b5965578426fa3543e8f07c402dfdeafbc6febf979a811248f0d14015001f7",
    "cases": 495
   },
   "brunei": {

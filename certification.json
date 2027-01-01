@@ -184,7 +184,7 @@
         "places": 76,
         "times": 335064,
         "off": 0,
-        "offWithoutCorrections": 5877,
+        "offWithoutCorrections": 5679,
         "from": "2026-01-01",
         "to": "2027-12-31",
         "setAside": {
@@ -196,9 +196,9 @@
             "places": [
               {
                 "name": "طابا",
-                "from": "2027-01-01",
-                "to": "2027-12-31",
-                "why": "The 2027 timetable computes Taba half a degree further east than 2026’s did: its times are 2 to 3 minutes earlier than these."
+                "from": "2026-01-01",
+                "to": "2026-12-31",
+                "why": "The 2026 timetable computed Taba half a degree further west than 2027’s does: its times were 2 to 3 minutes later than these."
               },
               {
                 "name": "بنى سويف",
@@ -214,10 +214,10 @@
     "corrections": {
       "from": "2026-01-01",
       "to": "2027-12-31",
-      "entries": 5877,
-      "sha256": "967ed84e88dfe12005c9a7f9e5a4f9a8596b6fcd5ccdd0517ba0dd3d8c26dbf7"
+      "entries": 5679,
+      "sha256": "cba6a78895f075e27585b43cf7532d08ef4a3c91e589166b25470cfcf2247399"
     },
-    "revision": 1
+    "revision": 2
   },
   "brunei": {
     "certified": true,

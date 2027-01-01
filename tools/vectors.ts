@@ -19,7 +19,7 @@ const PICK: Record<string, string[]> = {
   indonesia: ['indonesia:1', 'indonesia:200', 'indonesia:500'],
   turkiyetakvimi: ['turkiyetakvimi:16741', 'turkiyetakvimi:16709', 'turkiyetakvimi:16768'],
   kazakhstan: ['kazakhstan:3', 'kazakhstan:72', 'kazakhstan:172'],
-  egypt: ['egypt:1', 'egypt:11', 'egypt:40'],
+  egypt: ['egypt:1', 'egypt:11', 'egypt:26', 'egypt:40'],
   brunei: ['brunei:1', 'brunei:3', 'brunei:4'],
   qatar: ['qatar:3'],
   kuwait: ['kuwait:1', 'kuwait:37', 'kuwait:38'],
