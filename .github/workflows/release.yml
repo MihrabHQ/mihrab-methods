@@ -164,7 +164,17 @@ jobs:
           for i in 1 2 3 4 5; do
             git push -q origin HEAD:main && git push -q origin "v$VERSION" && exit 0
             sleep $((10 * i))
-            git pull -q --rebase origin main
+            # The tag goes with the commit, which a rebase makes anew.
+            if git pull -q --rebase origin main; then git tag -f "v$VERSION"; continue; fi
+            # Another release was recorded meanwhile, in the same lines (1.42.0 after 1.41.3, 1 January 2027: on npm, and
+            # neither committed nor tagged). Record this one again, on top of it.
+            git rebase --abort || true
+            git fetch -q origin main && git reset -q --hard FETCH_HEAD
+            npm version "$VERSION" --no-git-tag-version --allow-same-version >/dev/null
+            node scripts/changelog-release.mjs "$VERSION" "$(date -u +%F)" "$REASONS"
+            git add package.json package-lock.json CHANGELOG.md
+            git commit -q -m "Release $VERSION" -m "$REASONS" -m "Published by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -m "[skip ci]"
+            git tag -f "v$VERSION"
           done
           echo "::warning::$VERSION is on npm, but the release commit could not be pushed; the next run starts from npm's version, so nothing is published twice."
 

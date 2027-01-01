@@ -64,13 +64,24 @@ function main() {
   const mineDir = path.join(tmp, 'mine-tgz'), theirsDir = path.join(tmp, 'theirs-tgz');
   fs.mkdirSync(mineDir); fs.mkdirSync(theirsDir);
   const local = path.join(mineDir, run('npm', ['pack', '--silent', '--ignore-scripts', '--pack-destination', mineDir], ROOT).split('\n').pop());
-  let published;
   let version;
   try {
     version = run('npm', ['view', 'mihrab-methods', 'version'], tmp);
-    published = path.join(theirsDir, run('npm', ['pack', '--silent', `mihrab-methods@${version}`, '--pack-destination', theirsDir], tmp).split('\n').pop());
   } catch (e) {
+    // Only npm's own word that there is no such package: anything else (a timeout, a 5xx) is not an answer.
+    if (!/E404/.test(String(e.stderr ?? e))) throw e;
     return { release: true, bump: 'minor', published: null, reasons: ['nothing on npm yet'] };
+  }
+  // A version just published is named before its package can be fetched. Taken for "nothing on npm", that made a
+  // release of nothing (1 January 2027, 1.41.3 and then a minor for no reason of its own).
+  let published;
+  for (let attempt = 1; !published; attempt++) {
+    try {
+      published = path.join(theirsDir, run('npm', ['pack', '--silent', '--prefer-online', `mihrab-methods@${version}`, '--pack-destination', theirsDir], tmp).split('\n').pop());
+    } catch (e) {
+      if (attempt === 8) throw e;
+      execFileSync('sleep', [String(attempt * 5)]);
+    }
   }
   const mine = unpack(local, path.join(tmp, 'mine'));
   const theirs = unpack(published, path.join(tmp, 'theirs'));
