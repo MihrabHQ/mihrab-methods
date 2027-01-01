@@ -63,7 +63,7 @@ each method.
 | [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 | [**Sri Lanka**](sri-lanka-prayer-times.md) | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Austria (IGGÖ)**](austria-iggo-prayer-times.md) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
-| [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 98.566 % | 8 | 1 Oct 2026 → 31 Jan 2027 |
+| [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 99.641 % | 2 | 1 Oct 2026 → 31 Jan 2027 |
 
 28 of 28 methods certified; 0 of 84,634,769 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
@@ -820,8 +820,8 @@ places): the method gives <!--fig:iggo.alonePct-->99.981<!--/fig--> % alone, and
 ## South Africa (MJC)
 
 Certified over <!--fig:mjc.span-->1 Oct 2026 → 31 Jan 2027<!--/fig--> (<!--fig:mjc.check0.places-->1<!--/fig-->
-places): the method gives <!--fig:mjc.alonePct-->98.566<!--/fig--> % alone, and a list of
-<!--fig:mjc.corrections-->8<!--/fig--> corrections the rest.
+places): the method gives <!--fig:mjc.alonePct-->99.641<!--/fig--> % alone, and a list of
+<!--fig:mjc.corrections-->2<!--/fig--> corrections the rest.
 
 > **Research note, 2026-12-13** (not generated). The MJC's page shows the
 > current month only: December 2026 was read there, October 2026 from the
@@ -833,7 +833,9 @@ places): the method gives <!--fig:mjc.alonePct-->98.566<!--/fig--> % alone, and 
 > Revision 2 takes the noon shadow from Spencer's series at the day of the
 > year plus one and the hour angle from the sun at 0h: 2 of the 93 Asrs are
 > off instead of 43, and 1 at most in a month left out of the fit. The place's
-> point moved by half a kilometre with it. The page's own code is not read,
+> point moved by half a kilometre with it, and in revision 3 by another
+> hundred metres, to where none of the 465 other times is off: the six left
+> in revision 2 were all within a quarter of a second of the minute's edge. The page's own code is not read,
 > so this is the rule its times follow, not its source.
 
 ## Not here, and why

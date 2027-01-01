@@ -1,4 +1,4 @@
-/* mihrab-methods — method pack: mjc, revision 2. Built from src/ by tools/packs.ts; do not edit. MPL-2.0. */
+/* mihrab-methods — method pack: mjc, revision 3. Built from src/ by tools/packs.ts; do not edit. MPL-2.0. */
 var __mihrabPack = (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -51,7 +51,7 @@ var __mihrabPack = (() => {
   });
 
   // src/data/generated/mjcPlaces.ts
-  var mjcPlaces_default = JSON.parse('[{"id":"cape-town","name":"Cape Town","lat":-33.92,"lon":18.42}]');
+  var mjcPlaces_default = JSON.parse('[{"id":"cape-town","name":"Cape Town","lat":-33.9204,"lon":18.4213}]');
 
   // left-out:corrections
   var corrections_default = { from: "", to: "", points: {} };
@@ -60,7 +60,7 @@ var __mihrabPack = (() => {
   var certification_default = null;
 
   // left-out:revisions
-  var METHOD_REVISION = { "mjc": 2 };
+  var METHOD_REVISION = { "mjc": 3 };
 
   // src/core/correctionList.ts
   var pointKey = (lat, lon) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
