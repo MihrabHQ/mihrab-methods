@@ -2,7 +2,7 @@
  "v": 1,
  "alg": "ed25519",
  "keyId": "3e926ea4d6bc3bdc",
- "serial": 6,
- "sha256": "88b54f2a31edc043b94e09e6ed290c4c18016751e281bfa6b50088c3d2ad41d1",
- "signature": "xfaxlBlbM4RBfZyutDdkSvI2NDKA3w0ihXC2guetFevldNFa/AMEHdvDT2xxj/pZrrcc7UByYt4wb7gbjJ7lDw=="
+ "serial": 8,
+ "sha256": "fbf9825238a1d0915abd3a9e64d407f89f9ca49d13e2cf5ce75febd098fd9c69",
+ "signature": "9Y0ZlIXreYXW9c9B7JmOGrh7Zur+XUyErHWFQ+2wO4dN1SQ+GhJ1jIk2NGXqPE7PtlqoEDuOMMZG97s7oKCtDA=="
 }
