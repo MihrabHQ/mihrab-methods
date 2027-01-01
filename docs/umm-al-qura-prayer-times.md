@@ -11,8 +11,8 @@ Technology) publishes prayer times for cities across the kingdom.
 
 Mihrab Methods matches those published timetables by calculation:
 <!--fig:saudi.places-->173<!--/fig--> places,
-<!--fig:saudi.times-->757,740<!--/fig--> times checked over
-<!--fig:saudi.span-->1 Jan 2026 → 31 Dec 2027<!--/fig-->, <!--fig:saudi.off-->0<!--/fig--> off
+<!--fig:saudi.times-->1,137,648<!--/fig--> times checked over
+<!--fig:saudi.span-->1 Jan 2026 → 31 Dec 2028<!--/fig-->, <!--fig:saudi.off-->0<!--/fig--> off
 the printed minute.
 
 ```ts
@@ -48,11 +48,11 @@ Full formula and edge cases: [the methods reference](methods.md#saudi-arabia-the
 
 ## How close is close
 
-By the formula alone, <!--fig:saudi.alonePct-->99.663<!--/fig--> % of the
+By the formula alone, <!--fig:saudi.alonePct-->99.690<!--/fig--> % of the
 checked times land on the printed minute, and none is more than a minute
-away. With the <!--fig:saudi.corrections-->2,552<!--/fig-->-entry correction
+away. With the <!--fig:saudi.corrections-->3,524<!--/fig-->-entry correction
 list applied, the result is <!--fig:saudi.off-->0<!--/fig--> off. Outside
-the checked span (<!--fig:saudi.span-->1 Jan 2026 → 31 Dec 2027<!--/fig-->), answers carry
+the checked span (<!--fig:saudi.span-->1 Jan 2026 → 31 Dec 2028<!--/fig-->), answers carry
 `status: 'method-only'`.
 
 ## In other languages

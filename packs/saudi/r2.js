@@ -1,4 +1,4 @@
-/* mihrab-methods — method pack: saudi, revision 1. Built from src/ by tools/packs.ts; do not edit. MPL-2.0. */
+/* mihrab-methods — method pack: saudi, revision 2. Built from src/ by tools/packs.ts; do not edit. MPL-2.0. */
 var __mihrabPack = (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -60,7 +60,7 @@ var __mihrabPack = (() => {
   var certification_default = null;
 
   // left-out:revisions
-  var METHOD_REVISION = { "saudi": 1 };
+  var METHOD_REVISION = { "saudi": 2 };
 
   // src/core/correctionList.ts
   var pointKey = (lat, lon) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
@@ -477,7 +477,26 @@ var __mihrabPack = (() => {
     "2027-11-02",
     "2027-12-01",
     "2027-12-30",
-    "2027-12-31"
+    "2027-12-31",
+    "2028-01-28",
+    "2028-01-29",
+    "2028-02-27",
+    "2028-03-27",
+    "2028-03-28",
+    "2028-04-26",
+    "2028-05-25",
+    "2028-05-26",
+    "2028-06-24",
+    "2028-07-23",
+    "2028-07-24",
+    "2028-08-21",
+    "2028-08-22",
+    "2028-09-20",
+    "2028-10-19",
+    "2028-10-20",
+    "2028-11-18",
+    "2028-12-17",
+    "2028-12-18"
   ];
   var iso = (y, m, d) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
   function saudiRawMinutes(latitude, longitude, year, month, day, asrShadow = 1) {

@@ -1,6 +1,6 @@
 {
  "v": 1,
- "serial": 7,
+ "serial": 8,
  "global": "__mihrabPack",
  "packs": {
   "sweden": {
@@ -193,12 +193,12 @@
    "cases": 495
   },
   "saudi": {
-   "revision": 1,
-   "pack": "saudi/r1.js",
-   "sha256": "ac5c8887010369e0055ec589c267eea0d038d47bdbde5a565096ac0535a1490a",
-   "bytes": 50615,
-   "vectors": "saudi/r1.vectors.json",
-   "vectorsSha256": "9ede0ef48f21993e3b4cbff1ee4e5757e7b8213bde5f80d77a6251f1ac864e27",
+   "revision": 2,
+   "pack": "saudi/r2.js",
+   "sha256": "a3db1de5658c9896fcfc9d78278cd7f56ecb26813263cc25a6d7e850f08ca3ce",
+   "bytes": 50957,
+   "vectors": "saudi/r2.vectors.json",
+   "vectorsSha256": "05656adaf3291a15666e458bcc2149b0b4460b1df5f88cfb493143446b6d87fd",
    "cases": 495
   },
   "norway": {

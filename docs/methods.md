@@ -280,6 +280,9 @@ Kazakhstan's times, read off its cities from 40.8° to 54.9° N.
   None on Fajr or Isha.
 - Every time rounded to the **nearest** minute.
 - The whole country is on UTC+5, and every place is printed on it.
+- **Alatau, 4 August to 31 December 2027, is not on the printed minute**: the
+  site gives it the north's five-minute margin for those days alone. They
+  answer `status: 'method-only'`, and `apart` says why (`src/core/apart.ts`).
 
 ## Egypt
 
@@ -772,7 +775,8 @@ site sends for it (`data/places/saudiCities.json`).
   before: on those dates the day before's computation gives the printed
   minute for 25,677 of the 25,777 city times the date's own misses, at
   every city alike. No rule found names the dates, so they are listed
-  (`SAUDI_PREVIOUS_DAY`) for the years read; on a later date like them
+  (`SAUDI_PREVIOUS_DAY`) for the years read, 2026 to 2028 (revision 2 adds
+  2028's nineteen); on a later date like them
   the method is a minute off, and the correction list of that year has
   it.
 
