@@ -18,6 +18,12 @@ test('an entry comes from the side that changed it, and from next where its revi
   const next = { a: e(2, 'jan'), b: e(1, 'jan'), c: e(2, 'jan'), d: e(1, 'jan') };
   const m = mergeCertification(base, main, next);
   assert.deepEqual([m.a, m.b, m.c, m.d], [next.a, main.b, next.c, main.d]);
+  // what the released app has is main's to say, and no change of an entry
+  const { withAppOf } = await mod('next-merge.mjs');
+  const app = { version: '3.1.0', revision: 1 };
+  const withIt = { ...main, c: { ...main.c, app }, d: { ...main.d, app } };
+  const n = withAppOf(mergeCertification(base, withIt, { ...next, d: { ...next.d, app: { version: '3.0.0', revision: 1 } } }), withIt);
+  assert.deepEqual([n.a, n.c, n.d], [next.a, { ...next.c, app }, { ...main.d, app }]);
   assert.throws(() => mergeCertification(base, { ...main, b: e(1, 'feb') }, { ...next, b: e(1, 'mar') }), /b: changed on main and on next/);
 });
 

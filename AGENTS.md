@@ -49,6 +49,10 @@ maintainer. Short on purpose; the depth is in [README.md](README.md),
   need one. `test/hijri.test.ts` reads a file that has grown every allowed
   way; a better prediction for a month not printed yet goes in `predicted`,
   which every reader already lays in, and needs no app update. They stay outside (`MIHRAB_TABLES`, default `.tables`).
+- **`app` in `certification.json`** is a job's (`.github/workflows/app-release.yml`, daily): the
+  revision the app's latest release computes with, once it has been out two
+  days. An older app asks for an update only where that says one brings
+  something. Never by hand.
 - **The feed's shape is a contract**: add fields to `certification.json`,
   a correction list or `hijri.json`, never rename or remove one; `schemas/` and
   `test/schemas.test.ts` hold it.

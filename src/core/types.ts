@@ -126,6 +126,8 @@ export type Certification = {
    * Iran's sunset and midnight, Wifaqul Ulama's Shafi'i Asr. Certified only at 0 off.
    */
   extra?: ExtraCertification;
+  /** The revision the Mihrab app's latest release computes with, and that release's version. */
+  app?: { version: string; revision: number };
 };
 
 /** The extra columns' record in certification.json. */

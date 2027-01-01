@@ -108,6 +108,8 @@ for (const a of AUTHORITIES as readonly Authority[]) {
     out[a].extra = { certified: ok, columns: [...columns!], checks: [extra], corrections: correctionsOf(a, extraFile(a))! };
     console.log(`${ok ? 'CERTIFIED  ' : 'uncertified'} ${a} extra (${columns!.join(', ')}) — ${extra.off} of ${extra.times} off (${extra.offWithoutCorrections} without the list)`);
   }
+  // what the released app computes with (scripts/app-release.mjs) is not this check's to lose
+  if (previous[a]?.app) out[a].app = previous[a].app;
   const summary = checks.map(c => `${c.tables}: ${c.off} of ${c.times} off`).join('; ');
   console.log(`${certified ? 'CERTIFIED  ' : 'uncertified'} ${a} — ${summary}`);
 }

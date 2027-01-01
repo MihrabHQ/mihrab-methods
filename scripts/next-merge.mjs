@@ -30,9 +30,9 @@ const show = (ref, f) => {
   return r.status === 0 ? r.stdout : null;
 };
 
-/** One authority's entry: whose stands. Dates of the last check alone are not a change. */
+/** One authority's entry: whose stands. The date of the last check alone is not a change, nor is what the released app has (`app`, main's always). */
 export function entryOf(name, base, ours, theirs) {
-  const same = (a, b) => JSON.stringify({ ...a, checkedAt: 0 }) === JSON.stringify({ ...b, checkedAt: 0 });
+  const same = (a, b) => JSON.stringify({ ...a, checkedAt: 0, app: 0 }) === JSON.stringify({ ...b, checkedAt: 0, app: 0 });
   if (!theirs) return ours;
   if (!ours || same(base, ours)) return same(base, theirs) ? ours ?? theirs : theirs;
   if (same(base, theirs)) return ours;
@@ -40,6 +40,8 @@ export function entryOf(name, base, ours, theirs) {
   throw new Error(`${name}: changed on main and on next at the same revision (${theirs.revision}): renew its list on next (npm run revise -- ${name}), then push next again`);
 }
 
+/** `app`, which a job writes on main (scripts/app-release.mjs), as main has it. */
+export const withAppOf = (cert, main) => Object.fromEntries(Object.entries(cert).map(([a, { app: _, ...entry }]) => [a, main[a]?.app ? { ...entry, app: main[a].app } : entry]));
 export function mergeCertification(base, ours, theirs) {
   const names = [...new Set([...Object.keys(ours), ...Object.keys(theirs)])];
   return Object.fromEntries(names.map(a => [a, entryOf(a, base[a], ours[a], theirs[a])]));
@@ -61,7 +63,7 @@ function main(next) {
   const json = (ref, f) => JSON.parse(show(ref, f) ?? '{}');
   const [b, o, t] = [base, 'HEAD', next].map(r => json(r, 'certification.json'));
   const cert = mergeCertification(b, o, t);
-  fs.writeFileSync('certification.json', `${JSON.stringify(cert, null, show('HEAD', 'certification.json')?.startsWith('{\n ') ? 1 : 2)}\n`);
+  fs.writeFileSync('certification.json', `${JSON.stringify(withAppOf(cert, o), null, show('HEAD', 'certification.json')?.startsWith('{\n ') ? 1 : 2)}\n`);
   conflicts.delete('certification.json');
   // the lists go with the entries that name them
   const side = a => (cert[a] === t[a] ? next : 'HEAD');

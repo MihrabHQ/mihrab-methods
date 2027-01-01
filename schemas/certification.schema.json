@@ -103,6 +103,25 @@
           "minimum": 1,
           "description": "The method's revision the list is for. An app computing another revision must not apply the list."
         },
+        "app": {
+          "type": "object",
+          "description": "The Mihrab app's latest release, once it has been out two days, and the revision it computes this authority with. An app older than that release can say that an update brings the newer method; where no release has it yet, it must not.",
+          "required": [
+            "version",
+            "revision"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
         "extra": {
           "type": "object",
           "description": "Columns the timetable prints beside the six that the method gives too (Iran's sunset and midnight, Wifaqul Ulama's Shafi'i Asr), checked against their own tables and held to them with a list of their own. Certified only at 0 off; the six times' certification does not depend on it.",

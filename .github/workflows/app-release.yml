@@ -1,0 +1,70 @@
+name: App release
+
+# Writes into certification.json which revision of each method the Mihrab
+# app's latest release computes with (scripts/app-release.mjs), so that an
+# older app asks for an update only where the update brings something.
+
+on:
+  schedule:
+    - cron: '37 4 * * *' # daily, before the release job
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-release
+  cancel-in-progress: false
+
+jobs:
+  write:
+    # Never in a copy of this repository: it acts under this project's name.
+    if: github.repository == 'MihrabHQ/mihrab-methods' && (github.event_name != 'schedule' || vars.TIMER != 'on')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: What the app's release has
+        id: app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/app-release.mjs --write | tee -a "$GITHUB_STEP_SUMMARY"
+          git diff --quiet -- certification.json || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Checks
+        if: steps.app.outputs.changed == 'true'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run --silent preflight
+      # main takes a push only from the maintainer and the automation app.
+      - name: The App's token
+        id: apptoken
+        if: steps.app.outputs.changed == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ vars.MIHRAB_APP_CLIENT_ID }}
+          private-key: ${{ secrets.MIHRAB_APP_PRIVATE_KEY }}
+      - name: Onto main
+        if: steps.app.outputs.changed == 'true'
+        env:
+          APP_TOKEN: ${{ steps.apptoken.outputs.token }}
+        run: |
+          git config user.name 'mihrab-release-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git remote set-url origin "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git() { command git -c http.https://github.com/.extraheader= "$@"; }
+          git commit -q -m "The feed: what the app's latest release computes with" certification.json
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:main && exit 0
+            sleep $((5 * i))
+            # main moved: the same said of what it is now
+            git fetch -q origin main && git reset -q --hard FETCH_HEAD
+            GH_TOKEN='' node scripts/app-release.mjs --write
+            git diff --quiet -- certification.json && exit 0
+            git commit -q -m "The feed: what the app's latest release computes with" certification.json
+          done
+          exit 1

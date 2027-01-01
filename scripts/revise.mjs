@@ -57,6 +57,13 @@ async function main() {
   const live = JSON.parse(git('show', 'origin/main:certification.json'));
   if (!args.length) throw new Error(`Name the authority: npm run revise -- mjc. They are ${Object.keys(live).join(' ')}.`);
   for (const a of args) if (!live[a]) throw new Error(`No authority ${a}. They are ${Object.keys(live).join(' ')}.`);
+  // another revision on its way: two that do not know of each other are not laid over one another
+  const waiting = git('ls-remote', '--heads', 'origin', 'next').split('\t')[0];
+  if (message && waiting) {
+    git('fetch', '-q', 'origin', 'next');
+    if (spawnSync('git', ['merge-base', '--is-ancestor', waiting, 'HEAD']).status !== 0)
+      throw new Error(`next already holds a revision that is not in this checkout (${waiting.slice(0, 7)}: ${git('log', '-1', '--format=%s', waiting)}). Take it in, for one signature for both: git merge origin/next. Or drop it: git push origin :next`);
+  }
   if (!fs.existsSync(tables)) throw new Error(`No reference tables at ${tables} (MIHRAB_TABLES): a revision is certified against them or not at all.`);
 
   for (const a of args) {
