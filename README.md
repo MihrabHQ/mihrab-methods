@@ -11,8 +11,8 @@
 websites.** Unlike generic prayer-time calculators, Mihrab Methods
 reproduces the calculation methods of recognised Islamic authorities — a
 ministry's, a muftiate's, a council of scholars' — and checks every result
-against the timetables they publish: <!--fig:total.off-->0<!--/fig--> of
-<!--fig:total.times-->83,916,101<!--/fig--> times off the printed minute, across
+against the timetables they publish: <!--fig:total.off-->29<!--/fig--> of
+<!--fig:total.times-->84,094,733<!--/fig--> times off the printed minute, across
 <!--fig:total.methods-->28<!--/fig--> methods. Free for any app, site or
 mosque to use.
 
@@ -117,19 +117,19 @@ Coming from Adhan JS or AlAdhan?
 |  | its tables for Sweden | 159 | 1,393,794 | **0** | 99.981 % |  | 1 Jan 2024 → 31 Dec 2027 |
 | [**Morocco**](https://mihrabhq.github.io/mihrab-methods/morocco-habous-prayer-times/) | Habous | 164 | 133,470 | **0** | 99.678 % | 429 | 27 Aug 2026 → 9 Jan 2027 |
 | [**Algeria**](https://mihrabhq.github.io/mihrab-methods/algeria-prayer-times/) | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
-| [**Indonesia**](https://mihrabhq.github.io/mihrab-methods/kemenag-prayer-times/) | Kemenag | 517 | 449,790 | **0** | 99.938 % | 276 | 7 Oct 2026 → 28 Feb 2027 |
+| [**Indonesia**](https://mihrabhq.github.io/mihrab-methods/kemenag-prayer-times/) | Kemenag | 517 | 544,650 | **0** | 99.576 % | 2,305 | 7 Oct 2026 → 31 Mar 2027 |
 | [**Türkiye Takvimi**](https://mihrabhq.github.io/mihrab-methods/turkiye-takvimi-prayer-times/) | its cities’ years | 821 | 3,608,568 | **0** | 99.952 % | 1,718 | 31 Dec 2025 → 2 Jan 2028 |
 | [**Kazakhstan**](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/) | the Spiritual Administration’s times | 84 | 551,880 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2027 |
 | [**Egypt**](https://mihrabhq.github.io/mihrab-methods/egypt-prayer-times/) | the Survey Authority’s times | 76 | 335,064 | **0** | 98.246 % | 5,877 | 1 Jan 2026 → 31 Dec 2027 |
 | **Brunei** | the Ministry’s times | 4 | 17,064 | **0** | 99.671 % | 56 | 9 Jan 2025 → 31 Dec 2026 |
-| [**Qatar**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Calendar House’s times | 1 | 1,194 | **0** | 98.241 % | 21 | 16 Jun 2026 → 31 Dec 2026 |
+| [**Qatar**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) (not certified) | the Calendar House’s times | 1 | 1,200 | **3** | 98.000 % | 21 | 16 Jun 2026 → 1 Jan 2027 |
 | [**Kuwait**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry’s table | 46 | 201,480 | **0** | 95.205 % | 9,660 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Jordan**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry’s times | 17 | 37,230 | **0** | 98.380 % | 603 | 1 Jan 2026 → 31 Dec 2026 |
 | [**Tatarstan**](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/) | the Administration’s timetable | 44 | 192,720 | **0** | 98.041 % | 3,775 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Russia (Central Muftiate)**](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/) | the Central Muftiate’s timetables | 18 | 39,342 | **0** | 99.877 % | 48 | 1 Jan 2026 → 31 Dec 2026 |
-| **Albania** | the Community’s calendar | 22 | 48,180 | **0** | 98.082 % | 924 | 1 Jan 2026 → 31 Dec 2026 |
+| **Albania** | the Community’s calendar | 22 | 96,360 | **0** | 97.876 % | 2,046 | 1 Jan 2026 → 31 Dec 2027 |
 | **Bulgaria** | the Grand Mufti’s Office’s timetable | 48 | 114,048 | **0** | 97.727 % | 2,448 | 1 Jan 2026 → 31 Jan 2027 |
-| [**Pakistan (Banuri Town)**](https://mihrabhq.github.io/mihrab-methods/pakistan-banuri-prayer-times/) | Jamia Banuri Town’s timetable | 100 | 219,000 | **0** | 99.996 % | 8 | 1 Jan 2026 → 31 Dec 2026 |
+| [**Pakistan (Banuri Town)**](https://mihrabhq.github.io/mihrab-methods/pakistan-banuri-prayer-times/) | Jamia Banuri Town’s timetable | 100 | 254,400 | **0** | 99.995 % | 12 | 1 Jan 2026 → 28 Feb 2027 |
 | [**United Arab Emirates**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Authority’s times | 41 | 179,580 | **0** | 98.221 % | 3,036 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Iran (Tehran Institute of Geophysics)**](https://mihrabhq.github.io/mihrab-methods/iran-tehran-prayer-times/) | the Institute of Geophysics’ sheets | 31 | 90,520 | **0** | 99.002 % | 903 | 21 Mar 2025 → 20 Mar 2027 |
 | [**United Kingdom (Wifaqul Ulama)**](https://mihrabhq.github.io/mihrab-methods/wifaqul-ulama-prayer-times/) | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
@@ -140,9 +140,9 @@ Coming from Adhan JS or AlAdhan?
 | [**Oman**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 | [**Sri Lanka**](https://mihrabhq.github.io/mihrab-methods/sri-lanka-prayer-times/) | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Austria (IGGÖ)**](https://mihrabhq.github.io/mihrab-methods/austria-iggo-prayer-times/) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
-| [**South Africa (MJC)**](https://mihrabhq.github.io/mihrab-methods/cape-town-mjc-prayer-times/) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 92.741 % | 27 | 1 Oct 2026 → 31 Dec 2026 |
+| [**South Africa (MJC)**](https://mihrabhq.github.io/mihrab-methods/cape-town-mjc-prayer-times/) (not certified) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **26** | 90.501 % | 27 | 1 Oct 2026 → 31 Jan 2027 |
 
-28 of 28 methods certified; 0 of 83,916,101 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
+26 of 28 methods certified; 29 of 84,094,733 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
 <!-- certification-table:end -->
 
 "By the method alone" is the formula without its correction list. The list

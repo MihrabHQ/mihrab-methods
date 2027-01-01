@@ -56,9 +56,9 @@ const day = timesFor(place, '2026-10-15');
 
 Qatar Calendar House (Doha):
 <!--fig:qatar.places-->1<!--/fig--> reference place,
-<!--fig:qatar.times-->1,194<!--/fig--> times checked over
-<!--fig:qatar.span-->16 Jun 2026 → 31 Dec 2026<!--/fig-->, <!--fig:qatar.off-->0<!--/fig--> off
-(<!--fig:qatar.alonePct-->98.241<!--/fig--> % by the method alone;
+<!--fig:qatar.times-->1,200<!--/fig--> times checked over
+<!--fig:qatar.span-->16 Jun 2026 → 1 Jan 2027<!--/fig-->, <!--fig:qatar.off-->3<!--/fig--> off
+(<!--fig:qatar.alonePct-->98.000<!--/fig--> % by the method alone;
 <!--fig:qatar.corrections-->21<!--/fig--> correction entries).
 
 - Kept-table sun (2009), Fajr 18° (−1 min), sunrise 0.8333°, Dhuhr (+1 min),

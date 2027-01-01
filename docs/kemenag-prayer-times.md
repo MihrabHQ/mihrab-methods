@@ -12,8 +12,8 @@ the archipelago, across WIB, WITA and WIT.
 
 Mihrab Methods matches those published timetables by calculation:
 <!--fig:indonesia.places-->517<!--/fig--> regencies and cities,
-<!--fig:indonesia.times-->449,790<!--/fig--> times checked over
-<!--fig:indonesia.span-->7 Oct 2026 → 28 Feb 2027<!--/fig-->, <!--fig:indonesia.off-->0<!--/fig--> off
+<!--fig:indonesia.times-->544,650<!--/fig--> times checked over
+<!--fig:indonesia.span-->7 Oct 2026 → 31 Mar 2027<!--/fig-->, <!--fig:indonesia.off-->0<!--/fig--> off
 the printed minute.
 
 ```ts
@@ -46,11 +46,11 @@ Full formula and details: [the methods reference](methods.md#indonesia).
 
 ## How close is close
 
-By the formula alone, <!--fig:indonesia.alonePct-->99.938<!--/fig--> % of the
+By the formula alone, <!--fig:indonesia.alonePct-->99.576<!--/fig--> % of the
 checked times land on Kemenag's printed minute. With the
-<!--fig:indonesia.corrections-->276<!--/fig-->-entry correction list applied,
+<!--fig:indonesia.corrections-->2,305<!--/fig-->-entry correction list applied,
 the result is <!--fig:indonesia.off-->0<!--/fig--> off. Outside the
-checked span (<!--fig:indonesia.span-->7 Oct 2026 → 28 Feb 2027<!--/fig-->), answers carry
+checked span (<!--fig:indonesia.span-->7 Oct 2026 → 31 Mar 2027<!--/fig-->), answers carry
 `status: 'method-only'`.
 
 ## In other languages

@@ -40,19 +40,19 @@ each method.
 |  | its tables for Sweden | 159 | 1,393,794 | **0** | 99.981 % |  | 1 Jan 2024 → 31 Dec 2027 |
 | [**Morocco**](morocco-habous-prayer-times.md) | Habous | 164 | 133,470 | **0** | 99.678 % | 429 | 27 Aug 2026 → 9 Jan 2027 |
 | [**Algeria**](algeria-prayer-times.md) | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
-| [**Indonesia**](kemenag-prayer-times.md) | Kemenag | 517 | 449,790 | **0** | 99.938 % | 276 | 7 Oct 2026 → 28 Feb 2027 |
+| [**Indonesia**](kemenag-prayer-times.md) | Kemenag | 517 | 544,650 | **0** | 99.576 % | 2,305 | 7 Oct 2026 → 31 Mar 2027 |
 | [**Türkiye Takvimi**](turkiye-takvimi-prayer-times.md) | its cities’ years | 821 | 3,608,568 | **0** | 99.952 % | 1,718 | 31 Dec 2025 → 2 Jan 2028 |
 | [**Kazakhstan**](kazakhstan-russia-prayer-times.md) | the Spiritual Administration’s times | 84 | 551,880 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2027 |
 | [**Egypt**](egypt-prayer-times.md) | the Survey Authority’s times | 76 | 335,064 | **0** | 98.246 % | 5,877 | 1 Jan 2026 → 31 Dec 2027 |
 | **Brunei** | the Ministry’s times | 4 | 17,064 | **0** | 99.671 % | 56 | 9 Jan 2025 → 31 Dec 2026 |
-| [**Qatar**](gulf-prayer-times.md) | the Calendar House’s times | 1 | 1,194 | **0** | 98.241 % | 21 | 16 Jun 2026 → 31 Dec 2026 |
+| [**Qatar**](gulf-prayer-times.md) (not certified) | the Calendar House’s times | 1 | 1,200 | **3** | 98.000 % | 21 | 16 Jun 2026 → 1 Jan 2027 |
 | [**Kuwait**](gulf-prayer-times.md) | the Ministry’s table | 46 | 201,480 | **0** | 95.205 % | 9,660 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Jordan**](gulf-prayer-times.md) | the Ministry’s times | 17 | 37,230 | **0** | 98.380 % | 603 | 1 Jan 2026 → 31 Dec 2026 |
 | [**Tatarstan**](kazakhstan-russia-prayer-times.md) | the Administration’s timetable | 44 | 192,720 | **0** | 98.041 % | 3,775 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Russia (Central Muftiate)**](kazakhstan-russia-prayer-times.md) | the Central Muftiate’s timetables | 18 | 39,342 | **0** | 99.877 % | 48 | 1 Jan 2026 → 31 Dec 2026 |
-| **Albania** | the Community’s calendar | 22 | 48,180 | **0** | 98.082 % | 924 | 1 Jan 2026 → 31 Dec 2026 |
+| **Albania** | the Community’s calendar | 22 | 96,360 | **0** | 97.876 % | 2,046 | 1 Jan 2026 → 31 Dec 2027 |
 | **Bulgaria** | the Grand Mufti’s Office’s timetable | 48 | 114,048 | **0** | 97.727 % | 2,448 | 1 Jan 2026 → 31 Jan 2027 |
-| [**Pakistan (Banuri Town)**](pakistan-banuri-prayer-times.md) | Jamia Banuri Town’s timetable | 100 | 219,000 | **0** | 99.996 % | 8 | 1 Jan 2026 → 31 Dec 2026 |
+| [**Pakistan (Banuri Town)**](pakistan-banuri-prayer-times.md) | Jamia Banuri Town’s timetable | 100 | 254,400 | **0** | 99.995 % | 12 | 1 Jan 2026 → 28 Feb 2027 |
 | [**United Arab Emirates**](gulf-prayer-times.md) | the Authority’s times | 41 | 179,580 | **0** | 98.221 % | 3,036 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Iran (Tehran Institute of Geophysics)**](iran-tehran-prayer-times.md) | the Institute of Geophysics’ sheets | 31 | 90,520 | **0** | 99.002 % | 903 | 21 Mar 2025 → 20 Mar 2027 |
 | [**United Kingdom (Wifaqul Ulama)**](wifaqul-ulama-prayer-times.md) | Wifaqul Ulama’s timetables | 81 | 350,400 | **0** | 98.625 % | 4,641 | 1 Jan 2026 → 31 Dec 2027 |
@@ -63,9 +63,9 @@ each method.
 | [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 | [**Sri Lanka**](sri-lanka-prayer-times.md) | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Austria (IGGÖ)**](austria-iggo-prayer-times.md) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
-| [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 372 | **0** | 92.741 % | 27 | 1 Oct 2026 → 31 Dec 2026 |
+| [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) (not certified) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **26** | 90.501 % | 27 | 1 Oct 2026 → 31 Jan 2027 |
 
-28 of 28 methods certified; 0 of 83,916,101 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+26 of 28 methods certified; 29 of 84,094,733 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -172,9 +172,9 @@ held out).
 
 ## Indonesia
 
-Certified over <!--fig:indonesia.span-->7 Oct 2026 → 28 Feb 2027<!--/fig--> (<!--fig:indonesia.check0.places-->517<!--/fig-->
-regencies and cities): the method gives <!--fig:indonesia.alonePct-->99.938<!--/fig--> % alone, and a
-list of <!--fig:indonesia.corrections-->276<!--/fig--> corrections the rest. Since revision 2 nothing
+Certified over <!--fig:indonesia.span-->7 Oct 2026 → 31 Mar 2027<!--/fig--> (<!--fig:indonesia.check0.places-->517<!--/fig-->
+regencies and cities): the method gives <!--fig:indonesia.alonePct-->99.576<!--/fig--> % alone, and a
+list of <!--fig:indonesia.corrections-->2,305<!--/fig--> corrections the rest. Since revision 2 nothing
 is fitted: each regency is computed at the ministry's own coordinates, with
 the sun taken without ΔT as the ministry's program takes it. The corrections
 are independent differences at a minute's edge.
@@ -336,8 +336,8 @@ are one check counted four times.
 
 ## Qatar
 
-Certified over <!--fig:qatar.span-->16 Jun 2026 → 31 Dec 2026<!--/fig--> (<!--fig:qatar.check0.places-->1<!--/fig-->
-place, Doha): the method gives <!--fig:qatar.alonePct-->98.241<!--/fig--> % alone, and a list of
+Certified over <!--fig:qatar.span-->16 Jun 2026 → 1 Jan 2027<!--/fig--> (<!--fig:qatar.check0.places-->1<!--/fig-->
+place, Doha): the method gives <!--fig:qatar.alonePct-->98.000<!--/fig--> % alone, and a list of
 <!--fig:qatar.corrections-->21<!--/fig--> corrections the rest.
 
 > **Research note, 2026-11-12** (not generated). The span is short, and
@@ -513,9 +513,9 @@ cities): the method gives <!--fig:cdum.alonePct-->99.877<!--/fig--> % alone, and
 
 ## Albania
 
-Certified over <!--fig:albania.span-->1 Jan 2026 → 31 Dec 2026<!--/fig--> (<!--fig:albania.check0.places-->22<!--/fig-->
-towns): the method gives <!--fig:albania.alonePct-->98.082<!--/fig--> % alone, and a list of
-<!--fig:albania.corrections-->924<!--/fig--> corrections the rest.
+Certified over <!--fig:albania.span-->1 Jan 2026 → 31 Dec 2027<!--/fig--> (<!--fig:albania.check0.places-->22<!--/fig-->
+towns): the method gives <!--fig:albania.alonePct-->97.876<!--/fig--> % alone, and a list of
+<!--fig:albania.corrections-->2,046<!--/fig--> corrections the rest.
 
 ## Bulgaria
 
@@ -550,9 +550,9 @@ towns): the method gives <!--fig:bulgaria.alonePct-->97.727<!--/fig--> % alone, 
 
 ## Pakistan: Jamia Banuri Town
 
-Certified over <!--fig:banuri.span-->1 Jan 2026 → 31 Dec 2026<!--/fig--> (<!--fig:banuri.check0.places-->100<!--/fig-->
-cities): the method gives <!--fig:banuri.alonePct-->99.996<!--/fig--> % alone, and a list of
-<!--fig:banuri.corrections-->8<!--/fig--> corrections the rest.
+Certified over <!--fig:banuri.span-->1 Jan 2026 → 28 Feb 2027<!--/fig--> (<!--fig:banuri.check0.places-->100<!--/fig-->
+cities): the method gives <!--fig:banuri.alonePct-->99.995<!--/fig--> % alone, and a list of
+<!--fig:banuri.corrections-->12<!--/fig--> corrections the rest.
 
 > **Research note, 2026-11-12** (not generated). The page computes any city
 > it is asked for, in Pakistan and abroad, under several settings; what is
@@ -803,8 +803,8 @@ places): the method gives <!--fig:iggo.alonePct-->99.981<!--/fig--> % alone, and
 
 ## South Africa (MJC)
 
-Certified over <!--fig:mjc.span-->1 Oct 2026 → 31 Dec 2026<!--/fig--> (<!--fig:mjc.check0.places-->1<!--/fig-->
-places): the method gives <!--fig:mjc.alonePct-->92.741<!--/fig--> % alone, and a list of
+Certified over <!--fig:mjc.span-->1 Oct 2026 → 31 Jan 2027<!--/fig--> (<!--fig:mjc.check0.places-->1<!--/fig-->
+places): the method gives <!--fig:mjc.alonePct-->90.501<!--/fig--> % alone, and a list of
 <!--fig:mjc.corrections-->27<!--/fig--> corrections the rest.
 
 > **Research note, 2026-12-13** (not generated). The MJC's page shows the
