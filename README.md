@@ -12,7 +12,7 @@ websites.** Unlike generic prayer-time calculators, Mihrab Methods
 reproduces the calculation methods of recognised Islamic authorities — a
 ministry's, a muftiate's, a council of scholars' — and checks every result
 against the timetables they publish: <!--fig:total.off-->0<!--/fig--> of
-<!--fig:total.times-->84,634,769<!--/fig--> times off the printed minute, across
+<!--fig:total.times-->84,634,775<!--/fig--> times off the printed minute, across
 <!--fig:total.methods-->28<!--/fig--> methods. Free for any app, site or
 mosque to use.
 
@@ -112,7 +112,7 @@ Coming from Adhan JS or AlAdhan?
 <!-- certification-table:start -->
 | Authority | Tables matched | Places | Times checked | Off the printed minute | By the method alone | Correction entries | Checked over |
 |---|---|---:|---:|---:|---:|---:|---|
-| [**Sweden**](https://mihrabhq.github.io/mihrab-methods/sweden-prayer-times/) | Islamiska Förbundet’s tables | 108 | 467,916 | **0** | 99.982 % | 271 | 1 Jan 2026 → 31 Dec 2027 |
+| [**Sweden**](https://mihrabhq.github.io/mihrab-methods/sweden-prayer-times/) | Islamiska Förbundet’s tables | 108 | 467,922 | **0** | 99.982 % | 271 | 1 Jan 2026 → 31 Dec 2027 |
 | [**Diyanet**](https://mihrabhq.github.io/mihrab-methods/diyanet-prayer-time-calculation/) | its tables worldwide | 8,318 | 71,630,078 | **0** | 99.987 % | 9,360 | 1 Jan 2024 → 31 Dec 2027 |
 |  | its tables for Sweden | 159 | 1,393,794 | **0** | 99.981 % |  | 1 Jan 2024 → 31 Dec 2027 |
 | [**Morocco**](https://mihrabhq.github.io/mihrab-methods/morocco-habous-prayer-times/) | Habous | 164 | 133,470 | **0** | 99.678 % | 429 | 27 Aug 2026 → 9 Jan 2027 |
@@ -142,7 +142,7 @@ Coming from Adhan JS or AlAdhan?
 | [**Austria (IGGÖ)**](https://mihrabhq.github.io/mihrab-methods/austria-iggo-prayer-times/) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 | [**South Africa (MJC)**](https://mihrabhq.github.io/mihrab-methods/cape-town-mjc-prayer-times/) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 99.641 % | 2 | 1 Oct 2026 → 31 Jan 2027 |
 
-28 of 28 methods certified; 0 of 84,634,769 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 84,634,775 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
 <!-- certification-table:end -->
 
 "By the method alone" is the formula without its correction list. The list

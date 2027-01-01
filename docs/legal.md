@@ -16,7 +16,7 @@ cases.
 - **The correction lists are microscopically small and static.** Each one
   holds only the few times where the authority's own rounding falls the
   other way: a point, a date, a prayer, a minute either way. Sweden's is
-  <!--fig:sweden.corrections-->271<!--/fig--> entries against <!--fig:sweden.timesCompact-->467,916<!--/fig-->
+  <!--fig:sweden.corrections-->271<!--/fig--> entries against <!--fig:sweden.timesCompact-->467,922<!--/fig-->
   times (<!--fig:sweden.correctionsPct-->0.057<!--/fig--> %). The aim is the same for every method:
   get the formula as close as possible, so the list that remains is
   insubstantial.
