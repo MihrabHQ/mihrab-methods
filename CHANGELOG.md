@@ -11,6 +11,12 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.41.3 — 2027-01-01
+
+No method changed; no revision raised.
+
+- Türkiye Takvimi: 441 corrections added, 1 taken out.
+
 ## 1.41.2 — 2027-01-01
 
 No method changed; no revision raised.
