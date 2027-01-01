@@ -43,9 +43,9 @@ Full formula and details: [the methods reference](methods.md#egypt).
 
 ## How close is close
 
-By the formula alone, <!--fig:egypt.alonePct-->98.246<!--/fig--> % of the
+By the formula alone, <!--fig:egypt.alonePct-->98.305<!--/fig--> % of the
 checked times land on the printed minute. With the
-<!--fig:egypt.corrections-->5,877<!--/fig-->-entry correction list applied,
+<!--fig:egypt.corrections-->5,679<!--/fig-->-entry correction list applied,
 the result is <!--fig:egypt.off-->0<!--/fig--> off. Outside the checked
 span (<!--fig:egypt.span-->1 Jan 2026 → 31 Dec 2027<!--/fig-->), answers carry
 `status: 'method-only'`.

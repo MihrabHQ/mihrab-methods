@@ -6,15 +6,15 @@ import { authorityData } from '../src/core/registry.js';
 
 const at = (key: string) => placesOf('egypt').find(p => p.key === key)!;
 
-test('Taba in 2027 is the method alone, with the reason; in 2026, and in Cairo, nothing changes', () => {
+test('Taba in 2026 is the method alone, with the reason; in 2027, and in Cairo, nothing changes', () => {
   const taba = at('26');
-  const day = timesFor(taba, '2027-06-01');
+  const day = timesFor(taba, '2026-06-01');
   assert.equal(day.status, 'method-only');
-  assert.match(day.apart!, /half a degree further east/);
+  assert.match(day.apart!, /half a degree further west/);
   assert.equal(day.times!.fajr.basis, 'method');
-  assert.throws(() => timesFor(taba, '2027-06-01', { strict: true }), UncertifiedMethodError);
-  assert.equal(timesFor(taba, '2026-06-01').status, 'certified');
-  assert.equal(timesFor(taba, '2026-06-01').apart, undefined);
+  assert.throws(() => timesFor(taba, '2026-06-01', { strict: true }), UncertifiedMethodError);
+  assert.equal(timesFor(taba, '2027-06-01').status, 'certified');
+  assert.equal(timesFor(taba, '2027-06-01').apart, undefined);
   assert.equal(timesFor(at('1'), '2027-06-01').apart, undefined);
 });
 
@@ -37,5 +37,5 @@ test('every entry is a listed place, a real span, and has no correction in the l
     }
     void certifiedSpan(a);
   }
-  assert.equal(candidateTimes(at('26'), '2027-06-01').status, 'method-only');
+  assert.equal(candidateTimes(at('26'), '2026-06-01').status, 'method-only');
 });

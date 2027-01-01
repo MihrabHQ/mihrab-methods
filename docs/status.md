@@ -43,7 +43,7 @@ each method.
 | [**Indonesia**](kemenag-prayer-times.md) | Kemenag | 517 | 544,650 | **0** | 99.576 % | 2,305 | 7 Oct 2026 → 31 Mar 2027 |
 | [**Türkiye Takvimi**](turkiye-takvimi-prayer-times.md) | its cities’ years | 821 | 3,608,568 | **0** | 99.952 % | 1,718 | 31 Dec 2025 → 2 Jan 2028 |
 | [**Kazakhstan**](kazakhstan-russia-prayer-times.md) | the Spiritual Administration’s times | 84 | 551,880 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2027 |
-| [**Egypt**](egypt-prayer-times.md) | the Survey Authority’s times | 76 | 335,064 | **0** | 98.246 % | 5,877 | 1 Jan 2026 → 31 Dec 2027 |
+| [**Egypt**](egypt-prayer-times.md) | the Survey Authority’s times | 76 | 335,064 | **0** | 98.305 % | 5,679 | 1 Jan 2026 → 31 Dec 2027 |
 | **Brunei** | the Ministry’s times | 4 | 17,064 | **0** | 99.671 % | 56 | 9 Jan 2025 → 31 Dec 2026 |
 | [**Qatar**](gulf-prayer-times.md) | the Calendar House’s times | 1 | 1,194 | **0** | 98.241 % | 21 | 16 Jun 2026 → 31 Dec 2026 |
 | [**Kuwait**](gulf-prayer-times.md) | the Ministry’s table | 46 | 201,480 | **0** | 95.205 % | 9,660 | 1 Jan 2026 → 31 Dec 2027 |
@@ -284,8 +284,8 @@ table to hold a one-shadow Asr to.
 ## Egypt
 
 Certified over <!--fig:egypt.span-->1 Jan 2026 → 31 Dec 2027<!--/fig--> (<!--fig:egypt.check0.places-->76<!--/fig-->
-cities and towns): the method gives <!--fig:egypt.alonePct-->98.246<!--/fig--> % alone, and a list of
-<!--fig:egypt.corrections-->5,877<!--/fig--> corrections the rest. The Authority publishes the
+cities and towns): the method gives <!--fig:egypt.alonePct-->98.305<!--/fig--> % alone, and a list of
+<!--fig:egypt.corrections-->5,679<!--/fig--> corrections the rest. The Authority publishes the
 current year, so the span goes on a year at a time.
 
 > **Research note, 2026-11-11** (not generated). The times off by the
@@ -311,6 +311,14 @@ current year, so the span goes on a year at a time.
 > 34.89° E), 2 to 3 minutes, which no list carries: its 2027 rows are set
 > aside until a revision moves its point, and so is Beni Suef's row of
 > 31 December, which is Fayoum's (`src/core/apart.ts`).
+>
+> **Research note, 2027-01-01** (not generated), revision 2. Read place by
+> place, 37 of the 77 points moved for 2027, most by less than 0.02°. At
+> 2026's points the method alone misses 7,011 of 2027's times, 2,190 of them
+> Taba's; with the 37 moved, 1,187, as in 2026. The points are the
+> ones with fewest times off over 2027. The list now carries 2026's minutes
+> at those places instead, and Taba's 2026 rows are set aside in place of
+> its 2027 ones.
 
 ## Brunei
 

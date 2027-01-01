@@ -28,9 +28,9 @@ export type Apart = {
 
 export const APART: Partial<Record<Authority, readonly Apart[]>> = {
   egypt: [
-    // The point the Authority computes Taba at moved from 34.39° E to 34.89° E, where Taba is. The
-    // method's is still 2026's: a new one is a new revision.
-    { key: '26', from: '2027-01-01', to: '2027-12-31', why: 'The 2027 timetable computes Taba half a degree further east than 2026’s did: its times are 2 to 3 minutes earlier than these.' },
+    // The Authority computed Taba at 34.39° E in 2026 and computes it at 34.89° E, where it is, from
+    // 2027. The method's point is 2027's since revision 2.
+    { key: '26', from: '2026-01-01', to: '2026-12-31', why: 'The 2026 timetable computed Taba half a degree further west than 2027’s does: its times were 2 to 3 minutes later than these.' },
     // One row, Fayoum's.
     { key: '8', from: '2027-12-31', to: '2027-12-31', why: 'The 2027 timetable prints Fayoum’s times for Beni Suef on this day.' },
   ],

@@ -298,12 +298,15 @@ read off its places from 22.2° to 31.5° N.
 - No margin on any time.
 - Every time rounded to the **nearest** minute.
 - The whole country is on one clock, summer time included.
-- Each place is at the point its published year shows.
-- **Taba in 2027, and Beni Suef on 31 December 2027, are not on the printed
-  minute.** The Authority moved the point it computes Taba at from 34.39° E
-  to 34.89° E, where the town is, so its 2027 times are 2 to 3 minutes
-  earlier than the method's, which stands at 2026's point until its next
-  revision. Beni Suef's row of that one day is Fayoum's. Both answer
+- Each place is at the point its published year shows. **The Authority
+  changed its points for 2027**, and revision 2 follows: 37 of the 77 places
+  are at the point 2027 shows — Taba half a degree further east, where the
+  town is; Berenice, Baltim and Aswan 0.16 to 0.2° further north; the rest by
+  a few hundredths of a degree at most but Quseir (0.07°) — and the other 40,
+  which did not move, where they were. Nothing else of the method changed.
+- **Taba in 2026, and Beni Suef on 31 December 2027, are not on the printed
+  minute.** Taba's 2026 rows are of the old point, 2 to 3 minutes later than
+  the method's. Beni Suef's row of that one day is Fayoum's. Both answer
   `status: 'method-only'`, and `apart` says why (`src/core/apart.ts`); the
   rows are set aside in the check and counted in `certification.json`.
 

@@ -8,7 +8,7 @@
   "indonesia": 2,
   "turkiyetakvimi": 2,
   "kazakhstan": 1,
-  "egypt": 1,
+  "egypt": 2,
   "brunei": 1,
   "qatar": 3,
   "kuwait": 1,
@@ -3675,8 +3675,8 @@
    "place": {
     "id": "egypt:1",
     "name": "القاهرة",
-    "lat": 30.075,
-    "lon": 31.2764,
+    "lat": 30.0775,
+    "lon": 31.272,
     "tz": "Africa/Cairo"
    },
    "date": "2026-01-01",
@@ -3706,8 +3706,8 @@
    "place": {
     "id": "egypt:1",
     "name": "القاهرة",
-    "lat": 30.075,
-    "lon": 31.2764,
+    "lat": 30.0775,
+    "lon": 31.272,
     "tz": "Africa/Cairo"
    },
    "date": "2026-09-01",
@@ -3737,8 +3737,8 @@
    "place": {
     "id": "egypt:1",
     "name": "القاهرة",
-    "lat": 30.075,
-    "lon": 31.2764,
+    "lat": 30.0775,
+    "lon": 31.272,
     "tz": "Africa/Cairo"
    },
    "date": "2027-05-02",
@@ -3768,8 +3768,8 @@
    "place": {
     "id": "egypt:1",
     "name": "القاهرة",
-    "lat": 30.075,
-    "lon": 31.2764,
+    "lat": 30.0775,
+    "lon": 31.272,
     "tz": "Africa/Cairo"
    },
    "date": "2027-12-31",
@@ -3799,8 +3799,8 @@
    "place": {
     "id": "egypt:11",
     "name": "أسوان",
-    "lat": 23.9316,
-    "lon": 32.9166,
+    "lat": 24.0947,
+    "lon": 32.8947,
     "tz": "Africa/Cairo"
    },
    "date": "2026-01-01",
@@ -3830,8 +3830,8 @@
    "place": {
     "id": "egypt:11",
     "name": "أسوان",
-    "lat": 23.9316,
-    "lon": 32.9166,
+    "lat": 24.0947,
+    "lon": 32.8947,
     "tz": "Africa/Cairo"
    },
    "date": "2026-09-01",
@@ -3861,8 +3861,8 @@
    "place": {
     "id": "egypt:11",
     "name": "أسوان",
-    "lat": 23.9316,
-    "lon": 32.9166,
+    "lat": 24.0947,
+    "lon": 32.8947,
     "tz": "Africa/Cairo"
    },
    "date": "2027-05-02",
@@ -3892,8 +3892,8 @@
    "place": {
     "id": "egypt:11",
     "name": "أسوان",
-    "lat": 23.9316,
-    "lon": 32.9166,
+    "lat": 24.0947,
+    "lon": 32.8947,
     "tz": "Africa/Cairo"
    },
    "date": "2027-12-31",
@@ -3921,10 +3921,134 @@
   },
   {
    "place": {
+    "id": "egypt:26",
+    "name": "طابا",
+    "lat": 29.4895,
+    "lon": 34.8947,
+    "tz": "Africa/Cairo"
+   },
+   "date": "2026-01-01",
+   "clock": {
+    "zone": "Africa/Cairo",
+    "offsetMinutes": 120,
+    "label": "Africa/Cairo"
+   },
+   "printed": {
+    "fajr": "05:03",
+    "sunrise": "06:35",
+    "dhuhr": "11:44",
+    "asr": "14:34",
+    "maghrib": "16:53",
+    "isha": "18:15"
+   },
+   "instants": {
+    "fajr": "2026-01-01T03:03:00.000Z",
+    "sunrise": "2026-01-01T04:35:00.000Z",
+    "dhuhr": "2026-01-01T09:44:00.000Z",
+    "asr": "2026-01-01T12:34:00.000Z",
+    "maghrib": "2026-01-01T14:53:00.000Z",
+    "isha": "2026-01-01T16:15:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "egypt:26",
+    "name": "طابا",
+    "lat": 29.4895,
+    "lon": 34.8947,
+    "tz": "Africa/Cairo"
+   },
+   "date": "2026-09-01",
+   "clock": {
+    "zone": "Africa/Cairo",
+    "offsetMinutes": 180,
+    "label": "Africa/Cairo"
+   },
+   "printed": {
+    "fajr": "04:48",
+    "sunrise": "06:18",
+    "dhuhr": "12:40",
+    "asr": "16:14",
+    "maghrib": "19:03",
+    "isha": "20:22"
+   },
+   "instants": {
+    "fajr": "2026-09-01T01:48:00.000Z",
+    "sunrise": "2026-09-01T03:18:00.000Z",
+    "dhuhr": "2026-09-01T09:40:00.000Z",
+    "asr": "2026-09-01T13:14:00.000Z",
+    "maghrib": "2026-09-01T16:03:00.000Z",
+    "isha": "2026-09-01T17:22:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "egypt:26",
+    "name": "طابا",
+    "lat": 29.4895,
+    "lon": 34.8947,
+    "tz": "Africa/Cairo"
+   },
+   "date": "2027-05-02",
+   "clock": {
+    "zone": "Africa/Cairo",
+    "offsetMinutes": 180,
+    "label": "Africa/Cairo"
+   },
+   "printed": {
+    "fajr": "04:24",
+    "sunrise": "05:58",
+    "dhuhr": "12:37",
+    "asr": "16:13",
+    "maghrib": "19:17",
+    "isha": "20:41"
+   },
+   "instants": {
+    "fajr": "2027-05-02T01:24:00.000Z",
+    "sunrise": "2027-05-02T02:58:00.000Z",
+    "dhuhr": "2027-05-02T09:37:00.000Z",
+    "asr": "2027-05-02T13:13:00.000Z",
+    "maghrib": "2027-05-02T16:17:00.000Z",
+    "isha": "2027-05-02T17:41:00.000Z"
+   }
+  },
+  {
+   "place": {
+    "id": "egypt:26",
+    "name": "طابا",
+    "lat": 29.4895,
+    "lon": 34.8947,
+    "tz": "Africa/Cairo"
+   },
+   "date": "2027-12-31",
+   "clock": {
+    "zone": "Africa/Cairo",
+    "offsetMinutes": 120,
+    "label": "Africa/Cairo"
+   },
+   "printed": {
+    "fajr": "05:03",
+    "sunrise": "06:35",
+    "dhuhr": "11:43",
+    "asr": "14:33",
+    "maghrib": "16:52",
+    "isha": "18:14"
+   },
+   "instants": {
+    "fajr": "2027-12-31T03:03:00.000Z",
+    "sunrise": "2027-12-31T04:35:00.000Z",
+    "dhuhr": "2027-12-31T09:43:00.000Z",
+    "asr": "2027-12-31T12:33:00.000Z",
+    "maghrib": "2027-12-31T14:52:00.000Z",
+    "isha": "2027-12-31T16:14:00.000Z"
+   }
+  },
+  {
+   "place": {
     "id": "egypt:40",
     "name": "واحة سيوة",
-    "lat": 29.2066,
-    "lon": 25.5291,
+    "lat": 29.2072,
+    "lon": 25.5272,
     "tz": "Africa/Cairo"
    },
    "date": "2026-01-01",
@@ -3954,8 +4078,8 @@
    "place": {
     "id": "egypt:40",
     "name": "واحة سيوة",
-    "lat": 29.2066,
-    "lon": 25.5291,
+    "lat": 29.2072,
+    "lon": 25.5272,
     "tz": "Africa/Cairo"
    },
    "date": "2026-09-01",
@@ -3985,8 +4109,8 @@
    "place": {
     "id": "egypt:40",
     "name": "واحة سيوة",
-    "lat": 29.2066,
-    "lon": 25.5291,
+    "lat": 29.2072,
+    "lon": 25.5272,
     "tz": "Africa/Cairo"
    },
    "date": "2027-05-02",
@@ -4016,8 +4140,8 @@
    "place": {
     "id": "egypt:40",
     "name": "واحة سيوة",
-    "lat": 29.2066,
-    "lon": 25.5291,
+    "lat": 29.2072,
+    "lon": 25.5272,
     "tz": "Africa/Cairo"
    },
    "date": "2027-12-31",
