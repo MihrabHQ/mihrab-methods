@@ -9,6 +9,10 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
+No method changed; no revision raised.
+
+## 1.44.0 — 2027-01-01
+
 - **South Africa (MJC), revision 3** (`mjc`): Cape Town at −33.9204°, 18.4213°, a hundred metres from revision 2's point. Without its list the method is off on 2 of the 558 times read instead of 8: a few sunrises and one Fajr are a minute earlier. With the list nothing changes.
 
 ## 1.43.0 — 2027-01-01
