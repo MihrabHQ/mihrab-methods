@@ -36,7 +36,7 @@ export const mjc = registerAuthority({
   certification,
   description: {
     "name": "South Africa — the Muslim Judicial Council’s salaah times (Muslim World League)",
-    "method": "The MJC calculates its Cape Town times by the Muslim World League’s convention: Fajr 18° and Isha 17° below the horizon, sunrise and Maghrib with the sun 0.833° below it, Dhuhr at the transit, Asr at one shadow length; with the PrayTimes arithmetic (its low-precision sun, one pass from fixed first guesses), on UTC+2, to the nearest minute.",
+    "method": "The MJC calculates its Cape Town times by the Muslim World League’s convention: Fajr 18° and Isha 17° below the horizon, sunrise and Maghrib with the sun 0.833° below it, Dhuhr at the transit, Asr at one shadow length, the noon shadow by Spencer’s declination for the day of the year, a day on; with the PrayTimes arithmetic (its low-precision sun, one pass from fixed first guesses), on UTC+2, to the nearest minute.",
     "countries": [
       "ZA"
     ],
@@ -46,7 +46,7 @@ export const mjc = registerAuthority({
       "ishaAngle": 17,
       "sunriseAltitude": -0.833,
       "asrShadow": 1,
-      "sun": "low-precision (PrayTimes), one pass from first guesses of 05:00, 06:00, 12:00, 13:00 and 18:00 local mean time",
+      "sun": "low-precision (PrayTimes), one pass from first guesses of 05:00, 06:00, 12:00 and 18:00 local mean time; Asr’s hour angle at 0h, its noon shadow by Spencer’s series",
       "rounding": "nearest minute"
     },
     "sources": [

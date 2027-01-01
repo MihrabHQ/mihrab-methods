@@ -13,7 +13,7 @@ with its own per-authority import, city points and checked span.
 
 Spiritual Administration of Muslims of Kazakhstan:
 <!--fig:kazakhstan.places-->84<!--/fig--> cities,
-<!--fig:kazakhstan.times-->704,700<!--/fig--> times checked over
+<!--fig:kazakhstan.times-->705,600<!--/fig--> times checked over
 <!--fig:kazakhstan.span-->1 Jan 2025 → 31 Dec 2028<!--/fig-->, <!--fig:kazakhstan.off-->0<!--/fig--> off
 (<!--fig:kazakhstan.alonePct-->100.000<!--/fig--> % by the method alone;
 <!--fig:kazakhstan.corrections-->0<!--/fig--> correction entries).

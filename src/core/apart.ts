@@ -4,8 +4,8 @@
  * A certified method gives the printed minute. Not here: at these places, on
  * these days, the timetable's row is for another point than the one the
  * method computes the place at — another town's row, a point the authority
- * has moved — or of another rule than the place's. The difference is more than the minute a correction
- * may carry. The method's own times are given, `status: 'method-only'`, and
+ * has moved — or there is no row, the authority listing the place no more. The
+ * difference is more than the minute a correction may carry. The method's own times are given, `status: 'method-only'`, and
  * `apart` says why; the check sets the rows aside, counts them in the record
  * and writes no correction for them. The rest of the authority stays certified.
  *
@@ -26,6 +26,10 @@ export type Apart = {
   why: string;
 };
 
+const UNLISTED = 'The ministry no longer lists this place: its last printed day is 28 February 2027, and these times are calculated.';
+/** No end is known: a day far enough on. */
+const UNLISTED_TO = '2099-12-31';
+
 export const APART: Partial<Record<Authority, readonly Apart[]>> = {
   egypt: [
     // The Authority computed Taba at 34.39° E in 2026 and computes it at 34.89° E, where it is, from
@@ -34,10 +38,17 @@ export const APART: Partial<Record<Authority, readonly Apart[]>> = {
     // One row, Fayoum's.
     { key: '8', from: '2027-12-31', to: '2027-12-31', why: 'The 2027 timetable prints Fayoum’s times for Beni Suef on this day.' },
   ],
-  kazakhstan: [
-    // Read on 1 January 2027: from 4 August the site gives Alatau the five minutes of margin of places from
-    // 48° N, at 43.7° N; until then, and through 2028, the three of its latitude, as every place around it.
-    { key: '159', from: '2027-08-04', to: '2027-12-31', why: 'The 2027 timetable gives Alatau the five-minute margin of the north from 4 August, and three minutes before and after: its sunrise is 2 minutes earlier, its Dhuhr, Asr and Maghrib 2 minutes later than these.' },
+  // The ministry's site has dropped seven places (seen in December 2026): five islands inside a regency,
+  // Sofifi, and the old regency Yapen Waropen, which it lists as Yapen and Waropen. They are kept, by the
+  // method alone from the day after their last printed one.
+  indonesia: [
+    { key: '95', from: '2027-03-01', to: UNLISTED_TO, why: UNLISTED }, // Tambelan
+    { key: '96', from: '2027-03-01', to: UNLISTED_TO, why: UNLISTED }, // Pekajang
+    { key: '97', from: '2027-03-01', to: UNLISTED_TO, why: UNLISTED }, // Serasan
+    { key: '98', from: '2027-03-01', to: UNLISTED_TO, why: UNLISTED }, // Midai
+    { key: '99', from: '2027-03-01', to: UNLISTED_TO, why: UNLISTED }, // Laut
+    { key: '474', from: '2027-03-01', to: UNLISTED_TO, why: UNLISTED }, // Sofifi
+    { key: '504', from: '2027-03-01', to: UNLISTED_TO, why: UNLISTED }, // Yapen Waropen
   ],
 };
 

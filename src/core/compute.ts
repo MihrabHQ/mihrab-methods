@@ -9,7 +9,7 @@ import { moroccoTimes } from '../methods/morocco.js';
 import { algeriaTimes } from '../methods/algeria.js';
 import { kemenagTimes } from '../methods/indonesia.js';
 import { takvimTimes } from '../methods/turkiyeTakvimi.js';
-import { kazakhstanTimes } from '../methods/kazakhstan.js';
+import { kazakhstanTimes, kazakhstanMarginOn, KAZAKHSTAN_OTHER_MARGIN } from '../methods/kazakhstan.js';
 import { egyptTimes } from '../methods/egypt.js';
 import { bruneiTimes } from '../methods/brunei.js';
 import { qatarTimes } from '../methods/qatar.js';
@@ -32,12 +32,14 @@ import { srilankaTimes, SRILANKA_LIST_YEAR } from '../methods/srilanka.js';
 import { mjcTimes } from '../methods/mjc.js';
 import { authorityData } from './registry.js';
 import { placeClockAt } from './clock.js';
-import type { AsrChoice, Authority, ExtraKey, Instants, Place, PrayerKey } from './types.js';
+import type { AsrChoice, Authority, ExtraKey, Instants, MarginChoice, OtherMargin, Place, PrayerKey } from './types.js';
 
 export type ComputeOptions = {
   corrections?: boolean;
   /** Which Asr: the one the timetable prints (the default), or one by name. Overrides the `asrShadow` argument. */
   asr?: AsrChoice;
+  /** 'usual' for the margin of the place's other days, on a day the timetable prints another (`otherMarginOn`). */
+  margin?: MarginChoice;
 };
 
 /** The Asr an authority's timetable prints: 2 (two shadow lengths, the Hanafi one) for these, 1 for the rest. */
@@ -116,6 +118,18 @@ export function extraInstants(place: Place, year: number, month: number, day: nu
 }
 
 /**
+ * A day whose row is printed with another margin than the place's other days, where a reader may want
+ * either: the printed one is given unless the usual one is asked for (`margin: 'usual'`). Alatau, in
+ * Kazakhstan, from 4 August to 31 December 2027. Null on every other day and place. Month 0-based.
+ */
+export function otherMarginOn(place: Place, year: number, month: number, day: number): Omit<OtherMargin, 'given'> | null {
+  if (place.authority !== 'kazakhstan') return null;
+  const { minutes, usual } = KAZAKHSTAN_OTHER_MARGIN;
+  if (place.lat >= 48 || kazakhstanMarginOn(place.lat, place.lon, year, month, day) !== minutes) return null;
+  return { printed: minutes, usual, why: `The timetable prints ${place.name} with a margin of ${minutes} minutes from 4 August to 31 December 2027, and of ${usual} on every other day.` };
+}
+
+/**
  * The method as it stands, certified or not, for a civil date with the
  * month 0-based. Null where the method gives no times for the day. Not for
  * showing anyone their prayer times: `timesFor` is.
@@ -182,7 +196,7 @@ export function candidateInstants(place: Place, year: number, month: number, day
           : place.authority === 'algeria'
             ? algeriaTimes(place.lat, place.lon, year, month, day, shadow)
             : place.authority === 'kazakhstan'
-              ? kazakhstanTimes(place.lat, place.lon, year, month, day)
+              ? kazakhstanTimes(place.lat, place.lon, year, month, day, { printed: opts.margin !== 'usual' })
             : place.authority === 'egypt'
               ? egyptTimes(place.lat, place.lon, year, month, day, shadow)
             : place.authority === 'brunei'

@@ -177,8 +177,8 @@ off its 1448 AH table for 68 cities.
 
 ## Indonesia
 
-`src/methods/indonesia.ts`. Kemenag's tables for all 517 regencies and
-cities.
+`src/methods/indonesia.ts`. Kemenag's tables for its regencies and
+cities, as its site lists them, and seven places it listed until 2026.
 
 - The **precise apparent sun** (`src/sun/preciseSun.ts`: a VSOP87 series
   after Astronomy Engine, within 0.05 s and 0.5″ of JPL's DE421), taken at
@@ -204,6 +204,14 @@ cities.
   reads it as −1° + 12′ and then south of that: 0.8° north, which is where
   its table is computed.
 - Each regency is printed in its province's zone (WIB, WITA or WIT).
+- **Jakarta is five cities** (revision 3), as the ministry lists it since
+  December 2026, each at its own point. `indonesia:195`, the one Jakarta
+  before, is Central Jakarta.
+- **Seven places the ministry no longer lists** — the islands of Tambelan,
+  Pekajang, Serasan, Midai and Laut, the city of Sofifi, and Yapen Waropen,
+  now Yapen and Waropen — are kept. From 1 March 2027, the day after the last
+  one printed for them, they answer `status: 'method-only'`, and `apart` says
+  why (`src/core/apart.ts`).
 
 ## Türkiye Takvimi
 
@@ -280,9 +288,10 @@ Kazakhstan's times, read off its cities from 40.8° to 54.9° N.
   None on Fajr or Isha.
 - Every time rounded to the **nearest** minute.
 - The whole country is on UTC+5, and every place is printed on it.
-- **Alatau, 4 August to 31 December 2027, is not on the printed minute**: the
-  site gives it the north's five-minute margin for those days alone. They
-  answer `status: 'method-only'`, and `apart` says why (`src/core/apart.ts`).
+- **Alatau, 4 August to 31 December 2027**: the site prints it with the north's
+  five-minute margin for those days alone, and so does the method (revision
+  2). The day's `otherMargin` says so; `margin: 'usual'` gives the three
+  minutes of its other days instead, as `status: 'method-only'`.
 
 ## Egypt
 
@@ -1010,19 +1019,24 @@ Muslim World League's convention**, with the arithmetic of PrayTimes, the
 calculator many sites copy:
 
 - Fajr at 18° and Isha at 17° below the horizon, sunrise and Maghrib with the
-  sun 0.833° below it, Dhuhr at the transit, Asr at one shadow length (two
-  for the Hanafi Asr);
+  sun 0.833° below it, Dhuhr at the transit, Asr at one shadow length beyond
+  the noon shadow (two for the Hanafi Asr);
 - the sun by its low-precision formula, taken once for each time at a fixed
-  first guess of the hour (Fajr 05:00, sunrise 06:00, Dhuhr 12:00, Asr 13:00,
-  Maghrib and Isha 18:00 local mean time), not iterated;
-- Cape Town at −33.9249°, 18.4241°; UTC+2; each time to the nearest minute.
+  first guess of the hour (Fajr 05:00, sunrise 06:00, Dhuhr 12:00, Maghrib and
+  Isha 18:00 local mean time), not iterated;
+- Asr (revision 2) by two suns: the noon shadow from Spencer's series for the
+  declination, at the day of the year plus one in a year of 366 days; the hour
+  angle from the formula's sun at 0h, counted from the day's Dhuhr. Read off
+  the times, not known: fitted on any two of the three months, it is off on
+  one Asr at most in the third;
+- Cape Town at −33.92°, 18.42°; UTC+2; each time to the nearest minute.
 
-The method alone gives <!--fig:mjc.alonePct-->90.501<!--/fig--> % of the
+The method alone gives <!--fig:mjc.alonePct-->98.566<!--/fig--> % of the
 <!--fig:mjc.times-->558<!--/fig--> times read to the minute; the rest, a
 minute either side, are the correction list's
-(<!--fig:mjc.corrections-->53<!--/fig--> entries). Held to the MJC's own
-published times for October and December 2026 (the page shows only the
-current month). It is an entry of its own because the MJC is the
+(<!--fig:mjc.corrections-->8<!--/fig--> entries). Held to the MJC's own
+published times for October and December 2026 and January 2027 (the page
+shows only the current month). It is an entry of its own because the MJC is the
 body Cape Town's mosques follow; `defaultAuthorityFor` answers `mjc` within
 60 km of Cape Town and nowhere else in South Africa.
 

@@ -9,7 +9,9 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **South Africa (MJC), revision 2** (`mjc`): Asr by the rule the council's published times follow — the noon shadow from Spencer's declination for the day of the year, the hour angle from the sun at 0h — and Cape Town at −33.92°, 18.42°. Asr is a minute earlier on most days of October and a minute later on most of January than revision 1 gave without its list; the list is 8 entries instead of 53.
+- **Kazakhstan, revision 2** (`kazakhstan`): Alatau from 4 August to 31 December 2027 as the Administration prints it, with five minutes of margin: sunrise two minutes earlier, Dhuhr, Asr and Maghrib two later. Nothing else changes. `margin: 'usual'` (`&margin=usual` over HTTP) gives the three minutes of its other days, and `otherMargin` says on which days there is a choice.
+- **Indonesia, revision 3** (`indonesia`): Jakarta's five cities, each with its own times, as the ministry now lists them; `indonesia:195` is Central Jakarta. Seven places the ministry no longer lists (Tambelan, Pekajang, Serasan, Midai, Laut, Sofifi and the old Yapen Waropen) stay, and from 1 March 2027 answer `method-only`, with the reason in `apart`.
 
 ## 1.42.0 — 2027-01-01
 

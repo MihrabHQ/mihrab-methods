@@ -12,7 +12,7 @@ websites.** Unlike generic prayer-time calculators, Mihrab Methods
 reproduces the calculation methods of recognised Islamic authorities — a
 ministry's, a muftiate's, a council of scholars' — and checks every result
 against the timetables they publish: <!--fig:total.off-->0<!--/fig--> of
-<!--fig:total.times-->84,629,645<!--/fig--> times off the printed minute, across
+<!--fig:total.times-->84,634,769<!--/fig--> times off the printed minute, across
 <!--fig:total.methods-->28<!--/fig--> methods. Free for any app, site or
 mosque to use.
 
@@ -117,9 +117,9 @@ Coming from Adhan JS or AlAdhan?
 |  | its tables for Sweden | 159 | 1,393,794 | **0** | 99.981 % |  | 1 Jan 2024 → 31 Dec 2027 |
 | [**Morocco**](https://mihrabhq.github.io/mihrab-methods/morocco-habous-prayer-times/) | Habous | 164 | 133,470 | **0** | 99.678 % | 429 | 27 Aug 2026 → 9 Jan 2027 |
 | [**Algeria**](https://mihrabhq.github.io/mihrab-methods/algeria-prayer-times/) | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
-| [**Indonesia**](https://mihrabhq.github.io/mihrab-methods/kemenag-prayer-times/) | Kemenag | 517 | 544,650 | **0** | 99.576 % | 2,305 | 7 Oct 2026 → 31 Mar 2027 |
+| [**Indonesia**](https://mihrabhq.github.io/mihrab-methods/kemenag-prayer-times/) | Kemenag | 521 | 548,874 | **0** | 99.579 % | 2,308 | 7 Oct 2026 → 31 Mar 2027 |
 | [**Türkiye Takvimi**](https://mihrabhq.github.io/mihrab-methods/turkiye-takvimi-prayer-times/) | its cities’ years | 821 | 3,610,758 | **0** | 99.940 % | 2,158 | 31 Dec 2025 → 2 Jan 2028 |
-| [**Kazakhstan**](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/) | the Spiritual Administration’s times | 83 | 704,700 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2028 |
+| [**Kazakhstan**](https://mihrabhq.github.io/mihrab-methods/kazakhstan-russia-prayer-times/) | the Spiritual Administration’s times | 84 | 705,600 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2028 |
 | [**Egypt**](https://mihrabhq.github.io/mihrab-methods/egypt-prayer-times/) | the Survey Authority’s times | 76 | 335,064 | **0** | 98.305 % | 5,679 | 1 Jan 2026 → 31 Dec 2027 |
 | **Brunei** | the Ministry’s times | 4 | 17,064 | **0** | 99.671 % | 56 | 9 Jan 2025 → 31 Dec 2026 |
 | [**Qatar**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Calendar House’s times | 1 | 1,194 | **0** | 98.241 % | 21 | 16 Jun 2026 → 31 Dec 2026 |
@@ -140,9 +140,9 @@ Coming from Adhan JS or AlAdhan?
 | [**Oman**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 | [**Sri Lanka**](https://mihrabhq.github.io/mihrab-methods/sri-lanka-prayer-times/) | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Austria (IGGÖ)**](https://mihrabhq.github.io/mihrab-methods/austria-iggo-prayer-times/) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
-| [**South Africa (MJC)**](https://mihrabhq.github.io/mihrab-methods/cape-town-mjc-prayer-times/) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 90.501 % | 53 | 1 Oct 2026 → 31 Jan 2027 |
+| [**South Africa (MJC)**](https://mihrabhq.github.io/mihrab-methods/cape-town-mjc-prayer-times/) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 98.566 % | 8 | 1 Oct 2026 → 31 Jan 2027 |
 
-28 of 28 methods certified; 0 of 84,629,645 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 84,634,769 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
 <!-- certification-table:end -->
 
 "By the method alone" is the formula without its correction list. The list

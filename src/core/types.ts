@@ -205,6 +205,11 @@ export type DayTimes = {
    * (src/core/apart.ts): how it differs, in a sentence. The times here are the method's own.
    */
   apart?: string;
+  /**
+   * Present on a day the timetable prints with another margin than the place's other days: both
+   * margins, in minutes, and which these times have. Ask for the other by `margin`.
+   */
+  otherMargin?: OtherMargin;
   /** The method's revision that computed this. */
   revision: number;
   clock: TableClock;
@@ -219,7 +224,19 @@ export type DayTimes = {
   extra?: Partial<Record<ExtraKey, PrayerTime>>;
 };
 
+/** The timetable's margin for the day, or the one of the place's other days. */
+export type MarginChoice = 'printed' | 'usual';
+
+/** Two margins for one day (`DayTimes.otherMargin`), in minutes. */
+export type OtherMargin = { printed: number; usual: number; given: MarginChoice; why: string };
+
 export type TimesOptions = {
+  /**
+   * For a day the timetable prints with another margin than the place's other days
+   * (`DayTimes.otherMargin`): 'printed' (the default) is the timetable's; 'usual' is the
+   * calculation every other day there has, answered as `method-only`. Changes nothing elsewhere.
+   */
+  margin?: MarginChoice;
   /**
    * Which Asr: 'printed' (the default) is the one the authority's timetable
    * prints, the only one its correction list holds; 'shafii' and 'hanafi'

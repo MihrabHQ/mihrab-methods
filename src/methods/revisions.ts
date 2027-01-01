@@ -11,9 +11,9 @@ export const METHOD_REVISION = {
   diyanet: 2,
   morocco: 3,
   algeria: 1,
-  indonesia: 2,
+  indonesia: 3,
   turkiyetakvimi: 2,
-  kazakhstan: 1,
+  kazakhstan: 2,
   egypt: 2,
   brunei: 1,
   qatar: 3,
@@ -34,5 +34,5 @@ export const METHOD_REVISION = {
   oman: 1,
   srilanka: 1,
   iggo: 1,
-  mjc: 1,
+  mjc: 2,
 } as const;

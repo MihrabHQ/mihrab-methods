@@ -39,3 +39,23 @@ test('every entry is a listed place, a real span, and has no correction in the l
   }
   assert.equal(candidateTimes(at('26'), '2026-06-01').status, 'method-only');
 });
+
+test('Alatau in the second half of 2027: the printed margin, or the usual one by name', () => {
+  const alatau = placesOf('kazakhstan').find(p => p.key === '159')!;
+  const printed = timesFor(alatau, '2027-08-04');
+  const usual = timesFor(alatau, '2027-08-04', { margin: 'usual' });
+  assert.equal(printed.status, 'certified');
+  assert.equal(printed.otherMargin?.given, 'printed');
+  assert.equal(usual.status, 'method-only');
+  assert.equal(usual.otherMargin?.given, 'usual');
+  const by = (k: 'fajr' | 'sunrise' | 'dhuhr' | 'asr' | 'maghrib' | 'isha') => (printed.times![k].instant.getTime() - usual.times![k].instant.getTime()) / 60_000;
+  assert.deepEqual([by('fajr'), by('sunrise'), by('dhuhr'), by('asr'), by('maghrib'), by('isha')], [0, -2, 2, 2, 2, 0]);
+  // the days either side, and every other place, have one margin and nothing to choose
+  for (const [place, date] of [[alatau, '2027-08-03'], [alatau, '2028-01-01'], [placesOf('kazakhstan').find(p => p.key === '3')!, '2027-08-04']] as const) {
+    const a = timesFor(place, date);
+    const b = timesFor(place, date, { margin: 'usual' });
+    assert.equal(a.otherMargin, undefined);
+    assert.deepEqual(a, b);
+  }
+  assert.throws(() => timesFor(alatau, '2027-08-04', { margin: 'usual', strict: true }));
+});

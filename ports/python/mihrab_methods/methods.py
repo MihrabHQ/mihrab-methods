@@ -356,6 +356,13 @@ def _kz_sun(jd):
     return math.asin(math.sin(e * RAD) * math.sin(L * RAD)) / RAD, q / 15 - _kz_fix(ra, 24)
 
 
+def kazakhstan_margin_on(lat, lon, year, month0, day):
+    """The margin the Administration prints a place's day with: Alatau has the north's five minutes from 4 August to 31 December 2027."""
+    if abs(lat - 43.681261) < 1e-4 and abs(lon - 77.116046) < 1e-4 and (2027, 7, 4) <= (year, month0, day) <= (2027, 11, 31):
+        return 5
+    return kazakhstan_margin(lat)
+
+
 def kazakhstan_margin(lat):
     return 5 if lat >= 48 else 3
 
@@ -389,7 +396,7 @@ def kazakhstan_raw_minutes(lat, lon, year, month0, day):
         fajr = sunrise - portion
     if not math.isfinite(isha) or _kz_fix(isha - sunset, 24) > portion:
         isha = sunset + portion
-    margin = kazakhstan_margin(lat)
+    margin = kazakhstan_margin_on(lat, lon, year, month0, day)
 
     def ut(h):
         return (h - lon / 15) * 60
@@ -2023,6 +2030,12 @@ def _mjc_sun(jd):
     return math.asin(math.sin(e * RAD) * math.sin(lam * RAD)) / RAD, q / 15 - _mjc_fix(ra, 24)
 
 
+def mjc_shadow_declination(year, month, day):
+    """The declination (degrees) the MJC's noon shadow is of: Spencer's series at the day of the year, a day on, in a year of 366."""
+    g = 2 * math.pi * (datetime.date(year, month, day).timetuple().tm_yday + 1) / 366
+    return (0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g) + 0.000907 * math.sin(2 * g) - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g)) / RAD
+
+
 def mjc_raw_hours(lat, lon, year, month, day, asr_shadow=1):
     """The six times in hours of UTC+2 (month 1-based), before rounding: the PrayTimes arithmetic, Muslim World League."""
     jdate = _mjc_julian(year, month, day) - lon / (15 * 24)
@@ -2030,17 +2043,17 @@ def mjc_raw_hours(lat, lon, year, month, day, asr_shadow=1):
     def mid(t):
         return _mjc_fix(12 - _mjc_sun(jdate + t)[1], 24)
 
-    def at(angle, t, ccw):
+    def at(angle, t, ccw, noon=None):
         dec = _mjc_sun(jdate + t)[0]
-        noon = mid(t)
+        if noon is None:
+            noon = mid(t)
         c = (-math.sin(angle * RAD) - math.sin(dec * RAD) * math.sin(lat * RAD)) / (math.cos(dec * RAD) * math.cos(lat * RAD))
         if not -1 <= c <= 1:
             return float('nan')
         h = math.acos(c) / RAD / 15
         return noon - h if ccw else noon + h
-    asr_dec = _mjc_sun(jdate + 13 / 24)[0]
-    asr_angle = -math.atan(1 / (asr_shadow + math.tan(abs(lat - asr_dec) * RAD))) / RAD
-    raw = [at(18, 5 / 24, True), at(0.833, 6 / 24, True), mid(12 / 24), at(asr_angle, 13 / 24, False), at(0.833, 18 / 24, False), at(17, 18 / 24, False)]
+    asr_angle = -math.atan(1 / (asr_shadow + math.tan(abs(lat - mjc_shadow_declination(year, month, day)) * RAD))) / RAD
+    raw = [at(18, 5 / 24, True), at(0.833, 6 / 24, True), mid(12 / 24), at(asr_angle, 0, False, mid(12 / 24)), at(0.833, 18 / 24, False), at(17, 18 / 24, False)]
     return [x + MJC_CLOCK / 60 - lon / 15 for x in raw]
 
 

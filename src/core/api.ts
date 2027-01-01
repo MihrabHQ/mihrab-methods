@@ -2,7 +2,7 @@
  * The library's calls. Each works for whichever authorities are loaded —
  * `mihrab-methods` loads all five, `mihrab-methods/<authority>` one.
  */
-import { EXTRA_COLUMNS, NOT_PRINTED, REPEATS, asrFor, candidateInstants, correctionAt, extraCorrectionAt, extraInstants, type ComputeOptions } from './compute.js';
+import { EXTRA_COLUMNS, NOT_PRINTED, REPEATS, asrFor, candidateInstants, correctionAt, extraCorrectionAt, extraInstants, otherMarginOn, type ComputeOptions } from './compute.js';
 import { apartOn } from './apart.js';
 import { parseCivilDate, nextDay, type Ymd } from './civilDate.js';
 import { printedAt, tableClockAt } from './clock.js';
@@ -21,6 +21,7 @@ import {
   type Place,
   type PrayerTime,
   type PrayerKey,
+  type MarginChoice,
   type TimesOptions,
 } from './types.js';
 
@@ -109,11 +110,12 @@ export function nearestPlace(authority: Authority, lat: number, lon: number, opt
   return best;
 }
 
-function dayTimes(place: Place, d: Ymd, instants: Instants | null, status: DayTimes['status'], asr: { shadow: 1 | 2; printed: boolean }, listed = true): DayTimes {
+function dayTimes(place: Place, d: Ymd, instants: Instants | null, status: DayTimes['status'], asr: { shadow: 1 | 2; printed: boolean }, listed = true, margin: MarginChoice = 'printed'): DayTimes {
   const data = authorityData(place.authority);
   const span = certifiedSpan(place.authority);
   const clock = tableClockAt(place, d.year, d.month0, d.day);
   const apart = apartOn(place, d.iso);
+  const other = otherMarginOn(place, d.year, d.month0, d.day);
   let times: Record<PrayerKey, PrayerTime> | null = null;
   if (instants) {
     times = {} as Record<PrayerKey, PrayerTime>;
@@ -146,6 +148,7 @@ function dayTimes(place: Place, d: Ymd, instants: Instants | null, status: DayTi
     times,
     ...(extra ? { extra } : {}),
     ...(apart ? { apart } : {}),
+    ...(other ? { otherMargin: { ...other, given: margin } } : {}),
   };
 }
 
@@ -164,12 +167,15 @@ function extraBasis(place: Place, d: Ymd, status: DayTimes['status'], listed: bo
  */
 const reprinted = (authority: Authority): boolean => REPEATS[authority] !== undefined;
 
-function statusFor(place: Place, iso: string): DayTimes['status'] {
+function statusFor(place: Place, d: Ymd, margin?: MarginChoice): DayTimes['status'] {
+  const iso = d.iso;
   const authority = place.authority;
   const span = certifiedSpan(authority);
   if (!span) return 'uncertified';
   // the timetable's row is for another point than the place's here: ours are the method's
   if (apartOn(place, iso)) return 'method-only';
+  // the reader asked for the usual margin on a day printed with another
+  if (margin === 'usual' && otherMarginOn(place, d.year, d.month0, d.day)) return 'method-only';
   if (iso < span.from) return 'method-only';
   return iso > span.to && !reprinted(authority) ? 'method-only' : 'certified';
 }
@@ -191,9 +197,9 @@ function statusFor(place: Place, iso: string): DayTimes['status'] {
 export function timesFor(place: Place, date: CivilDate, opts: TimesOptions = {}): DayTimes {
   if (!isCertified(place.authority)) throw new UncertifiedMethodError(place.authority);
   const d = parseCivilDate(date);
-  const status = statusFor(place, d.iso);
+  const status = statusFor(place, d, opts.margin);
   if (status === 'method-only' && opts.strict) throw new UncertifiedMethodError(place.authority, d.iso);
-  return dayTimes(place, d, candidateInstants(place, d.year, d.month0, d.day, opts.asrShadow ?? 1, { asr: opts.asr }), status, asrFor(place.authority, opts.asrShadow, opts.asr));
+  return dayTimes(place, d, candidateInstants(place, d.year, d.month0, d.day, opts.asrShadow ?? 1, { asr: opts.asr, margin: opts.margin }), status, asrFor(place.authority, opts.asrShadow, opts.asr), true, opts.margin);
 }
 
 /** `timesFor` for every date from `from` to `to`, both inclusive — a month's timetable, a year's. */
@@ -216,10 +222,11 @@ export function candidateTimes(place: Place, date: CivilDate, opts: TimesOptions
   return dayTimes(
     place,
     d,
-    candidateInstants(place, d.year, d.month0, d.day, opts.asrShadow ?? 1, { corrections: opts.corrections, asr: opts.asr }),
-    statusFor(place, d.iso),
+    candidateInstants(place, d.year, d.month0, d.day, opts.asrShadow ?? 1, { corrections: opts.corrections, asr: opts.asr, margin: opts.margin }),
+    statusFor(place, d, opts.margin),
     asrFor(place.authority, opts.asrShadow, opts.asr),
     opts.corrections !== false,
+    opts.margin,
   );
 }
 

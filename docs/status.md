@@ -40,9 +40,9 @@ each method.
 |  | its tables for Sweden | 159 | 1,393,794 | **0** | 99.981 % |  | 1 Jan 2024 → 31 Dec 2027 |
 | [**Morocco**](morocco-habous-prayer-times.md) | Habous | 164 | 133,470 | **0** | 99.678 % | 429 | 27 Aug 2026 → 9 Jan 2027 |
 | [**Algeria**](algeria-prayer-times.md) | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
-| [**Indonesia**](kemenag-prayer-times.md) | Kemenag | 517 | 544,650 | **0** | 99.576 % | 2,305 | 7 Oct 2026 → 31 Mar 2027 |
+| [**Indonesia**](kemenag-prayer-times.md) | Kemenag | 521 | 548,874 | **0** | 99.579 % | 2,308 | 7 Oct 2026 → 31 Mar 2027 |
 | [**Türkiye Takvimi**](turkiye-takvimi-prayer-times.md) | its cities’ years | 821 | 3,610,758 | **0** | 99.940 % | 2,158 | 31 Dec 2025 → 2 Jan 2028 |
-| [**Kazakhstan**](kazakhstan-russia-prayer-times.md) | the Spiritual Administration’s times | 83 | 704,700 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2028 |
+| [**Kazakhstan**](kazakhstan-russia-prayer-times.md) | the Spiritual Administration’s times | 84 | 705,600 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2028 |
 | [**Egypt**](egypt-prayer-times.md) | the Survey Authority’s times | 76 | 335,064 | **0** | 98.305 % | 5,679 | 1 Jan 2026 → 31 Dec 2027 |
 | **Brunei** | the Ministry’s times | 4 | 17,064 | **0** | 99.671 % | 56 | 9 Jan 2025 → 31 Dec 2026 |
 | [**Qatar**](gulf-prayer-times.md) | the Calendar House’s times | 1 | 1,194 | **0** | 98.241 % | 21 | 16 Jun 2026 → 31 Dec 2026 |
@@ -63,9 +63,9 @@ each method.
 | [**Oman**](gulf-prayer-times.md) | the Ministry of Endowments and Religious Affairs’ times | 86 | 55,362 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2028 |
 | [**Sri Lanka**](sri-lanka-prayer-times.md) | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Austria (IGGÖ)**](austria-iggo-prayer-times.md) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
-| [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 90.501 % | 53 | 1 Oct 2026 → 31 Jan 2027 |
+| [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 98.566 % | 8 | 1 Oct 2026 → 31 Jan 2027 |
 
-28 of 28 methods certified; 0 of 84,629,645 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 84,634,769 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -172,12 +172,20 @@ held out).
 
 ## Indonesia
 
-Certified over <!--fig:indonesia.span-->7 Oct 2026 → 31 Mar 2027<!--/fig--> (<!--fig:indonesia.check0.places-->517<!--/fig-->
-regencies and cities): the method gives <!--fig:indonesia.alonePct-->99.576<!--/fig--> % alone, and a
-list of <!--fig:indonesia.corrections-->2,305<!--/fig--> corrections the rest. Since revision 2 nothing
+Certified over <!--fig:indonesia.span-->7 Oct 2026 → 31 Mar 2027<!--/fig--> (<!--fig:indonesia.check0.places-->521<!--/fig-->
+regencies and cities): the method gives <!--fig:indonesia.alonePct-->99.579<!--/fig--> % alone, and a
+list of <!--fig:indonesia.corrections-->2,308<!--/fig--> corrections the rest. Since revision 2 nothing
 is fitted: each regency is computed at the ministry's own coordinates, with
 the sun taken without ΔT as the ministry's program takes it. The corrections
 are independent differences at a minute's edge.
+
+> **Research note, 2027-01-01** (not generated). The ministry's site lists
+> 514 places. Jakarta's five cities are revision 3's: none of them is one of
+> the seven places the site has dropped, which are 790 to 3,200 km away and
+> share no day's times with them. At the site's own point for each, the
+> method alone is a minute off on a handful of times from October to March;
+> Central Jakarta's list also holds the days before 21 December, which were
+> printed for the one Jakarta.
 
 > **Research note, 2026-11-11** (not generated), on revision 1. Its points
 > were fitted to October–December 2026, and on those months the method
@@ -267,7 +275,7 @@ shows: the calendar's own files give the point only to the arc-minute.
 
 ## Kazakhstan
 
-Certified over <!--fig:kazakhstan.span-->1 Jan 2025 → 31 Dec 2028<!--/fig--> (<!--fig:kazakhstan.check0.places-->83<!--/fig-->
+Certified over <!--fig:kazakhstan.span-->1 Jan 2025 → 31 Dec 2028<!--/fig--> (<!--fig:kazakhstan.check0.places-->84<!--/fig-->
 cities and towns, each at the coordinates the Administration gives it):
 the method gives <!--fig:kazakhstan.alonePct-->100.000<!--/fig--> % alone, and its correction list has
 <!--fig:kazakhstan.corrections-->0<!--/fig--> entries. Asr is the Hanafi one, the only Asr the Administration
@@ -812,13 +820,21 @@ places): the method gives <!--fig:iggo.alonePct-->99.981<!--/fig--> % alone, and
 ## South Africa (MJC)
 
 Certified over <!--fig:mjc.span-->1 Oct 2026 → 31 Jan 2027<!--/fig--> (<!--fig:mjc.check0.places-->1<!--/fig-->
-places): the method gives <!--fig:mjc.alonePct-->90.501<!--/fig--> % alone, and a list of
-<!--fig:mjc.corrections-->53<!--/fig--> corrections the rest.
+places): the method gives <!--fig:mjc.alonePct-->98.566<!--/fig--> % alone, and a list of
+<!--fig:mjc.corrections-->8<!--/fig--> corrections the rest.
 
 > **Research note, 2026-12-13** (not generated). The MJC's page shows the
 > current month only: December 2026 was read there, October 2026 from the
 > Internet Archive. Asr is a minute early on 20 of October's days, which no
 > variant of the convention tried explains; the list holds them.
+
+> **Research note, 2027-01-01** (not generated). January 2027 showed Asr late
+> on 19 days where October's was early, so it was not rounding but the sun.
+> Revision 2 takes the noon shadow from Spencer's series at the day of the
+> year plus one and the hour angle from the sun at 0h: 2 of the 93 Asrs are
+> off instead of 43, and 1 at most in a month left out of the fit. The place's
+> point moved by half a kilometre with it. The page's own code is not read,
+> so this is the rule its times follow, not its source.
 
 ## Not here, and why
 

@@ -1,4 +1,4 @@
-/* mihrab-methods — method pack: kazakhstan, revision 1. Built from src/ by tools/packs.ts; do not edit. MPL-2.0. */
+/* mihrab-methods — method pack: kazakhstan, revision 2. Built from src/ by tools/packs.ts; do not edit. MPL-2.0. */
 var __mihrabPack = (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -60,7 +60,7 @@ var __mihrabPack = (() => {
   var certification_default = null;
 
   // left-out:revisions
-  var METHOD_REVISION = { "kazakhstan": 1 };
+  var METHOD_REVISION = { "kazakhstan": 2 };
 
   // src/core/correctionList.ts
   var pointKey = (lat, lon) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
@@ -221,10 +221,16 @@ var __mihrabPack = (() => {
     const ra = Math.atan2(cos(e) * sin(L), cos(L)) / RAD / 15;
     return { decl: Math.asin(sin(e) * sin(L)) / RAD, eqt: q / 15 - fix(ra, 24) };
   }
+  var KAZAKHSTAN_OTHER_MARGIN = { latitude: 43.681261, longitude: 77.116046, from: Date.UTC(2027, 7, 4), to: Date.UTC(2027, 11, 31), minutes: 5, usual: 3 };
   function kazakhstanMargin(latitude) {
     return latitude >= NORTH ? 5 : 3;
   }
-  function kazakhstanRawMinutes(latitude, longitude, year, month, day) {
+  function kazakhstanMarginOn(latitude, longitude, year, month, day) {
+    const o = KAZAKHSTAN_OTHER_MARGIN, t = Date.UTC(year, month, day);
+    const there = Math.abs(latitude - o.latitude) < 1e-4 && Math.abs(longitude - o.longitude) < 1e-4;
+    return there && t >= o.from && t <= o.to ? o.minutes : kazakhstanMargin(latitude);
+  }
+  function kazakhstanRawMinutes(latitude, longitude, year, month, day, opts = {}) {
     const jd = kazakhstanJulian(year, month + 1, day) - longitude / 360;
     const midday = (t) => fix(12 - kazakhstanSunAt(jd + t).eqt, 24);
     const at = (angle, t, before) => {
@@ -244,7 +250,7 @@ var __mihrabPack = (() => {
     const portion = TWILIGHT / 60 * fix(sunrise - sunset, 24);
     if (!Number.isFinite(fajr) || fix(sunrise - fajr, 24) > portion) fajr = sunrise - portion;
     if (!Number.isFinite(isha) || fix(isha - sunset, 24) > portion) isha = sunset + portion;
-    const margin = kazakhstanMargin(latitude);
+    const margin = opts.printed === false ? kazakhstanMargin(latitude) : kazakhstanMarginOn(latitude, longitude, year, month, day);
     const ut = (h) => (h - longitude / 15) * 60;
     return {
       fajr: ut(fajr),
@@ -256,8 +262,8 @@ var __mihrabPack = (() => {
       isha: ut(isha)
     };
   }
-  function kazakhstanTimes(latitude, longitude, year, month, day) {
-    const r = kazakhstanRawMinutes(latitude, longitude, year, month, day);
+  function kazakhstanTimes(latitude, longitude, year, month, day, opts = {}) {
+    const r = kazakhstanRawMinutes(latitude, longitude, year, month, day, opts);
     const all = [r.fajr, r.sunrise, r.dhuhr, r.asr, r.maghrib, r.isha];
     if (!all.every(Number.isFinite)) return null;
     const start = Date.UTC(year, month, day);
@@ -396,7 +402,7 @@ var __mihrabPack = (() => {
       case "oman":
       case "srilanka":
       case "mjc": {
-        const t = place.authority === "mjc" ? (0, import_mjc.mjcTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "srilanka" ? (0, import_srilanka.srilankaTimes)(place.lat, place.lon, year, month, day, (_a = place.prayerMinutes) != null ? _a : [0, 0, 0, 0, 0, 0, 0], shadow) : place.authority === "oman" ? (0, import_oman.omanTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "maldives" ? (0, import_maldives.maldivesTimes)(place.lat, place.lon, year, month, day, (_b = place.prayerMinutes) != null ? _b : [0, 0, 0, 0, 0, 0], shadow) : place.authority === "norway" ? (0, import_norway.norwayTimes)(place.lat, place.lon, year, month, day) : place.authority === "saudi" ? (0, import_saudi.saudiTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "tunisia" ? (0, import_tunisia.tunisiaTimes)(place.lat, place.lon, year, month, day, shadow, (0, import_tunisia.tunisiaTwilightDip)(place, year), place.dipMaghribDeg) : place.authority === "morocco" ? (0, import_morocco.moroccoTimes)(place.lat, place.lon, year, month, day, place.dipDeg, shadow, place.dipMaghribDeg) : place.authority === "algeria" ? (0, import_algeria.algeriaTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "kazakhstan" ? kazakhstanTimes(place.lat, place.lon, year, month, day) : place.authority === "egypt" ? (0, import_egypt.egyptTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "brunei" ? (0, import_brunei.bruneiTimes)(place.lon, year, month, day, shadow) : place.authority === "qatar" ? (0, import_qatar.qatarTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "kuwait" ? (0, import_kuwait.kuwaitTimes)(place.lon, year, month, day, shadow) : place.authority === "jordan" ? (0, import_jordan.jordanTimes)(place.lat, place.lon, year, month, day, place.dipDeg, shadow, place.dipMaghribDeg, place.fajrMinutes) : place.authority === "tatarstan" ? (0, import_tatarstan.tatarstanTimes)(place.lat, place.lon, year, month, day, place.dipDeg) : place.authority === "cdum" ? (0, import_cdum.cdumTimes)(place.lat, place.lon, year, month, day) : place.authority === "albania" ? (0, import_albania.albaniaTimes)(place.lon, year, month, day, shadow) : place.authority === "bulgaria" ? (0, import_bulgaria.bulgariaTimes)(place.lon, year, month, day, shadow) : place.authority === "banuri" ? (0, import_banuri.banuriTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "wifaq" ? (0, import_wifaq.wifaqTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "tehran" ? (0, import_tehran.tehranTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "uae" ? (0, import_uae.uaeTimes)(place.lat, place.lon, year, month, day, place.dipDeg, shadow, place.dipMaghribDeg, place.fajrMinutes) : place.authority === "turkiyetakvimi" ? (0, import_turkiyeTakvimi.takvimTimes)(place.lat, place.lon, year, month, day, place.temkin, shadow) : (0, import_indonesia.kemenagTimes)(place.lat, place.lon, year, month, day, { highland: place.highland, twilightDip: place.twilightDip, asrShadow: shadow, afternoon: place.afternoon });
+        const t = place.authority === "mjc" ? (0, import_mjc.mjcTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "srilanka" ? (0, import_srilanka.srilankaTimes)(place.lat, place.lon, year, month, day, (_a = place.prayerMinutes) != null ? _a : [0, 0, 0, 0, 0, 0, 0], shadow) : place.authority === "oman" ? (0, import_oman.omanTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "maldives" ? (0, import_maldives.maldivesTimes)(place.lat, place.lon, year, month, day, (_b = place.prayerMinutes) != null ? _b : [0, 0, 0, 0, 0, 0], shadow) : place.authority === "norway" ? (0, import_norway.norwayTimes)(place.lat, place.lon, year, month, day) : place.authority === "saudi" ? (0, import_saudi.saudiTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "tunisia" ? (0, import_tunisia.tunisiaTimes)(place.lat, place.lon, year, month, day, shadow, (0, import_tunisia.tunisiaTwilightDip)(place, year), place.dipMaghribDeg) : place.authority === "morocco" ? (0, import_morocco.moroccoTimes)(place.lat, place.lon, year, month, day, place.dipDeg, shadow, place.dipMaghribDeg) : place.authority === "algeria" ? (0, import_algeria.algeriaTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "kazakhstan" ? kazakhstanTimes(place.lat, place.lon, year, month, day, { printed: opts.margin !== "usual" }) : place.authority === "egypt" ? (0, import_egypt.egyptTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "brunei" ? (0, import_brunei.bruneiTimes)(place.lon, year, month, day, shadow) : place.authority === "qatar" ? (0, import_qatar.qatarTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "kuwait" ? (0, import_kuwait.kuwaitTimes)(place.lon, year, month, day, shadow) : place.authority === "jordan" ? (0, import_jordan.jordanTimes)(place.lat, place.lon, year, month, day, place.dipDeg, shadow, place.dipMaghribDeg, place.fajrMinutes) : place.authority === "tatarstan" ? (0, import_tatarstan.tatarstanTimes)(place.lat, place.lon, year, month, day, place.dipDeg) : place.authority === "cdum" ? (0, import_cdum.cdumTimes)(place.lat, place.lon, year, month, day) : place.authority === "albania" ? (0, import_albania.albaniaTimes)(place.lon, year, month, day, shadow) : place.authority === "bulgaria" ? (0, import_bulgaria.bulgariaTimes)(place.lon, year, month, day, shadow) : place.authority === "banuri" ? (0, import_banuri.banuriTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "wifaq" ? (0, import_wifaq.wifaqTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "tehran" ? (0, import_tehran.tehranTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "uae" ? (0, import_uae.uaeTimes)(place.lat, place.lon, year, month, day, place.dipDeg, shadow, place.dipMaghribDeg, place.fajrMinutes) : place.authority === "turkiyetakvimi" ? (0, import_turkiyeTakvimi.takvimTimes)(place.lat, place.lon, year, month, day, place.temkin, shadow) : (0, import_indonesia.kemenagTimes)(place.lat, place.lon, year, month, day, { highland: place.highland, twilightDip: place.twilightDip, asrShadow: shadow, afternoon: place.afternoon });
         const c = !t || !fix2 ? void 0 : fix2.correction(place.lat, place.lon, year, month, day, REPEATS[place.authority], REPEATS_BY_MONTH_DAY.has(place.authority));
         const ce = !t || !fix2 || printedAsr || !((_c = EXTRA_COLUMNS[place.authority]) == null ? void 0 : _c.includes("asr")) ? void 0 : (_d = extraCorrectionAt(place, year, month, day)) == null ? void 0 : _d.asr;
         if (!t || !c && !ce) return t;

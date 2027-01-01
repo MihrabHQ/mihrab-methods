@@ -1,4 +1,4 @@
-/* mihrab-methods — method pack: mjc, revision 1. Built from src/ by tools/packs.ts; do not edit. MPL-2.0. */
+/* mihrab-methods — method pack: mjc, revision 2. Built from src/ by tools/packs.ts; do not edit. MPL-2.0. */
 var __mihrabPack = (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -51,7 +51,7 @@ var __mihrabPack = (() => {
   });
 
   // src/data/generated/mjcPlaces.ts
-  var mjcPlaces_default = JSON.parse('[{"id":"cape-town","name":"Cape Town","lat":-33.9249,"lon":18.4241}]');
+  var mjcPlaces_default = JSON.parse('[{"id":"cape-town","name":"Cape Town","lat":-33.92,"lon":18.42}]');
 
   // left-out:corrections
   var corrections_default = { from: "", to: "", points: {} };
@@ -60,7 +60,7 @@ var __mihrabPack = (() => {
   var certification_default = null;
 
   // left-out:revisions
-  var METHOD_REVISION = { "mjc": 1 };
+  var METHOD_REVISION = { "mjc": 2 };
 
   // src/core/correctionList.ts
   var pointKey = (lat, lon) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
@@ -176,7 +176,7 @@ var __mihrabPack = (() => {
     certification: certification_default,
     description: {
       "name": "South Africa \u2014 the Muslim Judicial Council\u2019s salaah times (Muslim World League)",
-      "method": "The MJC calculates its Cape Town times by the Muslim World League\u2019s convention: Fajr 18\xB0 and Isha 17\xB0 below the horizon, sunrise and Maghrib with the sun 0.833\xB0 below it, Dhuhr at the transit, Asr at one shadow length; with the PrayTimes arithmetic (its low-precision sun, one pass from fixed first guesses), on UTC+2, to the nearest minute.",
+      "method": "The MJC calculates its Cape Town times by the Muslim World League\u2019s convention: Fajr 18\xB0 and Isha 17\xB0 below the horizon, sunrise and Maghrib with the sun 0.833\xB0 below it, Dhuhr at the transit, Asr at one shadow length, the noon shadow by Spencer\u2019s declination for the day of the year, a day on; with the PrayTimes arithmetic (its low-precision sun, one pass from fixed first guesses), on UTC+2, to the nearest minute.",
       "countries": [
         "ZA"
       ],
@@ -186,7 +186,7 @@ var __mihrabPack = (() => {
         "ishaAngle": 17,
         "sunriseAltitude": -0.833,
         "asrShadow": 1,
-        "sun": "low-precision (PrayTimes), one pass from first guesses of 05:00, 06:00, 12:00, 13:00 and 18:00 local mean time",
+        "sun": "low-precision (PrayTimes), one pass from first guesses of 05:00, 06:00, 12:00 and 18:00 local mean time; Asr\u2019s hour angle at 0h, its noon shadow by Spencer\u2019s series",
         "rounding": "nearest minute"
       },
       "sources": [
@@ -255,22 +255,25 @@ var __mihrabPack = (() => {
     const RA = Math.atan2(Math.cos(e * R) * Math.sin(L * R), Math.cos(L * R)) / R / 15;
     return { dec: Math.asin(Math.sin(e * R) * Math.sin(L * R)) / R, eqt: q / 15 - fix(RA, 24) };
   }
+  function mjcShadowDeclination(year, month, day) {
+    const dayOfYear = (Date.UTC(year, month - 1, day) - Date.UTC(year, 0, 1)) / 864e5 + 1;
+    const g = 2 * Math.PI * (dayOfYear + 1) / 366;
+    return (6918e-6 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 6758e-6 * Math.cos(2 * g) + 907e-6 * Math.sin(2 * g) - 2697e-6 * Math.cos(3 * g) + 148e-5 * Math.sin(3 * g)) / R;
+  }
   function mjcRawHours(lat, lon, year, month, day, asrShadow = 1) {
     const jdate = julian(year, month, day) - lon / (15 * 24);
     const mid = (t) => fix(12 - sun(jdate + t).eqt, 24);
-    const at = (angle, t, ccw) => {
+    const at = (angle, t, ccw, noon = mid(t)) => {
       const dec = sun(jdate + t).dec;
-      const noon = mid(t);
       const h = Math.acos((-Math.sin(angle * R) - Math.sin(dec * R) * Math.sin(lat * R)) / (Math.cos(dec * R) * Math.cos(lat * R))) / R / 15;
       return noon + (ccw ? -h : h);
     };
-    const asrDec = sun(jdate + 13 / 24).dec;
-    const asrAngle = -Math.atan(1 / (asrShadow + Math.tan(Math.abs(lat - asrDec) * R))) / R;
+    const asrAngle = -Math.atan(1 / (asrShadow + Math.tan(Math.abs(lat - mjcShadowDeclination(year, month, day)) * R))) / R;
     const raw = [
       at(MJC_FAJR, 5 / 24, true),
       at(MJC_HORIZON, 6 / 24, true),
       mid(12 / 24),
-      at(asrAngle, 13 / 24, false),
+      at(asrAngle, 0, false, mid(12 / 24)),
       at(MJC_HORIZON, 18 / 24, false),
       at(MJC_ISHA, 18 / 24, false)
     ];
@@ -399,7 +402,7 @@ var __mihrabPack = (() => {
       case "oman":
       case "srilanka":
       case "mjc": {
-        const t = place.authority === "mjc" ? mjcTimes(place.lat, place.lon, year, month, day, shadow) : place.authority === "srilanka" ? (0, import_srilanka.srilankaTimes)(place.lat, place.lon, year, month, day, (_a = place.prayerMinutes) != null ? _a : [0, 0, 0, 0, 0, 0, 0], shadow) : place.authority === "oman" ? (0, import_oman.omanTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "maldives" ? (0, import_maldives.maldivesTimes)(place.lat, place.lon, year, month, day, (_b = place.prayerMinutes) != null ? _b : [0, 0, 0, 0, 0, 0], shadow) : place.authority === "norway" ? (0, import_norway.norwayTimes)(place.lat, place.lon, year, month, day) : place.authority === "saudi" ? (0, import_saudi.saudiTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "tunisia" ? (0, import_tunisia.tunisiaTimes)(place.lat, place.lon, year, month, day, shadow, (0, import_tunisia.tunisiaTwilightDip)(place, year), place.dipMaghribDeg) : place.authority === "morocco" ? (0, import_morocco.moroccoTimes)(place.lat, place.lon, year, month, day, place.dipDeg, shadow, place.dipMaghribDeg) : place.authority === "algeria" ? (0, import_algeria.algeriaTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "kazakhstan" ? (0, import_kazakhstan.kazakhstanTimes)(place.lat, place.lon, year, month, day) : place.authority === "egypt" ? (0, import_egypt.egyptTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "brunei" ? (0, import_brunei.bruneiTimes)(place.lon, year, month, day, shadow) : place.authority === "qatar" ? (0, import_qatar.qatarTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "kuwait" ? (0, import_kuwait.kuwaitTimes)(place.lon, year, month, day, shadow) : place.authority === "jordan" ? (0, import_jordan.jordanTimes)(place.lat, place.lon, year, month, day, place.dipDeg, shadow, place.dipMaghribDeg, place.fajrMinutes) : place.authority === "tatarstan" ? (0, import_tatarstan.tatarstanTimes)(place.lat, place.lon, year, month, day, place.dipDeg) : place.authority === "cdum" ? (0, import_cdum.cdumTimes)(place.lat, place.lon, year, month, day) : place.authority === "albania" ? (0, import_albania.albaniaTimes)(place.lon, year, month, day, shadow) : place.authority === "bulgaria" ? (0, import_bulgaria.bulgariaTimes)(place.lon, year, month, day, shadow) : place.authority === "banuri" ? (0, import_banuri.banuriTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "wifaq" ? (0, import_wifaq.wifaqTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "tehran" ? (0, import_tehran.tehranTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "uae" ? (0, import_uae.uaeTimes)(place.lat, place.lon, year, month, day, place.dipDeg, shadow, place.dipMaghribDeg, place.fajrMinutes) : place.authority === "turkiyetakvimi" ? (0, import_turkiyeTakvimi.takvimTimes)(place.lat, place.lon, year, month, day, place.temkin, shadow) : (0, import_indonesia.kemenagTimes)(place.lat, place.lon, year, month, day, { highland: place.highland, twilightDip: place.twilightDip, asrShadow: shadow, afternoon: place.afternoon });
+        const t = place.authority === "mjc" ? mjcTimes(place.lat, place.lon, year, month, day, shadow) : place.authority === "srilanka" ? (0, import_srilanka.srilankaTimes)(place.lat, place.lon, year, month, day, (_a = place.prayerMinutes) != null ? _a : [0, 0, 0, 0, 0, 0, 0], shadow) : place.authority === "oman" ? (0, import_oman.omanTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "maldives" ? (0, import_maldives.maldivesTimes)(place.lat, place.lon, year, month, day, (_b = place.prayerMinutes) != null ? _b : [0, 0, 0, 0, 0, 0], shadow) : place.authority === "norway" ? (0, import_norway.norwayTimes)(place.lat, place.lon, year, month, day) : place.authority === "saudi" ? (0, import_saudi.saudiTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "tunisia" ? (0, import_tunisia.tunisiaTimes)(place.lat, place.lon, year, month, day, shadow, (0, import_tunisia.tunisiaTwilightDip)(place, year), place.dipMaghribDeg) : place.authority === "morocco" ? (0, import_morocco.moroccoTimes)(place.lat, place.lon, year, month, day, place.dipDeg, shadow, place.dipMaghribDeg) : place.authority === "algeria" ? (0, import_algeria.algeriaTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "kazakhstan" ? (0, import_kazakhstan.kazakhstanTimes)(place.lat, place.lon, year, month, day, { printed: opts.margin !== "usual" }) : place.authority === "egypt" ? (0, import_egypt.egyptTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "brunei" ? (0, import_brunei.bruneiTimes)(place.lon, year, month, day, shadow) : place.authority === "qatar" ? (0, import_qatar.qatarTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "kuwait" ? (0, import_kuwait.kuwaitTimes)(place.lon, year, month, day, shadow) : place.authority === "jordan" ? (0, import_jordan.jordanTimes)(place.lat, place.lon, year, month, day, place.dipDeg, shadow, place.dipMaghribDeg, place.fajrMinutes) : place.authority === "tatarstan" ? (0, import_tatarstan.tatarstanTimes)(place.lat, place.lon, year, month, day, place.dipDeg) : place.authority === "cdum" ? (0, import_cdum.cdumTimes)(place.lat, place.lon, year, month, day) : place.authority === "albania" ? (0, import_albania.albaniaTimes)(place.lon, year, month, day, shadow) : place.authority === "bulgaria" ? (0, import_bulgaria.bulgariaTimes)(place.lon, year, month, day, shadow) : place.authority === "banuri" ? (0, import_banuri.banuriTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "wifaq" ? (0, import_wifaq.wifaqTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "tehran" ? (0, import_tehran.tehranTimes)(place.lat, place.lon, year, month, day, shadow) : place.authority === "uae" ? (0, import_uae.uaeTimes)(place.lat, place.lon, year, month, day, place.dipDeg, shadow, place.dipMaghribDeg, place.fajrMinutes) : place.authority === "turkiyetakvimi" ? (0, import_turkiyeTakvimi.takvimTimes)(place.lat, place.lon, year, month, day, place.temkin, shadow) : (0, import_indonesia.kemenagTimes)(place.lat, place.lon, year, month, day, { highland: place.highland, twilightDip: place.twilightDip, asrShadow: shadow, afternoon: place.afternoon });
         const c = !t || !fix2 ? void 0 : fix2.correction(place.lat, place.lon, year, month, day, REPEATS[place.authority], REPEATS_BY_MONTH_DAY.has(place.authority));
         const ce = !t || !fix2 || printedAsr || !((_c = EXTRA_COLUMNS[place.authority]) == null ? void 0 : _c.includes("asr")) ? void 0 : (_d = extraCorrectionAt(place, year, month, day)) == null ? void 0 : _d.asr;
         if (!t || !c && !ce) return t;

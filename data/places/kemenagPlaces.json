@@ -1582,10 +1582,10 @@
  },
  {
   "id": 195,
-  "name": "KOTA JAKARTA",
-  "nameEn": "KOTA JAKARTA (DKI Jakarta)",
-  "lat": -6.2088,
-  "lon": 106.8456,
+  "name": "KOTA ADMINISTRASI JAKARTA PUSAT",
+  "nameEn": "KOTA ADMINISTRASI JAKARTA PUSAT (DKI Jakarta)",
+  "lat": -6.1729,
+  "lon": 106.8187,
   "heightM": 7
  },
  {
@@ -4190,5 +4190,37 @@
   "lat": -0.8634,
   "lon": 131.2545,
   "heightM": 28
+ },
+ {
+  "id": 518,
+  "name": "KOTA ADMINISTRASI JAKARTA BARAT",
+  "nameEn": "KOTA ADMINISTRASI JAKARTA BARAT (DKI Jakarta)",
+  "lat": -6.1843,
+  "lon": 106.7366,
+  "heightM": 10
+ },
+ {
+  "id": 519,
+  "name": "KOTA ADMINISTRASI JAKARTA SELATAN",
+  "nameEn": "KOTA ADMINISTRASI JAKARTA SELATAN (DKI Jakarta)",
+  "lat": -6.2478,
+  "lon": 106.8076,
+  "heightM": 10
+ },
+ {
+  "id": 520,
+  "name": "KOTA ADMINISTRASI JAKARTA TIMUR",
+  "nameEn": "KOTA ADMINISTRASI JAKARTA TIMUR (DKI Jakarta)",
+  "lat": -6.2137,
+  "lon": 106.944,
+  "heightM": 10
+ },
+ {
+  "id": 521,
+  "name": "KOTA ADMINISTRASI JAKARTA UTARA",
+  "nameEn": "KOTA ADMINISTRASI JAKARTA UTARA (DKI Jakarta)",
+  "lat": -6.12,
+  "lon": 106.8925,
+  "heightM": 10
  }
 ]

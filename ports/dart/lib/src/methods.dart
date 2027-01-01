@@ -332,6 +332,13 @@ List<double> _kzSun(double jd) {
   return [asin(sin(e * rad) * sin(l * rad)) / rad, q / 15 - _kzFix(ra, 24)];
 }
 
+/// The margin the Administration prints a place's day with: Alatau has the north's five minutes from 4 August to 31 December 2027.
+double kazakhstanMarginOn(double lat, double lon, int year, int month0, int day) {
+  final d = (year * 100 + month0) * 100 + day;
+  if ((lat - 43.681261).abs() < 1e-4 && (lon - 77.116046).abs() < 1e-4 && d >= 20270704 && d <= 20271131) return 5.0;
+  return kazakhstanMargin(lat);
+}
+
 double kazakhstanMargin(double lat) => lat >= 48 ? 5.0 : 3.0;
 
 /// The six times before rounding.
@@ -356,7 +363,7 @@ DayMinutes kazakhstanRawMinutes(double lat, double lon, int year, int month0, in
   final portion = (15.0 / 60) * _kzFix(sunrise - sunset, 24);
   if (!fajr.isFinite || _kzFix(sunrise - fajr, 24) > portion) fajr = sunrise - portion;
   if (!isha.isFinite || _kzFix(isha - sunset, 24) > portion) isha = sunset + portion;
-  final margin = kazakhstanMargin(lat);
+  final margin = kazakhstanMarginOn(lat, lon, year, month0, day);
   double ut(double h) => (h - lon / 15) * 60;
   return DayMinutes(ut(fajr), ut(sunrise) - margin, ut(dhuhr) + margin, ut(asr) + margin, ut(sunset) + margin, ut(isha));
 }
@@ -1970,22 +1977,27 @@ List<double> _mjcSun(double jd) {
   return [asin(sin(e * r) * sin(l * r)) / r, q / 15 - _mjcFix(ra, 24)];
 }
 
+/// The declination (degrees) the MJC's noon shadow is of: Spencer's series at the day of the year, a day on, in a year of 366.
+double mjcShadowDeclination(int year, int month, int day) {
+  final g = 2 * pi * (_mjcJulian(year, month, day) - _mjcJulian(year, 1, 1) + 2) / 366;
+  return (0.006918 - 0.399912 * cos(g) + 0.070257 * sin(g) - 0.006758 * cos(2 * g) + 0.000907 * sin(2 * g) - 0.002697 * cos(3 * g) + 0.00148 * sin(3 * g)) / (pi / 180);
+}
+
 /// The six times in hours of UTC+2 (month 1-based), before rounding: the PrayTimes arithmetic, Muslim World League.
 List<double> mjcRawHours(double lat, double lon, int year, int month, int day, {double asrShadow = 1.0}) {
   const r = pi / 180;
   final jdate = _mjcJulian(year, month, day) - lon / (15 * 24);
   double mid(double t) => _mjcFix(12 - _mjcSun(jdate + t)[1], 24);
-  double at(double angle, double t, bool ccw) {
+  double at(double angle, double t, bool ccw, [double? given]) {
     final dec = _mjcSun(jdate + t)[0];
-    final noon = mid(t);
+    final noon = given ?? mid(t);
     final c = (-sin(angle * r) - sin(dec * r) * sin(lat * r)) / (cos(dec * r) * cos(lat * r));
     if (!(c >= -1 && c <= 1)) return double.nan;
     final h = acos(c) / r / 15;
     return ccw ? noon - h : noon + h;
   }
-  final asrDec = _mjcSun(jdate + 13 / 24)[0];
-  final asrAngle = -atan(1 / (asrShadow + tan((lat - asrDec).abs() * r))) / r;
-  final raw = [at(18, 5 / 24, true), at(0.833, 6 / 24, true), mid(12 / 24), at(asrAngle, 13 / 24, false), at(0.833, 18 / 24, false), at(17, 18 / 24, false)];
+  final asrAngle = -atan(1 / (asrShadow + tan((lat - mjcShadowDeclination(year, month, day)).abs() * r))) / r;
+  final raw = [at(18, 5 / 24, true), at(0.833, 6 / 24, true), mid(12 / 24), at(asrAngle, 0, false, mid(12 / 24)), at(0.833, 18 / 24, false), at(17, 18 / 24, false)];
   return [for (final x in raw) x + mjcClock / 60 - lon / 15];
 }
 

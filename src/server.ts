@@ -139,6 +139,8 @@ const HANDLERS: Record<RoutePath, (q: URLSearchParams) => unknown> = {
   '/v1/times': q => {
     const asked = q.get('asr');
     if (asked !== null && !['1', '2', 'printed', 'shafii', 'hanafi'].includes(asked)) throw new HttpError(400, 'asr: printed, shafii or hanafi');
+    const margin = q.get('margin');
+    if (margin !== null && margin !== 'printed' && margin !== 'usual') throw new HttpError(400, 'margin: printed or usual');
     const fallback = q.get('fallback');
     if (fallback !== null && fallback !== 'standard') throw new HttpError(400, 'fallback: standard');
     let f: Found;
@@ -149,7 +151,7 @@ const HANDLERS: Record<RoutePath, (q: URLSearchParams) => unknown> = {
       if (!(fallback && e instanceof HttpError && e.status === 404 && !q.get('place') && q.get('authority') === null)) throw e;
       return calculated(q, asked === '2' || asked === 'hanafi' ? 'hanafi' : 'shafii');
     }
-    const opts = { asr: asked === '2' ? ('hanafi' as const) : asked === null || asked === '1' ? ('printed' as const) : (asked as AsrChoice), strict: q.get('strict') === '1' };
+    const opts = { asr: asked === '2' ? ('hanafi' as const) : asked === null || asked === '1' ? ('printed' as const) : (asked as AsrChoice), strict: q.get('strict') === '1', margin: margin === 'usual' ? ('usual' as const) : ('printed' as const) };
     const from = q.get('from'),
       to = q.get('to');
     if (from && to) {
