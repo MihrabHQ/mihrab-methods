@@ -11,6 +11,16 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.40.5 — 2027-01-01
+
+No method changed; no revision raised.
+
+- Albania: 1,122 corrections added, the list now covers 1 Jan 2026 to 31 Dec 2027.
+- Pakistan (Banuri Town): 4 corrections added, the list now covers 1 Jan 2026 to 28 Feb 2027.
+- Indonesia: 2,029 corrections added, the list now covers 7 Oct 2026 to 31 Mar 2027.
+- albania: npm's certified span ends 2026-12-31 (past), main's reaches 2027-12-31.
+- banuri: npm's certified span ends 2026-12-31 (past), main's reaches 2027-02-28.
+
 ## 1.40.4 — 2027-01-01
 
 No method changed; no revision raised.
