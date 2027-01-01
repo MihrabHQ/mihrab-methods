@@ -11,6 +11,14 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.40.6 — 2027-01-01
+
+No method changed; no revision raised.
+
+- Cape Town (MJC): 26 corrections added, the list now covers 1 Oct 2026 to 31 Jan 2027.
+- docs changed (1 file: docs/methods.md).
+- mjc: npm's certified span ends 2026-12-31 (past), main's reaches 2027-01-31.
+
 ## 1.40.5 — 2027-01-01
 
 No method changed; no revision raised.
