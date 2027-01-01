@@ -12,8 +12,8 @@ for cities across Pakistan.
 
 Mihrab Methods matches those published timetables by calculation:
 <!--fig:banuri.places-->100<!--/fig--> cities,
-<!--fig:banuri.times-->219,000<!--/fig--> times checked over
-<!--fig:banuri.span-->1 Jan 2026 → 31 Dec 2026<!--/fig-->, <!--fig:banuri.off-->0<!--/fig--> off
+<!--fig:banuri.times-->254,400<!--/fig--> times checked over
+<!--fig:banuri.span-->1 Jan 2026 → 28 Feb 2027<!--/fig-->, <!--fig:banuri.off-->0<!--/fig--> off
 the printed minute.
 
 ```ts
@@ -43,11 +43,11 @@ Full formula and details: [the methods reference](methods.md#pakistan-jamia-banu
 
 ## How close is close
 
-By the formula alone, <!--fig:banuri.alonePct-->99.996<!--/fig--> % of the
+By the formula alone, <!--fig:banuri.alonePct-->99.995<!--/fig--> % of the
 checked times land on the printed minute. With the
-<!--fig:banuri.corrections-->8<!--/fig-->-entry correction list applied,
+<!--fig:banuri.corrections-->12<!--/fig-->-entry correction list applied,
 the result is <!--fig:banuri.off-->0<!--/fig--> off. Outside the checked
-span (<!--fig:banuri.span-->1 Jan 2026 → 31 Dec 2026<!--/fig-->), answers carry
+span (<!--fig:banuri.span-->1 Jan 2026 → 28 Feb 2027<!--/fig-->), answers carry
 `status: 'method-only'`.
 
 ## In other languages
