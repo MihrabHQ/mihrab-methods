@@ -734,18 +734,18 @@
       {
         "tables": "South Africa — the Muslim Judicial Council’s salaah times for Cape Town",
         "places": 1,
-        "times": 372,
+        "times": 558,
         "off": 0,
-        "offWithoutCorrections": 27,
+        "offWithoutCorrections": 53,
         "from": "2026-10-01",
-        "to": "2026-12-31"
+        "to": "2027-01-31"
       }
     ],
     "corrections": {
       "from": "2026-10-01",
-      "to": "2026-12-31",
-      "entries": 27,
-      "sha256": "50fe334b4a83060554ca751ad115fe6dd5bcd664d0460d9c7fdda2bd2369f761"
+      "to": "2027-01-31",
+      "entries": 53,
+      "sha256": "303ce7e8612fb3674e6edca51f634ded17cdcc08fbe8fd4a5dc55db78f9b3640"
     },
     "revision": 1
   }

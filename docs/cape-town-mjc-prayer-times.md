@@ -10,8 +10,8 @@ The Muslim Judicial Council (MJC) publishes salaah times for Cape Town,
 the times the city's mosques follow.
 
 Mihrab Methods matches those published times by calculation:
-<!--fig:mjc.times-->372<!--/fig--> times checked between
-<!--fig:mjc.span-->1 Oct 2026 → 31 Dec 2026<!--/fig-->, <!--fig:mjc.off-->0<!--/fig--> off
+<!--fig:mjc.times-->558<!--/fig--> times checked between
+<!--fig:mjc.span-->1 Oct 2026 → 31 Jan 2027<!--/fig-->, <!--fig:mjc.off-->0<!--/fig--> off
 the printed minute.
 
 ```ts
@@ -52,13 +52,13 @@ For those places an app can fall back to a
 
 ## How close is close
 
-By the formula alone, <!--fig:mjc.alonePct-->92.741<!--/fig--> % of the
+By the formula alone, <!--fig:mjc.alonePct-->90.501<!--/fig--> % of the
 checked times land on the printed minute, and the rest are a minute either
-side. With the <!--fig:mjc.corrections-->27<!--/fig-->-entry correction
+side. With the <!--fig:mjc.corrections-->53<!--/fig-->-entry correction
 list applied, the result is <!--fig:mjc.off-->0<!--/fig--> off.
 
 The MJC publishes one month at a time, so the months compared grow one by
-one (so far within <!--fig:mjc.span-->1 Oct 2026 → 31 Dec 2026<!--/fig-->).
+one (so far within <!--fig:mjc.span-->1 Oct 2026 → 31 Jan 2027<!--/fig-->).
 An app that reads [the correction feed](feed.md) takes each new month's
 list without a release; outside the span, answers carry
 `status: 'method-only'`.
