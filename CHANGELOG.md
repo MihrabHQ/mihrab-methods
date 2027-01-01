@@ -12,6 +12,12 @@ revision bump is at least a minor version.
 - **Saudi Arabia, revision 2** (`saudi`): the nineteen dates of 2028 on which the Umm al-Qura calendar's service computes with the sun of the day before, as it does on the dates listed for 2026 and 2027. Nothing changes before 28 January 2028; on those dates the method is a minute nearer the calendar's, and the calendar is certified through 2028.
 - Kazakhstan is certified through 2028. Alatau's rows from 4 August to 31 December 2027 are set aside: the site gives the town another margin for those days alone.
 
+## 1.41.3 — 2027-01-01
+
+No method changed; no revision raised.
+
+- Türkiye Takvimi: 441 corrections added, 1 taken out.
+
 ## 1.41.2 — 2027-01-01
 
 No method changed; no revision raised.
