@@ -41,7 +41,7 @@ each method.
 | [**Morocco**](morocco-habous-prayer-times.md) | Habous | 164 | 133,470 | **0** | 99.678 % | 429 | 27 Aug 2026 → 9 Jan 2027 |
 | [**Algeria**](algeria-prayer-times.md) | Ministry of Religious Affairs | 68 | 101,184 | **0** | 99.365 % | 642 | 1 Oct 2026 → 5 Jun 2027 |
 | [**Indonesia**](kemenag-prayer-times.md) | Kemenag | 517 | 544,650 | **0** | 99.576 % | 2,305 | 7 Oct 2026 → 31 Mar 2027 |
-| [**Türkiye Takvimi**](turkiye-takvimi-prayer-times.md) | its cities’ years | 821 | 3,608,568 | **0** | 99.952 % | 1,718 | 31 Dec 2025 → 2 Jan 2028 |
+| [**Türkiye Takvimi**](turkiye-takvimi-prayer-times.md) | its cities’ years | 821 | 3,610,758 | **0** | 99.940 % | 2,158 | 31 Dec 2025 → 2 Jan 2028 |
 | [**Kazakhstan**](kazakhstan-russia-prayer-times.md) | the Spiritual Administration’s times | 84 | 551,880 | **0** | 100.000 % | 0 | 1 Jan 2025 → 31 Dec 2027 |
 | [**Egypt**](egypt-prayer-times.md) | the Survey Authority’s times | 76 | 335,064 | **0** | 98.305 % | 5,679 | 1 Jan 2026 → 31 Dec 2027 |
 | **Brunei** | the Ministry’s times | 4 | 17,064 | **0** | 99.671 % | 56 | 9 Jan 2025 → 31 Dec 2026 |
@@ -65,7 +65,7 @@ each method.
 | [**Austria (IGGÖ)**](austria-iggo-prayer-times.md) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 21,348 | **0** | 99.981 % | 4 | 1 Mar 2023 → 31 May 2027 |
 | [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 90.501 % | 53 | 1 Oct 2026 → 31 Jan 2027 |
 
-28 of 28 methods certified; 0 of 84,094,727 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 84,096,917 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
@@ -216,8 +216,8 @@ corrections are added in a new list.
 ## Türkiye Takvimi
 
 Certified over <!--fig:turkiyetakvimi.span-->31 Dec 2025 → 2 Jan 2028<!--/fig--> (<!--fig:turkiyetakvimi.check0.places-->821<!--/fig-->
-cities — Türkiye's province centres and districts): the method gives <!--fig:turkiyetakvimi.alonePct-->99.952<!--/fig--> %
-alone, and a list of <!--fig:turkiyetakvimi.corrections-->1,718<!--/fig--> corrections the rest.
+cities — Türkiye's province centres and districts): the method gives <!--fig:turkiyetakvimi.alonePct-->99.940<!--/fig--> %
+alone, and a list of <!--fig:turkiyetakvimi.corrections-->2,158<!--/fig--> corrections the rest.
 Fajr is the calendar's Sabâh; its İmsâk is not among the six times the
 library gives. Each city is at the point and with the temkin its year
 shows: the calendar's own files give the point only to the arc-minute.
