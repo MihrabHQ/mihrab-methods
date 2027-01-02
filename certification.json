@@ -636,7 +636,7 @@
   },
   "oman": {
     "certified": true,
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "places": 86,
     "checks": [
       {
@@ -651,9 +651,9 @@
     ],
     "corrections": {
       "from": "2024-01-01",
-      "to": "2028-12-31",
+      "to": "2029-12-31",
       "entries": 0,
-      "sha256": "bfa4942d73ae5e0e5452e436f9b569257aa7c36d2587d0b7dc64f67f6acb09bc"
+      "sha256": "382f231304dc871e5649946955a6bce41b9634a47afa238a103c703258702026"
     },
     "revision": 1
   },
