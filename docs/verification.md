@@ -13,7 +13,7 @@ means, so you can decide how far to rely on it.
 **In one line:** <!--fig:total.times-->84,671,369<!--/fig--> printed times compared
 across <!--fig:total.methods-->28<!--/fig--> methods;
 <!--fig:total.off-->0<!--/fig--> differ. Last checked
-<!--fig:total.checkedAtLong-->1 January 2027<!--/fig-->.
+<!--fig:total.checkedAtLong-->2 January 2027<!--/fig-->.
 
 ## What is compared
 
@@ -67,7 +67,7 @@ off is **zero**; a method at 99.9 % is not shipped.
 | [**Austria (IGGÖ)**](austria-iggo-prayer-times.md) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 24,642 | **0** | 99.979 % | 5 | 1 Mar 2023 → 31 Jul 2027 |
 | [**South Africa (MJC)**](cape-town-mjc-prayer-times.md) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 99.641 % | 2 | 1 Oct 2026 → 31 Jan 2027 |
 
-28 of 28 methods certified; 0 of 84,671,369 times off the printed minute. Last checked 1 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
+28 of 28 methods certified; 0 of 84,671,369 times off the printed minute. Last checked 2 January 2027. Generated from [`certification.json`](https://github.com/MihrabHQ/mihrab-methods/blob/main/certification.json) by `scripts/readme.mjs`.
 
 <!-- certification-table:end -->
 
