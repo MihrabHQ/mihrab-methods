@@ -52,9 +52,9 @@ For those places an app can fall back to a
 
 ## How close is close
 
-By the formula alone, <!--fig:mjc.alonePct-->99.641<!--/fig--> % of the
+By the formula alone, <!--fig:mjc.alonePct-->98.387<!--/fig--> % of the
 checked times land on the printed minute, and the rest are a minute either
-side. With the <!--fig:mjc.corrections-->2<!--/fig-->-entry correction
+side. With the <!--fig:mjc.corrections-->9<!--/fig-->-entry correction
 list applied, the result is <!--fig:mjc.off-->0<!--/fig--> off.
 
 The MJC publishes one month at a time, so the months compared grow one by
