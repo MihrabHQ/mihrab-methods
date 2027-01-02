@@ -30,8 +30,9 @@ maintainer. Short on purpose; the depth is in [README.md](README.md),
   anything that was added. `.github/workflows/tool-footers.yml` removes a
   footer that slips through, but the email has gone out by then.
 - **No timetable is ever committed**, and nothing here says how the reference
-  tables are obtained. `hijri.json` names each calendar's authority, never the
-  page its months are read from.
+  tables are obtained. They stay outside (`MIHRAB_TABLES`, default `.tables`).
+  `hijri.json` names each calendar's authority, never the page its months are
+  read from.
 - **`hijri.json` is written by a job** (the months, `basis`, `fit`), and its
   calendars (ids, names, `before`, `sources`) by hand. A month there is one
   the authority printed or announced, never a prediction; `basis: sighting`
@@ -48,7 +49,7 @@ maintainer. Short on purpose; the depth is in [README.md](README.md),
   reader only learns: it may come to use a new optional field, never to
   need one. `test/hijri.test.ts` reads a file that has grown every allowed
   way; a better prediction for a month not printed yet goes in `predicted`,
-  which every reader already lays in, and needs no app update. They stay outside (`MIHRAB_TABLES`, default `.tables`).
+  which every reader already lays in, and needs no app update.
 - **`app` in `certification.json`** is a job's (`.github/workflows/app-release.yml`, daily): the
   revision the app's latest release computes with, once it has been out two
   days. An older app asks for an update only where that says one brings
@@ -94,12 +95,12 @@ maintainer. Short on purpose; the depth is in [README.md](README.md),
   commit and tag. Don't bump `version` or tag by hand; write the CHANGELOG
   line under "Unreleased" and push. A major version (an entry point
   removed) is never automatic: the job holds it and says so.
-- **Scheduled workflows run only here**: every job of one begins
-  `if: github.repository == 'MihrabHQ/mihrab-methods'`, as a copy of this
-  repository runs its schedules too (`test/workflows.test.ts`).
 - **The public API** is `src/server.ts` at the edge (`api/worker.ts`,
   Cloudflare Workers), deployed by the same workflow from main after every
   green push; `tools/serve.ts` serves the same handler on Node.
+- **Scheduled workflows run only here**: every job of one begins
+  `if: github.repository == 'MihrabHQ/mihrab-methods'`, as a copy of this
+  repository runs its schedules too (`test/workflows.test.ts`).
 
 ## 3. Before you say you are done
 
@@ -131,8 +132,9 @@ The `feed` workflow reads what installed apps read — `certification.json`
 and the correction lists on `main` — every day and after every change to
 them, and fails when an app would refuse a list or fall back to the method
 alone. A red `feed` badge in the README is the one thing here that needs
-action at once: fix or revert on a branch, then check that
-`npm run feed-check` passes before merging.
+action at once: fix or revert, push, then check that `npm run feed-check`
+passes. It reads the record and the lists from `main` (or from `FEED_URL`),
+not from your checkout.
 
 ## 6. Adding an authority
 
@@ -149,7 +151,8 @@ action at once: fix or revert on a branch, then check that
    needs of it (a horizon, its own minutes).
 3. **The record**, in this order:
    `npm run embed && npm run corrections -- <x> && npm run certify -- <x> &&
-   npm run vectors && npm run openapi && npm run readme && npm run preflight`.
+   npm run vectors && npm run openapi && npm run packs && npm run readme &&
+   npm run preflight`.
    `certify` must print 0 off. `tools/vectors.ts` gets the dates that test
    the method's edges (a leap day, a clock change, a rule's first and last
    day).
