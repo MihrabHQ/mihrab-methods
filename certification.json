@@ -705,24 +705,24 @@
   },
   "iggo": {
     "certified": true,
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "places": 9,
     "checks": [
       {
         "tables": "Austria — IGGÖ’s unified prayer times (Diyanet’s tables)",
         "places": 9,
-        "times": 21348,
+        "times": 24642,
         "off": 0,
-        "offWithoutCorrections": 4,
+        "offWithoutCorrections": 5,
         "from": "2023-03-01",
-        "to": "2027-05-31"
+        "to": "2027-07-31"
       }
     ],
     "corrections": {
       "from": "2023-03-01",
-      "to": "2027-05-31",
-      "entries": 4,
-      "sha256": "4736e74a866a520acc4a7a4d6d4918f22c4b58b2826a76b4848050cbc6efa01e"
+      "to": "2027-07-31",
+      "entries": 5,
+      "sha256": "bd0d996d8ee1406b8d96d6cdace498eadc0a155e8e3040d0ec115332ebd97327"
     },
     "revision": 1
   },
