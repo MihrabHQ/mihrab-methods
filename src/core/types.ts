@@ -236,7 +236,8 @@ export type TimesOptions = {
   /**
    * For a day the timetable prints with another margin than the place's other days
    * (`DayTimes.otherMargin`): 'printed' (the default) is the timetable's; 'usual' is the
-   * calculation every other day there has, answered as `method-only`. Changes nothing elsewhere.
+   * calculation every other day there has, answered as `method-only`. Changes nothing elsewhere;
+   * no timetable has such a day now.
    */
   margin?: MarginChoice;
   /**

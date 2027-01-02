@@ -49,8 +49,8 @@ const PICK: Record<string, string[]> = {
  * for the same day of the year, before the list's span and after it); and Qatar's
  * kept table (before 1448, Ramadan's Maghrib, the September minutes, 29 February); and Tunisia's change of
  * sun on 1 January 2027 (the last day of the old sun, the first and a midsummer day of the new), and at Kairouan the
- * one year without the allowance at Fajr and Isha, 2026, with the days on either side of it; and Alatau's other margin in
- * the second half of 2027; and two of Diyanet's
+ * one year without the allowance at Fajr and Isha, 2026, with the days on either side of it; and Alatau on the days of 2027
+ * its site printed with another margin for a day; and two of Diyanet's
  * places on days when a time before midnight UTC lies within a millisecond of the half minute, where the instant's
  * whole milliseconds are the ones before it, not the ones nearer midnight.
  */

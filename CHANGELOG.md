@@ -9,7 +9,7 @@ revision bump is at least a minor version.
 
 ## Unreleased
 
-No method changed; no revision raised.
+- **Kazakhstan, revision 3** (`kazakhstan`): Alatau from 4 August to 31 December 2027 with three minutes of margin again, as on its other days: sunrise two minutes later, Dhuhr, Asr and Maghrib two earlier than revision 2 gave. The Administration's site had printed those days with five on 1 January 2027, and put the three back on 2 January. Nothing else changes. `margin` is still taken, and no day has an `otherMargin` now.
 
 ## 1.44.4 — 2027-01-02
 

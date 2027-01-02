@@ -1,6 +1,6 @@
 {
  "v": 1,
- "serial": 10,
+ "serial": 12,
  "global": "__mihrabPack",
  "packs": {
   "sweden": {
@@ -58,12 +58,12 @@
    "cases": 495
   },
   "kazakhstan": {
-   "revision": 2,
-   "pack": "kazakhstan/r2.js",
-   "sha256": "2c27f9383b9932fa8ef55405303660819a06c48f97a41cfb9b18807fbe80c48f",
-   "bytes": 32001,
-   "vectors": "kazakhstan/r2.vectors.json",
-   "vectorsSha256": "40a5b994da7a5a672e2e4e4458e29f35590d279070739d8132b36c6636f6abce",
+   "revision": 3,
+   "pack": "kazakhstan/r3.js",
+   "sha256": "671fe9e6806241a4a14dfb33c70e89f0f3fa87f3d858d4dfb48c788783e54a88",
+   "bytes": 31408,
+   "vectors": "kazakhstan/r3.vectors.json",
+   "vectorsSha256": "3a402243344a9728a18d634eb9a546162da413e86d4a69491ba6a0fcbf7cc48d",
    "cases": 495
   },
   "egypt": {
@@ -123,8 +123,8 @@
   "cdum": {
    "revision": 1,
    "pack": "cdum/r1.js",
-   "sha256": "3b997e3bd0640d294aa4be534e004ca394bfb7d05c7c66dc829bb004d5e756ae",
-   "bytes": 26991,
+   "sha256": "cea0aa33e1ea21ebfcb1e7e87e81f5e95ecd2a22bcdf278870de76fa73ec71c9",
+   "bytes": 26834,
    "vectors": "cdum/r1.vectors.json",
    "vectorsSha256": "885fa44f494f540a0798c766d68fba709936b3fd2c0b832c6f96fffc78e0e8bb",
    "cases": 495
@@ -150,8 +150,8 @@
   "banuri": {
    "revision": 1,
    "pack": "banuri/r1.js",
-   "sha256": "b3cf16dddf3d987849b2223fdbbccd2016c1ebb83d1ef7152ae6300f98a0b85b",
-   "bytes": 28972,
+   "sha256": "eb4d3cfbd108da824486526753d39bf212411e9a9bae1c7e35d37f07067ed1aa",
+   "bytes": 28815,
    "vectors": "banuri/r1.vectors.json",
    "vectorsSha256": "49730283a17558bc5781e204b8eca0cfc6c3092b60aa5a2b7bfb780957a1960d",
    "cases": 495

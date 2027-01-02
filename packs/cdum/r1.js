@@ -221,7 +221,6 @@ var __mihrabPack = (() => {
     const ra = Math.atan2(cos(e) * sin(L), cos(L)) / RAD / 15;
     return { decl: Math.asin(sin(e) * sin(L)) / RAD, eqt: q / 15 - fix(ra, 24) };
   }
-  var KAZAKHSTAN_OTHER_MARGIN = { latitude: 43.681261, longitude: 77.116046, from: Date.UTC(2027, 7, 4), to: Date.UTC(2027, 11, 31), minutes: 5, usual: 3 };
 
   // src/methods/cdum.ts
   var RAD2 = Math.PI / 180;

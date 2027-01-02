@@ -438,7 +438,7 @@
             "name": "margin",
             "in": "query",
             "required": false,
-            "description": "For a day the timetable prints with another margin than the place’s other days (`otherMargin` in the answer; Alatau, Kazakhstan, 4 August to 31 December 2027): `printed` (the default) or `usual`, the calculation of its other days, answered as `method-only`. Changes nothing elsewhere.",
+            "description": "For a day the timetable prints with another margin than the place’s other days (`otherMargin` in the answer; no timetable has one now): `printed` (the default) or `usual`, the calculation of its other days, answered as `method-only`. Changes nothing elsewhere.",
             "schema": {
               "type": "string",
               "enum": [
