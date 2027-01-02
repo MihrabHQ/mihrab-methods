@@ -137,12 +137,11 @@ test('a range is a year and a day at most, by a place as by the standard calcula
   }
 });
 
-test('margin=usual gives Alatau the margin of its other days, and is refused when it is anything else', () => {
+test('margin=usual is taken and changes nothing where a day has one margin, and is refused when it is anything else', () => {
   const q = '/v1/times?place=kazakhstan:159&date=2027-08-04';
   const printed = get(q).json, usual = get(`${q}&margin=usual`).json;
-  assert.equal(printed.otherMargin.given, 'printed');
-  assert.equal(usual.otherMargin.given, 'usual');
-  assert.equal(usual.status, 'method-only');
-  assert.notEqual(printed.times.maghrib.printed, usual.times.maghrib.printed);
+  assert.equal(printed.status, 'certified');
+  assert.equal(printed.otherMargin, undefined);
+  assert.deepEqual(usual.times, printed.times);
   assert.equal(get(`${q}&margin=5`).status, 400);
 });

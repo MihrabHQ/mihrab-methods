@@ -9,7 +9,7 @@ import { moroccoTimes } from '../methods/morocco.js';
 import { algeriaTimes } from '../methods/algeria.js';
 import { kemenagTimes } from '../methods/indonesia.js';
 import { takvimTimes } from '../methods/turkiyeTakvimi.js';
-import { kazakhstanTimes, kazakhstanMarginOn, KAZAKHSTAN_OTHER_MARGIN } from '../methods/kazakhstan.js';
+import { kazakhstanTimes } from '../methods/kazakhstan.js';
 import { egyptTimes } from '../methods/egypt.js';
 import { bruneiTimes } from '../methods/brunei.js';
 import { qatarTimes } from '../methods/qatar.js';
@@ -119,14 +119,12 @@ export function extraInstants(place: Place, year: number, month: number, day: nu
 
 /**
  * A day whose row is printed with another margin than the place's other days, where a reader may want
- * either: the printed one is given unless the usual one is asked for (`margin: 'usual'`). Alatau, in
- * Kazakhstan, from 4 August to 31 December 2027. Null on every other day and place. Month 0-based.
+ * either: the printed one is given unless the usual one is asked for (`margin: 'usual'`). No timetable
+ * here has such a day now, so this is null everywhere; Kazakhstan's printed Alatau so, from 4 August to
+ * 31 December 2027, until its site put the usual margin back on 2 January 2027. Month 0-based.
  */
-export function otherMarginOn(place: Place, year: number, month: number, day: number): Omit<OtherMargin, 'given'> | null {
-  if (place.authority !== 'kazakhstan') return null;
-  const { minutes, usual } = KAZAKHSTAN_OTHER_MARGIN;
-  if (place.lat >= 48 || kazakhstanMarginOn(place.lat, place.lon, year, month, day) !== minutes) return null;
-  return { printed: minutes, usual, why: `The timetable prints ${place.name} with a margin of ${minutes} minutes from 4 August to 31 December 2027, and of ${usual} on every other day.` };
+export function otherMarginOn(_place: Place, _year: number, _month: number, _day: number): Omit<OtherMargin, 'given'> | null {
+  return null;
 }
 
 /**

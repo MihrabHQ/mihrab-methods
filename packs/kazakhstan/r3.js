@@ -1,4 +1,4 @@
-/* mihrab-methods — method pack: kazakhstan, revision 2. Built from src/ by tools/packs.ts; do not edit. MPL-2.0. */
+/* mihrab-methods — method pack: kazakhstan, revision 3. Built from src/ by tools/packs.ts; do not edit. MPL-2.0. */
 var __mihrabPack = (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -60,7 +60,7 @@ var __mihrabPack = (() => {
   var certification_default = null;
 
   // left-out:revisions
-  var METHOD_REVISION = { "kazakhstan": 2 };
+  var METHOD_REVISION = { "kazakhstan": 3 };
 
   // src/core/correctionList.ts
   var pointKey = (lat, lon) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
@@ -221,16 +221,10 @@ var __mihrabPack = (() => {
     const ra = Math.atan2(cos(e) * sin(L), cos(L)) / RAD / 15;
     return { decl: Math.asin(sin(e) * sin(L)) / RAD, eqt: q / 15 - fix(ra, 24) };
   }
-  var KAZAKHSTAN_OTHER_MARGIN = { latitude: 43.681261, longitude: 77.116046, from: Date.UTC(2027, 7, 4), to: Date.UTC(2027, 11, 31), minutes: 5, usual: 3 };
   function kazakhstanMargin(latitude) {
     return latitude >= NORTH ? 5 : 3;
   }
-  function kazakhstanMarginOn(latitude, longitude, year, month, day) {
-    const o = KAZAKHSTAN_OTHER_MARGIN, t = Date.UTC(year, month, day);
-    const there = Math.abs(latitude - o.latitude) < 1e-4 && Math.abs(longitude - o.longitude) < 1e-4;
-    return there && t >= o.from && t <= o.to ? o.minutes : kazakhstanMargin(latitude);
-  }
-  function kazakhstanRawMinutes(latitude, longitude, year, month, day, opts = {}) {
+  function kazakhstanRawMinutes(latitude, longitude, year, month, day) {
     const jd = kazakhstanJulian(year, month + 1, day) - longitude / 360;
     const midday = (t) => fix(12 - kazakhstanSunAt(jd + t).eqt, 24);
     const at = (angle, t, before) => {
@@ -250,7 +244,7 @@ var __mihrabPack = (() => {
     const portion = TWILIGHT / 60 * fix(sunrise - sunset, 24);
     if (!Number.isFinite(fajr) || fix(sunrise - fajr, 24) > portion) fajr = sunrise - portion;
     if (!Number.isFinite(isha) || fix(isha - sunset, 24) > portion) isha = sunset + portion;
-    const margin = opts.printed === false ? kazakhstanMargin(latitude) : kazakhstanMarginOn(latitude, longitude, year, month, day);
+    const margin = kazakhstanMargin(latitude);
     const ut = (h) => (h - longitude / 15) * 60;
     return {
       fajr: ut(fajr),
@@ -262,8 +256,8 @@ var __mihrabPack = (() => {
       isha: ut(isha)
     };
   }
-  function kazakhstanTimes(latitude, longitude, year, month, day, opts = {}) {
-    const r = kazakhstanRawMinutes(latitude, longitude, year, month, day, opts);
+  function kazakhstanTimes(latitude, longitude, year, month, day, _opts = {}) {
+    const r = kazakhstanRawMinutes(latitude, longitude, year, month, day);
     const all = [r.fajr, r.sunrise, r.dhuhr, r.asr, r.maghrib, r.isha];
     if (!all.every(Number.isFinite)) return null;
     const start = Date.UTC(year, month, day);

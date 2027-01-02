@@ -356,13 +356,6 @@ def _kz_sun(jd):
     return math.asin(math.sin(e * RAD) * math.sin(L * RAD)) / RAD, q / 15 - _kz_fix(ra, 24)
 
 
-def kazakhstan_margin_on(lat, lon, year, month0, day):
-    """The margin the Administration prints a place's day with: Alatau has the north's five minutes from 4 August to 31 December 2027."""
-    if abs(lat - 43.681261) < 1e-4 and abs(lon - 77.116046) < 1e-4 and (2027, 7, 4) <= (year, month0, day) <= (2027, 11, 31):
-        return 5
-    return kazakhstan_margin(lat)
-
-
 def kazakhstan_margin(lat):
     return 5 if lat >= 48 else 3
 
@@ -396,7 +389,7 @@ def kazakhstan_raw_minutes(lat, lon, year, month0, day):
         fajr = sunrise - portion
     if not math.isfinite(isha) or _kz_fix(isha - sunset, 24) > portion:
         isha = sunset + portion
-    margin = kazakhstan_margin_on(lat, lon, year, month0, day)
+    margin = kazakhstan_margin(lat)
 
     def ut(h):
         return (h - lon / 15) * 60

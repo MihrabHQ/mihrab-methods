@@ -288,10 +288,9 @@ Kazakhstan's times, read off its cities from 40.8° to 54.9° N.
   None on Fajr or Isha.
 - Every time rounded to the **nearest** minute.
 - The whole country is on UTC+5, and every place is printed on it.
-- **Alatau, 4 August to 31 December 2027**: the site prints it with the north's
-  five-minute margin for those days alone, and so does the method (revision
-  2). The day's `otherMargin` says so; `margin: 'usual'` gives the three
-  minutes of its other days instead, as `status: 'method-only'`.
+- **Alatau** is as every place south of 48° (revision 3). On 1 January 2027 the
+  site printed its days from 4 August to 31 December 2027 with the north's five
+  minutes, and revision 2 followed it; the next day the site had the three back.
 
 ## Egypt
 

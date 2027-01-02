@@ -332,13 +332,6 @@ List<double> _kzSun(double jd) {
   return [asin(sin(e * rad) * sin(l * rad)) / rad, q / 15 - _kzFix(ra, 24)];
 }
 
-/// The margin the Administration prints a place's day with: Alatau has the north's five minutes from 4 August to 31 December 2027.
-double kazakhstanMarginOn(double lat, double lon, int year, int month0, int day) {
-  final d = (year * 100 + month0) * 100 + day;
-  if ((lat - 43.681261).abs() < 1e-4 && (lon - 77.116046).abs() < 1e-4 && d >= 20270704 && d <= 20271131) return 5.0;
-  return kazakhstanMargin(lat);
-}
-
 double kazakhstanMargin(double lat) => lat >= 48 ? 5.0 : 3.0;
 
 /// The six times before rounding.
@@ -363,7 +356,7 @@ DayMinutes kazakhstanRawMinutes(double lat, double lon, int year, int month0, in
   final portion = (15.0 / 60) * _kzFix(sunrise - sunset, 24);
   if (!fajr.isFinite || _kzFix(sunrise - fajr, 24) > portion) fajr = sunrise - portion;
   if (!isha.isFinite || _kzFix(isha - sunset, 24) > portion) isha = sunset + portion;
-  final margin = kazakhstanMarginOn(lat, lon, year, month0, day);
+  final margin = kazakhstanMargin(lat);
   double ut(double h) => (h - lon / 15) * 60;
   return DayMinutes(ut(fajr), ut(sunrise) - margin, ut(dhuhr) + margin, ut(asr) + margin, ut(sunset) + margin, ut(isha));
 }
