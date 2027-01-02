@@ -140,7 +140,7 @@ Coming from Adhan JS or AlAdhan?
 | [**Oman**](https://mihrabhq.github.io/mihrab-methods/gulf-prayer-times/) | the Ministry of Endowments and Religious Affairs’ times | 86 | 88,662 | **0** | 100.000 % | 0 | 1 Jan 2024 → 31 Dec 2029 |
 | [**Sri Lanka**](https://mihrabhq.github.io/mihrab-methods/sri-lanka-prayer-times/) | the All Ceylon Jamiyyathul Ulama’s table | 13 | 85,488 | **0** | 87.383 % | 3,596 | 1 Jan 2026 → 31 Dec 2028 |
 | [**Austria (IGGÖ)**](https://mihrabhq.github.io/mihrab-methods/austria-iggo-prayer-times/) | IGGÖ’s unified prayer times (Diyanet’s tables) | 9 | 24,642 | **0** | 99.979 % | 5 | 1 Mar 2023 → 31 Jul 2027 |
-| [**South Africa (MJC)**](https://mihrabhq.github.io/mihrab-methods/cape-town-mjc-prayer-times/) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 99.641 % | 2 | 1 Oct 2026 → 31 Jan 2027 |
+| [**South Africa (MJC)**](https://mihrabhq.github.io/mihrab-methods/cape-town-mjc-prayer-times/) | the Muslim Judicial Council’s salaah times for Cape Town | 1 | 558 | **0** | 98.387 % | 9 | 1 Oct 2026 → 31 Jan 2027 |
 
 28 of 28 methods certified; 0 of 84,671,369 times off the printed minute. Last checked 2 January 2027. Generated from [`certification.json`](certification.json) by `scripts/readme.mjs`.
 <!-- certification-table:end -->

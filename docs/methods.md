@@ -1032,10 +1032,10 @@ calculator many sites copy:
 - Cape Town at −33.9204°, 18.4213° (revision 3): the sunrises and Maghribs read
   place it to within about two hundred metres; UTC+2; each time to the nearest minute.
 
-The method alone gives <!--fig:mjc.alonePct-->99.641<!--/fig--> % of the
+The method alone gives <!--fig:mjc.alonePct-->98.387<!--/fig--> % of the
 <!--fig:mjc.times-->558<!--/fig--> times read to the minute; the rest, a
 minute either side, are the correction list's
-(<!--fig:mjc.corrections-->2<!--/fig--> entries). Held to the MJC's own
+(<!--fig:mjc.corrections-->9<!--/fig--> entries). Held to the MJC's own
 published times for October and December 2026 and January 2027 (the page
 shows only the current month). It is an entry of its own because the MJC is the
 body Cape Town's mosques follow; `defaultAuthorityFor` answers `mjc` within
