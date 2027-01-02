@@ -11,6 +11,12 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.44.3 — 2027-01-02
+
+No method changed; no revision raised.
+
+- Austria (IGGÖ): 1 correction added, the list now covers 1 Mar 2023 to 31 Jul 2027.
+
 ## 1.44.2 — 2027-01-02
 
 No method changed; no revision raised.
