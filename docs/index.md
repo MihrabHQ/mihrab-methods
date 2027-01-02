@@ -38,8 +38,8 @@ day.status;              // 'certified'
 <section class="band">
 <div class="wrap">
 <div class="stats">
-<div class="stat good"><b><!--fig:total.off-->0<!--/fig--></b><span>times off the printed minute</span></div>
-<div class="stat"><b><!--fig:total.times-->84,668,075<!--/fig--></b><span>published times compared, day by day</span></div>
+<div class="stat good"><b><!--fig:total.off-->1<!--/fig--></b><span>times off the printed minute</span></div>
+<div class="stat"><b><!--fig:total.times-->84,671,369<!--/fig--></b><span>published times compared, day by day</span></div>
 <div class="stat"><b><!--fig:total.methods-->28<!--/fig--></b><span>authorities, each with its own method</span></div>
 <div class="stat"><b>Offline</b><span>no request per reader; a free HTTP API if you want one</span></div>
 </div>

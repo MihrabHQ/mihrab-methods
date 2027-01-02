@@ -13,8 +13,8 @@ Klagenfurt, Linz, Salzburg and St. Pölten.
 
 Mihrab Methods matches those published times by calculation:
 <!--fig:iggo.places-->9<!--/fig--> cities,
-<!--fig:iggo.times-->21,348<!--/fig--> times checked over
-<!--fig:iggo.span-->1 Mar 2023 → 31 May 2027<!--/fig-->, <!--fig:iggo.off-->0<!--/fig--> off
+<!--fig:iggo.times-->24,642<!--/fig--> times checked over
+<!--fig:iggo.span-->1 Mar 2023 → 31 Jul 2027<!--/fig-->, <!--fig:iggo.off-->1<!--/fig--> off
 the printed minute.
 
 ```ts
@@ -57,11 +57,11 @@ Full details: [the methods reference](methods.md#austria-iggö-diyanets-tables).
 
 ## How close is close
 
-By the formula alone, <!--fig:iggo.alonePct-->99.981<!--/fig--> % of the
+By the formula alone, <!--fig:iggo.alonePct-->99.979<!--/fig--> % of the
 checked times land on the printed minute. With the
 <!--fig:iggo.corrections-->4<!--/fig-->-entry correction list applied,
-the result is <!--fig:iggo.off-->0<!--/fig--> off. Outside the checked
-span (<!--fig:iggo.span-->1 Mar 2023 → 31 May 2027<!--/fig-->), answers carry
+the result is <!--fig:iggo.off-->1<!--/fig--> off. Outside the checked
+span (<!--fig:iggo.span-->1 Mar 2023 → 31 Jul 2027<!--/fig-->), answers carry
 `status: 'method-only'`.
 
 ## In other languages
