@@ -11,6 +11,12 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.44.2 — 2027-01-02
+
+No method changed; no revision raised.
+
+- Oman: the list now covers 1 Jan 2024 to 31 Dec 2029.
+
 ## 1.44.1 — 2027-01-01
 
 No method changed; no revision raised.
