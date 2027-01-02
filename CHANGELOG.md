@@ -11,6 +11,13 @@ revision bump is at least a minor version.
 
 No method changed; no revision raised.
 
+## 1.44.4 — 2027-01-02
+
+No method changed; no revision raised.
+
+- Cape Town (MJC): 7 corrections added.
+- docs changed (1 file: docs/methods.md).
+
 ## 1.44.3 — 2027-01-02
 
 No method changed; no revision raised.
